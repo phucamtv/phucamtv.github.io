@@ -44,9 +44,9 @@ Accept either `YEAR Q` (e.g. `2025 3`) or an Adventech URL (e.g. `https://sabbat
 
 8. **Hugo build check:**
    ```
-   hugo --quiet -d /tmp/hugotest && grep -oE 'lib-day-label">[^<]+' /tmp/hugotest/truong-sabat/<YEAR>/q<Q>/bai-1/index.html
+   hugo --quiet -d /tmp/hugotest && grep -A1 'class="day"' /tmp/hugotest/truong-sabat/<YEAR>/q<Q>/bai-1/index.html | grep -oE 'eyebrow">[^<]+'
    ```
-   Should print all 7 day labels (`Sa-bát` through `Thứ Sáu`).
+   Should print all 7 days (`Sa-bát` through `Thứ Sáu`), each with its date (e.g. `Sa-bát, 27 tháng 12`). Days without dates mean the site could not read lesson 1's `dateRange`, and the quarter will not show as current.
 
 9. **File count sanity:** `find content/truong-sabat/<YEAR>/q<Q> -name "*.md" | wc -l` should equal **105** (13 lesson dirs × 8 files + 1 quarter `_index.md`).
 
