@@ -1,0 +1,43 @@
+{{- /* Publishes the two search indexes, loaded only when someone searches.
+       Use: partialCached "data/search.html" "all"  → {places, articles} URLs */ -}}
+{{- $arts := slice -}}
+{{- range partialCached "data/dated.html" "all" -}}
+  {{- $arts = $arts | append (jsonify (slice .Title (.Date.Format "2006-01-02") (delimit (partial "data/names.html" .) ", ") .RelPermalink)) -}}
+{{- end -}}
+
+{{- /* [title, subtitle, url, extra words, kind] */ -}}
+{{- $places := slice -}}
+{{- range partialCached "ui/sections.html" "all" -}}
+  {{- $places = $places | append (jsonify (slice .name .sub .url "" "muc")) -}}
+{{- end -}}
+{{- with site.GetPage "/sach" -}}
+  {{- range .Sections -}}
+    {{- $author := . -}}
+    {{- range .Sections -}}
+      {{- $places = $places | append (jsonify (slice .Title (printf "Sách · %s" $author.Title) .RelPermalink (printf "%s %s" (.Params.subtitle | default "") $author.Title) "sach")) -}}
+    {{- end -}}
+    {{- $places = $places | append (jsonify (slice .Title (printf "Tủ Sách · %d cuốn" (len .Sections)) .RelPermalink "" "sach")) -}}
+  {{- end -}}
+{{- end -}}
+{{- range partialCached "data/authors.html" "all" -}}
+  {{- $places = $places | append (jsonify (slice .name "Tác giả" .url "" "tacgia")) -}}
+{{- end -}}
+{{- with site.GetPage "/doctrines" -}}
+  {{- range .RegularPages -}}
+    {{- $places = $places | append (jsonify (slice .Title "Tín Lý" .RelPermalink "" "tinly")) -}}
+  {{- end -}}
+{{- end -}}
+{{- range first 1 (partialCached "data/quarters.html" "all") -}}
+  {{- range .lessons -}}
+    {{- $places = $places | append (jsonify (slice .title (printf "Trường Sa-bát bài %d" .n) .url "" "ts")) -}}
+  {{- end -}}
+{{- end -}}
+{{- with site.GetPage "/nghien-cuu" -}}
+  {{- range .Sections -}}
+    {{- $places = $places | append (jsonify (slice .Title (printf "Nghiên Cứu · %s" (.Params.author | default "")) .RelPermalink (printf "%s %s" (.Params.titleEn | default "") (.Params.author | default "")) "nc")) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $a := resources.FromString "search/articles.json" (printf "[%s]" (delimit $arts ",")) | fingerprint -}}
+{{- $p := resources.FromString "search/places.json" (printf "[%s]" (delimit $places ",")) | fingerprint -}}
+{{- return (dict "articles" $a.RelPermalink "places" $p.RelPermalink) -}}

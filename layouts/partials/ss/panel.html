@@ -1,0 +1,7 @@
+{{- /* This week's card; ss.js rewrites it for the reader's date. Context = a quarter. */ -}}
+<section class="panel deep" id="ss-panel" aria-labelledby="h-ts">
+  <p class="eyebrow">Trường Sa-bát</p>
+  <h2 id="h-ts">{{ with .theme }}{{ . }}{{ else }}{{ .short }}{{ end }}</h2>
+  <p>{{ .short }} · {{ .weeks }} bài học</p>
+  <div class="btns"><a class="btn fill" href="{{ .url }}">Mở bài học</a></div>
+</section>

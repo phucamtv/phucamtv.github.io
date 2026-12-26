@@ -1,0 +1,9 @@
+{{- /* Search box. Context (dict "mode" "all|bible|art" "id" "q-…"). */ -}}
+{{- $t := dict
+  "all" (slice "Tìm bài viết hoặc sách Kinh Thánh" "Ví dụ: giăng 3, sa-bát…")
+  "bible" (slice "Gõ tên sách và số chương" "Ví dụ: 1 co 13, thi thien 23")
+  "art" (slice "Tìm trong tất cả bài viết" "Tên bài hoặc tác giả") -}}
+{{- $x := index $t .mode -}}
+<div class="find js-only" data-mode="{{ .mode }}"><label for="{{ .id }}">{{ index $x 0 }}</label>
+  <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg><input id="{{ .id }}" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="{{ index $x 1 }}"><button class="clear" data-act="clear" hidden>Xóa</button></div>
+  <div class="results" aria-live="polite"></div></div>

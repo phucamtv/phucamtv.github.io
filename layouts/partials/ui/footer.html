@@ -1,0 +1,27 @@
+{{- /* Context = page. Footer (also the no-JavaScript menu) and the dialogs. */ -}}
+{{- $sections := partialCached "ui/sections.html" "all" -}}
+<footer class="wrap foot" id="muc-luc">
+  {{- if .IsHome }}
+  <p class="mission">Dự phần rao giảng phúc âm cho dân cư trên đất, cho mọi nước, mọi chi phái, mọi tiếng, và mọi dân tộc. <span class="nw">(Khải Huyền 14:6)</span></p>
+  {{- end }}
+  <nav aria-label="Các mục của thư viện"><ul>{{ range $sections }}<li><a href="{{ .url }}">{{ .name }}</a></li>{{ end }}</ul></nav>
+  <p>{{ site.Params.description }}</p>
+  <p><a href="mailto:contact@phucamtv.com">contact@phucamtv.com</a> · <a href="https://www.facebook.com/109171614901849/" target="_blank" rel="noopener">Facebook</a> · {{ site.Title }} © {{ now.Year }}</p>
+</footer>
+
+<template id="tpl-menu">
+  {{ partial "ui/finder.html" (dict "mode" "all" "id" "q-menu") }}
+  <nav aria-label="Các mục"><ul class="rows">
+    {{- range $sections }}<li>{{ partial "ui/row.html" (dict "href" .url "title" .name "sub" .sub "t" true) }}</li>{{ end }}
+    <li data-marks hidden><a class="row" href="#" data-act="marks"><span><b class="t">Câu đã đánh dấu</b><small>Lưu trên máy này</small></span><i class="go" aria-hidden="true"></i></a></li>
+  </ul></nav>
+</template>
+
+<dialog id="sheet" aria-labelledby="sheetTitle"><div class="dhead"><h2 id="sheetTitle"></h2><button class="btn quiet" data-act="close">Đóng</button></div><div class="dbody" id="sheetBody"></div></dialog>
+
+<dialog id="settings" aria-labelledby="settingsTitle"><div class="dhead"><h2 id="settingsTitle">Chữ và nền</h2><button class="btn quiet" data-act="close">Đóng</button></div><div class="dbody">
+  <h3>Cỡ chữ</h3><div class="choice">{{ range $i, $n := slice "Nhỏ" "Thường" "Lớn" "Rất lớn" }}<button class="chip" data-act="size" data-val="{{ $i }}" aria-pressed="false" style="font-size:{{ add 14 (mul $i 3) }}px">{{ $n }}</button>{{ end }}</div>
+  <p class="quote">Vì Đức Chúa Trời yêu thương thế gian…</p>
+  <h3>Nền</h3><div class="choice">{{ range slice (slice "auto" "Theo máy") (slice "light" "Sáng") (slice "dark" "Tối") }}<button class="chip" data-act="settheme" data-val="{{ index . 0 }}" aria-pressed="false">{{ index . 1 }}</button>{{ end }}</div>
+  <h3>Đọc tập trung</h3><button class="btn" data-act="focus">Ẩn thanh menu khi đọc</button>
+</div></dialog>

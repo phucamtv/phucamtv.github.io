@@ -1,0 +1,7 @@
+{{- /* Context = author slug; newest five. Use partialCached with the slug as variant. */ -}}
+{{- $slug := . -}}
+{{- $out := slice -}}
+{{- range partialCached "data/dated.html" "all" -}}
+  {{- if and (lt (len $out) 5) (in (.Params.authors | default slice) $slug) }}{{ $out = $out | append . }}{{ end -}}
+{{- end -}}
+{{- return $out -}}

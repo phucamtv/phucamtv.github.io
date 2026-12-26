@@ -1,0 +1,55 @@
+{{- /* Year (/2022/) and month (/2022/03/) pages. Context (dict "page" . "kind" "year|month"). */ -}}
+{{- $p := .page }}
+{{- $parts := split (strings.TrimPrefix "/articles/" $p.Path) "/" }}
+{{- $year := index $parts 0 }}
+{{- $month := "" }}{{ if eq .kind "month" }}{{ $month = index $parts 1 }}{{ end }}
+{{- $archive := partialCached "data/archive.html" "all" }}
+{{- $y := dict "count" 0 "months" dict "url" (printf "/%s/" $year) }}
+{{- range $archive.years }}{{ if eq .year $year }}{{ $y = . }}{{ end }}{{ end }}
+{{- $inYear := slice }}
+{{- range partialCached "data/dated.html" "all" }}
+  {{- if eq (.Date.Format "2006") $year }}
+    {{- if or (not $month) (eq (.Date.Format "01") $month) }}{{ $inYear = $inYear | append . }}{{ end }}
+  {{- end }}
+{{- end }}
+<div class="narrow mid">
+  <div class="phead"><p class="eyebrow">Tất cả bài viết</p><h1>{{ $p.Title }}</h1><p>{{ len $inYear }} bài · cả thư viện có {{ $archive.total }} bài</p></div>
+  {{ partial "ui/finder.html" (dict "mode" "art" "id" "q-art") }}
+  {{ with $p.Content }}<div class="prose sec">{{ . }}</div>{{ end }}
+  <section class="sec" aria-labelledby="h-y"><h2 id="h-y">Chọn năm</h2>{{ partial "archive/years.html" (dict "current" $year) }}</section>
+  <section class="sec" id="months" aria-labelledby="h-m"><h2 id="h-m">Năm {{ $year }}: chọn tháng</h2>
+    <div class="months">
+      <a class="chip" href="{{ $y.url }}"{{ if not $month }} aria-current="page"{{ end }}>Cả năm · {{ $y.count }}</a>
+      {{- range seq 1 12 }}
+        {{- $mm := printf "%02d" . }}
+        {{- $c := index $y.months $mm }}
+        {{- $sec := site.GetPage (printf "/articles/%s/%s" $year $mm) }}
+        {{- if and $c $sec }}
+      <a class="chip" href="{{ $sec.RelPermalink }}"{{ if eq $mm $month }} aria-current="page"{{ end }}>Tháng {{ . }} · {{ $c }}</a>
+        {{- else }}
+      <span class="chip">Tháng {{ . }}</span>
+        {{- end }}
+      {{- end }}
+    </div>
+  </section>
+  <section class="sec" id="list">
+    {{- range $inYear.GroupByDate "01" "desc" }}
+    <h3 class="stalk">Tháng {{ int (strings.TrimLeft "0" .Key) }}, {{ $year }}</h3>
+    <ul class="rows">{{ range .Pages.ByDate.Reverse }}<li>{{ partial "ui/article-row.html" . }}</li>{{ end }}</ul>
+    {{- else }}
+    <p class="panel">Chưa có bài nào.</p>
+    {{- end }}
+    {{- if $month }}
+      {{- /* previous = older month, next = newer month, across years */}}
+      {{- $keys := slice }}
+      {{- range (partialCached "data/dated.html" "all").GroupByDate "2006/01" "asc" }}{{ if site.GetPage (printf "/articles/%s" .Key) }}{{ $keys = $keys | append .Key }}{{ end }}{{ end }}
+      {{- $at := -1 }}{{ range $i, $k := $keys }}{{ if eq $k (printf "%s/%s" $year $month) }}{{ $at = $i }}{{ end }}{{ end }}
+      {{- if ge $at 0 }}
+    <div class="pager">
+      {{- if gt $at 0 }}{{ with site.GetPage (printf "/articles/%s" (index $keys (sub $at 1))) }}<a class="btn quiet" href="{{ .RelPermalink }}">‹ {{ .Title }}</a>{{ end }}{{ end }}
+      {{- if lt (add $at 1) (len $keys) }}{{ with site.GetPage (printf "/articles/%s" (index $keys (add $at 1))) }}<a class="btn" href="{{ .RelPermalink }}">{{ .Title }} ›</a>{{ end }}{{ end }}
+    </div>
+      {{- end }}
+    {{- end }}
+  </section>
+</div>

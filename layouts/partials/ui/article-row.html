@@ -1,0 +1,4 @@
+{{- /* Context = an article page. */ -}}
+{{- $sub := printf "%d tháng %d, %d" .Date.Day (int .Date.Month) .Date.Year -}}
+{{- with partial "data/names.html" . }}{{ $sub = printf "%s · %s" $sub (delimit . ", ") }}{{ end -}}
+{{- partial "ui/row.html" (dict "href" .RelPermalink "title" .Title "sub" $sub "t" true) -}}

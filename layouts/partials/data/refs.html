@@ -1,0 +1,28 @@
+{{- /* Splits a reference list ("A 1:2; B 3, 14:1") into
+       [{label, slug, c, from, to, url}] (slug/url empty when unknown). */ -}}
+{{- $parts := slice -}}
+{{- range split (. | default "") ";" -}}
+  {{- $first := true -}}
+  {{- range split . "," -}}
+    {{- $p := strings.TrimSpace . -}}
+    {{- if $p -}}
+      {{- /* a bare verse ("17", "11-17") after a comma belongs to the previous reference */ -}}
+      {{- if and (not $first) (findRE `^\d+[a-c]?(\s*[–-]\s*\d+)?\.?$` $p) (gt (len $parts) 0) -}}
+        {{- $last := index $parts (sub (len $parts) 1) -}}
+        {{- $parts = first (sub (len $parts) 1) $parts | append (printf "%s, %s" $last $p) -}}
+      {{- else -}}
+        {{- $parts = $parts | append $p -}}
+      {{- end -}}
+      {{- $first = false -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $out := slice -}}
+{{- $prev := "" -}}
+{{- range $parts -}}
+  {{- $label := strings.TrimRight "." . -}}
+  {{- $r := partial "data/ref.html" (dict "text" $label "prev" $prev) -}}
+  {{- with $r.slug }}{{ $prev = . }}{{ end -}}
+  {{- $out = $out | append (merge (dict "label" $label "slug" "" "c" 0 "from" 0 "to" 0 "url" "") $r) -}}
+{{- end -}}
+{{- return $out -}}

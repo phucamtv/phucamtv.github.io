@@ -1,0 +1,40 @@
+{{- /* Context (dict "page" . "kind" kind "trail" trail). */ -}}
+{{- $sprite := partialCached "ui/asset-raw.html" "img/brand.svg" "img/brand.svg" -}}
+{{- $trail := .trail -}}{{- $n := len $trail -}}{{- $k := .kind -}}
+{{- $nav := "" -}}
+{{- if in (slice "home" "archive" "year" "month" "article" "tag" "tags" "serie" "series") $k }}{{ $nav = "home" }}{{ end -}}
+{{- if in (slice "kt" "book" "chapter") $k }}{{ $nav = "kt" }}{{ end -}}
+{{- if in (slice "ts" "tsyear" "quarter" "lesson") $k }}{{ $nav = "ts" }}{{ end -}}
+<a class="skip" href="#noi-dung">Đến nội dung chính</a>
+<div class="focusbar"><button class="btn quiet" data-act="focus">Thoát chế độ tập trung</button></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand lock" href="/" aria-label="Phúc Âm, về trang Khám Phá"><svg viewBox="0 0 383 120" width="166" height="52" aria-hidden="true"><use href="{{ $sprite }}#lockup"/></svg></a>
+    <a class="brand mark" href="/" aria-label="Phúc Âm, về trang Khám Phá"><svg viewBox="0 0 120 120" width="48" height="48" aria-hidden="true"><use href="{{ $sprite }}#mark"/></svg></a>
+    <nav class="phonenav" aria-label="Đường dẫn">
+      {{- if $n }}
+        {{- $last := index $trail (sub $n 1) }}
+        {{- if gt $n 1 }}{{ $parent := index $trail (sub $n 2) }}<a class="back" href="{{ $parent.href }}" aria-label="Về {{ $parent.label }}">‹ <span>{{ $parent.label }}</span></a>{{ end }}
+        {{- if $last.tpl }}{{ partial "ui/crumb.html" (dict "x" $last "last" true) }}
+        {{- else if not (or $last.quiet (eq $k "book")) }}<span class="here">{{ $last.label }}</span>{{ end }}
+      {{- end }}
+    </nav>
+    <nav class="mainnav" aria-label="Chính">
+      <a href="/"{{ if eq $nav "home" }} aria-current="page"{{ end }}>Khám Phá</a>
+      <a href="/kt/"{{ if eq $nav "kt" }} aria-current="page"{{ end }}>Kinh Thánh</a>
+      <a href="/truong-sabat/"{{ if eq $nav "ts" }} aria-current="page"{{ end }}>Trường Sa-bát</a>
+      <a href="#muc-luc" data-act="menu">Mục lục</a>
+    </nav>
+    <button class="tool js-only" data-act="settings" aria-label="Chữ và nền"><span class="aa" aria-hidden="true">Aa</span><span class="lbl">Chữ và nền</span></button>
+  </div>
+  {{- if gt $n 1 }}
+  <nav class="wrap crumbs" aria-label="Bạn đang ở"><ol>{{ range $i, $x := $trail }}<li>{{ partial "ui/crumb.html" (dict "x" $x "last" (eq $i (sub $n 1))) }}</li>{{ end }}</ol></nav>
+  {{- end }}
+</header>
+<nav class="tabs" aria-label="Chính (điện thoại)">
+  <a href="/"{{ if eq $nav "home" }} aria-current="page"{{ end }}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5.5 10v10h13V10"/></svg>Khám Phá</a>
+  <a href="/kt/"{{ if eq $nav "kt" }} aria-current="page"{{ end }}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9 4 5 4 3 5v14c2-1 6-1 9 1 3-2 7-2 9-1V5c-2-1-6-1-9 1z"/><path d="M12 6v14"/></svg>Kinh Thánh</a>
+  <a href="/truong-sabat/"{{ if eq $nav "ts" }} aria-current="page"{{ end }}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Trường <span class="nw">Sa-bát</span></span></a>
+  <a href="#muc-luc" data-act="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Mục lục</a>
+</nav>

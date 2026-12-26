@@ -1,0 +1,16 @@
+{{- /* Every part of the library, for the menu, the home page and search.
+       Use: partialCached "ui/sections.html" "all" */ -}}
+{{- $archive := partialCached "data/archive.html" "all" -}}
+{{- $out := slice
+  (dict "key" "home" "url" "/" "name" "Khám Phá" "sub" "Bài mới và trang đầu")
+  (dict "key" "kt" "url" "/kt/" "name" "Kinh Thánh" "sub" "66 sách")
+  (dict "key" "truong-sabat" "url" "/truong-sabat/" "name" "Trường Sa-bát" "sub" "Bài học hằng tuần")
+  (dict "key" "kho" "url" $archive.latest "name" "Tất cả bài viết" "sub" (printf "%d bài, theo tháng và năm" $archive.total)) -}}
+{{- with site.GetPage "/doctrines" }}{{ $out = $out | append (dict "key" "doctrines" "url" .RelPermalink "name" "Tín Lý" "sub" (printf "%d tín lý" (len .RegularPages))) }}{{ end -}}
+{{- with site.GetPage "/sach" }}{{ $out = $out | append (dict "key" "sach" "url" .RelPermalink "name" "Tủ Sách" "sub" "Đọc sách theo chương") }}{{ end -}}
+{{- with site.GetPage "/nghien-cuu" }}{{ $out = $out | append (dict "key" "nghien-cuu" "url" .RelPermalink "name" "Nghiên Cứu" "sub" (printf "%d loạt video" (len .Sections))) }}{{ end -}}
+{{- with site.GetPage "/tc" }}{{ $out = $out | append (dict "key" "tc" "url" .RelPermalink "name" "Thánh Ca" "sub" "Nghe và hát theo") }}{{ end -}}
+{{- with site.GetPage "/authors" }}{{ $out = $out | append (dict "key" "authors" "url" .RelPermalink "name" "Tác Giả" "sub" (printf "%d tác giả" (len .RegularPages))) }}{{ end -}}
+{{- with site.GetPage "/tags" }}{{ $out = $out | append (dict "key" "tags" "url" .RelPermalink "name" "Chủ Đề" "sub" "Bài theo đề tài") }}{{ end -}}
+{{- with site.GetPage "/games" }}{{ $out = $out | append (dict "key" "games" "url" .RelPermalink "name" "Trò Chơi" "sub" "Trò chơi Kinh Thánh") }}{{ end -}}
+{{- return $out -}}

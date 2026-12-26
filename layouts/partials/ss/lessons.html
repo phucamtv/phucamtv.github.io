@@ -1,0 +1,7 @@
+{{- /* Lesson rows of one quarter. Context (dict "quarter" page "cur" url). */ -}}
+{{- $cur := .cur -}}
+<ul class="rows">
+  {{- range .quarter.Sections.ByWeight }}
+  <li>{{ partial "ui/row.html" (dict "href" .RelPermalink "title" (cond (ne .Params.lesson nil) (printf "%v. %s" .Params.lesson .Title) .Title) "sub" .Params.dateRange "cur" (eq .RelPermalink $cur) "lesson" true) }}</li>
+  {{- end }}
+</ul>

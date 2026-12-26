@@ -1,0 +1,2 @@
+{{- /* Like ui/asset.html for files that must not be minified. */ -}}
+{{- return ((resources.Get . | fingerprint).RelPermalink) -}}

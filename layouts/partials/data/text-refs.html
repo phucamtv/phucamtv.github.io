@@ -1,0 +1,21 @@
+{{- /* Context = text. Returns the distinct Bible references written in it. */ -}}
+{{- $re := printf `(?i)(?:^|[^\pL\d])((?:%s) \d+(?::\s?\d+(?:[–-]\d+)?(?:,\s?\d+(?:[–-]\d+)?)*)?)` (partialCached "data/ref-pattern.html" "all") -}}
+{{- $out := slice -}}
+{{- $seen := dict -}}
+{{- range findRESubmatch $re . -}}
+  {{- $t := index . 1 -}}
+  {{- /* "3:16, 2 Ti-mô-thê" must not swallow the next book's number */ -}}
+  {{- $t = replaceRE `,\s[123]$` "" $t -}}
+  {{- $first := substr $t 0 1 -}}
+  {{- if eq $first (upper $first) -}}
+    {{- $r := partial "data/ref.html" (dict "text" $t) -}}
+    {{- with $r.url -}}
+      {{- $k := partial "data/norm.html" $t -}}
+      {{- if not (index $seen $k) -}}
+        {{- $seen = merge $seen (dict $k true) -}}
+        {{- $out = $out | append (merge $r (dict "label" $t)) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

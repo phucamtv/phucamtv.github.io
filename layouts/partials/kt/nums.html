@@ -1,0 +1,3 @@
+{{- /* Chapter buttons. Context (dict "book" book "from" 1 "to" n "cur" 0). */ -}}
+{{- $b := .book }}{{ $cur := .cur -}}
+<div class="nums">{{ range seq .from .to }}<a href="{{ $b.url }}{{ . }}/" aria-label="{{ $b.name }} chương {{ . }}"{{ if eq . $cur }} class="now" aria-current="page"{{ end }}>{{ . }}</a>{{ end }}</div>

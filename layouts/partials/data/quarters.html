@@ -1,0 +1,39 @@
+{{- /* Sabbath School quarters, newest first, dates taken from the lessons themselves.
+       [{title, short, theme, url, y, q, start, end, weeks, lessons:[{n,title,url,date,range,refs,days}]}]
+       Use: partialCached "data/quarters.html" "all" */ -}}
+{{- $out := slice -}}
+{{- with site.GetPage "/truong-sabat" -}}
+  {{- range .Sections -}}
+    {{- $year := int .File.ContentBaseName -}}
+    {{- if not $year }}{{ $year = int .Title }}{{ end -}}
+    {{- range .Sections -}}
+      {{- $quarter := . -}}
+      {{- $qn := int (.Params.weight | default .Weight) -}}
+      {{- $lessons := slice -}}
+      {{- $start := "" -}}
+      {{- range $i, $l := .Sections.ByWeight -}}
+        {{- if eq $i 0 -}}
+          {{- with findRESubmatch `(?i)^(\d+)(?:\s*Tháng\s*(\d+))?\s*[–-]\s*\d+\s*Tháng\s*(\d+)` ($l.Params.dateRange | default "") 1 -}}
+            {{- $g := index . 0 -}}
+            {{- $month := int (index $g 2 | default (index $g 3)) -}}
+            {{- $y := cond (and (eq $qn 1) (eq $month 12)) (sub $year 1) $year -}}
+            {{- $start = printf "%04d-%02d-%02d" $y $month (int (index $g 1)) -}}
+          {{- end -}}
+        {{- end -}}
+        {{- $date := "" -}}
+        {{- with $start }}{{ $date = ((time.AsTime .).AddDate 0 0 (mul $i 7)).Format "2006-01-02" }}{{ end -}}
+        {{- $days := slice -}}
+        {{- range $l.Pages.ByWeight }}{{ $days = $days | append (dict "label" .Params.dayLabel "title" .Title) }}{{ end -}}
+        {{- $lessons = $lessons | append (dict "n" $l.Params.lesson "title" $l.Title "url" $l.RelPermalink "date" $date "range" $l.Params.dateRange "days" $days "scriptures" $l.Params.scriptures) -}}
+      {{- end -}}
+      {{- if $start -}}
+        {{- $parts := split $quarter.Title "–" -}}
+        {{- $theme := "" -}}
+        {{- if gt (len $parts) 1 }}{{ $theme = strings.TrimSpace (delimit (after 1 $parts) "–") }}{{ end -}}
+        {{- $end := ((time.AsTime $start).AddDate 0 0 (sub (mul (len $lessons) 7) 1)).Format "2006-01-02" -}}
+        {{- $out = $out | append (dict "title" $quarter.Title "short" (printf "Quý %d, %d" $qn $year) "theme" $theme "url" $quarter.RelPermalink "y" $year "q" $qn "start" $start "end" $end "weeks" (len $lessons) "lessons" $lessons) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return (sort $out "start" "desc") -}}

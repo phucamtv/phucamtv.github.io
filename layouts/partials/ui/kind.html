@@ -1,0 +1,17 @@
+{{- /* What sort of page this is: drives the header, the trail and the scripts. */ -}}
+{{- $k := "page" -}}
+{{- $path := strings.TrimPrefix "/articles" .Path -}}
+{{- if .IsHome }}{{ $k = "home" -}}
+{{- else if eq .Kind "taxonomy" }}{{ $k = "tags" -}}
+{{- else if eq .Kind "term" }}{{ $k = "tag" -}}
+{{- else if eq .Section "kt" -}}
+  {{- if .Params.isChapter }}{{ $k = "chapter" }}{{ else if eq .Layout "kt-book" }}{{ $k = "book" }}{{ else }}{{ $k = "kt" }}{{ end -}}
+{{- else if eq .Section "truong-sabat" -}}
+  {{- if eq .Layout "lesson" }}{{ $k = "lesson" }}{{ else if eq .Layout "quarter" }}{{ $k = "quarter" }}{{ else if eq .Path "/truong-sabat" }}{{ $k = "ts" }}{{ else }}{{ $k = "tsyear" }}{{ end -}}
+{{- else if eq .Section "series" -}}
+  {{- $k = cond .IsPage "serie" "series" -}}
+{{- else if .IsPage }}{{ $k = "article" -}}
+{{- else if findRE `^/\d{4}$` $path }}{{ $k = "year" -}}
+{{- else if findRE `^/\d{4}/\d{2}$` $path }}{{ $k = "month" -}}
+{{- end -}}
+{{- return $k -}}

@@ -1,0 +1,14 @@
+{{- /* slug → [{n, title, url, label, c, from, to}] for the latest Sabbath School quarter.
+       Use: partialCached "data/lesson-links.html" "all" */ -}}
+{{- $s := newScratch -}}
+{{- with index (partialCached "data/quarters.html" "all") 0 -}}
+  {{- range .lessons -}}
+    {{- $l := . -}}
+    {{- range partial "data/refs.html" .scriptures -}}
+      {{- if .slug -}}
+        {{- $s.Add .slug (slice (dict "n" $l.n "title" $l.title "url" $l.url "label" .label "c" .c "from" .from "to" .to)) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $s.Values -}}

@@ -1,0 +1,19 @@
+{{- /* Regular expression source matching "<book> <chapter>[:verses]" in running text.
+       Use: partialCached "data/ref-pattern.html" "all" */ -}}
+{{- $books := partialCached "data/books.html" "all" -}}
+{{- $names := slice -}}
+{{- range $name, $_ := $books.alias -}}
+  {{- /* too ambiguous inside prose */ -}}
+  {{- if not (in (slice "sáng" "xuất" "khải") $name) -}}
+    {{- $names = $names | append (dict "n" $name "l" (strings.RuneCount $name)) -}}
+  {{- end -}}
+{{- end -}}
+{{- $alts := slice -}}
+{{- range sort $names "l" "desc" -}}
+  {{- $p := .n -}}
+  {{- $p = replaceRE `^1 ` `(?:1|i)[ ]?` $p -}}
+  {{- $p = replaceRE `^2 ` `(?:2|ii)[ ]?` $p -}}
+  {{- $p = replaceRE `^3 ` `(?:3|iii)[ ]?` $p -}}
+  {{- $alts = $alts | append (replace $p " " "[ -]") -}}
+{{- end -}}
+{{- return (delimit $alts "|") -}}
