@@ -324,7 +324,7 @@ function paintMemory() {
   const fresh = $('#newcomer'); if (fresh) fresh.hidden = !!cards.length || !!get('pa-seen', false);
 }
 /* /tags/: the breeze over the grapes, remembered on this device */
-const wind = on => { const a = $('.arbor'), b = $('[data-act="wind"]', a); a.classList.toggle('wind', on); b.textContent = on ? 'Dừng gió' : 'Cho gió thổi'; };
+const wind = on => { const a = $('.arbor'), b = $('[data-act="wind"]', a); a.classList.toggle('wind', on); b.textContent = on ? 'Dừng chuyển động' : 'Cho gió thổi'; };
 act.wind = () => { const on = !$('.arbor').classList.contains('wind'); wind(on); raw('pa-wind', on ? null : 'off'); };
 act.dismiss = el => { set('pa-seen', true); el.closest('#newcomer').hidden = true; };
 

@@ -3,7 +3,7 @@ title: "Đừng Đánh Mất Những Điều Hệ Trọng | Châm-ngôn 4:23"
 date: 2022-11-26
 url: /baigiang/dung-danh-mat-nhung-dieu-he-trong/
 description: "Bài giảng sâu sắc về những mất mát trong đời sống tâm linh: đánh mất chính mình như Ba-la-am và Sam-sôn, đánh mất sự hiện diện của Đức Chúa Trời như dân Israel, và lời kêu gọi giữ gìn tấm lòng theo Châm-ngôn 4:23."
-tags: ["Châm-ngôn", "Ba-la-am", "Sam-sôn", "Sự Hiện Diện Chúa", "Tấm Lòng", "Đức Tin"]
+tags: ["Châm Ngôn", "Ba-la-am", "Sam-sôn", "Sự Hiện Diện Chúa", "Tấm Lòng", "Đức Tin"]
 authors: ["duong-quang-thoai"]
 plugins: [youtube]
 youtubeIDs: ["D6ZQsgojJZo"]

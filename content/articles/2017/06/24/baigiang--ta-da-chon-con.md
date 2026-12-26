@@ -3,7 +3,7 @@ title: "Ta Đã Chọn Con | Phục-truyền Luật-lệ Ký 7:6, Giê-rê-mi 1:
 date: 2017-06-24
 url: /baigiang/ta-da-chon-con/
 description: "Mục sư Dương Quang Thoại chia sẻ về sự lựa chọn thiêng liêng của Đức Chúa Trời dành cho mỗi chúng ta — từ trước khi chúng ta sinh ra, Ngài đã biết và biệt riêng chúng ta cho sứ mạng của Ngài. Bài giảng nhắc nhở chúng ta sống trung tín với sự kêu gọi ấy."
-tags: ["Sự Lựa Chọn", "Trung Tín", "Sứ Mạng", "Phục-truyền Luật-lệ Ký", "Giê-rê-mi", "Ta-lâng", "Ân Điển"]
+tags: ["Sự Lựa Chọn", "Trung Tín", "Sứ Mạng", "Phục Truyền Luật Lệ Ký", "Giê-rê-mi", "Ta-lâng", "Ân Điển"]
 authors: ["duong-quang-thoai"]
 plugins: [youtube]
 youtubeIDs: ["UDQjcVGfgtc"]

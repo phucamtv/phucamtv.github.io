@@ -3,7 +3,7 @@ title: "Tự Do Là Chìa Khóa Của Hạnh Phúc?"
 date: 2022-07-02
 url: /baigiang/tu-do-la-chia-khoa-cua-hanh-phuc/
 description: "Qua Sáng-thế ký 2:16-17, I Phi-e-rơ 2:16, và Ga-la-ti 5:13, bài giảng phân tích câu hỏi: tự do có thật sự là chìa khóa của hạnh phúc? Đức Chúa Trời ban cho con người ý chí tự do, nhưng lạm dụng tự do lại dẫn đến nô lệ cho tội lỗi. Chỉ khi làm tôi mọi Đức Chúa Trời, chúng ta mới thật sự được tự do."
-tags: ["Tự Do", "Sáng-thế Ký", "Ga-la-ti", "Nô Lệ", "Tội Lỗi", "Chúa Cứu Thế"]
+tags: ["Tự Do", "Sáng Thế Ký", "Ga-la-ti", "Nô Lệ", "Tội Lỗi", "Chúa Cứu Thế"]
 authors: ["duong-quang-thoai"]
 plugins: [youtube]
 youtubeIDs: ["ZRfEBr8y0RU"]

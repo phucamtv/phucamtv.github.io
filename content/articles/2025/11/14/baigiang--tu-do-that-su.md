@@ -3,7 +3,7 @@ title: "Tự Do Thật Sự | Sáng-thế Ký 2:15-17; 3:1-8"
 date: 2025-11-14
 url: /baigiang/tu-do-that-su/
 description: "Thế giới đề cao tự do nhưng càng tự do lại càng chìm sâu trong tội lỗi. Mục sư Đặng Thanh Phong phân tích từ Sáng-thế Ký: tự do thật sự không phải là làm bất cứ điều gì mình muốn, mà là sống trong khuôn khổ giới hạn Đức Chúa Trời đã định — với ba giới hạn nền tảng: hôn nhân, thức ăn và ngày nghỉ Sa-bát."
-tags: ["Tự Do", "Sáng Thế Ký", "Hôn Nhân", "Sa Bát", "Tội Lỗi", "Giới Hạn", "Luật Pháp Chúa"]
+tags: ["Tự Do", "Sáng Thế Ký", "Hôn Nhân", "Sa-bát", "Tội Lỗi", "Giới Hạn", "Luật Pháp Chúa"]
 authors: ["dang-thanh-phong"]
 plugins: [youtube]
 youtubeIDs: ["ATxUirrQsSI"]

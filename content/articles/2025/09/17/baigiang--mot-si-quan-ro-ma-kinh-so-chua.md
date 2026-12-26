@@ -2,7 +2,7 @@
 title: "Một Sĩ Quan Rô-ma Kính Sợ Chúa"
 date: 2025-09-17
 description: "Bài giảng về sứ đồ Phi-e-rơ chữa lành Ê-nê, cứu sống Ta-bi-tha, và tấm gương đức tin của thầy đội Cọt-nây -- một sĩ quan La Mã kính sợ Đức Chúa Trời, thường bố thí và luôn cầu nguyện, qua Công-vụ 9:32-43 và 10:1-16."
-tags: ["Phi-e-rơ", "Cọt-nây", "Đức Tin", "Cầu Nguyện", "Bố Thí", "Công-vụ các Sứ-đồ"]
+tags: ["Phi-e-rơ", "Cọt-nây", "Đức Tin", "Cầu Nguyện", "Bố Thí", "Công Vụ Các Sứ Đồ"]
 authors: ["duong-quang-thoai"]
 plugins: [youtube]
 youtubeIDs: ["aO79qyrrAgU"]

@@ -3,7 +3,7 @@ title: "Chúa Chọn Số Ít | Phục-truyền Luật-lệ Ký 7:6-12"
 date: 2024-01-13
 url: /baigiang/chua-chon-so-it/
 description: "Qua Phục-truyền Luật-lệ Ký 7:6-12, Mục sư Dương Quang Thoại trình bày về nguyên tắc Đức Chúa Trời luôn chọn số ít — không phải vì số đông mà vì tình yêu. Bài giảng khích lệ những nhóm nhỏ vững tin nơi Chúa, rèn luyện tư chất đặc biệt, và sống theo điều răn của Ngài."
-tags: ["Đức Tin", "Số Ít", "Tình Yêu Chúa", "Phục-truyền Luật-lệ Ký", "Điều Răn", "Ghi-đê-ôn", "Nô-ê"]
+tags: ["Đức Tin", "Số Ít", "Tình Yêu Chúa", "Phục Truyền Luật Lệ Ký", "Điều Răn", "Ghi-đê-ôn", "Nô-ê"]
 authors: ["duong-quang-thoai"]
 plugins: [youtube]
 youtubeIDs: ["T_BCLxuRA-w"]

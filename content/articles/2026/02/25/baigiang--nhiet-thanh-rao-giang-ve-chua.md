@@ -3,7 +3,7 @@ title: "Nhiệt Thành Rao Giảng Về Chúa | Công-vụ 18:12-28"
 date: 2026-02-25
 url: /baigiang/nhiet-thanh-rao-giang-ve-chua/
 description: "Nghiên cứu Công-vụ 18:12-28 qua ba phân đoạn: tính cách vững vàng của quan trấn thủ Ga-li-ôn, hành trình trở về của Phao-lô và bài học về lời hứa nguyện Na-xi-rê, và sự xuất hiện của A-bô-lô — người nhiệt thành rao giảng về Đức Chúa Giê-su với những gì mình biết và không chờ đến khi hoàn hảo."
-tags: ["Công-vụ Các Sứ Đồ", "Phao-lô", "Rao Giảng", "A-bô-lô", "Hứa Nguyện", "Đức Tin", "Chức Vụ"]
+tags: ["Công Vụ Các Sứ Đồ", "Phao-lô", "Rao Giảng", "A-bô-lô", "Hứa Nguyện", "Đức Tin", "Chức Vụ"]
 authors: ["duong-quang-thoai"]
 plugins: [youtube]
 youtubeIDs: ["EGldIQhtvvM"]

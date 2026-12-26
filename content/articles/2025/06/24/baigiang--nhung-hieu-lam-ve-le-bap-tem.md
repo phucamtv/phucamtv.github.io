@@ -3,7 +3,7 @@ title: "Những Hiểu Lầm Về Lễ Báp Têm | Mục sư Đặng Thanh Phong
 date: 2025-06-24
 url: /baigiang/nhung-hieu-lam-ve-le-bap-tem/
 description: "Mục sư Đặng Thanh Phong giải đáp những hiểu lầm phổ biến về lễ báp têm qua Kinh Thánh: tầm quan trọng của phép báp têm, ý nghĩa đồng chết đồng chôn đồng sống lại với Chúa, điều kiện để nhận lễ báp têm, và cách thức báp têm đúng theo Kinh Thánh."
-tags: ["Báp Têm", "Đức Tin", "Môn Đồ", "Sự Cứu Rỗi", "Đức Thánh Linh"]
+tags: ["Báp-têm", "Đức Tin", "Môn Đồ", "Sự Cứu Rỗi", "Đức Thánh Linh"]
 authors: ["dang-thanh-phong"]
 plugins: [youtube]
 youtubeIDs: ["FJVoGxVThHA"]

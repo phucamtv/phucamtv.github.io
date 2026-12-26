@@ -8,40 +8,62 @@
   (slice "[áàảãạ]" "a") (slice "[ắằẳẵặ]" "ă") (slice "[ấầẩẫậ]" "â") (slice "[éèẻẽẹ]" "e") (slice "[ếềểễệ]" "ê")
   (slice "[íìỉĩị]" "i") (slice "[óòỏõọ]" "o") (slice "[ốồổỗộ]" "ô") (slice "[ớờởỡợ]" "ơ") (slice "[úùủũụ]" "u")
   (slice "[ứừửữự]" "ư") (slice "[ýỳỷỹỵ]" "y") (slice "[0-9]" "0") -}}
+{{- /* text pasted from a Mac arrives decomposed: drop the tones, then rebuild the letter */ -}}
+{{- $marks := slice
+  (slice `[\x{0300}\x{0301}\x{0303}\x{0309}\x{0323}]` "") (slice `^a\x{0306}` "ă") (slice `^a\x{0302}` "â")
+  (slice `^e\x{0302}` "ê") (slice `^o\x{0302}` "ô") (slice `^o\x{031B}` "ơ") (slice `^u\x{031B}` "ư") -}}
+{{- $known := split "0 a ă â b c d đ e ê f g h i j k l m n o ô ơ p q r s t u ư v w x y z" " " -}}
 {{- $byLetter := newScratch -}}
 {{- range $terms -}}
-  {{- $l := substr (lower .Page.Title) 0 1 -}}
+  {{- $l := substr (lower .Page.Title) 0 3 -}}
+  {{- range $marks }}{{ $l = replaceRE (index . 0) (index . 1) $l }}{{ end -}}
+  {{- $l = substr $l 0 1 -}}
   {{- range $tones }}{{ $l = replaceRE (index . 0) (index . 1) $l }}{{ end -}}
+  {{- if not (in $known $l) }}{{ $l = "?" }}{{ end -}}
   {{- $byLetter.Add $l (slice .) -}}
 {{- end -}}
 {{- /* [letter, id in the address] */ -}}
 {{- $letters := slice }}
-{{- range slice "0:so" "a:a" "ă:aw" "â:aa" "b:b" "c:c" "d:d" "đ:dd" "e:e" "ê:ee" "f:f" "g:g" "h:h" "i:i" "j:j" "k:k" "l:l" "m:m" "n:n" "o:o" "ô:oo" "ơ:ow" "p:p" "q:q" "r:r" "s:s" "t:t" "u:u" "ư:uw" "v:v" "w:w" "x:x" "y:y" "z:z" -}}
+{{- range slice "0:so" "a:a" "ă:aw" "â:aa" "b:b" "c:c" "d:d" "đ:dd" "e:e" "ê:ee" "f:f" "g:g" "h:h" "i:i" "j:j" "k:k" "l:l" "m:m" "n:n" "o:o" "ô:oo" "ơ:ow" "p:p" "q:q" "r:r" "s:s" "t:t" "u:u" "ư:uw" "v:v" "w:w" "x:x" "y:y" "z:z" "?:khac" -}}
   {{- $p := split . ":" -}}
   {{- with $byLetter.Get (index $p 0) -}}
-    {{- $letters = $letters | append (dict "name" (cond (eq (index $p 0) "0") "0–9" (upper (index $p 0))) "id" (printf "van-%s" (index $p 1)) "terms" .) -}}
+    {{- $letters = $letters | append (dict "name" (cond (eq (index $p 0) "0") "0–9" (cond (eq (index $p 0) "?") "Khác" (upper (index $p 0)))) "id" (printf "van-%s" (index $p 1)) "terms" .) -}}
   {{- end -}}
 {{- end -}}
 
-{{- /* Topics named after a Bible book, in the order of the books. */ -}}
-{{- $named := dict -}}
-{{- range $terms }}{{ $named = merge $named (dict (lower .Page.Title) .) }}{{ end -}}
+{{- /* Topics named after a Bible book, in the order of the books. Hyphens and
+       I/1 do not matter; of two spellings the busier one is linked. */ -}}
+{{- $named := newScratch -}}
+{{- range .Data.Terms.ByCount -}}
+  {{- $key := partial "data/norm.html" .Page.Title -}}
+  {{- if eq $key "công vụ" }}{{ $key = "công vụ các sứ đồ" }}{{ end -}}
+  {{- if not ($named.Get $key) }}{{ $named.Set $key . }}{{ end -}}
+{{- end -}}
 {{- $old := slice }}{{ $new := slice -}}
 {{- range (partialCached "data/books.html" "all").list -}}
   {{- $testament := .testament -}}
-  {{- with index $named (lower .name) -}}
+  {{- with $named.Get (partial "data/norm.html" .name) -}}
     {{- if eq $testament "new" }}{{ $new = $new | append . }}{{ else }}{{ $old = $old | append . }}{{ end -}}
   {{- end -}}
 {{- end -}}
 
-{{- /* The 30 busiest, mixed so the big grapes spread through the bunch:
-       place p takes rank (7p mod 30). */ -}}
-{{- $top := first 30 .Data.Terms.ByCount -}}
+{{- /* The grapes: the 24 busiest and any that tie with the last. Size follows
+       the count (equal counts, equal grapes). They are mixed so the big ones
+       spread through the bunch: place p takes rank 7p mod n. */ -}}
+{{- $byCount := .Data.Terms.ByCount -}}
+{{- $top := slice }}{{ $big := 0 }}{{ $mid := 0 }}{{ $small := 0 -}}
+{{- with $byCount -}}
+  {{- $last := sub (len .) 1 -}}
+  {{- $big = (index . (cond (lt $last 2) $last 2)).Count -}}
+  {{- $mid = (index . (cond (lt $last 7) $last 7)).Count -}}
+  {{- $small = (index . (cond (lt $last 15) $last 15)).Count -}}
+  {{- $top = where . "Count" "ge" (index . (cond (lt $last 23) $last 23)).Count -}}
+{{- end -}}
 
 {{- /* The letters hang as one bunch: rows of these sizes. */ -}}
 {{- $rows := slice -}}
 {{- $rest := $letters -}}
-{{- range slice 5 6 5 6 5 4 3 2 1 -}}
+{{- range slice 5 6 5 6 4 3 2 1 1 1 -}}
   {{- if $rest }}{{ $rows = $rows | append (dict "letters" (first . $rest)) }}{{ $rest = after . $rest }}{{ end -}}
 {{- end -}}
 
@@ -55,20 +77,30 @@
   {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
   {{ partial "ui/finder.html" (dict "mode" "tags" "id" "q-tags") }}
 
+  <nav class="chips" aria-label="Đi tới">
+    <a class="chip" href="#h-van">Theo vần ↓</a>
+    {{- if or $old $new }}<a class="chip" href="#h-sach">Theo sách Kinh Thánh ↓</a>{{ end }}
+  </nav>
+
+  {{- with $top }}
   <section class="arbor" aria-labelledby="h-nhieu">
-    <h2 id="h-nhieu">Nhiều bài nhất</h2>
+    <div class="arbor-head">
+      <h2 id="h-nhieu">Nhiều bài nhất</h2>
+      <button class="btn quiet js-only" data-act="wind">Dừng chuyển động</button>
+    </div>
     <p class="note">Trái càng lớn, càng nhiều bài. Chạm một trái để đọc.</p>
-    {{ partial "topics/vine.html" . }}
+    {{ partial "topics/vine.html" $ }}
     <ul class="grapes">
-      {{- range $p := seq 0 (sub (len $top) 1) }}
-      {{- $r := mod (mul $p 7) (len $top) }}
+      {{- $n := len . }}
+      {{- range $p := seq 0 (sub $n 1) }}
+      {{- $r := $p }}{{ if mod $n 7 }}{{ $r = mod (mul $p 7) $n }}{{ end }}
       {{- with index $top $r }}
-      <li class="g{{ if lt $r 3 }}1{{ else if lt $r 8 }}2{{ else if lt $r 18 }}3{{ else }}4{{ end }}" style="--i:{{ $p }}"><a href="{{ .Page.RelPermalink }}"><span>{{ .Page.Title }}</span> <small>{{ .Count }}</small></a></li>
+      <li class="g{{ if ge .Count $big }}1{{ else if ge .Count $mid }}2{{ else if ge .Count $small }}3{{ else }}4{{ end }}" style="--i:{{ $p }}"><a href="{{ .Page.RelPermalink }}"><span>{{ .Page.Title }}&nbsp;<small>{{ .Count }}</small></span></a></li>
       {{- end }}
       {{- end }}
     </ul>
-    <button class="btn quiet js-only" data-act="wind">Dừng gió</button>
   </section>
+  {{- end }}
 
   <section aria-labelledby="h-van">
     <h2 id="h-van">Theo vần</h2>
@@ -83,12 +115,13 @@
     </nav>
     {{- range $letters }}
     <div class="letter" id="{{ .id }}">
-      <h3 class="stalk">{{ if eq .name "0–9" }}Bắt đầu bằng số{{ else }}Vần {{ .name }}{{ end }} <small>{{ len .terms }} đề tài</small></h3>
+      <h3 class="stalk">{{ if eq .name "0–9" }}Bắt đầu bằng số{{ else if eq .name "Khác" }}Đề tài khác{{ else }}Vần {{ .name }}{{ end }} <small>{{ len .terms }} đề tài</small></h3>
       <ul class="topiclist">
         {{- range .terms }}
         <li><a href="{{ .Page.RelPermalink }}"><span>{{ .Page.Title }}</span> <small>{{ .Count }}</small></a></li>
         {{- end }}
       </ul>
+      <p><a class="btn quiet" href="#h-van">↑ Chọn chữ khác</a></p>
     </div>
     {{- end }}
   </section>

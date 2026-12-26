@@ -3,7 +3,7 @@ title: "Đời Dù Tạm Bợ Vẫn Sống Hết Lòng"
 date: 2025-10-18
 url: /baigiang/doi-du-tam-bo-van-song-het-long/
 description: "Bài giảng về quan điểm Cơ-đốc nhân đối với cuộc đời tạm bợ, so sánh với triết lý Phật giáo, nhấn mạnh rằng dù thế gian hư không nhưng mỗi hành vi của chúng ta đều có ý nghĩa trước mặt Đức Chúa Trời, và đức tin phải sản sinh ra hành động."
-tags: ["Đời Sống Cơ-đốc", "Đức Tin", "Truyền-đạo", "Phi-líp", "Gia-cơ", "Cô-lô-se", "Hư Không", "Phần Thưởng Trên Trời"]
+tags: ["Đời Sống Cơ-đốc", "Đức Tin", "Truyền Đạo", "Phi-líp", "Gia-cơ", "Cô-lô-se", "Hư Không", "Phần Thưởng Trên Trời"]
 authors:
   - "duong-quang-thoai"
 plugins:

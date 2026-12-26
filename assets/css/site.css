@@ -93,6 +93,7 @@
   --hit:48px;
   --edge:color-mix(in srgb,var(--color-text-3) 82%,var(--color-bg));
   --stem:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='144' viewBox='0 0 24 144'%3E%3Cpath d='M12 0C19 26 19 46 12 72S5 118 12 144' fill='none' stroke='black' stroke-width='4.500'/%3E%3C/svg%3E");
+  --leaf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-24 0 48 38'%3E%3Cpath d='M0 2C4 6 8 1 12 5C12 9 17 8 20 12C16 15 18 19 16 23C12 22 11 25 11 28C7 26 4 30 0 36C-4 30-7 26-11 28C-11 25-12 22-16 23C-18 19-16 15-20 12C-17 8-12 9-12 5C-8 1-4 6 0 2Z'/%3E%3C/svg%3E");
   --twig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='28' viewBox='0 0 32 28'%3E%3Cpath d='M0 12C10 12 14 20 32 20' fill='none' stroke='black' stroke-width='3'/%3E%3Cpath d='M9 13C12 5 18 2 22 4S24 11 20 11S17 7 20 7' fill='none' stroke='black' stroke-width='1.600' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--logo-grape:#E89AA2;--logo-ink:#FBF1E6}}
@@ -548,7 +549,7 @@ body:has(.player:not([hidden]) .has-sel){padding-bottom:calc(250px + 24px*var(--
 /* ---------- chủ đề ---------- */
 .topics section{margin-top:var(--space-6);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-3)}
 .topics .phead .quote{color:var(--color-text)}
-.topics .chip small{font-weight:400;color:var(--color-text-2)}
+.topics .chip small{font-size:var(--f-xs);font-weight:400;color:var(--color-text-2)}
 .wood{fill:none;stroke:var(--wood);stroke-width:2.500;stroke-linecap:round}
 .blade{fill:var(--color-leaf)}
 .vein{fill:none;stroke:var(--color-bg);stroke-width:1;stroke-linecap:round;opacity:.55}
@@ -557,17 +558,27 @@ body:has(.player:not([hidden]) .has-sel){padding-bottom:calc(250px + 24px*var(--
 .vinebar .curl{stroke-width:1.600}
 .vinebar circle{fill:var(--color-accent);stroke:var(--color-bg);stroke-width:1.200}
 /* chùm đề tài: mỗi trái là một liên kết */
-.arbor>.btn{justify-self:center}
+.topics>.chips{margin-top:var(--space-3)}
+.arbor-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2)}
 .grapes{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--space-4) var(--space-2);padding:var(--space-2) 0}
-.grapes li{display:flex;max-width:100%}
+.grapes li{display:flex;max-width:100%;position:relative;z-index:1}
+/* một thân nho chạy giữa chùm, lá mọc ở cuống */
+.grapes{position:relative}
+.grapes::before{content:"";position:absolute;left:calc(50% - 12px);top:-76px;bottom:var(--space-5);width:24px;background:var(--wood);-webkit-mask:var(--stem) repeat-y;mask:var(--stem) repeat-y}
+.grapes li:nth-child(3n+1)::before,.grapes li:nth-child(6n+3)::before{content:"";position:absolute;top:-17px;width:30px;height:24px;background:var(--color-leaf);-webkit-mask:var(--leaf) no-repeat center/contain;mask:var(--leaf) no-repeat center/contain}
+.grapes li:nth-child(3n+1)::before{left:calc(50% + 1px);transform:rotate(34deg)}
+.grapes li:nth-child(6n+3)::before{right:calc(50% + 1px);transform:rotate(-40deg)}
 .grapes a{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 8px;min-height:var(--hit);padding:6px 20px;border-radius:var(--radius-full);border:1.500px solid transparent;text-decoration:none;text-align:center;line-height:1.25;font-family:var(--font-display);font-weight:700;font-variant-numeric:lining-nums;box-shadow:inset -5px -7px 12px color-mix(in srgb,var(--color-inverse) 22%,transparent),var(--shadow-sm);transform-origin:50% -12px}
 .grapes a::before{content:"";position:absolute;left:50%;bottom:100%;width:2.500px;height:11px;border-radius:2px;background:var(--wood);transform:rotate(14deg);transform-origin:bottom}
-.grapes a::after{content:"";position:absolute;left:11px;top:7px;width:10px;height:6px;border-radius:50%;background:var(--color-selected);opacity:.5;transform:rotate(-32deg)}
+.grapes a::after{content:"";position:absolute;left:11px;top:7px;width:10px;height:6px;border-radius:50%;background:var(--color-on-inverse);opacity:.45;transform:rotate(-32deg)}
 .grapes a:hover,.grapes a:focus-visible{z-index:1;box-shadow:var(--shadow-md)}
 .grapes a:active{scale:.94}
-.grapes small{font:400 var(--f-xs) var(--font-ui)}
-.grapes .g1 a{min-height:72px;padding:10px 30px;font-size:calc(27px*var(--ui));background:var(--color-accent);color:var(--color-on-accent)}
-.grapes .g2 a{min-height:60px;padding:8px 24px;font-size:var(--f-xl);background:color-mix(in srgb,var(--color-accent) 72%,var(--color-highlight));color:var(--color-on-accent)}
+.grapes small{font:400 var(--f-xs) var(--font-ui);margin-left:4px}
+.grapes .g1 a{min-height:72px;padding:10px 30px;font-size:min(calc(27px*var(--ui)),7.4vw);background:var(--color-accent);color:var(--color-on-accent)}
+.grapes .g2 a{min-height:60px;padding:8px 24px;font-size:var(--f-xl);background-color:var(--color-accent);color:var(--color-on-accent)}
+/* an old iPhone without color-mix keeps the plain wine above */
+@supports (color:color-mix(in srgb,red,blue)){.grapes .g2 a{background-color:color-mix(in srgb,var(--color-accent) 72%,var(--color-highlight))}}
+@media (max-width:359px){.grapes .g1 a{padding-inline:20px}}
 .grapes .g3 a{font-size:var(--f-lg);background:var(--color-accent-soft);border-color:var(--color-accent);color:var(--color-text)}
 .grapes .g4 a{font-size:var(--f-md);background:var(--color-highlight-mark);border-color:var(--color-highlight);color:var(--color-text)}
 /* chữ cái xếp thành một chùm nho */
@@ -581,8 +592,9 @@ body:has(.player:not([hidden]) .has-sel){padding-bottom:calc(250px + 24px*var(--
 .leaves .chip{min-height:var(--hit);border-radius:24px 4px;border-color:var(--color-leaf);background:color-mix(in srgb,var(--color-leaf) 13%,var(--color-bg))}
 .leaves .chip:hover{background:color-mix(in srgb,var(--color-leaf) 28%,var(--color-bg));border-color:var(--color-leaf)}
 /* one letter at a time, chosen by the address: works without JavaScript */
-.letter{display:none;scroll-margin-top:80px}
+.letter{display:none}
 .letter:target{display:block}
+.letter>p{margin-top:var(--space-4)}
 .letter h3 small{font:400 var(--f-sm) var(--font-ui);color:var(--color-text-3)}
 .topiclist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,calc(200px*var(--ui))),1fr));column-gap:var(--space-5)}
 .topiclist a{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);height:100%;min-height:var(--hit);padding:6px 4px;border-bottom:1px solid var(--color-line);text-decoration:none;color:var(--color-text);line-height:1.35;overflow-wrap:anywhere}
@@ -590,24 +602,23 @@ body:has(.player:not([hidden]) .has-sel){padding-bottom:calc(250px + 24px*var(--
 .topiclist small{flex:none;font-size:var(--f-sm);color:var(--color-text-3)}
 .topiclist a::before{content:"";width:9px;height:9px;flex:none;border-radius:50%;background:var(--color-accent)}
 .topiclist span{flex:1;min-width:0}
-/* chuyển động: dây vươn ra, lá nở, trái rơi xuống cành, rồi đung đưa khi có gió */
+/* chuyển động: dây vươn ra, lá nở, trái đung đưa vài nhịp rồi yên; lá còn lay theo gió */
 @media (prefers-reduced-motion:no-preference){
   .vinebar .stem{stroke-dasharray:1;animation:vine-grow 1.200s ease-out both}
   .vinebar .curl{animation:fade-in .6s .9s both}
   .bud{animation:bud .5s cubic-bezier(.3,1.600,.6,1) both;animation-delay:calc(var(--i)*90ms + .25s)}
-  .grapes li{animation:grape-in .55s cubic-bezier(.3,1.500,.6,1) both;animation-delay:calc(var(--i)*40ms + .4s)}
+  .grapes li{animation:grape-in .55s cubic-bezier(.3,1.500,.6,1) both;animation-delay:calc(var(--i)*20ms + .1s)}
   .wind .leaf,.wind .bunch{animation:sway-leaf 2.800s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-430ms)}
-  .wind .grapes a{animation:sway 3.200s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-470ms)}
-  .wind .grapes:hover a,.wind .grapes:focus-within a{animation-play-state:paused}
-  .letter:target{animation:grape-in .35s ease-out}
+  .wind .grapes a{animation:sway 3s ease-in-out both;animation-delay:calc(var(--i)*30ms + .7s)}
+  .letter:target{animation:fade-in .35s ease-out}
 }
-@media (prefers-reduced-motion:reduce){.arbor>.btn{display:none}}
+@media (prefers-reduced-motion:reduce){.arbor-head .btn{display:none}}
 @keyframes vine-grow{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes fade-in{from{opacity:0}}
 @keyframes bud{from{transform:scale(0)}}
-@keyframes grape-in{from{opacity:0;transform:translateY(-18px) scale(.7)}}
+@keyframes grape-in{from{transform:translateY(-12px) scale(.85)}}
 @keyframes sway-leaf{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
-@keyframes sway{from{transform:rotate(-2.500deg)}to{transform:rotate(2.500deg)}}
+@keyframes sway{0%,100%{transform:rotate(0)}20%{transform:rotate(3deg)}45%{transform:rotate(-2.400deg)}68%{transform:rotate(1.400deg)}86%{transform:rotate(-.600deg)}}
 
 @media (min-width:900px){
   .doc{grid-template-columns:260px minmax(0,720px);grid-template-areas:"toc head" "toc body";grid-template-rows:auto 1fr;column-gap:var(--space-7)}
