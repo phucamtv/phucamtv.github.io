@@ -23,7 +23,7 @@
 
 <p class="banner js-only" id="banner" hidden></p>
 <div class="lhead">
-  <p class="eyebrow">Bài {{ .Params.lesson }} · {{ $q.short }}{{ with .Params.dateRange }} · {{ . }}{{ end }}</p>
+  <p class="eyebrow">Bài {{ .Params.lesson }} · {{ $q.short }}{{ with .Params.dateRange }} · {{ replace . "Tháng" "tháng" }}{{ end }}</p>
   <h1>{{ .Title }}</h1>
   {{- with $days }}
   <ol class="week" aria-label="Bảy ngày của bài {{ $.Params.lesson }}">

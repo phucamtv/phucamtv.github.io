@@ -1,8 +1,10 @@
-{{- /* slug → [{n, title, url, label, c, from, to}] for the latest Sabbath School quarter.
+{{- /* The lessons that read each Bible book, one set per quarter window (data/quarter-windows.html):
+       [{q, from, until, later, books: slug → [{n, title, url, label, c, from, to}]}]
        Use: partialCached "data/lesson-links.html" "all" */ -}}
-{{- $s := newScratch -}}
-{{- with index (partialCached "data/quarters.html" "all") 0 -}}
-  {{- range .lessons -}}
+{{- $out := slice -}}
+{{- range partialCached "data/quarter-windows.html" "all" -}}
+  {{- $s := newScratch -}}
+  {{- range .q.lessons -}}
     {{- $l := . -}}
     {{- range partial "data/refs.html" .scriptures -}}
       {{- if .slug -}}
@@ -10,5 +12,6 @@
       {{- end -}}
     {{- end -}}
   {{- end -}}
+  {{- $out = $out | append (merge . (dict "books" $s.Values)) -}}
 {{- end -}}
-{{- return $s.Values -}}
+{{- return $out -}}

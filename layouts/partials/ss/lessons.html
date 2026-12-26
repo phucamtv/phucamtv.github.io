@@ -2,6 +2,6 @@
 {{- $cur := .cur -}}
 <ul class="rows">
   {{- range .quarter.Sections.ByWeight }}
-  <li>{{ partial "ui/row.html" (dict "href" .RelPermalink "title" (cond (ne .Params.lesson nil) (printf "%v. %s" .Params.lesson .Title) .Title) "sub" .Params.dateRange "cur" (eq .RelPermalink $cur) "lesson" true) }}</li>
+  <li>{{ partial "ui/row.html" (dict "href" .RelPermalink "title" (cond (ne .Params.lesson nil) (printf "%v. %s" .Params.lesson .Title) .Title) "sub" (replace (.Params.dateRange | default "") "Tháng" "tháng") "cur" (eq .RelPermalink $cur) "lesson" true) }}</li>
   {{- end }}
 </ul>

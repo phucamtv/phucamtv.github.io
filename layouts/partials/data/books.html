@@ -6,7 +6,8 @@
 {{- range sort (where site.RegularPages "Layout" "kt-book") "Weight" -}}
   {{- $n := 0 -}}
   {{- if .Params.hasChapters }}{{ $n = partial "kt-chapter-count.html" .Params.titleEn }}{{ end -}}
-  {{- $b := dict "slug" .Params.slug "name" .Title "en" .Params.titleEn "chapters" $n "testament" .Params.testament "group" .Params.group "url" .RelPermalink -}}
+  {{- $per := slice -}}{{- range $i, $a := .Params.audio }}{{ if eq $a.scope "chapter" }}{{ $per = $per | append $i }}{{ end }}{{ end -}}
+  {{- $b := dict "slug" .Params.slug "name" .Title "en" .Params.titleEn "chapters" $n "testament" .Params.testament "group" .Params.group "url" .RelPermalink "perChapter" $per -}}
   {{- $list = $list | append $b -}}
   {{- $bySlug = merge $bySlug (dict .Params.slug $b) -}}
   {{- $alias = merge $alias (dict (partial "data/norm.html" .Title) .Params.slug) -}}

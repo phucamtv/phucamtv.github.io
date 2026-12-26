@@ -18,7 +18,7 @@ const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const act = {};
 
 /* ---------- books ---------- */
-const BOOKS = (window.PA_BOOKS || []).map(([slug, name, en, chapters, testament, url]) => ({ slug, name, en, chapters, testament, url }));
+const BOOKS = (window.PA_BOOKS || []).map(([slug, name, en, chapters, testament, url, perChapter]) => ({ slug, name, en, chapters, testament, url, perChapter }));
 const bySlug = Object.fromEntries(BOOKS.map((b, i) => [b.slug, i]));
 const norm = s => s.normalize('NFC').toLowerCase().replace(/[-–.\u200e]/g, ' ').replace(/\s+/g, ' ').trim().replace(/^iii /, '3 ').replace(/^ii /, '2 ').replace(/^i /, '1 ').replace(/^([123])(\p{L})/u, '$1 $2');
 const ALIAS = new Map(Object.entries(window.PA_ALIAS || {}).map(([k, v]) => [k, bySlug[v]]));
@@ -111,6 +111,7 @@ const rows = list => `<ul class="rows">${list.map(x => `<li>${x}</li>`).join('')
 const data = {}, jobs = {};
 function load(kind) {
   if (data[kind]) return true;
+  if (data[kind + 'Failed']) return false;      // wait for "Thử lại"; loading again from here would loop
   if (!jobs[kind]) jobs[kind] = fetch(body.dataset[kind]).then(r => { if (!r.ok) throw 0; return r.json(); })
     .then(j => { data[kind] = j; }, () => { data[kind + 'Failed'] = true; })
     .then(() => { jobs[kind] = null; refreshFinds(); });
@@ -163,12 +164,18 @@ function search(items, q) {
   let hits = items.filter(it => all(it, false));
   if (k.a.some((w, n) => w !== k.f[n])) { const exact = hits.filter(it => k.a.every(w => has(it.key.a, w))); if (exact.length) hits = exact; }
   if (!hits.length && k.f[k.f.length - 1].length >= 2) hits = items.filter(it => all(it, true));
+  /* readers ask for "phép báp têm" where titles say only "Báp-têm" */
+  if (!hits.length) { const short = q.normalize('NFC').replace(/(^|\s)(?:phép|phep|lễ|le)[\s-]+(?=b[aá]p)/giu, '$1'); if (short !== q.normalize('NFC')) return search(items, short); }
   const phrase = ` ${k.f.join(' ')} `;
   return hits.map((it, n) => [` ${it.head.f.join(' ')} `.includes(phrase) ? 0 : k.f.every(w => has(it.head.f, w, true)) ? 1 : 2, n, it]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
 }
 let AITEMS, PITEMS, TREFS;
+/* a Sabbath School quarter entered early waits for its first day, by the reader's date */
+const TODAY = new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+const inWindow = (from, until) => (!from || TODAY >= from) && (!until || TODAY < until);
+$$('[data-from],[data-until]').forEach(el => { el.hidden = !inWindow(el.dataset.from, el.dataset.until); });
 const findArticles = q => search(AITEMS || (AITEMS = data.articles.map(a => ({ a, head: keyOf(a[0]), key: keyOf(a[0] + ' | ' + a[2]) }))), q).map(x => x.a);
-const findPlaces = q => search(PITEMS || (PITEMS = data.places.map(x => ({ x, head: keyOf(x[0]), key: keyOf(x[0] + ' | ' + x[3]) }))), q).map(p => p.x);
+const findPlaces = q => search(PITEMS || (PITEMS = data.places.filter(x => inWindow(x[5], x[6])).map(x => ({ x, head: keyOf(x[0]), key: keyOf(x[0] + ' | ' + x[3]) }))), q).map(p => p.x);
 function artsFor(i, c) {
   const re = refRe();
   TREFS = TREFS || data.articles.map(a => [...a[0].matchAll(re)].map(m => parseRef(m[2])).filter(Boolean));
@@ -266,8 +273,8 @@ function lastAudio() {
       const k = localStorage.key(i);
       if (!k || k.indexOf('audio-resume:') !== 0) continue;
       const d = get(k, null), slug = k.split(':')[1];
-      if (!d || bySlug[slug] === undefined || !(d.position > 5) || Date.now() - d.timestamp > AUDIO_DAYS * 864e5) continue;
-      if (!best || d.timestamp > best.timestamp) best = { slug, ...d };
+      if (!d || bySlug[slug] === undefined || !(d.position > 5 || d.next) || Date.now() - d.timestamp > AUDIO_DAYS * 864e5) continue;
+      if (!best || d.timestamp > best.timestamp) best = { slug, source: +k.split(':')[2], ...d };
     }
   } catch (e) {}
   return best;
@@ -280,8 +287,9 @@ function resumeCards() {
   }
   const au = lastAudio();
   if (au) {
-    const b = BOOKS[bySlug[au.slug]], per = au.scope === 'chapter';
-    out.push({ at: au.timestamp, h: row(per ? `${b.url}${au.chapter}/` : b.url, per ? `Nghe tiếp ${b.name} ${au.chapter}` : `Nghe tiếp sách ${b.name}`, `Từ ${clock(au.position)}`, true) });
+    /* positions saved by the previous site have no scope: ask which of the book's recordings go chapter by chapter */
+    const b = BOOKS[bySlug[au.slug]], per = au.scope ? au.scope === 'chapter' : (b.perChapter || []).includes(au.source) && au.chapter > 0;
+    out.push({ at: au.timestamp, h: row(per ? `${b.url}${au.chapter}/` : b.url, per ? `Nghe tiếp ${b.name} ${au.chapter}` : `Nghe tiếp sách ${b.name}`, au.position > 5 ? `Từ ${clock(au.position)}` : 'Từ đầu chương', true) });
   }
   return out.sort((a, b) => b.at - a.at);
 }

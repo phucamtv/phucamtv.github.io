@@ -5,7 +5,7 @@
   {{- $arts = $arts | append (jsonify (slice .Title (.Date.Format "2006-01-02") (delimit (partial "data/names.html" .) ", ") .RelPermalink)) -}}
 {{- end -}}
 
-{{- /* [title, subtitle, url, extra words, kind] */ -}}
+{{- /* [title, subtitle, url, extra words, kind, shown from day, shown until day] */ -}}
 {{- $places := slice -}}
 {{- range partialCached "ui/sections.html" "all" -}}
   {{- $places = $places | append (jsonify (slice .name .sub .url "" "muc")) -}}
@@ -27,9 +27,10 @@
     {{- $places = $places | append (jsonify (slice .Title "Tín Lý" .RelPermalink "" "tinly")) -}}
   {{- end -}}
 {{- end -}}
-{{- range first 1 (partialCached "data/quarters.html" "all") -}}
-  {{- range .lessons -}}
-    {{- $places = $places | append (jsonify (slice .title (printf "Trường Sa-bát bài %d" .n) .url "" "ts")) -}}
+{{- range partialCached "data/quarter-windows.html" "all" -}}
+  {{- $w := . -}}
+  {{- range .q.lessons -}}
+    {{- $places = $places | append (jsonify (slice .title (printf "Trường Sa-bát bài %d" .n) .url "" "ts" $w.from $w.until)) -}}
   {{- end -}}
 {{- end -}}
 {{- with site.GetPage "/nghien-cuu" -}}

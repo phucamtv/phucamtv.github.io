@@ -11,14 +11,18 @@
 {{- $book := index $books.bySlug $slug }}
 {{- $bookPage := site.GetPage (printf "/kt/%s" $slug) }}
 
-{{- /* lessons of the latest quarter that read this book */}}
-{{- $here := slice }}{{ $other := slice }}
-{{- range index (partialCached "data/lesson-links.html" "all") $slug }}
-  {{- if eq .c $c }}{{ $here = $here | append . }}{{ else }}{{ $other = $other | append . }}{{ end }}
-{{- end }}
-{{- $after := dict }}
-{{- range $here }}
-  {{- if and (gt .to 0) (not (index $after "used")) }}{{ $after = dict "used" true "at" .to "l" . }}{{ end }}
+{{- /* lessons that read this book: the current quarter's, and a later one's kept hidden until it starts */}}
+{{- $weeks := slice }}
+{{- range partialCached "data/lesson-links.html" "all" }}
+  {{- $here := slice }}{{ $other := slice }}
+  {{- range index .books $slug }}
+    {{- if eq .c $c }}{{ $here = $here | append . }}{{ else }}{{ $other = $other | append . }}{{ end }}
+  {{- end }}
+  {{- $after := dict }}
+  {{- range $here }}
+    {{- if and (gt .to 0) (not (index $after "used")) }}{{ $after = dict "used" true "at" .to "l" . }}{{ end }}
+  {{- end }}
+  {{- if or $here $other }}{{ $weeks = $weeks | append (dict "when" (partial "ss/window.html" .) "here" $here "other" $other "after" $after) }}{{ end }}
 {{- end }}
 
 <div class="chaphead"><div><h1>{{ $book.name }} {{ $c }}</h1></div>
@@ -37,20 +41,25 @@
   <ol class="verses" data-slug="{{ $slug }}" data-c="{{ $c }}" data-book="{{ $book.name }}">
     {{- range .Params.verses }}
     <li id="c{{ $c }}-{{ .n }}" data-v="{{ .n }}"><button class="vnum" data-act="verse" data-v="{{ .n }}" aria-label="Câu {{ .n }}: tô sáng, đánh dấu, chép"><span>{{ .n }}</span></button><p class="vtext">{{ .t | safeHTML }}</p></li>
-      {{- if and (index $after "used") (eq .n (index $after "at")) }}
-      {{- $l := index $after "l" }}
-    <li class="after">{{ partial "ui/row.html" (dict "href" $l.url "title" (printf "Trường Sa-bát bài %d" $l.n) "sub" (cond (eq $l.from $l.to) (printf "Đọc câu %d ở trên" $l.from) (printf "Đọc đoạn câu %d–%d ở trên" $l.from $l.to))) }}</li>
+      {{- $n := .n }}
+      {{- range $weeks }}
+      {{- if and (index .after "used") (eq $n (index .after "at")) }}
+      {{- $l := index .after "l" }}
+    <li class="after"{{ .when | safeHTMLAttr }}>{{ partial "ui/row.html" (dict "href" $l.url "title" (printf "Trường Sa-bát bài %d" $l.n) "sub" (cond (eq $l.from $l.to) (printf "Đọc câu %d ở trên" $l.from) (printf "Đọc đoạn câu %d–%d ở trên" $l.from $l.to))) }}</li>
+      {{- end }}
       {{- end }}
     {{- end }}
   </ol>
   <aside class="side" id="more" tabindex="-1" aria-label="Đọc thêm về đoạn này">
     <h2>Đọc thêm về đoạn này</h2>
     <ul class="vine">
-      {{- $done := dict }}
-      {{- range $here }}
+      {{- range $weeks }}
+      {{- $when := .when | safeHTMLAttr }}{{ $done := dict }}
+      {{- range .here }}
         {{- if not (index $done (string .n)) }}{{ $done = merge $done (dict (string .n) true) }}
-      <li>{{ partial "ui/row.html" (dict "href" .url "title" .title "sub" (printf "Trường Sa-bát bài %d, đọc %s" .n .label) "t" true) }}</li>
+      <li{{ $when }}>{{ partial "ui/row.html" (dict "href" .url "title" .title "sub" (printf "Trường Sa-bát bài %d, đọc %s" .n .label) "t" true) }}</li>
         {{- end }}
+      {{- end }}
       {{- end }}
       {{- range index (partialCached "data/studies.html" "all") $slug }}
       <li>{{ partial "ui/row.html" (dict "href" .url "title" .title "sub" (printf "Video · %d bài giảng · %s" .n .author) "t" true) }}</li>
@@ -69,10 +78,14 @@
           {{- end }}
         {{- end }}
       {{- end }}
-      {{- range $other }}
+      {{- range $weeks }}
+      {{- $when := .when | safeHTMLAttr }}{{ $done := dict }}
+      {{- range .here }}{{ $done = merge $done (dict (string .n) true) }}{{ end }}
+      {{- range .other }}
         {{- if and (not (index $done (string .n))) (lt (len $done) 4) }}{{ $done = merge $done (dict (string .n) true) }}
-      <li>{{ partial "ui/row.html" (dict "href" .url "title" .title "sub" (printf "Trường Sa-bát bài %d, đọc %s" .n .label) "t" true) }}</li>
+      <li{{ $when }}>{{ partial "ui/row.html" (dict "href" .url "title" .title "sub" (printf "Trường Sa-bát bài %d, đọc %s" .n .label) "t" true) }}</li>
         {{- end }}
+      {{- end }}
       {{- end }}
     </ul>
   </aside>

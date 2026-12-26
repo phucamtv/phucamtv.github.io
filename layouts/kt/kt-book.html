@@ -28,10 +28,11 @@
   <section class="sec"><div class="prose" data-refs>{{ $.Page.RenderString (dict "display" "block") . }}</div></section>
   {{- end }}
 
-  {{- with index (partialCached "data/lesson-links.html" "all") $slug }}
-    {{- $q := index (partialCached "data/quarters.html" "all") 0 }}
+  {{- range partialCached "data/lesson-links.html" "all" }}
+  {{- $q := .q }}{{ $when := partial "ss/window.html" . }}
+  {{- with index .books $slug }}
     {{- $seen := dict }}
-  <section class="sec"><h2>Trong Trường Sa-bát quý {{ $q.q }}, {{ $q.y }}</h2><ul class="rows">
+  <section class="sec"{{ $when | safeHTMLAttr }}><h2>Trong Trường Sa-bát quý {{ $q.q }}, {{ $q.y }}</h2><ul class="rows">
     {{- $all := . }}
     {{- range $all }}
       {{- $n := string .n }}
@@ -42,6 +43,7 @@
       {{- end }}
     {{- end }}
   </ul></section>
+  {{- end }}
   {{- end }}
 
   {{- with index (partialCached "data/title-refs.html" "all") $slug }}

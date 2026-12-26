@@ -1,0 +1,24 @@
+{{- /* The quarter being studied on the day of the build, then any already entered for later.
+       [{q, from, until, later}]: from/until are the days (YYYY-MM-DD) between which a quarter's links show;
+       site.js applies them by the reader's date, so a quarter entered early waits for its first day.
+       Use: partialCached "data/quarter-windows.html" "all" */ -}}
+{{- $today := now.Format "2006-01-02" -}}
+{{- $current := false -}}
+{{- $later := slice -}}
+{{- range partialCached "data/quarters.html" "all" -}}{{- /* newest first */ -}}
+  {{- if not $current -}}
+    {{- if gt .start $today }}{{ $later = slice . | append $later }}{{ else }}{{ $current = . }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- /* nothing has started yet: the first one to come */ -}}
+{{- if and (not $current) $later }}{{ $current = index $later 0 }}{{ $later = after 1 $later }}{{ end -}}
+{{- $out := slice -}}
+{{- if $current -}}
+  {{- $all := slice $current | append $later -}}
+  {{- range $i, $q := $all -}}
+    {{- $from := "" }}{{ if gt $i 0 }}{{ $from = $q.start }}{{ end -}}
+    {{- $until := "" }}{{ if lt (add $i 1) (len $all) }}{{ $until = (index $all (add $i 1)).start }}{{ end -}}
+    {{- $out = $out | append (dict "q" $q "from" $from "until" $until "later" (gt $i 0)) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

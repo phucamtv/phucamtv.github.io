@@ -3,7 +3,7 @@
   <div class="phead"><h1>{{ .Title }}</h1></div>
   {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
   {{- if eq .Path "/truong-sabat" }}
-    {{ partial "ss/panel.html" (index (partialCached "data/quarters.html" "all") 0) }}
+    {{ partial "ss/panel.html" (index (partialCached "data/quarter-windows.html" "all") 0).q }}
     {{- range sort .Sections "Title" "desc" }}
     <section class="sec"><h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
       <ul class="rows">

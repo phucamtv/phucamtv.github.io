@@ -203,15 +203,18 @@ function finish() {
   playing = false; ended = true; if (duration) time = duration;
   const map = chaptersOf(entry());
   if (!map || map[chapter + 1] === undefined) raw(resumeKey(index), null);
-  else set(resumeKey(index), { chapter: chapter + 1, position: 0, timestamp: Date.now(), scope: entry().scope });
+  else markStart(chapter + 1);
   paint();
 }
+/* a chapter that has only just begun; save() takes over after five seconds */
+const markStart = ch => set(resumeKey(index), { chapter: ch, position: 0, timestamp: Date.now(), scope: entry().scope, next: true });
 function setChapter(ch, start) {
   const map = chaptersOf(entry());
   if (!map || map[ch] === undefined) return;
   const was = playing || start;
   if (!start) save();
   chapter = ch; time = 0; duration = 0; ended = false; pendingSeek = 0;
+  if (was) markStart(ch);                           // leaving in the first seconds still comes back here
   if (entry().type === 'youtube-playlist') backend.index(ch - 1);
   else backend.load(map[ch]);                       // same <audio>: phones keep allowing playback
   if (was) play(); else paint();

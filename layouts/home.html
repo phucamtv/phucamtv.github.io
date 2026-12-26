@@ -2,7 +2,7 @@
 {{- $pag := .Paginator -}}
 {{- if eq $pag.PageNumber 1 }}
 {{- $archive := partialCached "data/archive.html" "all" }}
-{{- $q := index (partialCached "data/quarters.html" "all") 0 }}
+{{- $q := (index (partialCached "data/quarter-windows.html" "all") 0).q }}
 <div class="home">
   <div class="full date"><h1 id="today">Khám Phá</h1><p>“Ta là gốc nho” · Giăng 15:5</p></div>
   <div class="full">{{ partial "ui/finder.html" (dict "mode" "all" "id" "q-home") }}</div>
@@ -20,7 +20,7 @@
       <ul class="rows">
         <li>{{ partial "ui/row.html" (dict "href" "/kt/nt04/3/" "title" "Đọc Giăng 3" "sub" "Một chương Phúc Âm, có phần nghe") }}</li>
         {{- with site.GetPage "/doctrines" }}
-        <li>{{ partial "ui/row.html" (dict "href" .RelPermalink "title" (printf "%d Tín Lý" (len .RegularPages)) "sub" "Chúng tôi tin điều gì") }}</li>
+        <li>{{ partial "ui/row.html" (dict "href" .RelPermalink "title" (printf "%d Tín Lý" (len (where .RegularPages "Weight" "gt" 0))) "sub" "Chúng tôi tin điều gì") }}</li>
         {{- end }}
         <li>{{ partial "ui/row.html" (dict "href" "/kt/" "title" "Mở Kinh Thánh" "sub" "66 sách, chọn chương") }}</li>
       </ul>
