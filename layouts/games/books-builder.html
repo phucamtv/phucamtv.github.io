@@ -1,0 +1,12 @@
+{{ define "main" }}
+<div class="narrow mid">
+  <div class="phead"><h1>{{ .Title }}</h1>{{ with .Params.summary }}<p>{{ . }}</p>{{ end }}</div>
+  <noscript><p class="panel">Trò chơi này cần bật JavaScript.</p></noscript>
+  <div id="bb-root" class="js-only"></div>
+</div>
+{{ end }}
+
+{{ define "scripts" }}
+<script>window.GAME_DATA = {{ hugo.Data.games.books | jsonify | safeJS }};</script>
+<script type="module" src="/games/js/books-builder/main.js"></script>
+{{ end }}
