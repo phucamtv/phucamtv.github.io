@@ -1,21 +1,22 @@
 #!/usr/bin/env node
 /*
- * verify-lib-nav.mjs — headless assertions for the library app-shell responsive
- * logic (rail / mid / bottom navbar) across the three bands. No LLM, no deps.
+ * verify-nav.mjs — headless checks of the site's navigation at phone, tablet and
+ * desktop widths. No dependencies.
  *
- * What it does:
- *   1. `hugo` build to a temp dir (unless --url given)
- *   2. serves it on a local port (Node http, static)
- *   3. drives headless Chrome via CDP (raw WebSocket, zero deps)
- *   4. asserts the per-band invariants from CLAUDE.DESIGN-PRINCIPLES.md
- *   5. exits 0 if all pass, 1 on any failure
+ *   1. `hugo` build to a temp dir (unless --url is given) and serve it
+ *   2. drive headless Chrome over CDP
+ *   3. assert the invariants from CLAUDE.DESIGN-PRINCIPLES.md:
+ *        < 900px  bottom tabs, a back link in the header, no top nav
+ *        ≥ 900px  top nav and trail, no bottom tabs
+ *        always   no sideways scrolling; the menu opens and lists every section
+ *   4. exit 0 if all pass, 1 on a failure, 2 on an error
  *
  * Usage:
- *   node scripts/verify-lib-nav.mjs                # build + serve + verify
- *   node scripts/verify-lib-nav.mjs --url http://localhost:1313   # against a running server
- *   node scripts/verify-lib-nav.mjs --keep         # leave the build dir for inspection
+ *   node scripts/verify-nav.mjs                              # build + serve + verify
+ *   node scripts/verify-nav.mjs --url http://localhost:1313  # a running server
+ *   node scripts/verify-nav.mjs --keep                       # keep the build dir
  *
- * Requires: hugo on PATH, Google Chrome installed.
+ * Requires hugo on PATH (or HUGO_BIN) and Chrome/Chromium (CHROME_BIN).
  */
 
 import net from "net";
@@ -36,13 +37,27 @@ const CHROME =
   process.env.CHROME_BIN ||
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 
-// The page under test must render the rail + navbar AND use the full multi-column
-// grid (not a `no-mid` index). The home feed (/) does: rail | detail | info.
-const TEST_PATH = "/";
-
-// ---- expectations (kept in sync with nav-data.html: 8 top-level items) ----
-const PRIMARY_ON_BAR = 4; // mobile shows first 4 top-level + "⋮"
-const TOPLEVEL_TOTAL = 8;
+// One page of each sort. `up` is where the header's back link must lead on a phone.
+const PAGES = [
+  { path: "/" },
+  { path: "/kt/" },
+  { path: "/kt/nt04/3/", up: "/kt/nt04/" },
+  { path: "/truong-sabat/" },
+  { path: "/sach/" },
+  { path: "/sach/egw/khat-vong-muon-doi/chuong-01/", up: "/sach/egw/khat-vong-muon-doi/" },
+  { path: "/tin-ly/thanh-kinh/", up: "/tin-ly/" },
+  { path: "/authors/" },
+  { path: "/nghien-cuu/" },
+  { path: "/tc/" },
+  { path: "/games/books-builder/", up: "/games/" },
+];
+const SECTIONS = ["/", "/kt/", "/truong-sabat/", "/tin-ly/", "/sach/", "/nghien-cuu/", "/tc/", "/authors/", "/tags/", "/games/"];
+const BANDS = [
+  { name: "Phone", width: 390, height: 844 },
+  { name: "Small phone, dark", width: 320, height: 640, dark: true },
+  { name: "Tablet", width: 900, height: 820 },
+  { name: "Desktop", width: 1280, height: 860 },
+];
 
 const MIME = {
   ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript",
@@ -57,10 +72,10 @@ function log(s) { process.stdout.write(s + "\n"); }
 const C = { green: (s) => `\x1b[32m${s}\x1b[0m`, red: (s) => `\x1b[31m${s}\x1b[0m`, dim: (s) => `\x1b[2m${s}\x1b[0m`, bold: (s) => `\x1b[1m${s}\x1b[0m` };
 
 function buildSite() {
-  const out = mkdtempSync(join(tmpdir(), "verify-lib-nav-"));
+  const out = mkdtempSync(join(tmpdir(), "verify-nav-"));
   log(C.dim(`• hugo build → ${out}`));
   const r = spawnSync(
-    "hugo",
+    process.env.HUGO_BIN || "hugo",
     ["--quiet", "--minify", "--baseURL", "http://localhost/", "--destination", out],
     { cwd: ROOT, stdio: ["ignore", "inherit", "inherit"] }
   );
@@ -74,7 +89,7 @@ function serve(dir) {
       let p = normalize(decodeURIComponent(req.url.split("?")[0]));
       let fp = join(dir, p);
       if (existsSync(fp) && statSync(fp).isDirectory()) fp = join(fp, "index.html");
-      if (!existsSync(fp)) { res.statusCode = 404; return res.end("404"); }
+      if (!existsSync(fp) || statSync(fp).isDirectory()) { res.statusCode = 404; return res.end("404"); }
       res.setHeader("content-type", MIME[extname(fp)] || "application/octet-stream");
       createReadStream(fp).pipe(res);
     });
@@ -149,6 +164,8 @@ function launchChrome(port) {
   const child = spawn(
     CHROME,
     [
+      // Chrome will not start as root with its sandbox on
+      ...(process.getuid?.() === 0 ? ["--no-sandbox"] : []),
       "--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
       `--remote-debugging-port=${port}`, "--remote-allow-origins=*",
       "--user-data-dir=" + mkdtempSync(join(tmpdir(), "verify-chrome-")),
@@ -176,53 +193,25 @@ async function waitFor(fn, ms = 8000) {
 
 // ───────────────────────── assertions ─────────────────────────
 
-// Probe expression run in-page. Returns a JSON blob describing the shell state.
-// `setColorScheme` / device metrics are applied via CDP before this runs.
 const PROBE = `(() => {
   const vis = (el) => !!el && getComputedStyle(el).display !== 'none' &&
     getComputedStyle(el).visibility !== 'hidden' && el.getClientRects().length > 0;
-  const onscreen = (el) => { if (!el) return false; const r = el.getBoundingClientRect();
-    return r.right <= window.innerWidth + 1 && r.left >= -1; };
-  const rail = document.querySelector('.lib-rail');
-  const navbar = document.querySelector('.lib-navbar');
-  const more = document.querySelector('.lib-navbar-more');
-  const inner = document.querySelector('.lib-navbar-inner');
-  const railVisible = vis(rail);
-  const navbarVisible = vis(navbar);
-  // Visible top-level slots on the bar = direct children of inner that are
-  // currently shown and are not the "⋮" More button. (On iPad the is-overflow
-  // items are visible inline; on mobile they're hidden — vis() handles both.)
-  const slots = inner ? [...inner.children].filter((e) =>
-    !e.classList.contains('lib-navbar-more')) : [];
-  const barSlots = slots.filter(vis).length;
+  const back = document.querySelector('.phonenav .back');
   return JSON.stringify({
-    vw: window.innerWidth,
-    railVisible, navbarVisible,
-    moreVisible: vis(more),
-    barSlots,
-    navRight: navbar ? Math.round(navbar.getBoundingClientRect().right) : null,
-    navWithinViewport: navbar ? navbar.getBoundingClientRect().right <= window.innerWidth + 1 : null,
-    gridCols: getComputedStyle(document.querySelector('.lib-app')).gridTemplateColumns.split(' ').length,
+    tabs: vis(document.querySelector('.tabs')),
+    mainnav: vis(document.querySelector('.mainnav')),
+    crumbs: document.querySelector('.crumbs') ? vis(document.querySelector('.crumbs')) : null,
+    back: vis(back) ? back.getAttribute('href') : null,
+    overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
   });
 })()`;
 
-// subrow probe: open Kinh Thánh (or ⋮) then report back-pill + items
-const OPEN_SUBROW = (sel) => `(() => {
-  const b = document.querySelector('.lib-navbar ${sel}');
-  if (!b) return JSON.stringify({ err: 'trigger not found' });
-  b.dispatchEvent(new MouseEvent('click', { bubbles: true }));
-  const back = document.querySelector('.lib-navbar-back');
-  const items = document.querySelectorAll('.lib-navbar-subrow-items .lib-navbar-item');
-  const cs = back ? getComputedStyle(back) : null;
-  const bg = cs ? cs.backgroundColor : null;
-  const r = back ? back.getBoundingClientRect() : null;
-  return JSON.stringify({
-    open: document.querySelector('.lib-navbar').classList.contains('subrow-open'),
-    backVisible: !!back && cs.display !== 'none' && r.width > 0,
-    backHasFill: bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent',
-    backOnscreen: r ? (r.left >= 0 && r.right <= window.innerWidth + 1) : false,
-    itemCount: items.length,
-  });
+const OPEN_MENU = `(() => {
+  const b = [...document.querySelectorAll('[data-act="menu"]')].find((e) => e.getClientRects().length);
+  if (!b) return JSON.stringify({ err: 'no menu button' });
+  b.click();
+  const d = document.querySelector('dialog[open]');
+  return JSON.stringify({ open: !!d, links: d ? [...d.querySelectorAll('a[href]')].map((a) => a.getAttribute('href')) : [] });
 })()`;
 
 let PASS = 0, FAIL = 0;
@@ -236,20 +225,24 @@ async function evalJson(page, expr) {
   return JSON.parse(r.result.value);
 }
 
-// Connect to one page target, configure the band, navigate, return a page handle.
-// One CDP connection per band keeps state fully isolated (no leakage between bands).
-async function band(dbgPort, target, { width, height, dark = false }) {
-  // each Chrome debug session exposes the open page target under /json
+// One CDP connection per band keeps their settings apart.
+async function open(dbgPort, { width, height, dark = false }) {
   const tabs = await waitFor(() => httpJson(`http://127.0.0.1:${dbgPort}/json`));
-  const pageTab = tabs.find((t) => t.type === "page");
-  const page = await cdp(pageTab.webSocketDebuggerUrl);
+  const page = await cdp(tabs.find((t) => t.type === "page").webSocketDebuggerUrl);
   await page.send("Page.enable");
   await page.send("Runtime.enable");
-  if (dark) await page.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: "dark" }] });
-  await page.send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: width <= 960 });
-  await page.send("Page.navigate", { url: target });
-  await new Promise((r) => setTimeout(r, 800)); // settle + app-js bind
+  await page.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: dark ? "dark" : "light" }] });
+  await page.send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: width < 900 });
   return page;
+}
+
+async function visit(page, target) {
+  await page.send("Page.navigate", { url: target });
+  await new Promise((r) => setTimeout(r, 100));
+  await waitFor(async () => {
+    const r = await page.send("Runtime.evaluate", { expression: "location.href + ' ' + document.readyState", returnByValue: true });
+    if (r.result.value !== new URL(target).href + " complete") throw new Error("still loading " + target);
+  }, 20000);
 }
 
 // ───────────────────────── main ─────────────────────────
@@ -269,69 +262,31 @@ async function main() {
       base = `http://127.0.0.1:${s.port}`;
       log(C.dim(`• serving on ${base}`));
     }
-    const target = base + TEST_PATH;
 
     const dbgPort = 9222 + Math.floor(Math.random() * 800);
     chrome = launchChrome(dbgPort);
     await waitFor(() => httpJson(`http://127.0.0.1:${dbgPort}/json/version`));
 
-    log("");
-    log(C.bold("Library nav — responsive band checks"));
-
-    // ---------- Desktop (≥1161) ----------
-    log("\n" + C.bold("Desktop @1280") + C.dim("  (rail visible, no navbar, 3 columns)"));
-    {
-      const p = await band(dbgPort, target, { width: 1280, height: 860 });
-      const s = await evalJson(p, PROBE);
-      check("rail is visible", s.railVisible, JSON.stringify(s));
-      check("navbar is hidden", !s.navbarVisible);
-      check("grid has 3 columns", s.gridCols === 3, "cols=" + s.gridCols);
-      p.close();
-    }
-
-    // ---------- iPad band (961–1160) ----------
-    log("\n" + C.bold("iPad @1080") + C.dim("  (rail hidden, navbar inline, no ⋮, all items)"));
-    {
-      const p = await band(dbgPort, target, { width: 1080, height: 820 });
-      const s = await evalJson(p, PROBE);
-      check("rail is hidden", !s.railVisible);
-      check("navbar is visible", s.navbarVisible);
-      check("⋮ More is hidden", !s.moreVisible);
-      check(`all ${TOPLEVEL_TOTAL} items inline`, s.barSlots === TOPLEVEL_TOTAL, "slots=" + s.barSlots);
-      p.close();
-    }
-
-    // ---------- Mobile (≤960) ----------
-    log("\n" + C.bold("Mobile @390") + C.dim("  (rail hidden, navbar 4+⋮, fits viewport)"));
-    {
-      const p = await band(dbgPort, target, { width: 390, height: 844 });
-      const s = await evalJson(p, PROBE);
-      check("rail is hidden", !s.railVisible);
-      check("navbar is visible", s.navbarVisible);
-      check("⋮ More is visible", s.moreVisible);
-      check(`${PRIMARY_ON_BAR} primary items on bar`, s.barSlots === PRIMARY_ON_BAR, "slots=" + s.barSlots);
-      check("navbar fits the viewport (⋮ reachable)", s.navWithinViewport === true, "navRight=" + s.navRight + " vw=" + s.vw);
-
-      // subrow via Kinh Thánh parent
-      const kt = await evalJson(p, OPEN_SUBROW('[data-sheet=".lib-navbar-kids-track"]'));
-      check("Kinh Thánh opens a subrow", kt.open === true, JSON.stringify(kt));
-      check("subrow has the 2 children", kt.itemCount === 2, "count=" + kt.itemCount);
-      check("back pill is visible", kt.backVisible === true, JSON.stringify(kt));
-      check("back pill has a background fill", kt.backHasFill === true, JSON.stringify(kt));
-      check("back pill is on-screen", kt.backOnscreen === true, JSON.stringify(kt));
-      p.close();
-    }
-
-    // ---------- Mobile dark mode (back-pill contrast) ----------
-    log("\n" + C.bold("Mobile @390 dark") + C.dim("  (back pill themed + filled)"));
-    {
-      const p = await band(dbgPort, target, { width: 390, height: 844, dark: true });
-      const more = await evalJson(p, OPEN_SUBROW(".lib-navbar-more"));
-      check("⋮ opens the overflow subrow", more.open === true, JSON.stringify(more));
-      check(`overflow subrow has ${TOPLEVEL_TOTAL - PRIMARY_ON_BAR} items`,
-        more.itemCount === TOPLEVEL_TOTAL - PRIMARY_ON_BAR, "count=" + more.itemCount);
-      check("back pill has a fill in dark mode", more.backHasFill === true, JSON.stringify(more));
-      p.close();
+    for (const b of BANDS) {
+      log("\n" + C.bold(`${b.name} @${b.width}`));
+      const page = await open(dbgPort, b);
+      const wide = b.width >= 900;
+      for (const { path, up } of PAGES) {
+        await visit(page, base + path);
+        const s = await evalJson(page, PROBE);
+        const bad = [];
+        if (s.tabs === wide) bad.push(wide ? "bottom tabs showing" : "bottom tabs missing");
+        if (s.mainnav !== wide) bad.push(wide ? "top nav missing" : "top nav showing");
+        if (s.overflow > 0) bad.push(`scrolls sideways by ${s.overflow}px`);
+        if (up && !wide && s.back !== up) bad.push(`back link ${s.back}, expected ${up}`);
+        if (up && wide && s.crumbs !== true) bad.push("trail missing");
+        check(path, !bad.length, bad.join("; "));
+      }
+      await visit(page, base + "/");
+      const m = await evalJson(page, OPEN_MENU);
+      const missing = SECTIONS.filter((u) => !(m.links || []).includes(u));
+      check("menu opens and lists every section", m.open === true && !missing.length, m.err || "missing " + missing.join(" "));
+      page.close();
     }
   } finally {
     try { chrome && chrome.kill(); } catch {}
