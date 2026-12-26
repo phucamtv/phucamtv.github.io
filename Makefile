@@ -10,11 +10,11 @@ dev:
 clean:
 	rm -rf public/
 
-# Headless assertions for the library app-shell responsive nav (rail / mid /
-# bottom navbar) across desktop, iPad, and mobile bands. No LLM. Builds + serves
-# itself; pass URL=… to test a running server instead.
+# Headless checks of the navigation (bottom tabs, top nav, back link, menu) at
+# phone, tablet and desktop widths. Builds and serves itself; pass URL=… to test
+# a running server instead. Needs CHROME_BIN outside macOS.
 verify-nav:
-	node scripts/verify-lib-nav.mjs $(if $(URL),--url $(URL),)
+	node scripts/verify-nav.mjs $(if $(URL),--url $(URL),)
 
 find-video-only:
 	bun scripts/find-video-only-articles.ts

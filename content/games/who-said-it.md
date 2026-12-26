@@ -1,7 +1,7 @@
 ---
-title: "Who Said It?"
+title: "Ai Đã Nói?"
 game: "who-said-it"
 data: "quotes"
-icon: "💬"
-summary: "Match the quote to the Bible character."
+summary: "Đoán xem nhân vật Kinh Thánh nào đã nói câu ấy."
+description: "Đoán xem nhân vật Kinh Thánh nào đã nói câu ấy."
 ---

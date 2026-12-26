@@ -1,4 +1,4 @@
-import { getHighScore, saveScore, signalFinished } from '../shared/scoring.js';
+import { getHighScore, saveScore, signalFinished, replayButton } from '../shared/scoring.js';
 import { playSound } from '../shared/sound.js';
 const quotesData = window.GAME_DATA;
 
@@ -29,17 +29,18 @@ export function init(container, difficulty) {
 
     const item = quiz[index];
     container.innerHTML = `
-      <p id="wsi-progress">Question ${index + 1} of ${quiz.length}</p>
-      <blockquote id="wsi-quote">${item.quote}</blockquote>
+      <p id="wsi-progress" class="note">Câu ${index + 1} / ${quiz.length}</p>
+      <blockquote id="wsi-quote" lang="en">${item.quote}</blockquote>
       <div id="wsi-options"></div>
-      <p id="wsi-feedback"></p>
-      ${hard ? `<p id="wsi-timer">Time left: <span>${TIME_LIMIT_MS / 1000}</span>s</p>` : ''}
+      <p id="wsi-feedback" role="status"></p>
+      ${hard ? `<p id="wsi-timer">Còn lại: <span>${TIME_LIMIT_MS / 1000}</span> giây</p>` : ''}
     `;
 
     const optionsEl = container.querySelector('#wsi-options');
     item.options.forEach((opt) => {
       const btn = document.createElement('button');
       btn.type = 'button';
+      btn.lang = 'en';
       btn.textContent = opt;
       btn.addEventListener('click', () => answer(opt, btn, item));
       optionsEl.appendChild(btn);
@@ -76,12 +77,15 @@ export function init(container, difficulty) {
   }
 
   function reveal(item, chosen) {
-    container.querySelectorAll('#wsi-options button').forEach((b) => (b.disabled = true));
+    container.querySelectorAll('#wsi-options button').forEach((b) => {
+      b.disabled = true;
+      if (b.textContent === item.answer) b.classList.add('correct');
+    });
     const fb = container.querySelector('#wsi-feedback');
     if (chosen === item.answer) {
-      fb.textContent = 'Correct!';
+      fb.textContent = 'Đúng rồi!';
     } else {
-      fb.textContent = `The answer was: ${item.answer}`;
+      fb.textContent = `Đáp án: ${item.answer}`;
     }
     advanceTimer = setTimeout(() => { index++; render(); }, 1100);
   }
@@ -90,16 +94,8 @@ export function init(container, difficulty) {
     saveScore('who-said-it', score);
     signalFinished(container);
     const best = getHighScore('who-said-it');
-    container.innerHTML = `
-      <p>You scored ${score} of ${quiz.length}. Best: ${best}.</p>
-      <p>(Higher past scores are kept automatically.)</p>
-    `;
-    const replayBtn = document.createElement('button');
-    replayBtn.type = 'button';
-    replayBtn.id = 'wsi-replay';
-    replayBtn.textContent = 'Play Again';
-    replayBtn.addEventListener('click', () => init(container, difficulty));
-    container.appendChild(replayBtn);
+    container.innerHTML = `<p class="quote" role="status">Bạn đúng ${score} / ${quiz.length} câu.</p><p class="note">Kỷ lục: ${best}. Máy giữ điểm cao nhất.</p>`;
+    replayButton(container, 'Chơi lại').id = 'wsi-replay';
   }
 
   return function cleanup() {

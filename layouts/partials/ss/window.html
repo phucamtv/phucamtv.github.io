@@ -1,0 +1,2 @@
+{{- /* Attributes for something that belongs to one quarter. Context = a quarter window. */ -}}
+{{- with .from }} data-from="{{ . }}"{{ end }}{{ with .until }} data-until="{{ . }}"{{ end }}{{ if .later }} hidden{{ end -}}

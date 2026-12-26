@@ -1,0 +1,7 @@
+{{- /* Context = "2006/01"; newest five. Use partialCached with the month as variant. */ -}}
+{{- $m := . -}}
+{{- $out := slice -}}
+{{- range partialCached "data/dated.html" "all" -}}
+  {{- if and (lt (len $out) 5) (eq (.Date.Format "2006/01") $m) }}{{ $out = $out | append . }}{{ end -}}
+{{- end -}}
+{{- return $out -}}

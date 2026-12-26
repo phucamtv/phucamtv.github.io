@@ -1,0 +1,7 @@
+{{- /* Context = path under assets/. Returns the minified, fingerprinted URL.
+       Call with partialCached, variant = the path. */ -}}
+{{- $r := resources.Get . -}}
+{{- if strings.HasSuffix . ".tmpl.js" -}}
+  {{- $r = $r | resources.ExecuteAsTemplate (replace . ".tmpl.js" ".js") site -}}
+{{- end -}}
+{{- return (($r | minify | fingerprint).RelPermalink) -}}

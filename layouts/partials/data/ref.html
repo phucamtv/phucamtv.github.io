@@ -1,0 +1,28 @@
+{{- /* Parses one reference.  Context (dict "text" "2 Ti-mô-thê 3:16,17" "prev" "<slug>").
+       Returns {slug, c, from, to, url} or an empty dict. */ -}}
+{{- $books := partialCached "data/books.html" "all" -}}
+{{- $out := dict -}}
+{{- $m := findRESubmatch `^\s*((?:[123]\s*)?[^\d:]*?)\s*(\d+)(?:\s*:\s*(\d+)(?:\s*[–-]\s*(\d+))?)?` .text 1 -}}
+{{- $slug := "" -}}{{- $c := 0 -}}{{- $from := 0 -}}{{- $to := 0 -}}
+{{- with $m -}}
+  {{- $g := index . 0 -}}
+  {{- $name := partial "data/norm.html" (index $g 1) -}}
+  {{- if $name }}{{ $slug = index $books.alias $name | default "" }}{{ else }}{{ $slug = $.prev | default "" }}{{ end -}}
+  {{- $c = int (index $g 2) -}}
+  {{- with index $g 3 }}{{ $from = int . }}{{ $to = $from }}{{ end -}}
+  {{- with index $g 4 }}{{ $to = int . }}{{ end -}}
+{{- else -}}
+  {{- $slug = index $books.alias (partial "data/norm.html" .text) | default "" -}}
+{{- end -}}
+{{- if $slug -}}
+  {{- $b := index $books.bySlug $slug -}}
+  {{- /* one-chapter books: "Giu-đe 3" means verse 3 */ -}}
+  {{- if and (eq $b.chapters 1) (eq $from 0) (gt $c 0) }}{{ $from = $c }}{{ $to = $c }}{{ $c = 1 }}{{ end -}}
+  {{- $url := $b.url -}}
+  {{- if and (gt $c 0) (le $c $b.chapters) -}}
+    {{- $url = printf "%s%d/" $b.url $c -}}
+    {{- if gt $from 0 }}{{ $url = printf "%s#c%d-%d" $url $c $from }}{{ end -}}
+  {{- end -}}
+  {{- $out = dict "slug" $slug "c" $c "from" $from "to" $to "url" $url -}}
+{{- end -}}
+{{- return $out -}}

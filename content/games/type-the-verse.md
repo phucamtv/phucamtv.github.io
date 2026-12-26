@@ -1,7 +1,7 @@
 ---
-title: "Type the Verse"
+title: "Gõ Lại Câu Gốc"
 game: "type-the-verse"
 data: "verses"
-icon: "✍️"
-summary: "Type a Bible verse from prompt or memory."
+summary: "Gõ một câu Kinh Thánh theo gợi ý hoặc theo trí nhớ."
+description: "Gõ một câu Kinh Thánh theo gợi ý hoặc theo trí nhớ."
 ---

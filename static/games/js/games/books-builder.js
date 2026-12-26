@@ -35,29 +35,28 @@ export function init(container, difficulty) {
   let dragged = null;
 
   container.innerHTML = `
-    <div class="bb-head">
-      <p>Drag each book from the pool into the numbered slot you think is right, then press <b>Check order</b>.</p>
-    </div>
+    <p class="bb-help">Chạm vào tên sách theo đúng thứ tự: sách sẽ vào ô trống đầu tiên. Chạm sách đã đặt để trả lại. Trên máy tính còn có thể kéo thả.</p>
+    <p class="note">Mức dễ: 39 sách Cựu Ước · vừa: 27 sách Tân Ước · khó: cả 66 sách.</p>
     <div class="bb-board">
       <div>
-        <div class="bb-col-label">Pool — drag from here</div>
+        <h2 class="bb-col-label">Còn lại</h2>
         <div class="bb-pool" id="bb-pool"></div>
       </div>
       <div>
-        <div class="bb-col-label">Correct order</div>
+        <h2 class="bb-col-label">Thứ tự của bạn</h2>
         <div class="bb-slots" id="bb-slots"></div>
       </div>
     </div>
     <div class="bb-controls">
-      <button type="button" class="bb-check" id="bb-check">Check order</button>
-      <button type="button" id="bb-reset">Reset</button>
-      <span class="bb-result" id="bb-result"></span>
+      <button type="button" class="btn fill bb-check" id="bb-check">Kiểm tra thứ tự</button>
+      <button type="button" class="btn quiet" id="bb-reset">Xếp lại</button>
+      <p class="bb-result" id="bb-result" role="status"></p>
     </div>
     <div class="bb-finish" id="bb-finish">
-      <div class="bb-seal">✓</div>
+      <div class="bb-seal" aria-hidden="true">✓</div>
       <div>
-        <h3>Perfect order!</h3>
-        <p>All books placed correctly. Best score saved.</p>
+        <h3>Đúng thứ tự!</h3>
+        <p>Bạn đã xếp đúng tất cả. Máy đã lưu kết quả.</p>
       </div>
     </div>
   `;
@@ -70,8 +69,12 @@ export function init(container, difficulty) {
   const finishEl = container.querySelector('#bb-finish');
 
   function makeChip(book) {
+    // a div, not a button: some browsers cannot drag buttons
     const chip = document.createElement('div');
     chip.className = 'bb-chip';
+    chip.setAttribute('role', 'button');
+    chip.tabIndex = 0;
+    chip.lang = 'en';
     chip.draggable = true;
     chip.dataset.order = book.order;
     chip.innerHTML =
@@ -81,6 +84,13 @@ export function init(container, difficulty) {
       dragged = chip;
       chip.classList.add('dragging');
       e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', book.name);
+    });
+    chip.addEventListener('click', () => move(chip));
+    chip.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      move(chip);
     });
     chip.addEventListener('dragend', () => {
       chip.classList.remove('dragging');
@@ -109,6 +119,20 @@ export function init(container, difficulty) {
       const ph = d.querySelector('.bb-ph');
       if (ph) ph.style.display = has ? 'none' : '';
     });
+  }
+
+  // Tap or Enter: into the first empty slot, or back to the pool.
+  function move(chip) {
+    const placedAlready = chip.parentElement !== pool;
+    const empty = [...slotsEl.querySelectorAll('.bb-drop')].find((d) => !d.querySelector('.bb-chip'));
+    if (!placedAlready && !empty) return;
+    const next = chip.nextElementSibling || chip.previousElementSibling;
+    clearMarks();
+    (placedAlready ? pool : empty).appendChild(chip);
+    refreshDropStates();
+    const slotNo = [...slotsEl.querySelectorAll('.bb-drop')].indexOf(empty) + 1;
+    resultEl.textContent = placedAlready ? `Đã trả lại ${chip.querySelector('.bb-name').textContent}.` : `Ô ${slotNo}: ${chip.querySelector('.bb-name').textContent}`;
+    if (document.activeElement === document.body) (placedAlready ? chip : next || chip).focus({ preventScroll: true });
   }
 
   function makeDropTarget(el, isPool) {
@@ -145,7 +169,7 @@ export function init(container, difficulty) {
     slot.innerHTML = `
       <div class="bb-slot-num">${i + 1}</div>
       <div class="bb-drop empty">
-        <span class="bb-ph">drop a book here</span>
+        <span class="bb-ph">ô trống</span>
         <span class="bb-mark"></span>
       </div>`;
     const drop = slot.querySelector('.bb-drop');
@@ -180,15 +204,15 @@ export function init(container, difficulty) {
         setTimeout(() => slot.classList.remove('shake'), 300);
         const hint = document.createElement('span');
         hint.className = 'bb-hint';
-        hint.textContent = `should be ${correct[i].name}`;
+        hint.textContent = `đúng là ${correct[i].name}`;
         drop.appendChild(hint);
       }
     });
 
     const score = scorePlacement(correct, placed);
     resultEl.innerHTML =
-      `Score: <b>${score}/${N}</b> in correct position. ` +
-      (score === N ? 'Perfect!' : 'Fix the red slots and check again.');
+      `Đúng chỗ <b>${score}/${N}</b> sách. ` +
+      (score === N ? 'Chính xác!' : 'Sửa các ô có dấu ✕ rồi kiểm tra lại.');
 
     if (score > best) {
       best = score;

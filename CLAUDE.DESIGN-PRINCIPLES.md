@@ -1,84 +1,83 @@
-# Design Principles — "Divine Library" app shell
+# Design Principles — "Giàn Nho"
 
-The library sections (Kinh Thánh, Trường Sa-bát, Nghiên Cứu) share one responsive
-app shell: `assets/css/lib-app.css` plus the `partials/lib/*` partials. Read this
-before building or restyling any page in those sections, or before adding a new
-section meant to feel part of the library.
+The whole site shares one design. Read this before building or restyling any page.
 
-## The three-column model
+A vineyard trellis: warm paper, wine red, one touch of gold, and the vine as the
+way lists and trails hang together. Readers are often older and on a phone, so
+legibility and plain behaviour come before effect.
 
-- **Col 1 — rail** (`.lib-rail`): global site nav. Dark, with the brand mark (logo + site name) pinned at the **bottom**. First-level nav items are UPPER-CASE; nested sub-items stay sentence case. Identical on every page — but **desktop-only**; below 1161px the bottom navbar replaces it (see Three responsive bands).
-- **Col 2 — mid** (`.lib-mid`): the contextual list for the current section (book browser, lesson list, episode list, chapter list). Navigation — never the primary content. It can also host pure-CSS tabs (radios + `.lib-tabbar`/`.lib-tabpanel`) — e.g. the bài viết column tabs author+tags / more-by-author / monthly archive.
-- **Col 3 — detail** (`.lib-detail` › `.lib-doc`): the actual content/reader. ALWAYS the meaningful, primary content of the page.
+## Tokens
 
-## Three responsive bands
+All tokens are CSS custom properties at the top of `assets/css/site.css`.
 
-The shell has **three** layouts, not two. Section nav changes form across them:
+- **Colour:** use `--color-*` only; never hard-code a colour. Accent is wine red
+  (`--color-accent`), eyebrows and verse numbers use `--color-highlight`.
+  `--color-gold` is decoration only, never small text.
+- **Type:** Alegreya (`--font-display`) for titles, scripture and long reading,
+  with lining numerals; Be Vietnam Pro (`--font-ui`) for everything else.
+- **Sizes:** `--f-xs … --f-3xl` for interface text (scaled by `--ui`); reading
+  text is multiplied by `--scale`. The reader picks one of four sizes
+  (`html[data-size=0..3]`), so never set text in bare pixels.
+- **Theme:** light, dark, or follow the device (`html[data-theme]`). A colour
+  added for one theme needs its value for the other.
+- Space, radius, shadow and motion have tokens too (`--space-*`, `--radius-*`, …).
+  Touch targets are `--hit` (48px); borders that mark a control use `--edge`.
 
-| Band | Width | Layout | Section nav |
-| --- | --- | --- | --- |
-| **Desktop** | ≥1161px | 3-column grid: rail \| mid \| detail | the rail (col 1) |
-| **iPad** | 961–1160px | 2-column: mid \| detail (rail hidden) | bottom **navbar** (`.lib-navbar`) |
-| **Mobile** | ≤960px | detail base + mid drawer (rail hidden) | bottom **navbar** (`.lib-navbar`) |
+## Page frame
 
-Grid track widths: `--lib-rail-w` 200px, `--lib-mid-w` 380px; desktop grid is `200px minmax(300px,380px) minmax(460px,1fr)`. The 960/1160 breakpoints are tied to the column min-widths — don't move them without re-checking every band.
+Every page extends `layouts/_default/baseof.html`, which gives the header, the
+footer menu, the settings and picker dialogs, and two widths of navigation:
 
-The **rail is desktop-only**. In both the iPad and mobile bands it is `display: none` and the bottom navbar takes over section navigation — they are the same component (`partials/lib/navbar.html`, rendered from `nav-data.html`, the single source of truth for both rail and navbar).
+| Width | Navigation |
+| --- | --- |
+| below 900px | bottom tabs (Khám Phá, Kinh Thánh, Trường Sa-bát, Mục lục); header shows the mark, a back link and the page's picker |
+| 900px and up | top nav with the same four; a trail under the header |
 
-## Desktop (≥1161px): the three-column grid
+To add a section: give it a kind in `partials/ui/kind.html`, a trail in
+`partials/ui/trail.html`, and list it in `partials/ui/sections.html` (menu,
+footer, home and 404 all read that list). A long parent title can carry a `short`
+label for the phone back link.
 
-CSS grid, three columns side by side, rail always visible. Articles/feed (`.lib-app--article` / `--feed`) reorder to rail \| detail \| info so the article content is the wide middle column and the list/archive is the narrow right sidebar.
+## Layouts
 
-## The bottom navbar (`.lib-navbar`) — iPad + mobile
+- **List or landing page:** `.narrow.mid` with a `.phead` (optional `.eyebrow`,
+  `h1`, one line), then rows. Card grids (`.cards`) are for things with a picture.
+- **Long read:** `article.doc` = `header`, `aside` (contents), `.docbody`
+  (`.prose`, then `.pager`). On a phone the contents are closed; from 900px they
+  sit beside the text. The contents partial (`ui/toc.html`) is also the list the
+  header picker opens, so it is sent once.
 
-One markup (`navbar.html`), two behaviours by band:
+## Parts to reuse
 
-- **iPad band (961–1160px):** all items sit inline on the bar; **Kinh Thánh unfolds its children left→right inline** on tap (`[data-toggle]`, handled in `app-js.html`). No "⋮", no subrow — there's room for everything.
-- **Mobile (≤960px):** the **first 4** nav items (from `nav-data` order) stay on the bar; items 5+ are flagged `is-overflow` and hidden, collapsing into a narrow icon-only **"⋮" More button** (`.lib-navbar-more`). Tapping **Kinh Thánh** or **⋮** swaps the whole bar for a **same-height subrow** (`.lib-navbar-subrow`) of the matching items, fronted by a light, theme-aware **back pill** (`.lib-navbar-back`). The inline children (`.lib-navbar-kids`) are hidden on mobile; the subrow is used instead because a phone row has no spare width to unfold into.
+`ui/row.html` (the one list row; `.rows`, `.cols`, `.vine`), `ui/finder.html`
+(search), `ui/video.html` (a video that loads only when asked for), `ui/toc.html`,
+`.btn` (`.fill`, `.quiet`), `.chips`/`.chip`, `.seg`, `.panel`, `.resume`,
+`.memory`, `.quote`, `h3.stalk`, `.nums`.
 
-The navbar is `position: fixed; width: 100vw` on mobile — pinned to the **visual** viewport, not `left/right:0`, because some pages have horizontal overflow that would otherwise drag the "⋮" off-screen. Per-band visibility of `.lib-navbar-more` / `.lib-navbar-subrow` is a specificity fight — see Implementation discipline.
+## Behaviour
 
-## Mobile (≤960px): detail is the base, mid is a right-side drawer
+- **Server-render everything.** Links are real links and pages read without
+  JavaScript; `.js-only` hides what cannot work without it.
+- Plain CSS and vanilla JavaScript, no frameworks. Attach behaviour with
+  `data-act="name"` and `PA.act.name` (see `assets/js/site.js`).
+- Keep pages light: large lists go in a separate file loaded on demand.
+- What the reader did (verse, paragraph, highlights, bookmarks, records) stays on
+  their device in `localStorage`, keyed by book and chapter. Do not change a key's
+  shape without reading the old one.
+- One thing plays at a time; audio stops when the page changes and the next page
+  offers "Nghe tiếp".
+- Games have their own stylesheet (`assets/css/games.css`), loaded only there.
+  Everything in a game must work by tap and by keyboard.
 
-- Detail (col 3) is the full-screen base, always visible.
-- **Col 2 (mid)** slides in as an overlay drawer **from the right** (`translateX(100%)` → `0`), opened by the `.lib-dtrigger` FAB (`position: fixed` top-right, panel-right icon). It floats over the content — it never takes a header row. Backdrop dims and closes; `Esc` closes; swipe in from the right edge opens it; swipe right peels it back.
-- **Col 1 (rail) is retired on mobile** — the bottom navbar handles section nav, exactly like the iPad band. The old rail-opening triggers (`.lib-rtrigger`, `.lib-mtrigger-solo`) are hidden; the mid FAB opens only the mid drawer.
+## Accessibility
 
-## Index / landing pages: the "no-mid" pattern
-
-A section's landing page does NOT show col 2 as a separate column. Instead:
-
-- Add `no-mid` to `.lib-app` and skip the col-2 partial in that section's `baseof.html`.
-- Render what col 2 would have shown **as the col-3 content** — the list IS the page.
-- No col-2 FAB (there's no col 2 to open). On desktop the rail is still col 1; on iPad/mobile section nav is the bottom navbar. The solo rail trigger (`.lib-mtrigger-solo`) still ships in these layouts but is hidden on mobile (the navbar replaced it) — leave it for the desktop/no-band cases, don't wire it to anything new.
-- Drop redundant "start" CTAs once the full list is on the page.
-- Precedents: Nghiên Cứu root (series grid), Trường Sa-bát quarter (lesson list), Kinh Thánh index (book browser), Tín Lý index (doctrine list), Tủ Sách library + book landings (book cards / chapter index). In Tủ Sách only the chapter reader keeps col 2 (the chapter list); the library, author, and book-landing pages are all no-mid.
-
-Rule of thumb: if a page's col-2 list is the whole point of the page, make it `no-mid` and promote that list into the detail.
-
-## Consistency
-
-- One icon per action, everywhere: panel-right (`.lib-dtrigger`) for "open the mid drawer". Section nav is the rail (desktop) or the bottom navbar (iPad/mobile) — not a per-page trigger. No per-page icon variants.
-- Triggers float; they don't consume layout rows.
-- The navbar's active section, icons, labels, and ordering all come from `nav-data.html`. Add or reorder sections there once — never hard-code the split or duplicate the list.
-- Olive/sage ("Ô-liu") accent, dark rail, paper detail. Theme through the CSS custom properties at the top of `lib-app.css` (there is a dark-mode block too) — don't hard-code colors.
-- Body/scripture copy is sized with `calc(<px> * var(--app-fs))` — a fixed reading scale (`--app-fs` defaults to 1).
-- Display serif (Newsreader) for titles and scripture; UI sans (Be Vietnam Pro) for chrome.
-
-## Implementation discipline
-
-- **Scope everything** under `.lib-app` / `body.lib-app-body` so app-shell styles never leak to the rest of the site.
-- **Reuse, don't duplicate**: content shown in two places gets a shared partial (e.g. `partials/kt/book-list.html` feeds both col 2 and the index detail). Render it once per page so element IDs stay unique.
-- **Prefer pure-CSS controls** (e.g. the OT/NT tabs are radio inputs + sibling selectors) over JS when it stays clean.
-- **CSS source order is load-bearing**: when a base rule (`display: none`) and a media-query rule (`display: grid`) have equal specificity, the later one wins. Put the base rule BEFORE the media query — otherwise you hide the very thing you meant to reveal.
-- **Watch the specificity ties against the base resets.** The shell has broad base rules: `.lib-app button { background: none }` and `.lib-app .lib-navbar-item { display: flex }` (both `0,2,0`). A new control that is a `<button>` or carries `.lib-navbar-item` will lose to these at equal specificity and silently render transparent / wrong-display. Match or beat their specificity — e.g. scope your rule as `.lib-app .lib-navbar-back { … }` or `.lib-app .lib-navbar .lib-navbar-more { … }`. This caused two separate "the element isn't showing" bugs in the navbar work; if a style won't apply and the value is clearly set, suspect a base reset winning on source order, not a typo.
+Contrast 4.5:1 for text, a visible focus ring, one `h1`, controls at least
+`--hit` tall, nothing that needs hover or drag, no sideways scrolling at 320px
+with the largest text, motion only when the device allows it. Mark English text
+with `lang="en"`.
 
 ## Verify before claiming done
 
-Responsive claims need evidence in **all three bands**. Screenshot headless at:
-
-- **~1280px** — desktop: three columns, rail visible, no navbar.
-- **~1080px** — iPad band: rail hidden, mid + detail, navbar with all items inline (no "⋮").
-- **~390px** — mobile: detail base + mid drawer, navbar with 4 items + "⋮". Also open a subrow (tap Kinh Thánh and tap "⋮") and confirm the back pill and items show — in **light and dark** (the back pill is theme-tinted).
-
-Two gotchas learned the hard way: (1) headless `--screenshot --window-size=390` actually renders a **wider** viewport (~500px) and captures the full document width, so a page's horizontal overflow makes the navbar *look* clipped when it isn't — use `Emulation.setDeviceMetricsOverride` (CDP) for a true 390px viewport, or measure element rects rather than trusting the raw screenshot. (2) confirm the **served** CSS actually rebuilt (check the fingerprinted filename / grep the served bundle) before trusting a screenshot — a stale dev-server bundle wasted several iterations.
+Look at the served build at 320, 390, 1080 and 1280px, light and dark, and click
+what you changed. `make verify-nav` checks the navigation at those widths.
+Check the fingerprinted CSS actually rebuilt before trusting a screenshot.

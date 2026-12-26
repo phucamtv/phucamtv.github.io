@@ -1,0 +1,6 @@
+{{- /* Table of contents beside a long read. It is also the list the header
+       picker opens (id "tpl-pick"), so it is not sent twice.
+       Context (dict "title" "Mục lục" "items" (slice (dict "url" "title" "num" "cur" bool))). */ -}}
+<details class="toc" open><summary>{{ .title }}</summary><ul id="tpl-pick">
+  {{- range .items }}<li><a href="{{ .url }}"{{ if .cur }} aria-current="page"{{ end }}>{{ with .num }}<span class="num">{{ . }}</span>{{ end }}<span>{{ .title }}</span></a></li>{{ end -}}
+</ul></details>

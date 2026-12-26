@@ -1,0 +1,5 @@
+{{- /* The "Nghe" button and the video slot. Context = the book page. */ -}}
+{{- with .Params.audio }}
+<div class="listen js-only" id="listen"><div class="btns"><button class="btn fill" data-act="listen"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Nghe</span></button><button class="btn quiet" data-act="restart" hidden>Từ đầu</button></div></div>
+<div id="ytslot"></div>
+{{- end }}

@@ -1,7 +1,7 @@
 ---
-title: "Scripture Speed Typer"
+title: "Gõ Nhanh Kinh Thánh"
 game: "speed-typer"
 data: "verses"
-icon: "⌨️"
-summary: "Type scripture as fast and accurately as you can."
+summary: "Gõ câu Kinh Thánh nhanh và chính xác nhất có thể."
+description: "Gõ câu Kinh Thánh nhanh và chính xác nhất có thể."
 ---

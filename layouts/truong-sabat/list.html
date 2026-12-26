@@ -1,28 +1,34 @@
 {{ define "main" }}
-<div class="lib-doc">
-  <button class="lib-dtrigger" type="button" aria-label="Mở danh sách">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M15 3v18"/></svg>
-  </button>
-  <div class="lib-doc-eyebrow">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-    Trường Sa-bát
-  </div>
-  <h1 class="lib-doc-title">{{ .Title }}</h1>
-  {{ with .Content }}<div class="content">{{ . }}</div>{{ end }}
-
-  {{/* group quarters by year, latest year first */}}
-  {{ $years := sort .Sections "Title" "desc" }}
-  {{ range $years }}
-    {{ $qs := sort .Sections "Params.weight" "desc" }}
-    <h3 class="lib-doc-h">{{ .Title }}</h3>
-    <div class="lib-qlist">
-      {{ range $qs }}
-      <a class="lib-qcard" href="{{ .RelPermalink }}">
-        <span class="lib-qcard-title">{{ .Title }}</span>
-        <span class="lib-qcard-meta">{{ len .Sections }} bài học</span>
-      </a>
-      {{ end }}
-    </div>
-  {{ end }}
+<div class="narrow mid">
+  <div class="phead"><h1>{{ .Title }}</h1></div>
+  {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  {{- if eq .Path "/truong-sabat" }}
+    {{ partial "ss/panel.html" (index (partialCached "data/quarter-windows.html" "all") 0).q }}
+    {{- range sort .Sections "Title" "desc" }}
+    <section class="sec"><h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      <ul class="rows">
+        {{- range sort .Sections "Params.weight" "desc" }}
+        {{- $u := .RelPermalink }}
+        {{- $sub := printf "%d bài học" (len .Sections) }}
+        {{- range where (partialCached "data/quarters.html" "all") "url" $u }}
+          {{- $a := time.AsTime .start }}{{ $b := time.AsTime .end }}
+          {{- $sub = printf "%s · %d tháng %d – %d tháng %d" $sub $a.Day (int $a.Month) $b.Day (int $b.Month) }}
+        {{- end }}
+        <li>{{ partial "ui/row.html" (dict "href" $u "title" .Title "sub" $sub "t" true) }}</li>
+        {{- end }}
+      </ul>
+    </section>
+    {{- end }}
+  {{- else }}
+    {{- range sort .Sections "Params.weight" "desc" }}
+    <section class="sec"><h2 class="quarter-h"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      {{ partial "ss/lessons.html" (dict "quarter" . "cur" "") }}
+    </section>
+    {{- end }}
+  {{- end }}
 </div>
+{{ end }}
+{{ define "scripts" }}
+<script src="{{ partialCached "ui/asset.html" "js/ss-data.tmpl.js" "js/ss-data.tmpl.js" }}" defer></script>
+<script src="{{ partialCached "ui/asset.html" "js/ss.js" "js/ss.js" }}" defer></script>
 {{ end }}

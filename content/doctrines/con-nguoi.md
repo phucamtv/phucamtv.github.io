@@ -6,7 +6,7 @@ keywords:
 - sự cứu rỗi
 slug: con-nguoi
 title: Bản chất con người
-weight: 8
+weight: 7
 ---
 
 ## Câu gốc

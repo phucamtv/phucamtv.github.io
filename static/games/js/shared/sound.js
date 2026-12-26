@@ -25,6 +25,7 @@ export function playSound(name) {
     osc.frequency.value = freq;
     osc.connect(gain);
     gain.connect(ctx.destination);
+    osc.onended = () => ctx.close();
     osc.start();
     osc.stop(ctx.currentTime + 0.12);
     return true;

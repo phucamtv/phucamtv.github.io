@@ -1,0 +1,7 @@
+{{- /* Year tiles. Context (dict "current" "2022"). */ -}}
+<ul class="years">
+  {{- $cur := .current }}
+  {{- range (partialCached "data/archive.html" "all").years }}
+  <li><a href="{{ .url }}"{{ if eq .year $cur }} aria-current="true"{{ end }}><b>{{ .year }}</b><small>{{ .count }} bài</small></a></li>
+  {{- end }}
+</ul>

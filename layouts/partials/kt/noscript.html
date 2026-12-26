@@ -1,0 +1,14 @@
+{{- /* Plain links to the recordings. Context (dict "book" page "chapter" n). */ -}}
+{{- $ch := .chapter }}
+{{- with .book.Params.audio }}
+<noscript><p class="note">Nghe:
+  {{- range . }}
+    {{- if eq .type "youtube-video" }} <a href="https://www.youtube.com/watch?v={{ .id }}">trọn sách trên YouTube</a>
+    {{- else if eq .type "youtube-playlist" }} <a href="https://www.youtube.com/playlist?list={{ .id }}">danh sách phát trên YouTube</a>
+    {{- else if eq .type "mp3" }}
+      {{- if eq .scope "book" }} <a href="{{ .url }}">tải MP3 trọn sách</a>
+      {{- else if $ch }}{{ with .baseUrl }} <a href="{{ . }}{{ replace $.pattern "{chapter}" (string $ch) }}">MP3 chương {{ $ch }}</a>{{ end }}
+      {{- end }}
+    {{- end }}
+  {{- end }}</p></noscript>
+{{- end }}

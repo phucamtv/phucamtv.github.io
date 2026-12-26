@@ -1,0 +1,8 @@
+{{ define "main" }}
+<div class="narrow mid">
+  <div class="phead"><p class="eyebrow">Lỗi 404</p><h1>Không tìm thấy trang này</h1><p>Đường dẫn có thể đã đổi hoặc gõ nhầm. Bạn thử tìm, hoặc chọn một mục bên dưới.</p></div>
+  {{ partial "ui/finder.html" (dict "mode" "all" "id" "q-404") }}
+  <p class="btns sec"><a class="btn fill" href="/">Về trang Khám Phá</a><a class="btn" href="/kt/">Kinh Thánh</a><a class="btn" href="/truong-sabat/"><span>Trường <span class="nw">Sa-bát</span></span></a></p>
+  <section class="sec"><h2>Các mục khác</h2><ul class="cols">{{ range after 3 (partialCached "ui/sections.html" "all") }}<li>{{ partial "ui/row.html" (dict "href" .url "title" .name "sub" .sub) }}</li>{{ end }}</ul></section>
+</div>
+{{ end }}

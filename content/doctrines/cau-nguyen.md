@@ -4,7 +4,7 @@ keywords:
 - Thánh Kinh
 slug: cau-nguyen
 title: Cầu Nguyện
-weight: 6
+weight: 11
 ---
 
 ## Câu gốc

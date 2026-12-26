@@ -1,0 +1,93 @@
+{{- /* Context (dict "page" . "kind" kind). Returns [{label, href, tpl, title}]:
+       tpl marks the last step as a picker that opens <template id=tpl>. */ -}}
+{{- $p := .page -}}{{- $k := .kind -}}
+{{- $t := slice -}}
+{{- if in (slice "kt" "book" "chapter") $k -}}
+  {{- if eq $k "kt" -}}
+    {{- $t = slice (dict "label" "Kinh Thánh") -}}
+  {{- else if eq $k "book" -}}
+    {{- $t = slice (dict "label" "Kinh Thánh" "href" "/kt/") (dict "label" $p.Title) -}}
+  {{- else -}}
+    {{- $book := index (partialCached "data/books.html" "all").bySlug $p.Params.bookSlug -}}
+    {{- $t = slice (dict "label" "Kinh Thánh" "href" "/kt/") (dict "label" $book.name "href" $book.url) (dict "label" (printf "Chương %d" $p.Params.chapter) "href" (printf "%s#chuong" $book.url) "tpl" "tpl-pick" "title" (printf "%s: chọn chương" $book.name)) -}}
+  {{- end -}}
+{{- else if in (slice "ts" "tsyear" "quarter" "lesson") $k -}}
+  {{- if eq $k "ts" -}}
+    {{- $t = slice (dict "label" "Trường Sa-bát") -}}
+  {{- else if eq $k "tsyear" -}}
+    {{- $t = slice (dict "label" "Trường Sa-bát" "href" "/truong-sabat/") (dict "label" $p.Title) -}}
+  {{- else -}}
+    {{- $q := cond (eq $k "quarter") $p $p.Parent -}}
+    {{- $short := strings.TrimSpace (index (split $q.Title "–") 0) -}}
+    {{- if eq $k "quarter" -}}
+      {{- $t = slice (dict "label" "Trường Sa-bát" "href" "/truong-sabat/") (dict "label" $short) -}}
+    {{- else -}}
+      {{- $t = slice (dict "label" "Trường Sa-bát" "href" "/truong-sabat/") (dict "label" $short "href" $q.RelPermalink) (dict "label" (printf "Bài %d" $p.Params.lesson) "href" $q.RelPermalink "tpl" "tpl-pick" "title" "Chọn bài học") -}}
+    {{- end -}}
+  {{- end -}}
+{{- else if in (slice "archive" "year" "month" "article") $k -}}
+  {{- $archive := partialCached "data/archive.html" "all" -}}
+  {{- $home := dict "label" "Khám Phá" "href" "/" -}}
+  {{- if eq $k "archive" -}}
+    {{- $t = slice $home (dict "label" "Tất cả bài") -}}
+  {{- else if eq $k "year" -}}
+    {{- $t = slice $home (dict "label" "Tất cả bài" "href" $archive.latest) (dict "label" $p.Title) -}}
+  {{- else if eq $k "month" -}}
+    {{- $t = slice $home (dict "label" (printf "Năm %s" (index (split (strings.TrimPrefix "/articles/" $p.Path) "/") 0)) "href" (printf "/%s/" (index (split (strings.TrimPrefix "/articles/" $p.Path) "/") 0))) (dict "label" (printf "Tháng %d" (int (strings.TrimLeft "0" (index (split (strings.TrimPrefix "/articles/" $p.Path) "/") 1))))) -}}
+  {{- else -}}
+    {{- $mid := dict "label" "Tất cả bài" "href" $archive.latest -}}
+    {{- if not $p.Date.IsZero -}}
+      {{- with site.GetPage (printf "/articles/%s" ($p.Date.Format "2006/01")) }}{{ $mid = dict "label" .Title "href" .RelPermalink }}{{ end -}}
+    {{- end -}}
+    {{- $t = slice $home $mid (dict "label" "Bài viết" "quiet" true) -}}
+  {{- end -}}
+{{- else if in (slice "shelf" "shelfauthor" "volume" "reading") $k -}}
+  {{- $shelf := dict "label" "Tủ Sách" "href" "/sach/" -}}
+  {{- if eq $k "shelf" -}}
+    {{- $t = slice (dict "label" "Tủ Sách") -}}
+  {{- else if eq $k "reading" -}}
+    {{- $t = slice $shelf (dict "label" $p.Parent.Title "short" "Sách" "href" $p.Parent.RelPermalink) (dict "label" (cond (ne $p.Params.chapter nil) (printf "Chương %v" $p.Params.chapter) "Mục lục") "href" $p.Parent.RelPermalink "tpl" "tpl-pick" "title" (printf "%s: chọn chương" $p.Parent.Title)) -}}
+  {{- else -}}
+    {{- $t = slice $shelf (dict "label" $p.Title "quiet" true) -}}
+  {{- end -}}
+{{- else if in (slice "doctrines" "doctrine") $k -}}
+  {{- if eq $k "doctrines" -}}
+    {{- $t = slice (dict "label" "Tín Lý") -}}
+  {{- else -}}
+    {{- $t = slice (dict "label" "Tín Lý" "href" "/tin-ly/") (dict "label" (cond (gt $p.Weight 0) (printf "Số %d" $p.Weight) "Giới thiệu") "href" "/tin-ly/" "tpl" "tpl-pick" "title" "Chọn tín lý") -}}
+  {{- end -}}
+{{- else if in (slice "authors" "author") $k -}}
+  {{- if eq $k "authors" -}}
+    {{- $t = slice (dict "label" "Tác Giả") -}}
+  {{- else -}}
+    {{- $t = slice (dict "label" "Tác Giả" "href" "/authors/") (dict "label" $p.Title "quiet" true) -}}
+  {{- end -}}
+{{- else if in (slice "studies" "study" "episode") $k -}}
+  {{- $nc := dict "label" "Nghiên Cứu" "href" "/nghien-cuu/" -}}
+  {{- if eq $k "studies" -}}
+    {{- $t = slice (dict "label" "Nghiên Cứu") -}}
+  {{- else if eq $k "study" -}}
+    {{- $t = slice $nc (dict "label" $p.Title "quiet" true) -}}
+  {{- else -}}
+    {{- $t = slice $nc (dict "label" $p.Parent.Title "short" "Loạt bài" "href" $p.Parent.RelPermalink) (dict "label" (printf "Bài %v" $p.Params.index) "href" $p.Parent.RelPermalink "tpl" "tpl-pick" "title" "Chọn bài trong loạt này") -}}
+  {{- end -}}
+{{- else if in (slice "hymns" "hymn") $k -}}
+  {{- if eq $k "hymns" -}}
+    {{- $t = slice (dict "label" "Thánh Ca") -}}
+  {{- else -}}
+    {{- $t = slice (dict "label" "Thánh Ca" "href" "/tc/") (dict "label" $p.Title "quiet" true) -}}
+  {{- end -}}
+{{- else if in (slice "games" "game") $k -}}
+  {{- if eq $k "games" -}}
+    {{- $t = slice (dict "label" "Trò Chơi") -}}
+  {{- else -}}
+    {{- $t = slice (dict "label" "Trò Chơi" "href" "/games/") (dict "label" $p.Title "quiet" true) -}}
+  {{- end -}}
+{{- else if eq $k "404" -}}{{- $t = slice -}}
+{{- else if eq $k "tags" -}}{{- $t = slice (dict "label" "Chủ Đề") -}}
+{{- else if eq $k "tag" -}}{{- $t = slice (dict "label" "Chủ Đề" "href" "/tags/") (dict "label" $p.Title "quiet" true) -}}
+{{- else if eq $k "series" -}}{{- $t = slice (dict "label" "Loạt bài") -}}
+{{- else if eq $k "serie" -}}{{- $t = slice (dict "label" "Loạt bài" "href" "/series/") (dict "label" $p.Title "quiet" true) -}}
+{{- else if ne $k "home" -}}{{- $t = slice (dict "label" $p.Title "quiet" true) -}}
+{{- end -}}
+{{- return $t -}}

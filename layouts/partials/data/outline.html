@@ -1,0 +1,23 @@
+{{- /* Context = a Bible book page. Splits out "## Bố Cục" when every line of it is
+       "- **Chương a–b** — text". Returns {parts:[{from,to,text}], rest:markdown}. */ -}}
+{{- $raw := .RawContent -}}
+{{- $parts := slice -}}
+{{- $rest := $raw -}}
+{{- with findRE `(?s)## Bố Cục[ \t]*\n.*?(?:\n## |\z)` $raw 1 -}}
+  {{- $sec := replaceRE `\n## $` "\n" (index . 0) -}}
+  {{- $ok := true -}}
+  {{- range after 1 (split $sec "\n") -}}
+    {{- $line := strings.TrimSpace . -}}
+    {{- if $line -}}
+      {{- with findRESubmatch `^- \*\*Chương (\d+)(?:\s*[–-]\s*(\d+))?\*\* — (.+)$` $line 1 -}}
+        {{- $g := index . 0 -}}
+        {{- $from := int (index $g 1) -}}
+        {{- $parts = $parts | append (dict "from" $from "to" (int (index $g 2 | default (index $g 1))) "text" (index $g 3)) -}}
+      {{- else -}}
+        {{- $ok = false -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if and $ok (gt (len $parts) 0) }}{{ $rest = replace $raw $sec "" 1 }}{{ else }}{{ $parts = slice }}{{ end -}}
+{{- end -}}
+{{- return (dict "parts" $parts "rest" $rest) -}}

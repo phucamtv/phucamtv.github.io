@@ -1,0 +1,9 @@
+{{- /* slug → {name, url, country, avatar, phone, email}.  Use: partialCached "data/authors.html" "all" */ -}}
+{{- $m := dict -}}
+{{- with site.GetPage "/authors" -}}
+  {{- range .RegularPages -}}
+    {{- $slug := .Params.slug | default .File.ContentBaseName -}}
+    {{- $m = merge $m (dict $slug (dict "name" .Title "url" .RelPermalink "country" .Params.country "avatar" .Params.avatar "phone" .Params.phone "email" .Params.email)) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $m -}}

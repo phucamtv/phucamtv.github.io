@@ -1,0 +1,15 @@
+{{- /* Counts by year and month.  Use: partialCached "data/archive.html" "all" */ -}}
+{{- $pages := partialCached "data/dated.html" "all" -}}
+{{- $years := slice -}}
+{{- range $pages.GroupByDate "2006" "desc" -}}
+  {{- $months := dict -}}
+  {{- range .Pages -}}
+    {{- $m := .Date.Format "01" -}}
+    {{- $months = merge $months (dict $m (add (index $months $m | default 0) 1)) -}}
+  {{- end -}}
+  {{- $sec := site.GetPage (printf "/articles/%s" .Key) -}}
+  {{- if $sec -}}
+    {{- $years = $years | append (dict "year" .Key "count" (len .Pages) "months" $months "url" $sec.RelPermalink) -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "total" (len $pages) "years" $years "latest" (index $years 0).url) -}}

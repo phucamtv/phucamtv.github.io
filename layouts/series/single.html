@@ -1,37 +1,13 @@
 {{ define "main" }}
-{{ $seriesID := .Params.seriesID }}
-{{ $series := index hugo.Data.series $seriesID }}
-
-<div class="article-layout">
-  <section class="article-main">
-    <h1>{{ $series.name }}</h1>
-    <h2>Bài viết</h2>
-    {{ range where $.Site.RegularPages.ByDate.Reverse "Params.unpublished" "ne" true }}
-    {{ if in .Params.series $seriesID }}
-    {{ partial "article-card.html" (dict "page" . "heading" "h3") }}
-    {{ end }}
-    {{ end }}
-  </section>
-
-  {{ with $series }}
-  <aside class="author-sidebar">
-    <div class="sidebar-card">
-      <div class="sidebar-heading">Loạt bài</div>
-
-      {{ with .avatar }}
-      <div class="author-avatar">
-        <img src="{{ printf "/images/series/%s" . | relURL }}" alt="{{ $series.name }}" loading="lazy">
-      </div>
-      {{ end }}
-
-      <div class="sidebar-fields">
-        <div class="sidebar-field">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-          <span>{{ .name }}</span>
-        </div>
-      </div>
-    </div>
-  </aside>
-  {{ end }}
+{{- $seriesID := .Params.seriesID }}
+{{- $series := index hugo.Data.series $seriesID }}
+<div class="narrow mid">
+  <div class="phead"><p class="eyebrow">Loạt bài</p><h1>{{ $series.name }}</h1></div>
+  {{- with $series.avatar }}<p><img src="{{ printf "/images/series/%s" . | relURL }}" alt="{{ $series.name }}" loading="lazy" style="max-width:100%;border-radius:var(--radius-md)"></p>{{ end }}
+  <ul class="rows">
+    {{- range where $.Site.RegularPages.ByDate.Reverse "Params.unpublished" "ne" true }}
+      {{- if in .Params.series $seriesID }}<li>{{ partial "ui/article-row.html" . }}</li>{{ end }}
+    {{- end }}
+  </ul>
 </div>
 {{ end }}

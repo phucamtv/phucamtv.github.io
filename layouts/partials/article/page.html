@@ -1,0 +1,72 @@
+{{- /* Context = an article (or other single) page. */ -}}
+{{- $video := findRE `\{\{<\s*(youtube|Playlist)` .RawContent 1 }}
+{{- $label := "Bài viết" }}{{ if in (.Params.tags | default slice) "Bài Giảng" }}{{ $label = "Bài giảng" }}{{ end }}
+{{- if $video }}{{ $label = "Bài giảng có video" }}{{ if not (in (.Params.tags | default slice) "Bài Giảng") }}{{ $label = "Bài có video" }}{{ end }}{{ end }}
+{{- $authors := partialCached "data/authors.html" "all" }}
+{{- $heads := slice }}
+{{- with .Fragments }}{{ range .Headings }}{{ range .Headings }}{{ if and (eq .Level 2) .ID }}{{ $heads = $heads | append . }}{{ end }}{{ end }}{{ end }}{{ end }}
+<article class="doc">
+  <header>
+    <p class="eyebrow">{{ $label }}{{ if not .Date.IsZero }} · <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Day }} tháng {{ int .Date.Month }}, {{ .Date.Year }}</time>{{ end }}</p>
+    <h1>{{ .Title }}</h1>
+    {{- with .Params.authors }}
+    <p>{{ range $i, $slug := . }}{{ $a := index $authors $slug }}{{ if $i }}, {{ end }}{{ with $a }}<a href="{{ .url }}">{{ .name }}</a>{{ else }}<b>{{ $slug }}</b>{{ end }}{{ end }}</p>
+    {{- end }}
+    {{- if not $video }}{{ $min := div (add .WordCount 199) 200 }}{{ if gt .WordCount 0 }}<p class="muted">Đọc khoảng {{ $min }} phút</p>{{ end }}{{ end }}
+  </header>
+  <aside>
+    {{- if gt (len $heads) 1 }}
+    <details class="toc" open><summary>Trong bài này</summary><ul>{{ range $heads }}<li><a href="#{{ .ID }}" data-act="sec">{{ .Title | plainify | htmlUnescape }}</a></li>{{ end }}</ul></details>
+    {{- end }}
+  </aside>
+  <div class="docbody">
+    <div class="prose" data-refs>{{ .Content }}</div>
+
+    {{- $refs := partial "data/text-refs.html" (printf "%s\n%s" .Title .Plain) }}
+    {{- with $refs }}
+    <section class="sec"><h2>Kinh Thánh trong bài</h2><ul class="chips">{{ range . }}<li><a class="chip" href="{{ .url }}" data-act="ref" data-ref="{{ .label }}">{{ .label }}</a></li>{{ end }}</ul></section>
+    {{- end }}
+    {{- with .Params.tags }}
+    <section class="sec"><h2>Chủ đề</h2><ul class="chips">{{ range . }}<li><a class="chip" href="{{ "tags/" | relURL }}{{ . | urlize }}/">{{ . }}</a></li>{{ end }}</ul></section>
+    {{- end }}
+    {{- with .Params.series }}
+      {{- $id := index . 0 }}
+      {{- with index hugo.Data.series $id }}
+    <section class="sec"><h2>Loạt bài</h2><ul class="rows"><li>{{ partial "ui/row.html" (dict "href" (printf "/series/%s/" $id | relURL) "title" .name "t" true) }}</li></ul></section>
+      {{- end }}
+    {{- end }}
+
+    {{- range .Params.authors }}
+      {{- with index $authors . }}
+    <section class="sec panel person">
+      {{- with .avatar }}<img src="{{ printf "/images/authors/%s" . | relURL }}" alt="" width="64" height="64" loading="lazy">{{ end }}
+      <div><a href="{{ .url }}">{{ .name }}</a>
+        {{- with .country }}<span class="note">{{ . }}</span>{{ end }}
+        {{- with .phone }}<span class="note" data-nosnippet>{{ . }}</span>{{ end }}
+        {{- with .email }}<span class="note" data-nosnippet>{{ . }}</span>{{ end }}
+      </div>
+    </section>
+      {{- end }}
+    {{- end }}
+
+    {{- $cur := .RelPermalink }}
+    {{- $same := slice }}
+    {{- with .Params.authors }}
+      {{- $slug := index . 0 }}
+      {{- range partialCached "data/by-author.html" $slug $slug }}{{ if and (ne .RelPermalink $cur) (lt (len $same) 4) }}{{ $same = $same | append . }}{{ end }}{{ end }}
+    {{- end }}
+    {{- with $same }}
+    <section class="sec"><h2>Cùng tác giả</h2><ul class="rows">{{ range . }}<li>{{ partial "ui/article-row.html" . }}</li>{{ end }}</ul></section>
+    {{- end }}
+    {{- if not .Date.IsZero }}
+      {{- $m := .Date.Format "2006/01" }}
+      {{- $month := slice }}
+      {{- range partialCached "data/by-month.html" $m $m }}{{ if and (ne .RelPermalink $cur) (lt (len $month) 4) }}{{ $month = $month | append . }}{{ end }}{{ end }}
+      {{- with $month }}
+    <section class="sec"><h2>Cùng tháng {{ int $.Date.Month }}, {{ $.Date.Year }}</h2><ul class="rows">{{ range . }}<li>{{ partial "ui/article-row.html" . }}</li>{{ end }}</ul>
+        {{- with site.GetPage (printf "/articles/%s" $m) }}<p style="margin-top:var(--space-3)"><a class="btn quiet" href="{{ .RelPermalink }}">Cả tháng {{ int $.Date.Month }}</a></p>{{ end }}
+    </section>
+      {{- end }}
+    {{- end }}
+  </div>
+</article>

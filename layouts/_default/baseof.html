@@ -1,31 +1,26 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-  {{- partial "head.html" . -}}
-</head>
-{{- $pathParts := split (strings.TrimPrefix "/articles/" .Path) "/" -}}
-{{- $isArchive := and (ge (len $pathParts) 2) (findRE `^\d{4}$` (index $pathParts 0)) -}}
-{{- if or .IsHome $isArchive -}}
-<body class="lib-app-body">
-  <div class="lib-app lib-app--feed">
-    <div class="lib-app-backdrop"></div>
-    {{- partial "lib/rail.html" (dict "active" "khampha") -}}
-    {{- partial "home/mid.html" . -}}
-    <main class="lib-detail">
-      <div class="lib-detail-scroll">
-        {{- block "main" . }}{{- end }}
-      </div>
-    </main>
-  </div>
-  {{- partial "lib/app-js.html" . -}}
-</body>
-{{- else -}}
-<body>
-  {{- if ne .Section "tc" }}{{- partial "header.html" . -}}{{ end }}
-  <main>
-    {{- block "main" . }}{{- end }}
-  </main>
-  {{- partial "footer.html" . -}}
-</body>
+{{- $kind := partial "ui/kind.html" . -}}
+{{- if .IsHome -}}
+  {{- /* create the home paginator before anything else can */ -}}
+  {{- $pag := .Paginate (partialCached "data/dated.html" "all") -}}
+  {{- if gt $pag.PageNumber 1 }}{{ $kind = "archive" }}{{ end -}}
 {{- end -}}
+{{- $search := partialCached "data/search.html" "all" -}}
+{{- $trail := partial "ui/trail.html" (dict "page" . "kind" $kind) -}}
+<!DOCTYPE html>
+<html lang="vi" data-size="1">
+<head>
+  {{- partial "head.html" . }}
+</head>
+<body data-page="{{ $kind }}" data-places="{{ $search.places }}" data-articles="{{ $search.articles }}" data-archive="{{ (partialCached "data/archive.html" "all").latest }}">
+{{ partial "ui/header.html" (dict "page" . "kind" $kind "trail" $trail) }}
+{{ block "player" . }}{{ end }}
+<main class="wrap" id="noi-dung" tabindex="-1">
+{{ block "main" . }}{{ end }}
+</main>
+{{ partial "ui/footer.html" . }}
+{{ block "templates" . }}{{ end }}
+<script src="{{ partialCached "ui/asset.html" "js/books.tmpl.js" "js/books.tmpl.js" }}" defer></script>
+<script src="{{ partialCached "ui/asset.html" "js/site.js" "js/site.js" }}" defer></script>
+{{ block "scripts" . }}{{ end }}
+</body>
 </html>

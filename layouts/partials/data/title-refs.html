@@ -1,0 +1,16 @@
+{{- /* "slug" and "slug.chapter" → paths of articles whose title names that book/chapter.
+       Use: partialCached "data/title-refs.html" "all" */ -}}
+{{- $m := newScratch -}}
+{{- range partialCached "data/dated.html" "all" -}}
+  {{- $path := .Path -}}
+  {{- $done := dict -}}
+  {{- range partial "data/text-refs.html" .Title -}}
+    {{- range slice .slug (printf "%s.%d" .slug .c) -}}
+      {{- if not (index $done .) -}}
+        {{- $done = merge $done (dict . true) -}}
+        {{- $m.Add . (slice $path) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $m.Values -}}

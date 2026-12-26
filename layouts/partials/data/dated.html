@@ -1,0 +1,5 @@
+{{- /* Every dated, published page except Tủ Sách and Thánh Ca, newest first.
+       Same collection the old home feed paginated, so /page/N/ URLs are unchanged.
+       Use: partialCached "data/dated.html" "all" */ -}}
+{{- $p := where (where (where (where site.RegularPages.ByDate.Reverse "Params.unpublished" "ne" true) "Params.date" "ne" nil) "Section" "ne" "sach") "Section" "ne" "tc" -}}
+{{- return $p -}}

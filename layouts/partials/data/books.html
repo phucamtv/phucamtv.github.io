@@ -1,0 +1,22 @@
+{{- /* The 66 books in canonical order plus a name → book map.
+       Use: partialCached "data/books.html" "all" */ -}}
+{{- $list := slice -}}
+{{- $alias := dict -}}
+{{- $bySlug := dict -}}
+{{- range sort (where site.RegularPages "Layout" "kt-book") "Weight" -}}
+  {{- $n := 0 -}}
+  {{- if .Params.hasChapters }}{{ $n = partial "kt-chapter-count.html" .Params.titleEn }}{{ end -}}
+  {{- $per := slice -}}{{- range $i, $a := .Params.audio }}{{ if eq $a.scope "chapter" }}{{ $per = $per | append $i }}{{ end }}{{ end -}}
+  {{- $b := dict "slug" .Params.slug "name" .Title "en" .Params.titleEn "chapters" $n "testament" .Params.testament "group" .Params.group "url" .RelPermalink "perChapter" $per -}}
+  {{- $list = $list | append $b -}}
+  {{- $bySlug = merge $bySlug (dict .Params.slug $b) -}}
+  {{- $alias = merge $alias (dict (partial "data/norm.html" .Title) .Params.slug) -}}
+{{- end -}}
+{{- /* shorter spellings used in lessons and articles → slug of the full title */ -}}
+{{- $short := dict "công vụ" "công vụ các sứ đồ" "công vụ các sứ" "công vụ các sứ đồ" "phục truyền" "phục truyền luật lệ ký" "xuất" "xuất ê díp tô ký" "xuất ê díp tô" "xuất ê díp tô ký" "lê vi" "lê vi ký" "dân số" "dân số ký" "sáng thế" "sáng thế ký" "sáng" "sáng thế ký" "luca" "lu ca" "khải" "khải huyền" "cô lô sê" "cô lô se" "sáng thếký" "sáng thế ký" "ê xê chiên" "ê xê chi ên" "ê phê sô đoạn" "ê phê sô" "1 côrinhtô" "1 cô rinh tô" -}}
+{{- range $k, $v := $short -}}
+  {{- with index $alias $v -}}
+    {{- if not (index $alias $k) }}{{ $alias = merge $alias (dict $k .) }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "list" $list "alias" $alias "bySlug" $bySlug) -}}

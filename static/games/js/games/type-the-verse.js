@@ -1,9 +1,10 @@
-import { getHighScore, saveScore, signalFinished } from '../shared/scoring.js';
+import { saveScore, signalFinished, replayButton } from '../shared/scoring.js';
 import { playSound } from '../shared/sound.js';
 const versesData = window.GAME_DATA;
 
 export function normalize(text) {
-  return String(text).toLowerCase().trim().replace(/\s+/g, ' ');
+  // punctuation the reader types is not held against them
+  return String(text).toLowerCase().replace(/’/g, "'").replace(/[^\p{L}\p{N}'\s-]/gu, '').trim().replace(/\s+/g, ' ');
 }
 
 export function blankOut(words) {
@@ -39,11 +40,9 @@ function makeFinish() {
     if (finished) return;
     finished = true;
     if (solved) saveScore('type-the-verse', 1);
-    const best = getHighScore('type-the-verse');
-    container.insertAdjacentHTML('beforeend', `
-      <p class="ttv-result">${label} Best ever: ${best} verse(s) completed.</p>
-    `);
+    if (label) container.insertAdjacentHTML('beforeend', `<p class="ttv-result" role="status">${label}</p>`);
     container.querySelectorAll('button, input, textarea').forEach((el) => (el.disabled = true));
+    replayButton(container, 'Câu khác');
     signalFinished(container);
   };
 }
@@ -55,18 +54,22 @@ function runWordByWord(container, verse, words) {
 
   function render() {
     container.innerHTML = `
-      <p class="ttv-reference">${verse.reference}</p>
-      <p class="ttv-prompt">Type this word: <strong>${words[index]}</strong></p>
-      <p class="ttv-so-far"></p>
-      <input type="text" class="ttv-input" autocomplete="off" autocapitalize="off" spellcheck="false" />
-      <p class="ttv-status"></p>
+      <p class="ttv-reference" lang="en">${verse.reference}</p>
+      <p class="ttv-prompt">Gõ từ này: <strong lang="en">${words[index]}</strong></p>
+      <p class="ttv-so-far" lang="en"></p>
+      <div class="ttv-line">
+        <input type="text" class="ttv-input" aria-label="Gõ từ" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+        <button type="button" class="btn fill ttv-next">Tiếp</button>
+      </div>
+      <p class="ttv-status" role="status"></p>
     `;
     const input = container.querySelector('.ttv-input');
     input.focus();
     input.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') submit();
     });
-    container.querySelector('.ttv-status').textContent = `Word ${index + 1} of ${words.length}`;
+    container.querySelector('.ttv-next').addEventListener('click', submit);
+    container.querySelector('.ttv-status').textContent = `Từ ${index + 1} / ${words.length}`;
   }
 
   function submit() {
@@ -77,10 +80,10 @@ function runWordByWord(container, verse, words) {
       index++;
       if (index >= words.length) {
         container.innerHTML = `
-          <p class="ttv-reference">${verse.reference}</p>
-          <p class="ttv-verse">${words.join(' ')}</p>
+          <p class="ttv-reference" lang="en">${verse.reference}</p>
+          <p class="ttv-verse" lang="en">${words.join(' ')}</p>
         `;
-        finish(container, 'You typed the whole verse! ', true);
+        finish(container, 'Bạn đã gõ trọn câu!', true);
         return;
       }
       render();
@@ -88,7 +91,7 @@ function runWordByWord(container, verse, words) {
     } else {
       playSound('wrong');
       const statusEl = container.querySelector('.ttv-status');
-      statusEl.textContent = `Not quite — the word was "${words[index]}". Try again.`;
+      statusEl.textContent = `Chưa đúng, từ cần gõ là “${words[index]}”. Thử lại.`;
       input.value = '';
       input.focus();
     }
@@ -105,20 +108,20 @@ function runFillBlank(container, verse, words) {
   const answers = blanks.map((i) => words[i]);
 
   container.innerHTML = `
-    <p class="ttv-reference">${verse.reference}</p>
-    <p class="ttv-verse">${
+    <p class="ttv-reference" lang="en">${verse.reference}</p>
+    <p class="ttv-verse" lang="en">${
       display.map((w) => (w === null ? '_____' : w)).join(' ')
     }</p>
     <div class="ttv-blanks"></div>
-    <button type="button" class="ttv-check">Check</button>
-    <p class="ttv-status"></p>
+    <button type="button" class="btn fill ttv-check">Kiểm tra</button>
+    <p class="ttv-status" role="status"></p>
   `;
 
   const blanksEl = container.querySelector('.ttv-blanks');
   blanks.forEach((i, n) => {
     const label = document.createElement('label');
     label.className = 'ttv-blank';
-    label.textContent = `Blank ${n + 1}: `;
+    label.textContent = `Chỗ trống ${n + 1}: `;
     const input = document.createElement('input');
     input.type = 'text';
     input.className = 'ttv-blank-input';
@@ -152,10 +155,10 @@ function runFillBlank(container, verse, words) {
     const status = container.querySelector('.ttv-status');
     const allCorrect = correctCount === inputs.length;
     if (allCorrect) {
-      status.textContent = `All ${inputs.length} blanks correct!`;
+      status.textContent = `Đúng cả ${inputs.length} chỗ trống!`;
       finish(container, '', true);
     } else {
-      status.textContent = `${correctCount} of ${inputs.length} correct — hints shown. Fix and press Check again.`;
+      status.textContent = `Đúng ${correctCount} / ${inputs.length} chỗ. Có gợi ý bên cạnh, sửa rồi bấm Kiểm tra.`;
     }
   });
 
@@ -166,11 +169,13 @@ function runFillBlank(container, verse, words) {
 function runFromMemory(container, verse, words) {
   const finish = makeFinish();
   container.innerHTML = `
-    <p class="ttv-reference">Type from memory: ${verse.reference}</p>
-    <textarea class="ttv-memory" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
-    <button type="button" class="ttv-check">Check</button>
-    <button type="button" class="ttv-reveal">Reveal answer</button>
-    <p class="ttv-status"></p>
+    <p class="ttv-reference">Gõ theo trí nhớ: <span lang="en">${verse.reference}</span></p>
+    <textarea class="ttv-memory" rows="4" aria-label="Gõ cả câu" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" lang="en"></textarea>
+    <div class="btns">
+      <button type="button" class="btn fill ttv-check">Kiểm tra</button>
+      <button type="button" class="btn quiet ttv-reveal">Hiện đáp án</button>
+    </div>
+    <p class="ttv-status" role="status"></p>
   `;
 
   const check = () => {
@@ -179,18 +184,18 @@ function runFromMemory(container, verse, words) {
     const status = container.querySelector('.ttv-status');
     if (isCorrect(text, target)) {
       playSound('correct');
-      status.textContent = 'Correct — word for word!';
+      status.textContent = 'Đúng từng chữ!';
       finish(container, '', true);
     } else {
       playSound('wrong');
-      status.textContent = 'Not a match. Edit and Check again, or Reveal.';
+      status.textContent = 'Chưa khớp. Sửa rồi bấm Kiểm tra, hoặc xem đáp án.';
     }
   };
 
   container.querySelector('.ttv-check').addEventListener('click', check);
   container.querySelector('.ttv-reveal').addEventListener('click', () => {
     container.querySelector('.ttv-memory').value = words.join(' ');
-    container.querySelector('.ttv-status').textContent = 'Answer revealed — no score this time.';
+    container.querySelector('.ttv-status').textContent = 'Đã hiện đáp án, lần này không tính điểm.';
     playSound('wrong');
     finish(container, '', false);
   });

@@ -1,0 +1,19 @@
+{{- /* slug → Nghiên Cứu series whose title names that book.
+       Use: partialCached "data/studies.html" "all" */ -}}
+{{- $books := partialCached "data/books.html" "all" -}}
+{{- $s := newScratch -}}
+{{- with site.GetPage "/nghien-cuu" -}}
+  {{- range .Sections -}}
+    {{- $page := . -}}
+    {{- $title := printf " %s " (replaceRE `[^\pL\pN]+` " " (lower .Title)) -}}
+    {{- range $books.list -}}
+      {{- $name := partial "data/norm.html" .name -}}
+      {{- if in $title (printf " %s " $name) -}}
+        {{- $data := index (index hugo.Data "nghien-cuu") ($page.Params.dataKey | default "") -}}
+        {{- $n := 0 -}}{{- with $data }}{{ $n = int (.totalVideos | default (len .videos)) }}{{ end -}}
+        {{- $s.Add .slug (slice (dict "title" $page.Title "url" $page.RelPermalink "author" $page.Params.author "n" $n)) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $s.Values -}}

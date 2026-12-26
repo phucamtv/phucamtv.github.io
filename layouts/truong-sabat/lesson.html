@@ -1,43 +1,84 @@
-{{ define "header" }}
-<header class="sach-header" aria-label="Đầu trang bài học">
-  <span class="sf-progress" aria-hidden="true"></span>
-  <span class="sh-btn sh-lesson-number" aria-label="Bài học {{ .Params.lesson }}">{{ printf "%02d" .Params.lesson }}</span>
-  <h2 class="sh-book">{{ .Title }}</h2>
-  <div class="sh-actions">
-    <button class="lib-dtrigger sh-btn" type="button" aria-label="Mở danh sách bài học" title="Danh sách bài học">
-      <svg class="sh-ico sh-ico-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></svg>
-      <svg class="sh-ico sh-ico-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18"/><path d="M7 3 3 3"/></svg>
-      <svg class="sh-ico sh-ico-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 1 2 2v-3"/></svg>
-    </button>
-  </div>
-</header>
+{{ define "main" }}
+{{- $names := slice "Sa-bát" "Thứ Nhất" "Thứ Hai" "Thứ Ba" "Thứ Tư" "Thứ Năm" "Thứ Sáu" }}
+{{- $quarter := .Parent }}
+{{- $lessons := $quarter.Sections.ByWeight }}
+{{- $url := .RelPermalink }}
+{{- $q := dict "short" (strings.TrimSpace (index (split $quarter.Title "–") 0)) "start" "" "end" "" }}
+{{- $me := dict "date" "" }}
+{{- range partialCached "data/quarters.html" "all" }}
+  {{- if eq .url $quarter.RelPermalink }}
+    {{- $q = . }}
+    {{- range .lessons }}{{ if eq .url $url }}{{ $me = . }}{{ end }}{{ end }}
+  {{- end }}
+{{- end }}
+{{- $prev := false }}{{ $next := false }}
+{{- range $i, $l := $lessons }}
+  {{- if eq $l.RelPermalink $url }}
+    {{- if gt $i 0 }}{{ $prev = index $lessons (sub $i 1) }}{{ end }}
+    {{- if lt (add $i 1) (len $lessons) }}{{ $next = index $lessons (add $i 1) }}{{ end }}
+  {{- end }}
+{{- end }}
+{{- $days := .Pages.ByWeight }}
+{{- $start := "" }}{{ with $me.date }}{{ $start = time.AsTime . }}{{ end }}
+
+<p class="banner js-only" id="banner" hidden></p>
+<div class="lhead">
+  <p class="eyebrow">Bài {{ .Params.lesson }} · {{ $q.short }}{{ with .Params.dateRange }} · {{ replace . "Tháng" "tháng" }}{{ end }}</p>
+  <h1>{{ .Title }}</h1>
+  {{- with $days }}
+  <ol class="week" aria-label="Bảy ngày của bài {{ $.Params.lesson }}">
+    {{- range $i, $day := first 7 . }}
+    {{- $name := $day.Params.dayLabel | default (index $names $i) }}
+    {{- $date := "" }}{{ with $start }}{{ $date = .AddDate 0 0 $i }}{{ end }}
+    <li><a href="#d{{ $i }}" data-act="day" data-d="{{ $i }}" aria-label="{{ $name }}{{ with $date }}, {{ .Day }} tháng {{ int .Month }}{{ end }}"><span aria-hidden="true">{{ replace $name " " "<br>" | replaceRE "Sa-bát" "Sa-<br>bát" | safeHTML }}</span></a><small aria-hidden="true">{{ with $date }}{{ .Day }}{{ end }}</small></li>
+    {{- end }}
+  </ol>
+  {{- end }}
+</div>
+
+<div class="reader" style="margin-top:var(--space-3)">
+  <article id="days" data-start="{{ $me.date }}" data-qstart="{{ $q.start }}" data-qend="{{ $q.end }}" data-short="{{ $q.short }}">
+    {{- with .Content }}<div class="prose" data-refs>{{ . }}</div>{{ end }}
+    {{- range $i, $day := $days }}
+    {{- $name := $day.Params.dayLabel | default (index $names $i) }}
+    {{- $content := replaceRE `(<h[1-6]) id="[^"]*"` "$1" (string $day.Content) }}
+    <section class="day" id="d{{ $i }}" aria-labelledby="h-d{{ $i }}"{{ if findRE `(?i)Câu gốc` $day.RawContent 1 }} data-memory{{ end }}>
+      <p class="eyebrow">{{ $name }}{{ with $start }}{{ $d := .AddDate 0 0 $i }}, {{ $d.Day }} tháng {{ int $d.Month }}{{ end }}</p>
+      <h2 class="dtitle" id="h-d{{ $i }}" tabindex="-1">{{ $day.Title }}</h2>
+      <div class="prose" data-refs>{{ $content | safeHTML }}</div>
+      <div class="pager js-only">
+        {{- if gt $i 0 }}<a class="btn quiet" href="#d{{ sub $i 1 }}" data-act="day" data-d="{{ sub $i 1 }}">‹ {{ (index $days (sub $i 1)).Params.dayLabel | default (index $names (sub $i 1)) }}</a>
+        {{- else if $prev }}<a class="btn quiet" href="{{ $prev.RelPermalink }}#d6">‹ Bài {{ $prev.Params.lesson }}</a>{{ end }}
+        {{- if lt (add $i 1) (len $days) }}<a class="btn" href="#d{{ add $i 1 }}" data-act="day" data-d="{{ add $i 1 }}">{{ (index $days (add $i 1)).Params.dayLabel | default (index $names (add $i 1)) }} ›</a>
+        {{- else if $next }}<a class="btn" href="{{ $next.RelPermalink }}">Bài {{ $next.Params.lesson }} ›</a>{{ end }}
+      </div>
+    </section>
+    {{- end }}
+    {{- with .Params.memoryVerse }}
+    <section class="memory m-only"><h3>Câu gốc của tuần</h3><p class="quote">“{{ trim . `"“” ` }}”</p>{{ with $.Params.memoryVerseRef }}{{ range partial "data/refs.html" . }}{{ if .url }}<a class="ref" href="{{ .url }}" data-act="ref" data-ref="{{ .label }}">{{ .label }}</a>{{ else }}<span>{{ .label }}</span>{{ end }} {{ end }}{{ end }}</section>
+    {{- end }}
+  </article>
+  <aside class="side">
+    {{- with .Params.memoryVerse }}
+    <section class="memory d-only"><h3>Câu gốc của tuần</h3><p class="quote">“{{ trim . `"“” ` }}”</p>{{ with $.Params.memoryVerseRef }}{{ range partial "data/refs.html" . }}{{ if .url }}<a class="ref" href="{{ .url }}" data-act="ref" data-ref="{{ .label }}">{{ .label }}</a>{{ else }}<span>{{ .label }}</span>{{ end }} {{ end }}{{ end }}</section>
+    {{- end }}
+    {{- with .Params.scriptures }}
+    <section><h2 style="margin-bottom:var(--space-3)">Kinh Thánh trong tuần</h2><ul class="chips">
+      {{- range partial "data/refs.html" . }}
+      <li>{{ if .url }}<a class="chip" href="{{ .url }}" data-act="ref" data-ref="{{ .label }}">{{ .label }}</a>{{ else }}<span class="chip">{{ .label }}</span>{{ end }}</li>
+      {{- end }}
+    </ul></section>
+    {{- end }}
+    <section class="sec"><h2>Cả quý, {{ len $lessons }} tuần</h2>{{ partial "ss/lessons.html" (dict "quarter" $quarter "cur" $url) }}</section>
+  </aside>
+</div>
 {{ end }}
 
-{{ define "main" }}
-<article class="lib-doc">
-  <div class="lib-doc-eyebrow">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-    Bài Học {{ .Params.lesson }} &middot; {{ .Params.dateRange }}
-  </div>
-  <h1 class="lib-doc-title">{{ .Title }}</h1>
-  {{ with .Params.scriptures }}<p class="lib-doc-sub"><strong>Kinh Thánh Nghiên Cứu:</strong> {{ . }}</p>{{ end }}
-  {{ with .Params.memoryVerse }}
-  <blockquote class="lib-memory">{{ . }}{{ with $.Params.memoryVerseRef }} <cite>— {{ . }}</cite>{{ end }}</blockquote>
-  {{ end }}
+{{ define "templates" }}
+<template id="tpl-pick">{{ partial "ss/lessons.html" (dict "quarter" .Parent "cur" .RelPermalink) }}</template>
+{{ end }}
 
-  {{ with .Content }}<div class="content">{{ . }}</div>{{ end }}
-
-  <div class="lib-days">
-    {{ range .Pages.ByWeight }}
-    <details class="lib-day">
-      <summary class="lib-day-sum">
-        <span class="lib-day-chev" aria-hidden="true"></span>
-        <span class="lib-day-label">{{ .Params.dayLabel }}</span>
-        <span class="lib-day-ttl">{{ .Title }}</span>
-      </summary>
-      <div class="lib-day-body content">{{ .Content }}</div>
-    </details>
-    {{ end }}
-  </div>
-</article>
+{{ define "scripts" }}
+<script src="{{ partialCached "ui/asset.html" "js/ss-data.tmpl.js" "js/ss-data.tmpl.js" }}" defer></script>
+<script src="{{ partialCached "ui/asset.html" "js/ss.js" "js/ss.js" }}" defer></script>
 {{ end }}

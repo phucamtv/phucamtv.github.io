@@ -1,24 +1,47 @@
-{{- /* Shared Tủ Sách chapter reader, rendered inside the divine-library detail.
-       Used by sach/chapter.html and sach/lde-chapter.html. Preserves the EGW
-       content fix-ups (malformed quotes, citations, GC/COL/LDE/DA paragraph refs). */ -}}
+{{- /* One chapter of a Tủ Sách book. Context = the chapter page. */ -}}
 {{- $book := .Parent -}}
-{{- $chapter := .Params.chapter -}}
-{{- $title := replaceRE "^Chương [0-9]+: " "" .Title -}}
+{{- $author := $book.Parent -}}
+{{- $title := replaceRE `^Chương [0-9]+:\s*` "" .Title -}}
+{{- $chapters := $book.RegularPages.ByWeight -}}
+{{- $prev := false }}{{ $next := false -}}
+{{- range $i, $p := $chapters -}}
+  {{- if eq $p.RelPermalink $.RelPermalink -}}
+    {{- if gt $i 0 }}{{ $prev = index $chapters (sub $i 1) }}{{ end -}}
+    {{- if lt (add $i 1) (len $chapters) }}{{ $next = index $chapters (add $i 1) }}{{ end -}}
+  {{- end -}}
+{{- end -}}
 
+{{- /* The imported books carry "> “verse”" inside a sentence, its reference on a new "> " line, and the sentence's own quotes around both.
+       Put each back into one sentence (one pair of quotes, reference on the same line) and set the paragraph numbers ("DA 19.1") quietly. */ -}}
 {{- $c := .Content -}}
-{{- $c = replaceRE `(?s)&gt;\s*&ldquo;(.+?)&rdquo;` `<q class="ch-iq">$1</q>` $c -}}
-{{- $c = replaceRE `(?s)<blockquote>\s*<p>\s*<cite>([^<]+)</cite>(?:&\w+;|[^<\pL])*(.*?)</p>\s*</blockquote>` `<p><span class="ch-cite">$1</span>$2</p>` $c -}}
-{{- $c = replaceRE `<cite>([^<]+)</cite>(?:&\w+;|[^<\pL])*` `<span class="ch-cite">$1</span> ` $c -}}
-{{- $c = replaceRE `\s*((?:GC|COL|LDE|DA)\s+\d+\.\d+)` ` <span class="ch-ref">$1</span>` $c -}}
+{{- $c = replaceRE `(?s)&gt;\s*&ldquo;(.+?)&rdquo;` `<q>$1</q>` $c -}}
+{{- $c = replaceRE `(?:&ldquo;|“)(<q>(?:[^<]|<[^/]|</[^q])*</q>(?:</p>\s*<blockquote>\s*<p>)?\s*<cite>[^<]+</cite>[.,;:]?)(?:&rdquo;|”)` `$1` $c -}}
+{{- /* "(> verse, reference).)" was split into three blocks: give the brackets their sentence back */ -}}
+{{- range seq 3 }}{{ $c = replaceRE `(\(</p>\s*<blockquote>\s*<p>(?:[^<]|<[^/]|</[^p])*)</p>\s*</blockquote>\s*<blockquote>\s*<p>` `$1 ` $c }}{{ end -}}
+{{- $c = replaceRE `\(</p>\s*<blockquote>\s*<p>((?:[^<]|<[^/]|</[^p])*)</p>\s*</blockquote>\s*<p>(\.?\))` `($1$2` $c -}}
+{{- $lead := `<blockquote>\s*<p>\s*(<cite>[^<]+</cite>)((?:[^<]|<[^/]|</[^p])*)</p>\s*</blockquote>` -}}
+{{- range seq 2 }}{{ $c = replaceRE (printf `</p>\s*%s` $lead) ` $1$2</p>` $c }}{{ end -}}
+{{- $c = replaceRE $lead `<p>$1$2</p>` $c -}}
+{{- $c = replaceRE `\s*((?:GC|COL|LDE|DA)\s+\d+\.\d+)` ` <span class="pref">$1</span>` $c -}}
 
-<article class="lib-doc">
-  <div class="lib-doc-eyebrow">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg>
-    <a class="lib-doc-eyebrow-link" href="{{ $book.RelPermalink }}">{{ $book.Title }}</a>
-    {{ with $chapter }}<span class="lib-doc-eyebrow-sep">·</span> Chương {{ . }}{{ end }}
+{{- $items := slice -}}
+{{- range $chapters -}}
+  {{- $items = $items | append (dict "url" .RelPermalink "title" (replaceRE `^Chương [0-9]+:\s*` "" .Title) "num" .Params.chapter "cur" (eq .RelPermalink $.RelPermalink)) -}}
+{{- end -}}
+
+<article class="doc" id="reading" data-book="{{ $book.RelPermalink }}" data-name="{{ $book.Title }}" data-n="{{ .Params.chapter }}"{{ with $next }} data-next="{{ .RelPermalink }}" data-next-n="{{ .Params.chapter }}"{{ end }}>
+  <header>
+    <p class="eyebrow">{{ $book.Title }}{{ with .Params.chapter }} · Chương {{ . }}{{ end }}</p>
+    <h1>{{ $title }}</h1>
+    <p class="muted">{{ $author.Title }} · đọc khoảng {{ div (add .WordCount 199) 200 }} phút<span class="js-only">. Máy tự nhớ chỗ bạn dừng.</span></p>
+    <div class="resume" id="resume" hidden><p></p><button class="btn fill" data-act="resume-read">Đọc tiếp</button></div>
+  </header>
+  <aside>{{ partial "ui/toc.html" (dict "title" (printf "Mục lục sách · %d chương" (len $chapters)) "items" $items) }}</aside>
+  <div class="docbody">
+    <div class="prose" data-refs>{{ $c | safeHTML }}</div>
+    <div class="pager">
+      {{- with $prev }}<a class="btn quiet" href="{{ .RelPermalink }}">‹ Chương {{ .Params.chapter }}</a>{{ end }}
+      {{- with $next }}<a class="btn" href="{{ .RelPermalink }}">Chương {{ .Params.chapter }} ›</a>{{ else }}<a class="btn quiet" href="{{ $book.RelPermalink }}">Về mục lục sách</a>{{ end -}}
+    </div>
   </div>
-  <h1 class="lib-doc-title">{{ $title }}</h1>
-
-  <div class="content">{{ $c | safeHTML }}</div>
-
 </article>

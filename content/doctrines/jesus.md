@@ -1,7 +1,7 @@
 ---
 slug: jesus
 title: Cuộc sống, sự chết và sự sống lại của Christ
-weight: 10
+weight: 9
 ---
 
 ## Câu gốc

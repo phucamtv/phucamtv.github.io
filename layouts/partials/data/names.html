@@ -1,0 +1,8 @@
+{{- /* Context = a page. Returns its author names (slug when there is no profile). */ -}}
+{{- $all := partialCached "data/authors.html" "all" -}}
+{{- $out := slice -}}
+{{- range .Params.authors -}}
+  {{- $a := index $all . -}}
+  {{- $out = $out | append (cond (ne $a nil) $a.name .) -}}
+{{- end -}}
+{{- return $out -}}

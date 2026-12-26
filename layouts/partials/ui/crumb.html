@@ -1,0 +1,9 @@
+{{- /* Context (dict "x" step "last" bool). */ -}}
+{{- $x := .x -}}
+{{- if $x.tpl -}}
+<a class="crumb pick" href="{{ $x.href }}" data-act="pick" data-tpl="{{ $x.tpl }}" data-title="{{ $x.title }}" aria-haspopup="dialog"><span>{{ $x.label }}</span><i class="caret" aria-hidden="true"></i></a>
+{{- else if $x.href -}}
+<a class="crumb" href="{{ $x.href }}">{{ $x.label }}</a>
+{{- else -}}
+<span class="crumb"{{ if .last }} aria-current="page"{{ end }}>{{ $x.label }}</span>
+{{- end -}}

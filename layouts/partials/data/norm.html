@@ -1,0 +1,10 @@
+{{- /* Normalises a Bible book name: lower case, no hyphens/dots, I/II/III → 1/2/3. */ -}}
+{{- $s := lower . -}}
+{{- $s = replaceRE `[-–.\x{200e}]` " " $s -}}
+{{- $s = replaceRE `\s+` " " $s -}}
+{{- $s = strings.TrimSpace $s -}}
+{{- $s = replaceRE `^iii ` "3 " $s -}}
+{{- $s = replaceRE `^ii ` "2 " $s -}}
+{{- $s = replaceRE `^i ` "1 " $s -}}
+{{- $s = replaceRE `^([123])(\pL)` "$1 $2" $s -}}
+{{- return $s -}}
