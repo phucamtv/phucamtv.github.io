@@ -1,44 +1,37 @@
 const LEVELS = [
-  { id: 'easy', label: 'Easy' },
-  { id: 'normal', label: 'Normal' },
-  { id: 'hard', label: 'Hard' },
+  { id: 'easy', label: 'Dễ' },
+  { id: 'normal', label: 'Vừa' },
+  { id: 'hard', label: 'Khó' },
 ];
 
+// Three buttons, one pressed. Calls onChange('normal') once on creation.
 export function createDifficultySelector(container, onChange) {
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'gh-cycle';
-  btn.setAttribute('aria-label', 'Đổi độ khó');
+  const group = document.createElement('div');
+  group.className = 'seg level';
+  group.setAttribute('role', 'group');
+  group.setAttribute('aria-label', 'Độ khó');
 
-  const dot = document.createElement('span');
-  dot.className = 'dot';
-  dot.setAttribute('aria-hidden', 'true');
-  const lvl = document.createElement('span');
-  lvl.className = 'lvl';
-  btn.append(dot, lvl);
-
-  let index = LEVELS.findIndex((l) => l.id === 'normal');
-
-  function render() {
-    const { id, label } = LEVELS[index];
+  let current = 'normal';
+  const buttons = LEVELS.map(({ id, label }) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
     btn.dataset.level = id;
-    lvl.textContent = label;
-  }
+    btn.textContent = label;
+    btn.setAttribute('aria-pressed', String(id === current));
+    btn.addEventListener('click', () => {
+      if (id === current) return;
+      current = id;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      onChange(id);
+    });
+    group.appendChild(btn);
+    return btn;
+  });
 
-  const handleClick = () => {
-    index = (index + 1) % LEVELS.length;
-    render();
-    onChange(LEVELS[index].id);
-  };
-
-  btn.addEventListener('click', handleClick);
-  container.appendChild(btn);
-
-  render();
-  onChange(LEVELS[index].id);
+  container.appendChild(group);
+  onChange(current);
 
   return function cleanup() {
-    btn.removeEventListener('click', handleClick);
-    btn.remove();
+    group.remove();
   };
 }

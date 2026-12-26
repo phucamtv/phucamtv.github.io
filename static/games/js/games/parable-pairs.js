@@ -58,17 +58,17 @@ export function init(container, difficulty) {
         <span class="pp-count">0 / ${total}</span>
       </div>
     </div>
-    <p class="pp-status">Tap an item, then tap its meaning.</p>
+    <p class="pp-status" role="status">Chạm một mục, rồi chạm ý nghĩa của nó.</p>
     <div class="pp-stage">
       <svg class="pp-links" aria-hidden="true"></svg>
       <div class="pp-board">
         <div>
-          <p class="pp-col-label">Subjects</p>
-          <div class="pp-parables pp-list"></div>
+          <h2 class="pp-col-label">Mục</h2>
+          <div class="pp-parables pp-list" lang="en"></div>
         </div>
         <div>
-          <p class="pp-col-label">Meanings</p>
-          <div class="pp-meanings pp-list"></div>
+          <h2 class="pp-col-label">Ý nghĩa</h2>
+          <div class="pp-meanings pp-list" lang="en"></div>
         </div>
       </div>
     </div>
@@ -124,13 +124,13 @@ export function init(container, difficulty) {
     selectedParable = card;
     card.classList.add('selected');
     board.classList.add('armed');
-    statusEl.innerHTML = 'Now tap the <b>meaning</b> that matches.';
+    statusEl.innerHTML = 'Giờ chạm vào <b>ý nghĩa</b> tương ứng.';
   }
 
   function selectMeaning(card) {
     if (card.classList.contains('matched')) return;
     if (!selectedParable) {
-      statusEl.innerHTML = 'Tap a <b>subject</b> first.';
+      statusEl.innerHTML = 'Chạm một <b>mục</b> trước đã.';
       return;
     }
     if (pairsMatch(parableOf(selectedParable), card.dataset.meaning)) {
@@ -148,7 +148,7 @@ export function init(container, difficulty) {
       countEl.textContent = `${matchedCount} / ${total}`;
       selectedParable = null;
       board.classList.remove('armed');
-      statusEl.textContent = matchedCount === total ? '' : 'Matched! Keep going.';
+      statusEl.textContent = matchedCount === total ? '' : 'Đúng! Tiếp tục.';
       if (matchedCount === total) finish();
     } else {
       wrongAttempts++;
@@ -157,7 +157,7 @@ export function init(container, difficulty) {
       selectedParable.classList.remove('selected');
       selectedParable = null;
       board.classList.remove('armed');
-      statusEl.textContent = 'Not a match — try again.';
+      statusEl.textContent = 'Chưa đúng, thử lại.';
       setTimeout(() => card.classList.remove('shake', 'wrong'), 350);
     }
   }
@@ -202,11 +202,11 @@ export function init(container, difficulty) {
     const best = getHighScore('parable-pairs');
     const perfect = wrongAttempts === 0;
     container.querySelector('.pp-finish-title').textContent = perfect
-      ? 'Perfect — every pair matched!'
-      : 'All matched!';
+      ? 'Tuyệt, ghép đúng hết!'
+      : 'Đã ghép xong!';
     container.querySelector('.pp-finish-sub').textContent = perfect
-      ? `All ${total} pairs, no misses. Best: ${best}.`
-      : `Finished with ${wrongAttempts} miss${wrongAttempts > 1 ? 'es' : ''}. Score: ${score}. Best: ${best}.`;
+      ? `${total} cặp, không sai lần nào. Kỷ lục: ${best}.`
+      : `Sai ${wrongAttempts} lần. Điểm: ${score}. Kỷ lục: ${best}.`;
     container.querySelector('.pp-finish').classList.add('show');
     setBest(best);
     signalFinished(container);

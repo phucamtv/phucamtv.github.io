@@ -1,4 +1,4 @@
 ---
 title: "Trò Chơi"
-description: "Bible learning mini-games for the whole family."
+description: "Trò chơi nhỏ học Kinh Thánh cho cả nhà."
 ---

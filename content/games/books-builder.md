@@ -1,7 +1,7 @@
 ---
-title: "Books of the Bible Builder"
+title: "Xếp Sách Kinh Thánh"
 game: "books-builder"
 data: "books"
-icon: "📚"
-summary: "Put the books of the Bible in order."
+summary: "Xếp các sách trong Kinh Thánh theo đúng thứ tự."
+description: "Xếp các sách trong Kinh Thánh theo đúng thứ tự."
 ---

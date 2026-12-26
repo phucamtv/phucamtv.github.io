@@ -1,10 +1,10 @@
-import { getHighScore, saveScore, signalFinished } from '../shared/scoring.js';
+import { saveScore, signalFinished, replayButton } from '../shared/scoring.js';
 import { playSound } from '../shared/sound.js';
 const versesData = window.GAME_DATA;
 
 export function shuffle(words) {
   const out = words.slice();
-  if (out.length <= 1) return out;
+  if (new Set(out).size <= 1) return out;
   // Fisher-Yates, re-rolling until the order actually changes.
   do {
     for (let i = out.length - 1; i > 0; i--) {
@@ -46,12 +46,13 @@ export function init(container, difficulty) {
 
   function render() {
     container.innerHTML = `
-      <p class="ss-reference">${verse.reference}</p>
-      <div class="ss-timer" role="timer" aria-live="polite" style="${hard ? '' : 'display:none'}">Time left: <span>${Math.max(0, timerRemaining / 1000)}</span>s</div>
-      <div class="ss-slots"></div>
-      <p class="ss-status"></p>
-      <div class="ss-pool"></div>
-      <button type="button" class="ss-reveal">Reveal answer</button>
+      <p class="ss-reference" lang="en">${verse.reference}</p>
+      <p class="note">Chạm các từ theo đúng thứ tự. Chạm từ đã đặt để trả lại.</p>
+      <div class="ss-timer" role="timer" style="${hard ? '' : 'display:none'}">Còn lại: <span>${Math.max(0, timerRemaining / 1000)}</span> giây</div>
+      <div class="ss-slots" lang="en"></div>
+      <p class="ss-status" role="status"></p>
+      <div class="ss-pool" lang="en"></div>
+      <button type="button" class="btn quiet ss-reveal">Hiện đáp án</button>
     `;
 
     const slotsEl = container.querySelector('.ss-slots');
@@ -60,7 +61,8 @@ export function init(container, difficulty) {
       slot.type = 'button';
       slot.className = 'ss-slot' + (word ? ' filled' : '');
       slot.dataset.index = String(i);
-      slot.textContent = word !== null ? word : ' '; // nbsp keeps empty slots sized
+      slot.textContent = word !== null ? word : '\u00a0'; // nbsp keeps empty slots sized
+      slot.setAttribute('aria-label', word !== null ? word : `Ô trống ${i + 1}`);
       slot.addEventListener('click', () => removeFromSlot(i));
       slotsEl.appendChild(slot);
     });
@@ -121,7 +123,7 @@ export function init(container, difficulty) {
     if (isSolved(placed, correct)) {
       if (timerHandle) clearInterval(timerHandle);
       const status = container.querySelector('.ss-status');
-      status.textContent = wasReveal ? 'Revealed — no score this time.' : 'Solved! Well done.';
+      status.textContent = wasReveal ? 'Đã hiện đáp án, lần này không tính điểm.' : 'Đúng rồi!';
       playSound('correct');
       if (!wasReveal) saveScore('scripture-scramble', 1);
       finish();
@@ -130,7 +132,7 @@ export function init(container, difficulty) {
       markWrongSlots();
       playSound('wrong');
       const status = container.querySelector('.ss-status');
-      status.textContent = 'Not quite — tap a red word to put it back and try again.';
+      status.textContent = 'Chưa đúng. Chạm vào từ có dấu ✕ để trả lại rồi thử tiếp.';
     }
   }
 
@@ -143,8 +145,8 @@ export function init(container, difficulty) {
 
   function timeUp() {
     const status = container.querySelector('.ss-status');
-    status.textContent = "Time's up!";
     reveal();
+    container.querySelector('.ss-status').textContent = 'Hết giờ! Đây là đáp án.';
   }
 
   function reveal() {
@@ -158,11 +160,9 @@ export function init(container, difficulty) {
   }
 
   function finish() {
-    const best = getHighScore('scripture-scramble');
-    const status = container.querySelector('.ss-status');
-    status.textContent += ` Best ever: ${best} verse(s) solved.`;
     // lock interaction
     container.querySelectorAll('button').forEach((b) => (b.disabled = true));
+    replayButton(container, 'Câu khác');
     signalFinished(container);
   }
 

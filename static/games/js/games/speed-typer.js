@@ -1,4 +1,4 @@
-import { getHighScore, saveScore, signalFinished } from '../shared/scoring.js';
+import { getHighScore, saveScore, signalFinished, replayButton } from '../shared/scoring.js';
 import { playSound } from '../shared/sound.js';
 import { setBest, setDrawn } from '../shared/bankinfo.js';
 
@@ -59,15 +59,16 @@ export function init(container, difficulty) {
       <div class="sp-timer" aria-live="off">${seconds}</div>
     </div>
     <div class="sp-type">
-      <div class="sp-text" id="sp-text"></div>
+      <div class="sp-text" id="sp-text" lang="en"></div>
+      <input class="sp-input" type="text" aria-label="Ô gõ chữ" autocomplete="off" autocapitalize="off"
+             autocorrect="off" spellcheck="false" tabindex="-1" />
     </div>
     <div class="sp-live">
-      <span>WPM <b class="sp-wpm">0</b></span>
+      <span>Từ/phút <b class="sp-wpm">0</b></span>
       <span>Chính xác <b class="sp-acc">100%</b></span>
     </div>
     <p class="sp-hint">Bắt đầu gõ để tính giờ. Có thể dùng phím xoá lùi.</p>
-    <input class="sp-input" autocomplete="off" autocapitalize="off"
-           autocorrect="off" spellcheck="false" aria-hidden="true" tabindex="-1" />
+    <button type="button" class="btn sp-focus">Mở bàn phím</button>
   `;
 
   const $text = container.querySelector('#sp-text');
@@ -156,23 +157,36 @@ export function init(container, difficulty) {
 
   function handleKey(e) {
     if (finished) return;
+    if (document.querySelector('dialog[open]')) return;
     // Let browser/OS shortcuts through (⌘R, ⌘F, ⇧⌘E, …).
     if (e.ctrlKey || e.metaKey || e.altKey) return;
 
     if (e.key === 'Backspace') {
       e.preventDefault();
-      if (pos > 0) {
-        pos--;
-        typed[pos] = undefined;
-        render();
-      }
+      erase();
       return;
     }
     if (e.key.length !== 1) return; // ignore Shift, arrows, etc.
+    const elsewhere = e.target !== $input && e.target.closest && e.target.closest('a,button,summary,input,textarea,select');
+    // before the first letter, Space still works the focused button
+    if (elsewhere && e.key === ' ' && !started) return;
     e.preventDefault();
+    // take focus off whatever had it, so the next Space is typed too
+    if (e.target !== $input) $input.focus({ preventScroll: true });
+    type(e.key);
+  }
 
+  function erase() {
+    if (finished || pos === 0) return;
+    pos--;
+    typed[pos] = undefined;
+    render();
+  }
+
+  function type(ch) {
+    if (finished) return;
     start();
-    typed[pos] = e.key === chars[pos] ? 1 : 2;
+    typed[pos] = ch === chars[pos] ? 1 : 2;
     if (typed[pos] === 2) playSound('wrong');
     pos++;
     if (pos >= chars.length) { render(); finish(); return; }
@@ -201,27 +215,37 @@ export function init(container, difficulty) {
     playSound(s.wpm > 0 ? 'correct' : 'wrong');
     container.innerHTML = `
       <div class="sp-result">
-        <p class="big">${s.wpm}<small> WPM</small></p>
+        <p class="big">${s.wpm}<small> từ/phút</small></p>
         <p class="label">Tốc độ gõ</p>
         <div class="sp-stats">
           <div class="sp-stat"><div class="n">${s.acc}%</div><div class="k">Chính xác</div></div>
           <div class="sp-stat"><div class="n">${correctCount}</div><div class="k">Đúng</div></div>
           <div class="sp-stat"><div class="n">${errorCount}</div><div class="k">Sai</div></div>
         </div>
-        <p class="sp-best">Kỷ lục: <b>${best} WPM</b></p>
-        <button type="button" class="sp-again">Chơi lại</button>
+        <p class="sp-best">Kỷ lục: <b>${best} từ/phút</b></p>
       </div>
     `;
-    container.querySelector('.sp-again').addEventListener('click', () => init(container, difficulty));
+    replayButton(container, 'Chơi lại').classList.add('sp-again');
     signalFinished(container);
   }
 
   document.addEventListener('keydown', handleKey);
   render();
-  // Focus a hidden input so mobile keyboards open on tap.
-  container.querySelector('.sp-type').addEventListener('pointerdown', () => {
-    if (!finished) $input.focus();
+
+  // Phone keyboards do not report characters on keydown, so read what arrives
+  // in the input instead (keys handled above never reach it).
+  let seen = '';
+  $input.addEventListener('input', () => {
+    const value = $input.value.toLowerCase().replace(/’/g, "'");
+    let same = 0;
+    while (same < seen.length && same < value.length && seen[same] === value[same]) same++;
+    for (let n = seen.length - same; n > 0; n--) erase();
+    for (const ch of value.slice(same)) type(ch);
+    seen = value;
   });
+  const openKeyboard = () => { if (!finished) $input.focus({ preventScroll: true }); };
+  container.querySelector('.sp-type').addEventListener('click', openKeyboard);
+  container.querySelector('.sp-focus').addEventListener('click', openKeyboard);
 
   return function cleanup() {
     if (tickHandle) clearInterval(tickHandle);

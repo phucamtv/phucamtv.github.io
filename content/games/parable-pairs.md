@@ -1,7 +1,7 @@
 ---
-title: "Meaning Match"
+title: "Ghép Ý Nghĩa"
 game: "parable-pairs"
 data: "parables"
-icon: "🧩"
-summary: "Match each subject to its meaning."
+summary: "Ghép mỗi mục với ý nghĩa của nó."
+description: "Ghép mỗi mục với ý nghĩa của nó."
 ---
