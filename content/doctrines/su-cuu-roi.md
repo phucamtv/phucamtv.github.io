@@ -1,7 +1,7 @@
 ---
 slug: su-cuu-roi
 title: Kinh nghiệm sự cứu rỗi
-weight: 11
+weight: 10
 ---
 
 ## Câu gốc

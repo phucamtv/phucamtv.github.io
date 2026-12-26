@@ -6,7 +6,7 @@ keywords:
 - nguồn gốc thế giới
 slug: tao-the
 title: Công cuộc tạo thế
-weight: 7
+weight: 6
 ---
 
 ## Câu gốc

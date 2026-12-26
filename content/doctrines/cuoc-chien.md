@@ -1,7 +1,7 @@
 ---
 slug: cuoc-chien
 title: Cuộc chiến vĩ đại
-weight: 9
+weight: 8
 ---
 
 ## Câu gốc
