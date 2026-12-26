@@ -1,63 +1,58 @@
 {{ define "main" }}
-<div class="lib-doc lib-doc--home">
-  <button class="lib-dtrigger" type="button" aria-label="Mở lưu trữ">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M15 3v18"/></svg>
-  </button>
-  <h1 class="lib-doc-title">Bài viết mới nhất</h1>
-  <section class="home-feed">
-    {{ $pages := where (where (where (where .Site.RegularPages.ByDate.Reverse "Params.unpublished" "ne" true) "Params.date" "ne" nil) "Section" "ne" "sach") "Section" "ne" "tc" }}
-    {{ $paginator := .Paginate $pages }}
-    {{ range $paginator.Pages }}
-    {{ partial "article-card.html" (dict "page" . "heading" "h3") }}
-    {{ end }}
-
-    {{ if gt $paginator.TotalPages 1 }}
-    <nav class="pagination" role="navigation" aria-label="Phân trang">
-      {{ if $paginator.HasPrev }}
-        <a href="{{ $paginator.Prev.URL }}" class="pagination-arrow pagination-prev" aria-label="Trang trước">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-        </a>
-      {{ else }}
-        <span class="pagination-arrow pagination-arrow--disabled" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-        </span>
-      {{ end }}
-
-      {{ $current := $paginator.PageNumber }}
-      {{ $total := $paginator.TotalPages }}
-      {{ $windowSize := 2 }}
-      {{ range $paginator.Pagers }}
-        {{ $pn := .PageNumber }}
-        {{ $showPage := false }}
-        {{ if or (eq $pn 1) (eq $pn $total) }}{{ $showPage = true }}{{ end }}
-        {{ if and (ge $pn (sub $current $windowSize)) (le $pn (add $current $windowSize)) }}{{ $showPage = true }}{{ end }}
-
-        {{ if $showPage }}
-          {{ if eq $pn $current }}
-            <span class="pagination-current" aria-current="page">{{ $pn }}</span>
-          {{ else }}
-            <a href="{{ .URL }}" class="pagination-page">{{ $pn }}</a>
-          {{ end }}
-        {{ else }}
-          {{ if or (eq $pn (add 1 1)) (eq $pn (sub $total 1)) }}
-            <span class="pagination-ellipsis" aria-hidden="true">&hellip;</span>
-          {{ end }}
-        {{ end }}
-      {{ end }}
-
-      {{ if $paginator.HasNext }}
-        <a href="{{ $paginator.Next.URL }}" class="pagination-arrow pagination-next" aria-label="Trang sau">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>
-        </a>
-      {{ else }}
-        <span class="pagination-arrow pagination-arrow--disabled" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>
-        </span>
-      {{ end }}
-
-      <span class="pagination-indicator">Trang {{ $current }} / {{ $total }}</span>
-    </nav>
-    {{ end }}
+{{- $pag := .Paginator -}}
+{{- if eq $pag.PageNumber 1 }}
+{{- $archive := partialCached "data/archive.html" "all" }}
+{{- $q := index (partialCached "data/quarters.html" "all") 0 }}
+<div class="home">
+  <div class="full date"><h1 id="today">Khám Phá</h1><p>“Ta là gốc nho” · Giăng 15:5</p></div>
+  <div class="full">{{ partial "ui/finder.html" (dict "mode" "all" "id" "q-home") }}</div>
+  <div style="display:grid;gap:var(--space-5);align-content:start">
+    <section class="panel deep" id="ss-panel" aria-labelledby="h-ts">
+      <p class="eyebrow">Trường Sa-bát</p>
+      <h2 id="h-ts">{{ with $q.theme }}{{ . }}{{ else }}{{ $q.short }}{{ end }}</h2>
+      <p>{{ $q.short }} · {{ $q.weeks }} bài học</p>
+      <div class="btns"><a class="btn fill" href="{{ $q.url }}">Mở bài học</a></div>
+    </section>
+    <section data-resume="home" aria-labelledby="h-re" hidden><h2 id="h-re" style="margin-bottom:var(--space-3)">Đang đọc dở</h2><ul class="rows"></ul></section>
+    <section class="panel" id="newcomer" aria-labelledby="h-new" hidden>
+      <h2 id="h-new">Mới đến lần đầu?</h2>
+      <p>Đọc và nghe miễn phí, không cần đăng ký. Bắt đầu từ một trong ba chỗ này:</p>
+      <ul class="rows">
+        <li>{{ partial "ui/row.html" (dict "href" "/kt/nt04/3/" "title" "Đọc Giăng 3" "sub" "Một chương Phúc Âm, có phần nghe") }}</li>
+        {{- with site.GetPage "/doctrines" }}
+        <li>{{ partial "ui/row.html" (dict "href" .RelPermalink "title" (printf "%d Tín Lý" (len .RegularPages)) "sub" "Chúng tôi tin điều gì") }}</li>
+        {{- end }}
+        <li>{{ partial "ui/row.html" (dict "href" "/kt/" "title" "Mở Kinh Thánh" "sub" "66 sách, chọn chương") }}</li>
+      </ul>
+      <button class="btn quiet" data-act="dismiss">Đóng phần này</button>
+    </section>
+  </div>
+  <section aria-labelledby="h-moi"><h2 id="h-moi" style="margin-bottom:var(--space-3)">Bài mới</h2>
+    <ul class="vine">{{ range first 5 (partialCached "data/dated.html" "all") }}<li>{{ partial "ui/article-row.html" . }}</li>{{ end }}</ul>
+    <p style="margin-top:var(--space-4)"><a class="btn" href="{{ $archive.latest }}">Xem tất cả {{ $archive.total }} bài</a></p>
+  </section>
+  <section class="full" aria-labelledby="h-nam"><h2 id="h-nam" style="margin-bottom:var(--space-3)">Bài theo năm</h2>
+    {{ partial "archive/years.html" (dict "current" "") }}
+  </section>
+  <section class="full" aria-labelledby="h-muc"><h2 id="h-muc" style="margin-bottom:var(--space-3)">Các mục khác</h2>
+    <ul class="cols">{{ range after 4 (partialCached "ui/sections.html" "all") }}<li>{{ partial "ui/row.html" (dict "href" .url "title" .name "sub" .sub) }}</li>{{ end }}</ul>
   </section>
 </div>
+{{- else }}
+<div class="narrow mid">
+  <div class="phead"><h1>Tất cả bài viết</h1><p>Trang {{ $pag.PageNumber }} / {{ $pag.TotalPages }} · <a href="{{ (partialCached "data/archive.html" "all").latest }}">Xem theo năm và tháng</a></p></div>
+  <ul class="rows">{{ range $pag.Pages }}<li>{{ partial "ui/article-row.html" . }}</li>{{ end }}</ul>
+  <nav class="pages" aria-label="Phân trang">
+    {{ if $pag.HasPrev }}<a class="btn quiet" href="{{ $pag.Prev.URL }}">‹ Trước</a>{{ else }}<span class="off"></span>{{ end }}
+    <span>Trang {{ $pag.PageNumber }}/{{ $pag.TotalPages }}</span>
+    {{ if $pag.HasNext }}<a class="btn quiet" href="{{ $pag.Next.URL }}">Sau ›</a>{{ else }}<span class="off"></span>{{ end }}
+  </nav>
+</div>
+{{- end }}
+{{ end }}
+{{ define "scripts" }}
+{{- if eq .Paginator.PageNumber 1 }}
+<script src="{{ partialCached "ui/asset.html" "js/ss-data.tmpl.js" "js/ss-data.tmpl.js" }}" defer></script>
+<script src="{{ partialCached "ui/asset.html" "js/ss.js" "js/ss.js" }}" defer></script>
+{{- end }}
 {{ end }}

@@ -1,12 +1,24 @@
 {{ define "main" }}
-<div class="lib-doc">
-  <button class="lib-mtrigger lib-mtrigger-solo" type="button" aria-label="Mở thư viện">{{ partial "lib/mark.html" . }}</button>
-  <div class="lib-doc-eyebrow">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 16a2 2 0 0 1-2 2h-1v-6h1a2 2 0 0 1 2 2zM3 16a2 2 0 0 0 2 2h1v-6H5a2 2 0 0 0-2 2z"/></svg>
-    Đọc &amp; Nghe
-  </div>
-  <h1 class="lib-doc-title">{{ .Title }}</h1>
-  {{ with .Params.verse }}<p class="lib-doc-sub">{{ . }}</p>{{ end }}
-  {{ partial "kt/book-list.html" . }}
+{{- $books := (partialCached "data/books.html" "all").list }}
+<div class="phead"><h1>{{ .Title }}</h1>{{ with .Params.verse }}<p>{{ . }}</p>{{ end }}</div>
+{{ partial "ui/finder.html" (dict "mode" "bible" "id" "q-bible") }}
+<div class="sec" data-resume="bible" style="margin-top:var(--space-4)" hidden><ul class="rows"></ul></div>
+<div class="seg js-only" role="group" aria-label="Chọn phần Kinh Thánh">
+  <button data-act="testament" data-t="old" aria-pressed="true">Cựu Ước · {{ len (where $books "testament" "old") }}</button>
+  <button data-act="testament" data-t="new" aria-pressed="false">Tân Ước · {{ len (where $books "testament" "new") }}</button>
+</div>
+<div class="testaments">
+  {{- range slice (slice "old" "Cựu Ước") (slice "new" "Tân Ước") }}
+  {{- $key := index . 0 }}
+  <section class="testament{{ if eq $key "old" }} on{{ end }}" data-t="{{ $key }}" aria-label="{{ index . 1 }}">
+    <h2>{{ index . 1 }}</h2>
+    {{- $side := where $books "testament" $key }}
+    {{- $groups := slice }}{{ range $side }}{{ if not (in $groups .group) }}{{ $groups = $groups | append .group }}{{ end }}{{ end }}
+    {{- range $g := $groups }}
+    <h3 class="stalk">{{ $g }}</h3>
+    <ul class="cols books">{{ range where $side "group" $g }}<li>{{ partial "ui/row.html" (dict "href" .url "title" .name "sub" (printf "%d chương" .chapters)) }}</li>{{ end }}</ul>
+    {{- end }}
+  </section>
+  {{- end }}
 </div>
 {{ end }}

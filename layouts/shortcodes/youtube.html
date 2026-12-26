@@ -1,5 +1,9 @@
 {{- $id := .Get "id" | default (.Get 0) -}}
 {{- $start := .Get "start" | default "" -}}
+{{- if in (slice "articles" "posts") .Page.Section -}}
+{{- /* loaded only when asked for; without JavaScript it opens on YouTube. No text nodes, so summaries stay clean. */ -}}
+<div class="vid"><a class="video" href="https://www.youtube.com/watch?v={{ $id }}{{ with $start }}&t={{ . }}s{{ end }}" data-act="video" data-src="https://www.youtube.com/embed/{{ $id }}{{ with $start }}?start={{ . }}{{ end }}" aria-label="Phát video: {{ .Page.Title }}"><span><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span></span></a></div>
+{{- else -}}
 <div class="youtube-wrapper">
   <iframe
     src="https://www.youtube.com/embed/{{ $id }}{{ with $start }}?start={{ . }}{{ end }}"
@@ -8,3 +12,4 @@
     loading="lazy">
   </iframe>
 </div>
+{{- end -}}

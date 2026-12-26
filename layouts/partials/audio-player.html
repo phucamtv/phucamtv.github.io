@@ -1,89 +1,16 @@
-{{/* Audio Player — context is a dict {book, chapter?}; chapter is set on chapter pages */}}
-{{ $book := .book }}
-{{ $audioData := dict
-  "slug" $book.Params.slug
-  "title" $book.Title
-  "audio" $book.Params.audio
-  "initialChapter" (or .chapter 1)
-  "isChapterPage" (isset . "chapter")
-}}
-<script id="audio-data" type="application/json">{{ $audioData | jsonify | safeJS }}</script>
-
-<div class="audio-player-bar" id="audio-player">
-  {{/* Floating capsule */}}
-  <div class="ap-capsule">
-    {{/* Full-width progress hairline along the capsule top */}}
-    <div class="ap-progress-wrap">
-      <div class="ap-progress-bar" id="ap-progress">
-        <div class="ap-progress-fill" id="ap-progress-fill"></div>
-      </div>
-    </div>
-
-    <div class="audio-player-inner">
-      {{/* Transport: prev, play/pause, next */}}
-      <div class="ap-transport">
-        <button class="ap-btn ap-btn-skip" id="ap-prev" aria-label="Chương trước">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
-        </button>
-        <button class="ap-btn ap-btn-play" id="ap-play" aria-label="Phát">
-          <svg viewBox="0 0 24 24" fill="currentColor" id="ap-icon-play"><polygon points="5,3 19,12 5,21"/></svg>
-          <svg viewBox="0 0 24 24" fill="currentColor" id="ap-icon-pause" style="display:none"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-        </button>
-        <button class="ap-btn ap-btn-skip" id="ap-next" aria-label="Chương kế">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
-        </button>
-      </div>
-
-      {{/* Info: title + time subline */}}
-      <div class="ap-info">
-        <div class="ap-title" id="ap-title">{{ $book.Title }}</div>
-        <div class="ap-subline">
-          <span class="ap-time" id="ap-current-time">0:00</span>
-          <span class="ap-time-sep">/</span>
-          <span class="ap-time" id="ap-duration">0:00</span>
-        </div>
-      </div>
-
-      {{/* Right actions: source pill, chapter pill, settings */}}
-      <div class="ap-actions">
-        <span class="ap-select-pill ap-source-pill">
-          <select class="ap-source-select" id="ap-source"></select>
-          <svg class="ap-pill-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </span>
-        <span class="ap-select-pill ap-chapter-pill">
-          <select class="ap-chapter-select" id="ap-chapter"></select>
-          <svg class="ap-pill-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </span>
-        <button class="ap-btn ap-btn-sm" id="ap-settings-btn" aria-label="Cài đặt">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        </button>
-      </div>
-
-      {{/* Settings popover */}}
-      <div class="ap-settings-popover" id="ap-settings">
-        <div class="ap-settings-group">
-          <div class="ap-settings-label">Tốc độ</div>
-          <div class="ap-speed-options" id="ap-speed-options"></div>
-        </div>
-        <div class="ap-settings-group">
-          <div class="ap-settings-label">Hẹn giờ tắt</div>
-          <div class="ap-sleep-options" id="ap-sleep-options"></div>
-          <div class="ap-sleep-countdown" id="ap-sleep-countdown"></div>
-        </div>
-      </div>
-
-      {{/* Resume prompt */}}
-      <div class="ap-resume-prompt" id="ap-resume">
-        <span id="ap-resume-text"></span>
-        <button class="ap-resume-btn ap-resume-btn--yes" id="ap-resume-yes">Tiếp tục</button>
-        <button class="ap-resume-btn" id="ap-resume-no">Từ đầu</button>
-      </div>
-    </div>
+{{- /* Player bar and its data. Context (dict "book" page "chapter" n); chapter only on chapter pages. */ -}}
+{{- $book := .book }}
+{{- $total := 0 }}{{ if $book.Params.hasChapters }}{{ $total = (index (partialCached "data/books.html" "all").bySlug $book.Params.slug).chapters }}{{ end }}
+{{- $data := dict "slug" $book.Params.slug "title" $book.Title "url" $book.RelPermalink "audio" $book.Params.audio "totalChapters" $total "initialChapter" (.chapter | default 1) "isChapterPage" (isset . "chapter") }}
+<script id="audio-data" type="application/json">{{ $data | jsonify | safeJS }}</script>
+<section class="player" id="player" aria-label="Trình nghe" hidden>
+  <div class="pl" id="pl">
+    <div class="ptime"><span class="plabel" id="pLabel"></span><span id="pNow">0:00</span><input class="seek" id="pSeek" type="range" min="0" max="0" step="1" value="0" aria-label="Vị trí đang nghe"><span id="pDur">0:00</span><button class="pclose" id="pClose" aria-label="Đóng trình nghe">×</button></div>
+    <div class="psel" id="pSel" hidden><select id="pSource" aria-label="Bản đọc"></select><select id="pChapter" aria-label="Chương đang nghe"></select><a class="chip" id="pFollow" hidden></a></div>
+    <button class="pb pback" id="pBack"></button>
+    <button class="play" id="pPlay" aria-label="Nghe"></button>
+    <button class="pb pfwd" id="pFwd"></button>
+    <button class="pb pspeed" id="pSpeed" data-act="speed"></button>
+    <button class="pb psleep" id="pSleep" data-act="popt"></button>
   </div>
-</div>
-
-{{/* Hidden container for YouTube iframes */}}
-<div id="ap-yt-container" style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none"></div>
-
-{{ $js := resources.Get "js/audio-player.js" | fingerprint }}
-<script src="{{ $js.RelPermalink }}" defer></script>
+</section>

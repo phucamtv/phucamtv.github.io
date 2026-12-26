@@ -1,25 +1,60 @@
+{{ define "player" }}{{ if .Params.audio }}{{ partial "audio-player.html" (dict "book" .) }}{{ end }}{{ end }}
 {{ define "main" }}
-{{/* Book overview — book pages (/kt/<slug>/) carry `layout: kt-book` and render here. */}}
-<article class="lib-doc">
-  <button class="lib-dtrigger" type="button" aria-label="Mở danh sách">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M15 3v18"/></svg>
-  </button>
-  <div class="lib-doc-eyebrow">
-    {{ if eq .Params.testament "old" }}Cựu Ước{{ else }}Tân Ước{{ end }} · {{ .Params.group }}
-  </div>
-  <h1 class="lib-doc-title">{{ .Title }} <span class="en">{{ .Params.titleEn }}</span></h1>
-  {{ with .Description }}<p class="lib-doc-sub">{{ . }}</p>{{ end }}
-  {{ if .Params.hasChapters }}
-  <a class="lib-cta" href="/kt/{{ .Params.slug }}/1/">
-    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>
-    Bắt đầu đọc &middot; Chương 1
-  </a>
-  {{ end }}
-  <div class="content">
-    {{ .Content }}
-  </div>
-</article>
-{{ if .Params.audio }}
-  {{ partial "audio-player.html" (dict "book" .) }}
+{{- $slug := .Params.slug }}
+{{- $book := index (partialCached "data/books.html" "all").bySlug $slug }}
+{{- $testament := cond (eq .Params.testament "old") "Cựu Ước" "Tân Ước" }}
+{{- $outline := partial "data/outline.html" . }}
+{{- $note := "Sách này chưa có bản đọc." }}
+{{- with .Params.audio }}
+  {{- $note = "Có một bản đọc chung cho cả sách." }}
+  {{- if where . "scope" "chapter" }}{{ $note = "Có bản đọc cho từng chương." }}{{ end }}
+{{- end }}
+<div class="narrow mid" data-book="{{ $slug }}">
+  <div class="phead"><h1>{{ .Title }}</h1><p>{{ $testament }} · {{ .Params.group }} · {{ $book.chapters }} chương · <span lang="en">{{ .Params.titleEn }}</span></p>{{ with .Description }}<p>{{ . }}</p>{{ end }}</div>
+  <p class="note" style="margin-bottom:var(--space-2)">{{ $note }}</p>
+  {{ partial "kt/listen.html" . }}
+  {{ partial "kt/noscript.html" (dict "book" .) }}
+  {{- if .Params.hasChapters }}
+  <section id="chuong"><h2 style="margin-bottom:var(--space-3)">Chọn chương</h2>{{ partial "kt/nums.html" (dict "book" $book "from" 1 "to" $book.chapters "cur" 0) }}</section>
+  {{- end }}
+  {{- with $outline.parts }}
+  <section class="sec"><h2>Bố cục sách</h2><ul class="outlines">
+    {{- range . }}
+    <li><div class="outline"><div><p><b>{{ if eq .from .to }}Chương {{ .from }}{{ else }}Chương {{ .from }}–{{ .to }}{{ end }}</b> · {{ .text | markdownify }}</p>{{ partial "kt/nums.html" (dict "book" $book "from" .from "to" .to "cur" 0) }}</div></div></li>
+    {{- end }}
+  </ul></section>
+  {{- end }}
+  {{- with strings.TrimSpace $outline.rest }}
+  <section class="sec"><div class="prose" data-refs>{{ $.Page.RenderString (dict "display" "block") . }}</div></section>
+  {{- end }}
+
+  {{- with index (partialCached "data/lesson-links.html" "all") $slug }}
+    {{- $q := index (partialCached "data/quarters.html" "all") 0 }}
+    {{- $seen := dict }}
+  <section class="sec"><h2>Trong Trường Sa-bát quý {{ $q.q }}, {{ $q.y }}</h2><ul class="rows">
+    {{- $all := . }}
+    {{- range $all }}
+      {{- $n := string .n }}
+      {{- if not (index $seen $n) }}
+        {{- $seen = merge $seen (dict $n true) }}
+        {{- $labels := slice }}{{ range where $all "n" .n }}{{ $labels = $labels | append .label }}{{ end }}
+    <li>{{ partial "ui/row.html" (dict "href" .url "title" (printf "Bài %s: %s" $n .title) "sub" (delimit $labels "; ")) }}</li>
+      {{- end }}
+    {{- end }}
+  </ul></section>
+  {{- end }}
+
+  {{- with index (partialCached "data/title-refs.html" "all") $slug }}
+    {{- $pages := slice }}{{ range first 6 . }}{{ with site.GetPage . }}{{ $pages = $pages | append . }}{{ end }}{{ end }}
+  <section class="sec"><h2>Bài viết về sách này · {{ len . }}</h2><ul class="rows">{{ range $pages }}<li>{{ partial "ui/article-row.html" . }}</li>{{ end }}</ul>
+    {{- if gt (len .) 6 }}<p style="margin-top:var(--space-3)"><a class="btn quiet" href="{{ (partialCached "data/archive.html" "all").latest }}?tim={{ $.Title | urlquery }}">Tìm thêm bài</a></p>{{ end }}
+  </section>
+  {{- end }}
+
+  {{- with index (partialCached "data/studies.html" "all") $slug }}
+  <section class="sec"><h2>Nghiên Cứu</h2><ul class="rows">{{ range . }}<li>{{ partial "ui/row.html" (dict "href" .url "title" .title "sub" (printf "%d bài giảng · %s" .n .author) "t" true) }}</li>{{ end }}</ul></section>
+  {{- end }}
+</div>
 {{ end }}
-{{ end }}
+
+{{ define "scripts" }}{{ if .Params.audio }}<script src="{{ partialCached "ui/asset.html" "js/audio-player.js" "js/audio-player.js" }}" defer></script>{{ end }}{{ end }}
