@@ -11,11 +11,17 @@
   {{- end -}}
 {{- end -}}
 
-{{- /* The translated EGW text has a few broken quotes and citations: mend them,
-       and set the paragraph numbers ("DA 19.1") quietly. */ -}}
+{{- /* The imported books carry "> “verse”" inside a sentence, its reference on a new "> " line, and the sentence's own quotes around both.
+       Put each back into one sentence (one pair of quotes, reference on the same line) and set the paragraph numbers ("DA 19.1") quietly. */ -}}
 {{- $c := .Content -}}
 {{- $c = replaceRE `(?s)&gt;\s*&ldquo;(.+?)&rdquo;` `<q>$1</q>` $c -}}
-{{- $c = replaceRE `(?s)<blockquote>\s*<p>\s*<cite>([^<]+)</cite>(?:&\w+;|[^<\pL])*(.*?)</p>\s*</blockquote>` `<p><cite class="lead">$1</cite> $2</p>` $c -}}
+{{- $c = replaceRE `(?:&ldquo;|“)(<q>(?:[^<]|<[^/]|</[^q])*</q>(?:</p>\s*<blockquote>\s*<p>)?\s*<cite>[^<]+</cite>[.,;:]?)(?:&rdquo;|”)` `$1` $c -}}
+{{- /* "(> verse, reference).)" was split into three blocks: give the brackets their sentence back */ -}}
+{{- range seq 3 }}{{ $c = replaceRE `(\(</p>\s*<blockquote>\s*<p>(?:[^<]|<[^/]|</[^p])*)</p>\s*</blockquote>\s*<blockquote>\s*<p>` `$1 ` $c }}{{ end -}}
+{{- $c = replaceRE `\(</p>\s*<blockquote>\s*<p>((?:[^<]|<[^/]|</[^p])*)</p>\s*</blockquote>\s*<p>(\.?\))` `($1$2` $c -}}
+{{- $lead := `<blockquote>\s*<p>\s*(<cite>[^<]+</cite>)((?:[^<]|<[^/]|</[^p])*)</p>\s*</blockquote>` -}}
+{{- range seq 2 }}{{ $c = replaceRE (printf `</p>\s*%s` $lead) ` $1$2</p>` $c }}{{ end -}}
+{{- $c = replaceRE $lead `<p>$1$2</p>` $c -}}
 {{- $c = replaceRE `\s*((?:GC|COL|LDE|DA)\s+\d+\.\d+)` ` <span class="pref">$1</span>` $c -}}
 
 {{- $items := slice -}}

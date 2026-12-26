@@ -556,6 +556,20 @@ body:has(.player:not([hidden]) .has-sel){padding-bottom:calc(250px + 24px*var(--
   .pl .ptime>.seek{min-width:120px}
   body:has(.player:not([hidden]) .has-sel){padding-bottom:140px}
 }
+/* a phone on its side: while listening, leave most of the screen to the text */
+@media (max-height:500px){
+  body:has(.player:not([hidden])) .top{position:static}
+}
+@media (max-height:500px) and (max-width:899px){
+  body:has(.player:not([hidden])),body:has(.player:not([hidden]) .has-sel){padding-bottom:190px}
+  body:has(.player:not([hidden])) .tabs a,body:has(.player:not([hidden])) .tabs button{min-height:44px;flex-direction:row;gap:6px;white-space:nowrap}
+  body:has(.player:not([hidden])) .tabs svg{width:22px;height:22px}
+  .player{bottom:calc(53px + env(safe-area-inset-bottom));padding-block:0 2px}
+  .pl.has-sel{grid-template-columns:repeat(10,minmax(0,1fr));grid-template-areas:"sel sel sel sel sel time time time time time" "back back play play fwd fwd speed speed sleep sleep";column-gap:6px}
+  .pl .psel select{flex:1 1 0}
+  .pl .psel #pChapter{flex:0 0 auto}
+  .pl .play{width:48px;height:48px}
+}
 @media print{.top,.tabs,.player,.foot,.focusbar,.progress{display:none}.days-on .day{display:block}}
 
 .video>span::after{content:"Video trên YouTube, chỉ tải khi bạn bấm";display:block;font-size:var(--f-sm);color:var(--color-on-inverse-2)}
@@ -583,7 +597,8 @@ body:has(.player:not([hidden]) .has-sel){padding-bottom:calc(250px + 24px*var(--
 .spine{overflow:hidden;overflow-wrap:anywhere}
 .series-thumb{display:block;width:100%;height:auto;border-radius:var(--radius-lg);margin-bottom:var(--space-3)}
 .prose .pref{margin-left:2px}
-.prose p cite.lead{display:inline;margin:0}
+.prose p cite{display:inline;margin:0}
+.prose p cite .ref{display:inline;margin:0;padding:12px 0}
 #reading .prose>*:focus{outline:none}
 .toc .num,.picklist .num{flex:none;min-width:2.2em;font-weight:700;color:var(--color-highlight)}
 .picklist a{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 10px;border-radius:var(--radius-sm);text-decoration:none;color:var(--color-text);line-height:1.4}
