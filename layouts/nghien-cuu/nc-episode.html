@@ -1,27 +1,31 @@
-{{ define "header" }}{{ partial "nghien-cuu/episode-header.html" . }}{{ end }}
-{{ define "footer" }}{{ partial "nghien-cuu/episode-footer.html" . }}{{ end }}
-
 {{ define "main" }}
-{{- $data := index hugo.Data "nghien-cuu" .Params.dataKey -}}
-{{- $idx := .Params.index -}}
-{{- $video := index (index $data "videos") (sub $idx 1) -}}
-
-<article class="lib-doc">
-  <h1 class="lib-doc-title">{{ with .Params.shortTitle }}{{ . }}{{ else }}{{ .Title }}{{ end }}</h1>
-  {{ with $video.title }}<p class="lib-doc-sub"><em>{{ . }}</em></p>{{ end }}
-
-  {{ with $video.videoId }}
-  <div class="youtube-wrapper nc-episode-video">
-    <iframe
-      src="https://www.youtube.com/embed/{{ . }}"
-      title="{{ $.Title }}"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-      allowfullscreen
-      frameborder="0"
-      loading="lazy"></iframe>
+{{- $series := .Parent -}}
+{{- $s := partial "nghien-cuu/series.html" $series -}}
+{{- $idx := int .Params.index -}}
+{{- $video := dict -}}
+{{- with $s.data.videos }}{{ if and (ge $idx 1) (le $idx (len .)) }}{{ $video = index . (sub $idx 1) }}{{ end }}{{ end -}}
+{{- $prev := false }}{{ $next := false }}{{ $items := slice -}}
+{{- range $i, $p := $s.episodes -}}
+  {{- if eq $p.RelPermalink $.RelPermalink -}}
+    {{- if gt $i 0 }}{{ $prev = index $s.episodes (sub $i 1) }}{{ end -}}
+    {{- if lt (add $i 1) (len $s.episodes) }}{{ $next = index $s.episodes (add $i 1) }}{{ end -}}
+  {{- end -}}
+  {{- $items = $items | append (dict "url" $p.RelPermalink "title" ($p.Params.shortTitle | default $p.Title) "num" $p.Params.index "cur" (eq $p.RelPermalink $.RelPermalink)) -}}
+{{- end -}}
+<article class="doc">
+  <header>
+    <p class="eyebrow">{{ $series.Title }} · Bài {{ $idx }} / {{ $s.n }}</p>
+    <h1>{{ .Params.shortTitle | default .Title }}</h1>
+    {{- with $video.title }}<p class="muted" lang="en">{{ . }}</p>{{ end }}
+  </header>
+  <aside>{{ partial "ui/toc.html" (dict "title" (printf "Cả loạt · %d bài" (len $s.episodes)) "items" $items) }}</aside>
+  <div class="docbody">
+    {{- with $video.videoId }}{{ partial "ui/video.html" (dict "id" . "title" ($.Params.shortTitle | default $.Title)) }}{{ end }}
+    {{- with .Content }}<div class="prose sec" data-refs>{{ . }}</div>{{ end }}
+    <div class="pager">
+      {{- with $prev }}<a class="btn quiet" href="{{ .RelPermalink }}">‹ Bài {{ .Params.index }}</a>{{ end }}
+      {{- with $next }}<a class="btn" href="{{ .RelPermalink }}">Bài {{ .Params.index }}: {{ .Params.shortTitle | default .Title }} ›</a>{{ else }}<a class="btn quiet" href="{{ $series.RelPermalink }}">Về trang loạt bài</a>{{ end -}}
+    </div>
   </div>
-  {{ end }}
-
-  {{ with .Content }}<div class="content">{{ . }}</div>{{ end }}
 </article>
 {{ end }}

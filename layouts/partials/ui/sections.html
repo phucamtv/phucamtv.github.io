@@ -6,7 +6,7 @@
   (dict "key" "kt" "url" "/kt/" "name" "Kinh Thánh" "sub" "66 sách")
   (dict "key" "truong-sabat" "url" "/truong-sabat/" "name" "Trường Sa-bát" "sub" "Bài học hằng tuần")
   (dict "key" "kho" "url" $archive.latest "name" "Tất cả bài viết" "sub" (printf "%d bài, theo tháng và năm" $archive.total)) -}}
-{{- with site.GetPage "/doctrines" }}{{ $out = $out | append (dict "key" "doctrines" "url" .RelPermalink "name" "Tín Lý" "sub" (printf "%d tín lý" (len .RegularPages))) }}{{ end -}}
+{{- with site.GetPage "/doctrines" }}{{ $out = $out | append (dict "key" "doctrines" "url" .RelPermalink "name" "Tín Lý" "sub" (printf "%d tín lý" (len (where .RegularPages "Weight" "gt" 0)))) }}{{ end -}}
 {{- with site.GetPage "/sach" }}{{ $out = $out | append (dict "key" "sach" "url" .RelPermalink "name" "Tủ Sách" "sub" "Đọc sách theo chương") }}{{ end -}}
 {{- with site.GetPage "/nghien-cuu" }}{{ $out = $out | append (dict "key" "nghien-cuu" "url" .RelPermalink "name" "Nghiên Cứu" "sub" (printf "%d loạt video" (len .Sections))) }}{{ end -}}
 {{- with site.GetPage "/tc" }}{{ $out = $out | append (dict "key" "tc" "url" .RelPermalink "name" "Thánh Ca" "sub" "Nghe và hát theo") }}{{ end -}}

@@ -1,3 +1,2 @@
 {{ define "main" }}{{ partial "sach/reader.html" . }}{{ end }}
-{{ define "header" }}{{ partial "sach/chapter-header.html" . }}{{ end }}
-{{ define "footer" }}{{ partial "sach/chapter-footer.html" . }}{{ end }}
+{{ define "scripts" }}<script src="{{ partialCached "ui/asset.html" "js/reading.js" "js/reading.js" }}" defer></script>{{ end }}

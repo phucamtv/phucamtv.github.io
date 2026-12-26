@@ -561,3 +561,31 @@ body:has(.player:not([hidden]) .has-sel){padding-bottom:calc(250px + 24px*var(--
 .video>span::after{content:"Video trên YouTube, chỉ tải khi bạn bấm";display:block;font-size:var(--f-sm);color:var(--color-on-inverse-2)}
 .prose table{display:block;overflow-x:auto}
 .prose .youtube-wrapper iframe{margin:0}
+
+/* ---------- Tủ Sách, Tín Lý, Tác Giả, Nghiên Cứu, Thánh Ca ---------- */
+.row>span.num,.row>span.av,.row>img.av{flex:none}
+.row>.num+span,.row>.av+span{flex:1;min-width:0;overflow-wrap:anywhere}
+.verse-head{margin-bottom:var(--space-3)}
+.cards{display:grid;gap:var(--space-4);grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));margin-top:var(--space-3)}
+.cards>li{min-width:0}
+.card{display:flex;flex-direction:column;height:100%;border:1px solid var(--color-line);border-radius:var(--radius-lg);overflow:hidden;text-decoration:none;color:var(--color-text);line-height:1.4}
+.card:hover{border-color:var(--color-accent);background:var(--color-surface)}
+.card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--color-inverse)}
+.card>span{display:grid;gap:4px;padding:var(--space-3) var(--space-4) var(--space-4);overflow-wrap:anywhere}
+.card b{font-family:var(--font-display);font-size:calc(19px*var(--scale));line-height:1.3}
+.card small{font-size:var(--f-sm);color:var(--color-text-3)}
+.av{width:52px;height:52px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:var(--color-accent-soft);font:800 var(--f-lg) var(--font-display)}
+.av.big{width:88px;height:88px;flex:none}
+.phead.who{display:flex;align-items:center;gap:var(--space-4)}
+.who>div{min-width:0;display:grid;gap:4px;overflow-wrap:anywhere}
+.book .cover{min-width:0}
+.cover>span:last-child{min-width:0}
+.spine{overflow:hidden;overflow-wrap:anywhere}
+.series-thumb{display:block;width:100%;height:auto;border-radius:var(--radius-lg);margin-bottom:var(--space-3)}
+.prose .pref{margin-left:2px}
+.prose p cite.lead{display:inline;margin:0}
+#reading .prose>*:focus{outline:none}
+.toc .num,.picklist .num{flex:none;min-width:2.2em;font-weight:700;color:var(--color-highlight)}
+.picklist a{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 10px;border-radius:var(--radius-sm);text-decoration:none;color:var(--color-text);line-height:1.4}
+.picklist a[aria-current]{background:var(--color-accent-soft);font-weight:700}
+.toc a{gap:6px}

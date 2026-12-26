@@ -1,29 +1,24 @@
 {{ define "main" }}
-{{- $data := index hugo.Data "nghien-cuu" .Params.dataKey -}}
-{{- $episodes := sort (where .Pages "Layout" "nc-episode") "Weight" -}}
-<article class="lib-doc">
-  <button class="lib-dtrigger" type="button" aria-label="Mở danh sách bài">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M15 3v18"/></svg>
-  </button>
-  <div class="lib-doc-eyebrow">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
-    Loạt bài
+{{- $s := partial "nghien-cuu/series.html" . -}}
+<div class="narrow mid">
+  <div class="phead">
+    <p class="eyebrow">Loạt video</p>
+    <h1>{{ .Title }}</h1>
+    {{- with .Params.titleEn }}<p><i lang="en">{{ . }}</i></p>{{ end }}
+    <p>{{ with .Params.author }}{{ . }} · {{ end }}{{ $s.n }} bài{{ with .Params.language }} · {{ . }}{{ end }}</p>
   </div>
-  <h1 class="lib-doc-title">{{ .Title }}</h1>
-  {{ with .Params.titleEn }}<p class="lib-doc-sub"><em>{{ . }}</em></p>{{ end }}
-  <div class="lib-doc-stats">
-    {{ with .Params.author }}<span>{{ . }}</span>{{ end }}
-    {{ if $data }}<span>·</span><span>{{ $data.totalVideos }} bài</span>{{ end }}
-    {{ with .Params.language }}<span>·</span><span>{{ . }}</span>{{ end }}
-  </div>
-  {{ with .Params.thumb }}<div class="nc-series-thumb"><img src="{{ . | relURL }}" alt=""></div>{{ end }}
-  {{ with .Description }}<p class="lib-doc-sub">{{ . }}</p>{{ end }}
-  {{ with .Content }}<div class="content">{{ . }}</div>{{ end }}
-  {{ with (index $episodes 0) }}
-  <a class="lib-cta" href="{{ .RelPermalink }}">
-    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>
-    Bắt đầu &middot; Bài {{ .Params.index }}
-  </a>
-  {{ end }}
-</article>
+  {{- with .Params.thumb }}<img class="series-thumb" src="{{ . | relURL }}" alt="">{{ end }}
+  {{- with .Description }}<p>{{ . }}</p>{{ end }}
+  {{- with $s.episodes }}<p class="sec"><a class="btn fill" href="{{ (index . 0).RelPermalink }}">Bắt đầu · Bài {{ (index . 0).Params.index }}</a></p>{{ end }}
+  {{- with .Content }}<div class="prose sec" data-refs>{{ . }}</div>{{ end }}
+  <section class="sec" aria-labelledby="h-ep"><h2 id="h-ep">Các bài · {{ len $s.episodes }}</h2>
+    <ul class="rows">
+      {{- range $s.episodes }}
+      {{- $i := int .Params.index }}
+      {{- $sub := "" }}{{ with $s.data.videos }}{{ if and (ge $i 1) (le $i (len .)) }}{{ with (index . (sub $i 1)).duration }}{{ $sub = printf "Video %s" (partial "nghien-cuu/duration.html" .) }}{{ end }}{{ end }}{{ end }}
+      <li>{{ partial "ui/row.html" (dict "href" .RelPermalink "title" (.Params.shortTitle | default .Title) "num" $i "sub" $sub) }}</li>
+      {{- end }}
+    </ul>
+  </section>
+</div>
 {{ end }}

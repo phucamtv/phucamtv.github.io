@@ -1,2 +1,2 @@
-{{- /* One list row. Context (dict "href" "title" "sub" "t" bool "cur" bool "class" "lesson" bool). */ -}}
-<a class="row{{ with .class }} {{ . }}{{ end }}" href="{{ .href }}"{{ if .cur }} aria-current="page"{{ end }}{{ if .lesson }} data-lesson{{ end }}><span><b{{ if .t }} class="t"{{ end }}>{{ .title }}</b>{{ with .sub }}<small>{{ . }}</small>{{ end }}</span><i class="go" aria-hidden="true"></i></a>
+{{- /* One list row. Context (dict "href" "title" "sub" "t" bool "cur" bool "class" "lesson" bool "num"). */ -}}
+<a class="row{{ with .class }} {{ . }}{{ end }}" href="{{ .href }}"{{ if .cur }} aria-current="page"{{ end }}{{ if .lesson }} data-lesson{{ end }}>{{ with .num }}<span class="num">{{ . }}</span>{{ end }}<span><b{{ if .t }} class="t"{{ end }}>{{ .title }}</b>{{ with .sub }}<small>{{ . }}</small>{{ end }}</span><i class="go" aria-hidden="true"></i></a>

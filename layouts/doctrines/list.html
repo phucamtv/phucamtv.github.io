@@ -1,17 +1,12 @@
 {{ define "main" }}
 {{- $pages := where .Pages.ByWeight "Weight" "gt" 0 -}}
-<div class="lib-doc">
-  <button class="lib-mtrigger lib-mtrigger-solo" type="button" aria-label="Mở thư viện">{{ partial "lib/mark.html" . }}</button>
-  <div class="lib-doc-eyebrow">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V5z"/></svg>
-    Hai Mươi Tám Tín Lý
-  </div>
-  <h1 class="lib-doc-title">{{ .Title }}</h1>
-  {{ with .Content }}<div class="lib-doc-sub">{{ . }}</div>{{ end }}
-
-  <h3 class="lib-doc-h">Mục lục</h3>
-  <div class="lib-doc-list">
-    {{ partial "doctrines/items.html" (dict "pages" $pages "cur" "") }}
-  </div>
+<div class="narrow mid">
+  <div class="phead"><h1>{{ .Title }}</h1><p>{{ len $pages }} tín lý, đọc từng điều một</p></div>
+  {{- with .Content }}<div class="prose verse-head" data-refs>{{ . }}</div>{{ end }}
+  <ul class="rows sec">
+    {{- range $pages }}
+    <li>{{ partial "ui/row.html" (dict "href" .RelPermalink "title" .Title "num" .Weight "sub" (delimit (.Params.keywords | default slice) " · ") "t" true) }}</li>
+    {{- end }}
+  </ul>
 </div>
 {{ end }}

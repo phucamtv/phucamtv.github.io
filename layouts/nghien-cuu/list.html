@@ -1,43 +1,16 @@
 {{ define "main" }}
 {{- $series := where .Pages "Layout" "nc-series" -}}
-{{- $logo := `<span class="lib-rail-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>` -}}
-<div class="lib-doc">
-  <button class="lib-mtrigger lib-mtrigger-solo" type="button" aria-label="Mở thư viện">{{ $logo | safeHTML }}</button>
-  <div class="lib-doc-eyebrow">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
-    Nghiên Cứu
-  </div>
-  <h1 class="lib-doc-title">{{ .Title }}</h1>
-  {{ with .Params.verse }}<p class="lib-doc-sub">{{ . }}</p>{{ end }}
-
-  <div class="nc-series-grid">
-    {{- range $series -}}
-      {{- $data := index hugo.Data "nghien-cuu" .Params.dataKey -}}
-      {{- $count := 0 -}}
-      {{- $thumb := "" -}}
-      {{- if $data -}}
-        {{- $count = $data.totalVideos -}}
-        {{- with index $data.videos 0 }}{{ $thumb = .thumbnail }}{{ end -}}
-      {{- end -}}
-      {{- with .Params.thumb }}{{ $thumb = . }}{{ end -}}
-      <a class="nc-series-card" href="{{ .RelPermalink }}">
-        {{ if $thumb }}
-        <div class="nc-series-thumb">
-          <img src="{{ $thumb | relURL }}" alt="" loading="lazy">
-        </div>
-        {{ end }}
-        <div class="nc-series-meta">
-          <h2 class="nc-series-card-title">{{ .Title }}</h2>
-          {{ with .Params.titleEn }}<div class="nc-series-card-en">{{ . }}</div>{{ end }}
-          <div class="nc-series-card-by">
-            {{ with .Params.author }}<span>{{ . }}</span>{{ end }}
-            {{ if $count }}<span class="nc-series-card-dot">·</span><span>{{ $count }} bài</span>{{ end }}
-            {{ with .Params.language }}<span class="nc-series-card-dot">·</span><span>{{ . }}</span>{{ end }}
-          </div>
-          {{ with .Description }}<p class="nc-series-card-desc">{{ . }}</p>{{ end }}
-        </div>
-      </a>
-    {{- end -}}
-  </div>
+<div class="wide">
+  <div class="phead"><h1>{{ .Title }}</h1><p>{{ len $series }} loạt bài video</p></div>
+  {{- with .Params.verse }}<p class="quote verse-head" data-refs>{{ . }}</p>{{ end }}
+  <ul class="cards">
+    {{- range $series }}
+    {{- $s := partial "nghien-cuu/series.html" . }}
+    {{- $thumb := "" }}{{ with $s.data.videos }}{{ $thumb = (index . 0).thumbnail }}{{ end }}{{ with .Params.thumb }}{{ $thumb = . | relURL }}{{ end }}
+    <li><a class="card" href="{{ .RelPermalink }}">
+      {{- with $thumb }}<img src="{{ . }}" alt="" width="480" height="270" loading="lazy">{{ end }}
+      <span><b>{{ .Title }}</b>{{ with .Params.titleEn }}<small lang="en">{{ . }}</small>{{ end }}<small>{{ with .Params.author }}{{ . }} · {{ end }}{{ $s.n }} bài{{ with .Params.language }} · {{ . }}{{ end }}</small>{{ with .Description }}<small class="clamp">{{ . }}</small>{{ end }}</span></a></li>
+    {{- end }}
+  </ul>
 </div>
 {{ end }}

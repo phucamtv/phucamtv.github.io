@@ -1,0 +1,6 @@
+{{- /* Rows of books, each with its spine. Context = slice of book pages. */ -}}
+<ul class="rows">
+  {{- range . }}
+  <li><a class="row book" href="{{ .RelPermalink }}"><span class="cover"><span class="spine" aria-hidden="true">{{ .Title }}</span><span><b class="t">{{ .Title }}</b><small>{{ with .Parent }}{{ .Title }} · {{ end }}{{ len .RegularPages }} chương</small>{{ with .Params.summary }}<small>{{ . }}</small>{{ end }}</span></span><i class="go" aria-hidden="true"></i></a></li>
+  {{- end }}
+</ul>

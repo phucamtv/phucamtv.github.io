@@ -41,6 +41,49 @@
     {{- end -}}
     {{- $t = slice $home $mid (dict "label" "Bài viết" "quiet" true) -}}
   {{- end -}}
+{{- else if in (slice "shelf" "shelfauthor" "volume" "reading") $k -}}
+  {{- $shelf := dict "label" "Tủ Sách" "href" "/sach/" -}}
+  {{- if eq $k "shelf" -}}
+    {{- $t = slice (dict "label" "Tủ Sách") -}}
+  {{- else if eq $k "reading" -}}
+    {{- $t = slice $shelf (dict "label" $p.Parent.Title "short" "Sách" "href" $p.Parent.RelPermalink) (dict "label" (cond (ne $p.Params.chapter nil) (printf "Chương %v" $p.Params.chapter) "Mục lục") "href" $p.Parent.RelPermalink "tpl" "tpl-pick" "title" (printf "%s: chọn chương" $p.Parent.Title)) -}}
+  {{- else -}}
+    {{- $t = slice $shelf (dict "label" $p.Title "quiet" true) -}}
+  {{- end -}}
+{{- else if in (slice "doctrines" "doctrine") $k -}}
+  {{- if eq $k "doctrines" -}}
+    {{- $t = slice (dict "label" "Tín Lý") -}}
+  {{- else -}}
+    {{- $t = slice (dict "label" "Tín Lý" "href" "/tin-ly/") (dict "label" (cond (gt $p.Weight 0) (printf "Số %d" $p.Weight) "Giới thiệu") "href" "/tin-ly/" "tpl" "tpl-pick" "title" "Chọn tín lý") -}}
+  {{- end -}}
+{{- else if in (slice "authors" "author") $k -}}
+  {{- if eq $k "authors" -}}
+    {{- $t = slice (dict "label" "Tác Giả") -}}
+  {{- else -}}
+    {{- $t = slice (dict "label" "Tác Giả" "href" "/authors/") (dict "label" $p.Title "quiet" true) -}}
+  {{- end -}}
+{{- else if in (slice "studies" "study" "episode") $k -}}
+  {{- $nc := dict "label" "Nghiên Cứu" "href" "/nghien-cuu/" -}}
+  {{- if eq $k "studies" -}}
+    {{- $t = slice (dict "label" "Nghiên Cứu") -}}
+  {{- else if eq $k "study" -}}
+    {{- $t = slice $nc (dict "label" $p.Title "quiet" true) -}}
+  {{- else -}}
+    {{- $t = slice $nc (dict "label" $p.Parent.Title "short" "Loạt bài" "href" $p.Parent.RelPermalink) (dict "label" (printf "Bài %v" $p.Params.index) "href" $p.Parent.RelPermalink "tpl" "tpl-pick" "title" "Chọn bài trong loạt này") -}}
+  {{- end -}}
+{{- else if in (slice "hymns" "hymn") $k -}}
+  {{- if eq $k "hymns" -}}
+    {{- $t = slice (dict "label" "Thánh Ca") -}}
+  {{- else -}}
+    {{- $t = slice (dict "label" "Thánh Ca" "href" "/tc/") (dict "label" $p.Title "quiet" true) -}}
+  {{- end -}}
+{{- else if in (slice "games" "game") $k -}}
+  {{- if eq $k "games" -}}
+    {{- $t = slice (dict "label" "Trò Chơi") -}}
+  {{- else -}}
+    {{- $t = slice (dict "label" "Trò Chơi" "href" "/games/") (dict "label" $p.Title "quiet" true) -}}
+  {{- end -}}
+{{- else if eq $k "404" -}}{{- $t = slice -}}
 {{- else if eq $k "tags" -}}{{- $t = slice (dict "label" "Chủ Đề") -}}
 {{- else if eq $k "tag" -}}{{- $t = slice (dict "label" "Chủ Đề" "href" "/tags/") (dict "label" $p.Title "quiet" true) -}}
 {{- else if eq $k "series" -}}{{- $t = slice (dict "label" "Loạt bài") -}}

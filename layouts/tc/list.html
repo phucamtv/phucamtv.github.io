@@ -1,32 +1,16 @@
 {{ define "main" }}
-{{- $hymns := sort .Pages "Weight" -}}
-{{- $logo := `<span class="lib-rail-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>` -}}
-<div class="lib-doc">
-  <button class="lib-mtrigger lib-mtrigger-solo" type="button" aria-label="Mở thư viện">{{ $logo | safeHTML }}</button>
-  <div class="lib-doc-eyebrow">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-    Thánh Ca
-  </div>
-  <h1 class="lib-doc-title">{{ .Title }}</h1>
-  <p class="lib-doc-sub">{{ with .Description }}{{ . }} · {{ end }}{{ len $hymns }} bài</p>
-
-  <div class="tc-grid">
-    {{- range $hymns -}}
-    <a class="tc-card" href="{{ .RelPermalink }}">
-      <span class="tc-card-thumb">
-        <img src="https://i.ytimg.com/vi/{{ .Params.youtube }}/hqdefault.jpg" alt="{{ .Title }}" loading="lazy">
-        {{ with .Params.hymnNumber }}<span class="tc-card-badge">#{{ . }}</span>{{ end }}
-        <span class="tc-card-play" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
-        </span>
-      </span>
-      <span class="tc-card-meta">
-        <span class="tc-card-title">{{ .Title }}</span>
-        {{ with .Params.titleEn }}<span class="tc-card-en">{{ . }}</span>{{ end }}
-        {{ with .Params.performer }}<span class="tc-card-by">{{ . }}</span>{{ end }}
-      </span>
-    </a>
-    {{- end -}}
-  </div>
+{{- $hymns := sort .RegularPages "Weight" -}}
+<div class="wide">
+  <div class="phead"><h1>{{ .Title }}</h1><p>{{ with .Description }}{{ . }} {{ end }}{{ len $hymns }} bài.</p></div>
+  {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  <ul class="cards">
+    {{- range $hymns }}
+    <li><a class="card" href="{{ .RelPermalink }}">
+      <img src="https://i.ytimg.com/vi/{{ .Params.youtube }}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy">
+      <span><b>{{ .Title }}</b>{{ with .Params.titleEn }}<small lang="en">{{ . }}</small>{{ end }}
+      {{- $sub := slice }}{{ with .Params.hymnNumber }}{{ $sub = $sub | append (printf "Thánh ca số %v" .) }}{{ end }}{{ with .Params.performer }}{{ $sub = $sub | append . }}{{ end }}
+      {{- with $sub }}<small>{{ delimit . " · " }}</small>{{ end }}</span></a></li>
+    {{- end }}
+  </ul>
 </div>
 {{ end }}

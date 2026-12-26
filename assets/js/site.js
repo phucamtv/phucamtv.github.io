@@ -81,7 +81,10 @@ addEventListener('pageshow', () => { const s = +raw('lib-fs'); if (s >= 1 && s <
 /* ---------- menu and pickers ---------- */
 function openTemplate(id, title) {
   const t = document.getElementById(id); if (!t) return false;
-  openSheet(title, t.content.cloneNode(true));
+  /* a <template>, or a list already on the page (book and doctrine contents) */
+  const copy = (t.content || t).cloneNode(true);
+  if (!t.content) { copy.removeAttribute('id'); copy.className = 'picklist'; }
+  openSheet(title, copy);
   const cur = $('#sheet [aria-current]');               // open where the reader is
   if (cur) { cur.scrollIntoView({ block: 'center' }); cur.focus({ preventScroll: true }); }
   return true;
@@ -280,13 +283,22 @@ function resumeCards() {
     const b = BOOKS[bySlug[au.slug]], per = au.scope === 'chapter';
     out.push({ at: au.timestamp, h: row(per ? `${b.url}${au.chapter}/` : b.url, per ? `Nghe tiếp ${b.name} ${au.chapter}` : `Nghe tiếp sách ${b.name}`, `Từ ${clock(au.position)}`, true) });
   }
-  return out.sort((a, b) => b.at - a.at).map(x => x.h);
+  return out.sort((a, b) => b.at - a.at);
+}
+/* Tủ Sách: one entry per book, the chapter and paragraph reached */
+function bookCards(only) {
+  return Object.entries(get('pa-books', {})).filter(([u, b]) => b && b.url && (!only || u === only))
+    .map(([, b]) => ({ at: b.at, h: row(b.p ? `${b.url}#p${b.p}` : b.url, only ? `Đọc tiếp chương ${b.n}` : `Đọc tiếp ${b.name}`,
+      [only ? '' : `Chương ${b.n}`, b.p ? `đã đọc khoảng ${b.pct}%` : ''].filter(Boolean).join(' · '), true) }))
+    .sort((a, b) => b.at - a.at);
 }
 function paintMemory() {
-  const cards = resumeCards(), saved = markedKeys().length;
+  const bible = resumeCards(), books = bookCards(), saved = markedKeys().length;
+  const cards = [...bible, ...books.slice(0, 1)].sort((a, b) => b.at - a.at);
   $$('[data-resume]').forEach(box => {
-    const list = [...cards];
-    if (box.dataset.resume === 'bible' && saved) list.push('<a class="row" href="#" data-act="marks"><span><b>Câu đã tô và đánh dấu</b></span><i class="go" aria-hidden="true"></i></a>');
+    const kind = box.dataset.resume;
+    const list = (kind === 'bible' ? bible : kind === 'books' ? books : kind === 'book' ? bookCards(box.closest('[data-book]').dataset.book) : cards).map(x => x.h);
+    if (kind === 'bible' && saved) list.push('<a class="row" href="#" data-act="marks"><span><b>Câu đã tô và đánh dấu</b></span><i class="go" aria-hidden="true"></i></a>');
     box.hidden = !list.length;
     $('.rows', box).innerHTML = list.map(x => `<li>${x}</li>`).join('');
   });
@@ -327,7 +339,7 @@ $$('a.video').forEach(a => {
 });
 $$('[data-refs]').forEach(linkRefs);
 const page = body.dataset.page;
-if (!['home', 'kt', 'archive', 'year', 'month'].includes(page)) set('pa-seen', true);
+if (!['home', 'kt', 'archive', 'year', 'month', '404'].includes(page)) set('pa-seen', true);
 paintMemory();
 addEventListener('pageshow', e => { if (e.persisted) paintMemory(); });
 if (page === 'kt') {
@@ -343,7 +355,7 @@ $$('.doc > aside details').forEach(d => { d.open = wide(); });
 const toc = $('.doc > aside');
 if (toc && wide()) { const cur = $('[aria-current]', toc); if (cur) toc.scrollTop = cur.offsetTop - toc.clientHeight / 2; }
 const bar = $('#progress');
-if (page === 'article') {
+if (['article', 'reading', 'doctrine', 'episode'].includes(page)) {
   const paint = () => { const max = root.scrollHeight - innerHeight; bar.style.width = max > 0 ? Math.min(100, scrollY / max * 100) + '%' : '0'; };
   addEventListener('scroll', paint, { passive: true }); paint();
 }

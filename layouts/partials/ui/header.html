@@ -15,7 +15,7 @@
     <nav class="phonenav" aria-label="Đường dẫn">
       {{- if $n }}
         {{- $last := index $trail (sub $n 1) }}
-        {{- if gt $n 1 }}{{ $parent := index $trail (sub $n 2) }}<a class="back" href="{{ $parent.href }}" aria-label="Về {{ $parent.label }}">‹ <span>{{ $parent.label }}</span></a>{{ end }}
+        {{- if gt $n 1 }}{{ $parent := index $trail (sub $n 2) }}<a class="back" href="{{ $parent.href }}" aria-label="Về {{ with $parent.short }}{{ lower . }}: {{ end }}{{ $parent.label }}">‹ <span>{{ $parent.short | default $parent.label }}</span></a>{{ end }}
         {{- if $last.tpl }}{{ partial "ui/crumb.html" (dict "x" $last "last" true) }}
         {{- else if not (or $last.quiet (eq $k "book")) }}<span class="here">{{ $last.label }}</span>{{ end }}
       {{- end }}

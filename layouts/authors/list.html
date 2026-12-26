@@ -1,35 +1,18 @@
 {{ define "main" }}
-<div class="lib-doc lib-doc--authors">
-  <button class="lib-mtrigger lib-mtrigger-solo" type="button" aria-label="Mở thư viện">
-    {{ partial "lib/mark.html" . }}
-  </button>
-  <h1 class="lib-doc-title">Tác giả</h1>
-  <div class="author-grid">
-    {{ range .Pages }}
-    {{ $slug := .Params.slug }}
-    {{ $count := 0 }}
-    {{ range $.Site.RegularPages }}
-      {{ if in .Params.authors $slug }}{{ $count = add $count 1 }}{{ end }}
-    {{ end }}
-    {{ if gt $count 0 }}
-    <a href="{{ .RelPermalink }}" class="author-card-link">
-      <div class="author-card">
-        {{ with .Params.avatar }}
-        <div class="author-card-avatar">
-          <img src="{{ printf "/images/authors/%s" . | relURL }}" alt="{{ $.Title }}" loading="lazy">
-        </div>
-        {{ end }}
-        <div class="author-card-info">
-          <div class="author-card-name">{{ .Title }}</div>
-          {{ with .Params.country }}
-          <div class="author-card-country">{{ . }}</div>
-          {{ end }}
-          <div class="author-card-count">{{ $count }} bài viết</div>
-        </div>
-      </div>
-    </a>
-    {{ end }}
-    {{ end }}
-  </div>
+{{- $dated := partialCached "data/dated.html" "all" -}}
+<div class="narrow mid">
+  <div class="phead"><h1>{{ .Title }}</h1><p>{{ len .RegularPages }} tác giả</p></div>
+  {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  <ul class="rows">
+    {{- range .RegularPages.ByTitle }}
+    {{- $slug := .Params.slug | default .File.ContentBaseName }}
+    {{- $count := 0 }}
+    {{- range where site.RegularPages "Params.unpublished" "ne" true }}{{ if in (.Params.authors | default slice) $slug }}{{ $count = add $count 1 }}{{ end }}{{ end }}
+    {{- $sub := slice }}{{ with .Params.country }}{{ $sub = $sub | append . }}{{ end }}{{ if $count }}{{ $sub = $sub | append (printf "%d bài viết" $count) }}{{ end }}
+    <li><a class="row" href="{{ .RelPermalink }}">
+      {{- with .Params.avatar }}<img class="av" src="{{ printf "/images/authors/%s" . | relURL }}" alt="" width="52" height="52" loading="lazy">{{ else }}<span class="av" aria-hidden="true">{{ substr .Title 0 1 }}</span>{{ end -}}
+      <span><b class="t">{{ .Title }}</b>{{ with $sub }}<small>{{ delimit . " · " }}</small>{{ end }}</span><i class="go" aria-hidden="true"></i></a></li>
+    {{- end }}
+  </ul>
 </div>
 {{ end }}

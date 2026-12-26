@@ -2,6 +2,7 @@
 {{- $k := "page" -}}
 {{- $path := strings.TrimPrefix "/articles" .Path -}}
 {{- if .IsHome }}{{ $k = "home" -}}
+{{- else if eq .Kind "404" }}{{ $k = "404" -}}
 {{- else if eq .Kind "taxonomy" }}{{ $k = "tags" -}}
 {{- else if eq .Kind "term" }}{{ $k = "tag" -}}
 {{- else if eq .Section "kt" -}}
@@ -10,6 +11,18 @@
   {{- if eq .Layout "lesson" }}{{ $k = "lesson" }}{{ else if eq .Layout "quarter" }}{{ $k = "quarter" }}{{ else if eq .Path "/truong-sabat" }}{{ $k = "ts" }}{{ else }}{{ $k = "tsyear" }}{{ end -}}
 {{- else if eq .Section "series" -}}
   {{- $k = cond .IsPage "serie" "series" -}}
+{{- else if eq .Section "sach" -}}
+  {{- if .IsPage }}{{ $k = "reading" }}{{ else if eq .Path "/sach" }}{{ $k = "shelf" }}{{ else if eq .Parent.Path "/sach" }}{{ $k = "shelfauthor" }}{{ else }}{{ $k = "volume" }}{{ end -}}
+{{- else if eq .Section "doctrines" -}}
+  {{- $k = cond .IsPage "doctrine" "doctrines" -}}
+{{- else if eq .Section "authors" -}}
+  {{- $k = cond .IsPage "author" "authors" -}}
+{{- else if eq .Section "nghien-cuu" -}}
+  {{- if .IsPage }}{{ $k = "episode" }}{{ else if eq .Path "/nghien-cuu" }}{{ $k = "studies" }}{{ else }}{{ $k = "study" }}{{ end -}}
+{{- else if eq .Section "tc" -}}
+  {{- $k = cond .IsPage "hymn" "hymns" -}}
+{{- else if eq .Section "games" -}}
+  {{- $k = cond .IsPage "game" "games" -}}
 {{- else if .IsPage }}{{ $k = "article" -}}
 {{- else if findRE `^/\d{4}$` $path }}{{ $k = "year" -}}
 {{- else if findRE `^/\d{4}/\d{2}$` $path }}{{ $k = "month" -}}

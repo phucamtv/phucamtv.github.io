@@ -1,0 +1,5 @@
+{{- /* Context = a series page → {data, episodes, n}. */ -}}
+{{- $data := dict -}}
+{{- with index (index hugo.Data "nghien-cuu") (.Params.dataKey | default "") }}{{ $data = . }}{{ end -}}
+{{- $episodes := sort (where .RegularPages "Layout" "nc-episode") "Weight" -}}
+{{- return (dict "data" $data "episodes" $episodes "n" (int ($data.totalVideos | default (len $episodes)))) -}}
