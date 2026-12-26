@@ -323,6 +323,9 @@ function paintMemory() {
   });
   const fresh = $('#newcomer'); if (fresh) fresh.hidden = !!cards.length || !!get('pa-seen', false);
 }
+/* /tags/: the breeze over the grapes, remembered on this device */
+const wind = on => { const a = $('.arbor'), b = $('[data-act="wind"]', a); a.classList.toggle('wind', on); b.textContent = on ? 'Dừng gió' : 'Cho gió thổi'; };
+act.wind = () => { const on = !$('.arbor').classList.contains('wind'); wind(on); raw('pa-wind', on ? null : 'off'); };
 act.dismiss = el => { set('pa-seen', true); el.closest('#newcomer').hidden = true; };
 
 /* ---------- page parts ---------- */
@@ -374,6 +377,7 @@ $$('.doc > aside details').forEach(d => { d.open = wide(); });
 const toc = $('.doc > aside');
 if (toc && wide()) { const cur = $('[aria-current]', toc); if (cur) toc.scrollTop = cur.offsetTop - toc.clientHeight / 2; }
 if (page === 'tags') {
+  wind(raw('pa-wind') !== 'off');
   const mark = () => $$('.letters a').forEach(a => { if (a.hash === location.hash) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   addEventListener('hashchange', mark); mark();
 }

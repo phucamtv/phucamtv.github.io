@@ -1,5 +1,6 @@
 {{ define "main" }}
-{{- /* 1,000+ topics: search, the busiest ones, then one letter at a time. */ -}}
+{{- /* 1,000+ topics as a vineyard: the busiest hang as grapes, the letters
+       form one bunch, the Bible books are leaves. */ -}}
 {{- $terms := .Data.Terms.Alphabetical -}}
 
 {{- /* Vietnamese letters: tone marks do not make a new letter, ă â ê ô ơ ư do. */ -}}
@@ -25,31 +26,59 @@
 {{- /* Topics named after a Bible book, in the order of the books. */ -}}
 {{- $named := dict -}}
 {{- range $terms }}{{ $named = merge $named (dict (lower .Page.Title) .) }}{{ end -}}
-{{- $scripture := slice -}}
+{{- $old := slice }}{{ $new := slice -}}
 {{- range (partialCached "data/books.html" "all").list -}}
-  {{- with index $named (lower .name) }}{{ $scripture = $scripture | append . }}{{ end -}}
+  {{- $testament := .testament -}}
+  {{- with index $named (lower .name) -}}
+    {{- if eq $testament "new" }}{{ $new = $new | append . }}{{ else }}{{ $old = $old | append . }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* The 30 busiest, mixed so the big grapes spread through the bunch:
+       place p takes rank (7p mod 30). */ -}}
+{{- $top := first 30 .Data.Terms.ByCount -}}
+
+{{- /* The letters hang as one bunch: rows of these sizes. */ -}}
+{{- $rows := slice -}}
+{{- $rest := $letters -}}
+{{- range slice 5 6 5 6 5 4 3 2 1 -}}
+  {{- if $rest }}{{ $rows = $rows | append (dict "letters" (first . $rest)) }}{{ $rest = after . $rest }}{{ end -}}
 {{- end -}}
 
 <div class="narrow mid topics">
-  <div class="phead"><h1>Chủ Đề</h1><p>{{ lang.FormatNumberCustom 0 (len $terms) "- , ." }} đề tài để tìm bài viết theo điều bạn đang quan tâm.</p></div>
+  <div class="phead">
+    <p class="eyebrow">Vườn nho</p>
+    <h1>Chủ Đề</h1>
+    <p class="quote">“Ta là gốc nho, các ngươi là nhánh.” <a href="{{ "kt/nt04/15/#c15-5" | relURL }}">Giăng 15:5</a></p>
+    <p>{{ lang.FormatNumberCustom 0 (len $terms) "- , ." }} đề tài để tìm bài viết theo điều bạn đang quan tâm.</p>
+  </div>
   {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
   {{ partial "ui/finder.html" (dict "mode" "tags" "id" "q-tags") }}
 
-  <section aria-labelledby="h-nhieu">
+  <section class="arbor" aria-labelledby="h-nhieu">
     <h2 id="h-nhieu">Nhiều bài nhất</h2>
-    <ul class="rows cols">
-      {{- range first 12 .Data.Terms.ByCount }}
-      <li>{{ partial "ui/row.html" (dict "href" .Page.RelPermalink "title" .Page.Title "sub" (printf "%d bài" .Count) "t" true) }}</li>
+    <p class="note">Trái càng lớn, càng nhiều bài. Chạm một trái để đọc.</p>
+    {{ partial "topics/vine.html" . }}
+    <ul class="grapes">
+      {{- range $p := seq 0 (sub (len $top) 1) }}
+      {{- $r := mod (mul $p 7) (len $top) }}
+      {{- with index $top $r }}
+      <li class="g{{ if lt $r 3 }}1{{ else if lt $r 8 }}2{{ else if lt $r 18 }}3{{ else }}4{{ end }}" style="--i:{{ $p }}"><a href="{{ .Page.RelPermalink }}"><span>{{ .Page.Title }}</span> <small>{{ .Count }}</small></a></li>
+      {{- end }}
       {{- end }}
     </ul>
+    <button class="btn quiet js-only" data-act="wind">Dừng gió</button>
   </section>
 
   <section aria-labelledby="h-van">
     <h2 id="h-van">Theo vần</h2>
     <p class="note">Chạm một chữ cái để xem các đề tài.</p>
     <nav class="letters" aria-label="Chọn chữ cái">
-      {{- range $letters }}
-      <a href="#{{ .id }}">{{ .name }}</a>
+      <svg class="stalk-top" viewBox="0 0 120 56" aria-hidden="true"><path class="wood" d="M60 56C58 36 64 20 60 4M61 24C76 22 84 30 80 37S70 38 74 32"/><g transform="translate(59 20) rotate(68) scale(1.15)"><use href="#leaf"/></g></svg>
+      {{- range $rows }}
+      <span>
+        {{- range .letters }}<a href="#{{ .id }}">{{ .name }}</a>{{ end -}}
+      </span>
       {{- end }}
     </nav>
     {{- range $letters }}
@@ -64,14 +93,19 @@
     {{- end }}
   </section>
 
-  {{- with $scripture }}
+  {{- if or $old $new }}
   <section aria-labelledby="h-sach">
     <h2 id="h-sach">Theo sách Kinh Thánh</h2>
-    <ul class="chips">
-      {{- range . }}
+    {{- range slice (dict "name" "Cựu Ước" "terms" $old) (dict "name" "Tân Ước" "terms" $new) }}
+    {{- if .terms }}
+    <h3 class="stalk">{{ .name }}</h3>
+    <ul class="chips leaves">
+      {{- range .terms }}
       <li><a class="chip" href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <small>{{ .Count }}</small></a></li>
       {{- end }}
     </ul>
+    {{- end }}
+    {{- end }}
   </section>
   {{- end }}
 </div>

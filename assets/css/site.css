@@ -23,6 +23,7 @@
   --color-on-inverse-2: #BD9C9C;
   --color-inverse-active: #5E2934;
   --color-gold: #D2A24C;   /* decorative only, never small text */
+  --color-leaf: #5C7A38;   /* vine leaves and their borders */
   --font-display: "Alegreya", Georgia, serif;      /* use font-variant-numeric: lining-nums */
   --font-ui: "Be Vietnam Pro", system-ui, sans-serif;
   --text-xs: 12px; --text-sm: 14px; --text-md: 16px; --text-read: 18px; --text-lg: 20px; --text-xl: 24px; --text-2xl: 28px; --text-3xl: 36px;
@@ -55,6 +56,7 @@
     --color-on-inverse: #E0CFCE;
     --color-on-inverse-2: #9A8182;
     --color-inverse-active: #45222A;
+    --color-leaf: #8DAA63;
   }
 }
 :root[data-theme="dark"] {
@@ -80,6 +82,7 @@
   --color-on-inverse: #E0CFCE;
   --color-on-inverse-2: #9A8182;
   --color-inverse-active: #45222A;
+  --color-leaf: #8DAA63;
 }
 :root{
   --scale:1; --ui:1;
@@ -544,11 +547,39 @@ body:has(.player:not([hidden]) .has-sel){padding-bottom:calc(250px + 24px*var(--
 
 /* ---------- chủ đề ---------- */
 .topics section{margin-top:var(--space-6);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-3)}
-.topics .chip small{font-weight:400;color:var(--color-text-3)}
-.letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--hit),1fr));gap:var(--space-2)}
-.letters a{display:flex;align-items:center;justify-content:center;min-height:var(--hit);border:1.500px solid var(--edge);border-radius:var(--radius-md);text-decoration:none;color:var(--color-text);font:700 var(--f-lg) var(--font-display);font-variant-numeric:lining-nums;white-space:nowrap}
-.letters a:hover{background:var(--color-accent-soft);border-color:var(--color-accent)}
-.letters a[aria-current]{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-on-accent)}
+.topics .phead .quote{color:var(--color-text)}
+.topics .chip small{font-weight:400;color:var(--color-text-2)}
+.wood{fill:none;stroke:var(--wood);stroke-width:2.500;stroke-linecap:round}
+.blade{fill:var(--color-leaf)}
+.vein{fill:none;stroke:var(--color-bg);stroke-width:1;stroke-linecap:round;opacity:.55}
+.vinebar{display:block;width:100%;height:84px;overflow:hidden}
+.vinebar .stem{stroke-width:5}
+.vinebar .curl{stroke-width:1.600}
+.vinebar circle{fill:var(--color-accent);stroke:var(--color-bg);stroke-width:1.200}
+/* chùm đề tài: mỗi trái là một liên kết */
+.arbor>.btn{justify-self:center}
+.grapes{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--space-4) var(--space-2);padding:var(--space-2) 0}
+.grapes li{display:flex;max-width:100%}
+.grapes a{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 8px;min-height:var(--hit);padding:6px 20px;border-radius:var(--radius-full);border:1.500px solid transparent;text-decoration:none;text-align:center;line-height:1.25;font-family:var(--font-display);font-weight:700;font-variant-numeric:lining-nums;box-shadow:inset -5px -7px 12px color-mix(in srgb,var(--color-inverse) 22%,transparent),var(--shadow-sm);transform-origin:50% -12px}
+.grapes a::before{content:"";position:absolute;left:50%;bottom:100%;width:2.500px;height:11px;border-radius:2px;background:var(--wood);transform:rotate(14deg);transform-origin:bottom}
+.grapes a::after{content:"";position:absolute;left:11px;top:7px;width:10px;height:6px;border-radius:50%;background:var(--color-selected);opacity:.5;transform:rotate(-32deg)}
+.grapes a:hover,.grapes a:focus-visible{z-index:1;box-shadow:var(--shadow-md)}
+.grapes a:active{scale:.94}
+.grapes small{font:400 var(--f-xs) var(--font-ui)}
+.grapes .g1 a{min-height:72px;padding:10px 30px;font-size:calc(27px*var(--ui));background:var(--color-accent);color:var(--color-on-accent)}
+.grapes .g2 a{min-height:60px;padding:8px 24px;font-size:var(--f-xl);background:color-mix(in srgb,var(--color-accent) 72%,var(--color-highlight));color:var(--color-on-accent)}
+.grapes .g3 a{font-size:var(--f-lg);background:var(--color-accent-soft);border-color:var(--color-accent);color:var(--color-text)}
+.grapes .g4 a{font-size:var(--f-md);background:var(--color-highlight-mark);border-color:var(--color-highlight);color:var(--color-text)}
+/* chữ cái xếp thành một chùm nho */
+.letters{display:flex;flex-direction:column;align-items:center}
+.letters .stalk-top{width:120px;height:56px;overflow:visible}
+.letters span{display:flex;gap:1px;margin-top:-4px}
+.letters a{display:flex;align-items:center;justify-content:center;width:var(--hit);height:var(--hit);border-radius:50%;border:1.500px solid var(--color-accent);background:var(--color-accent-soft);box-shadow:inset -4px -5px 9px color-mix(in srgb,var(--color-accent) 24%,transparent);text-decoration:none;color:var(--color-text);font:700 var(--f-lg) var(--font-display);font-variant-numeric:lining-nums;white-space:nowrap}
+.letters a:hover{background:var(--color-highlight-mark)}
+.letters a[aria-current]{background:var(--color-accent);color:var(--color-on-accent)}
+/* sách Kinh Thánh là những chiếc lá */
+.leaves .chip{min-height:var(--hit);border-radius:24px 4px;border-color:var(--color-leaf);background:color-mix(in srgb,var(--color-leaf) 13%,var(--color-bg))}
+.leaves .chip:hover{background:color-mix(in srgb,var(--color-leaf) 28%,var(--color-bg));border-color:var(--color-leaf)}
 /* one letter at a time, chosen by the address: works without JavaScript */
 .letter{display:none;scroll-margin-top:80px}
 .letter:target{display:block}
@@ -557,6 +588,26 @@ body:has(.player:not([hidden]) .has-sel){padding-bottom:calc(250px + 24px*var(--
 .topiclist a{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);height:100%;min-height:var(--hit);padding:6px 4px;border-bottom:1px solid var(--color-line);text-decoration:none;color:var(--color-text);line-height:1.35;overflow-wrap:anywhere}
 .topiclist a:hover{background:var(--color-surface);color:var(--color-link)}
 .topiclist small{flex:none;font-size:var(--f-sm);color:var(--color-text-3)}
+.topiclist a::before{content:"";width:9px;height:9px;flex:none;border-radius:50%;background:var(--color-accent)}
+.topiclist span{flex:1;min-width:0}
+/* chuyển động: dây vươn ra, lá nở, trái rơi xuống cành, rồi đung đưa khi có gió */
+@media (prefers-reduced-motion:no-preference){
+  .vinebar .stem{stroke-dasharray:1;animation:vine-grow 1.200s ease-out both}
+  .vinebar .curl{animation:fade-in .6s .9s both}
+  .bud{animation:bud .5s cubic-bezier(.3,1.600,.6,1) both;animation-delay:calc(var(--i)*90ms + .25s)}
+  .grapes li{animation:grape-in .55s cubic-bezier(.3,1.500,.6,1) both;animation-delay:calc(var(--i)*40ms + .4s)}
+  .wind .leaf,.wind .bunch{animation:sway-leaf 2.800s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-430ms)}
+  .wind .grapes a{animation:sway 3.200s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-470ms)}
+  .wind .grapes:hover a,.wind .grapes:focus-within a{animation-play-state:paused}
+  .letter:target{animation:grape-in .35s ease-out}
+}
+@media (prefers-reduced-motion:reduce){.arbor>.btn{display:none}}
+@keyframes vine-grow{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes fade-in{from{opacity:0}}
+@keyframes bud{from{transform:scale(0)}}
+@keyframes grape-in{from{opacity:0;transform:translateY(-18px) scale(.7)}}
+@keyframes sway-leaf{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes sway{from{transform:rotate(-2.500deg)}to{transform:rotate(2.500deg)}}
 
 @media (min-width:900px){
   .doc{grid-template-columns:260px minmax(0,720px);grid-template-areas:"toc head" "toc body";grid-template-rows:auto 1fr;column-gap:var(--space-7)}
