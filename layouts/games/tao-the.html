@@ -1,0 +1,66 @@
+{{ define "main" }}
+<div class="narrow tt" id="tt">
+  <div class="phead">
+    <h1>{{ .Title }} <span class="tt-alt" lang="en">Creation 2048</span></h1>
+    <p>{{ .Params.summary }}</p>
+  </div>
+  <noscript><p class="panel">Trò chơi này cần bật JavaScript.</p></noscript>
+
+  <div class="tt-grid js-only">
+    <div class="tt-play">
+      <div class="tt-stage">
+        <div class="tt-hud">
+          <div class="tt-stat"><span data-t="score">Điểm</span><b data-v="score">0</b><em class="tt-gain" aria-hidden="true"></em></div>
+          <div class="tt-stat"><span data-t="best">Kỷ lục</span><b data-v="best">0</b></div>
+          <div class="tt-stat tt-rest"><span data-t="rest">Nhịp nghỉ</span><span class="tt-dots" aria-hidden="true"></span><small data-v="rest"></small></div>
+        </div>
+        <div class="tt-board">
+          <div class="tt-cells" aria-hidden="true">{{ range seq 16 }}<i></i>{{ end }}</div>
+          <div class="tt-tiles" role="group" aria-label="Bàn cờ 4 nhân 4" data-t-label="board"></div>
+          <div class="tt-flash" aria-hidden="true"></div>
+          <div class="tt-overlay" role="dialog" aria-labelledby="tt-dialog-title" hidden></div>
+        </div>
+      </div>
+
+      <div class="tt-bar">
+        <button type="button" class="btn quiet" data-do="undo"><span><span data-t="undo">Hoàn tác</span> (<span class="tt-undos">3</span>)</span></button>
+        <button type="button" class="btn quiet" data-do="restart" data-t="restart">Chơi lại</button>
+        <span class="tt-lang" role="group" aria-label="Ngôn ngữ · Language">
+          <button type="button" data-do="lang" data-lang="vi" aria-pressed="true" lang="vi">Việt</button>
+          <button type="button" data-do="lang" data-lang="en" aria-pressed="false" lang="en">English</button>
+        </span>
+      </div>
+      <div class="tt-bar tt-toggles">
+        <button type="button" data-do="sound" aria-pressed="true"><span data-t="sound">Âm thanh</span>: <b>bật</b></button>
+        <button type="button" data-do="music" aria-pressed="true"><span data-t="music">Nhạc nền</span>: <b>bật</b></button>
+        <button type="button" data-do="numbers" aria-pressed="true"><span data-t="numbers">Hiện số</span>: <b>bật</b></button>
+      </div>
+    </div>
+
+    <div class="tt-side">
+      <section class="tt-week">
+        <h2 data-t="week">Tuần lễ tạo thế</h2>
+        <ol class="tt-days"></ol>
+      </section>
+      <section class="tt-card panel"><div class="tt-card-body"></div></section>
+      <section class="tt-how panel">
+        <h2 data-t="how">Cách chơi</h2>
+        <p data-t="how1"></p>
+        <p data-t="how2"></p>
+        <p data-t="how3"></p>
+        <p data-t="how4"></p>
+      </section>
+    </div>
+  </div>
+
+  <section class="sec js-only">
+    <h2 data-t="journal">Sổ ghi công cuộc sáng tạo</h2>
+    <ol class="tt-journal"></ol>
+  </section>
+  <p class="sr tt-live" aria-live="polite"></p>
+</div>
+{{ end }}
+
+{{ define "scripts" }}
+<script type="module" src="/games/js/tao-the/main.js"></script>
+{{ end }}

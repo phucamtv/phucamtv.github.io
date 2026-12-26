@@ -49,3 +49,6 @@
 {{- if eq .Section "games" }}
 <link rel="stylesheet" href="{{ partialCached "ui/asset.html" "css/games.css" "css/games.css" }}">
 {{- end }}
+{{- if eq .Layout "tao-the" }}
+<link rel="stylesheet" href="{{ partialCached "ui/asset.html" "css/tao-the.css" "css/tao-the.css" }}">
+{{- end }}

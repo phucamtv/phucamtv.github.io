@@ -1,0 +1,139 @@
+/* Tạo Thế 2048. Loaded on that page only. The stage is a night sky in both
+   themes; everything around it uses the site's colours. */
+.tt{--tt-sky:#0E1230;--tt-sky-2:#171D45;--tt-cell:#0A0D24;--tt-line:#2E3668;--tt-ink:#F1F3FF;--tt-mute:#B3BAE0;--tt-gold:#FFD35C}
+.tt h1 .tt-alt{display:block;font-size:var(--f-lg);font-weight:500;color:var(--color-text-3)}
+.tt h2{font-size:var(--f-lg)}
+.tt-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-5)}
+.tt-play{display:grid;gap:var(--space-3);width:100%;max-width:480px;margin-inline:auto;align-content:start}
+.tt-side{display:grid;gap:var(--space-4);align-content:start;min-width:0}
+
+/* ---------- stage: the sky brightens as the week goes on ---------- */
+.tt-stage{position:relative;display:grid;gap:10px;padding:10px;border-radius:var(--radius-lg);color:var(--tt-ink);
+  background:radial-gradient(1.5px 1.5px at 12% 8%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 68% 4%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 90% 13%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 40% 11%,#fff 50%,transparent 51%),radial-gradient(120% 70% at 50% 0%,var(--tt-glow,#1D2560),transparent 70%),var(--tt-sky)}
+.tt[data-day="1"] .tt-stage{--tt-glow:#4A4A8C}
+.tt[data-day="2"] .tt-stage{--tt-glow:#245C96}
+.tt[data-day="3"] .tt-stage{--tt-glow:#1F6B5E}
+.tt[data-day="4"] .tt-stage{--tt-glow:#7A5320}
+.tt[data-day="5"] .tt-stage{--tt-glow:#3D4FA8}
+.tt[data-day="6"] .tt-stage{--tt-glow:#8A4560}
+.tt[data-day="7"] .tt-stage,.tt[data-day="8"] .tt-stage{--tt-glow:#9C7420}
+
+.tt-hud{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px}
+.tt-stat{position:relative;display:grid;justify-items:center;align-content:start;gap:1px;padding:6px 4px;border:1px solid var(--tt-line);border-radius:var(--radius-md);background:var(--tt-sky-2);text-align:center;min-width:0}
+.tt-stat>span:first-child{font-size:var(--f-xs);color:var(--tt-mute)}
+.tt-stat b{font-size:var(--f-lg);font-variant-numeric:tabular-nums}
+.tt-rest small{font-size:var(--f-xs);line-height:1.25;color:var(--tt-mute)}
+.tt-dots{display:flex;gap:4px;align-items:center;min-height:14px}
+.tt-dots i{width:8px;height:8px;border-radius:50%;background:var(--tt-line)}
+.tt-dots i.on{background:var(--tt-ink)}
+.tt-dots i.seventh{width:12px;height:12px;border:2px solid var(--tt-gold)}
+.tt-dots i.seventh.on{background:var(--tt-gold)}
+.tt-gain{position:absolute;top:2px;right:6px;font-style:normal;font-weight:700;color:var(--tt-gold);opacity:0;pointer-events:none}
+.tt-gain.go{animation:tt-gain .9s ease-out}
+@keyframes tt-gain{0%{opacity:0;transform:translateY(8px)}20%{opacity:1}100%{opacity:0;transform:translateY(-20px)}}
+
+/* ---------- board ---------- */
+.tt-board{--gap:8px;position:relative;width:100%;aspect-ratio:1;container-type:inline-size;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:var(--radius-lg);background:var(--tt-sky-2)}
+.tt-cells{position:absolute;inset:0;display:grid;grid-template:repeat(4,1fr)/repeat(4,1fr);gap:var(--gap);padding:var(--gap)}
+.tt-cells i{border-radius:17%;background:var(--tt-cell)}
+.tt-tiles{position:absolute;inset:var(--gap)}
+/* outer layer slides; inner .tt-face appears and pops */
+.tt-tile{position:absolute;top:0;left:0;z-index:2;width:calc((100% - 3 * var(--gap)) / 4);aspect-ratio:1;transition:transform .13s cubic-bezier(.25,.8,.35,1)}
+.tt-tile[data-state="dying"]{z-index:1;opacity:0;transition:transform .13s cubic-bezier(.25,.8,.35,1),opacity 0s linear .13s}
+.tt-tile[data-state="merged"]{z-index:3}
+.tt-face{position:absolute;inset:0;overflow:hidden;border-radius:17%;background:radial-gradient(120% 120% at 50% 25%,color-mix(in oklab,var(--c) 32%,#141A40) 0%,#0E1230 75%);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 60%,transparent),0 0 14px color-mix(in srgb,var(--c) 35%,transparent)}
+.tt-icon{position:absolute;top:5%;left:13%;width:74%;height:74%}
+.tt-num{position:absolute;top:4%;left:8%;font-weight:700;font-size:clamp(9px,3cqw,13px);line-height:1.2;color:#fff;text-shadow:0 0 3px #000,0 1px 3px #000}
+.tt-nonum .tt-num{display:none}
+.tt-name{position:absolute;left:1%;right:1%;bottom:4%;text-align:center;white-space:nowrap;overflow:hidden;font-weight:700;font-size:clamp(9px,2.9cqw,13px);line-height:1.25;color:#fff;text-shadow:0 0 3px #000,0 1px 3px #000,0 0 6px #000}
+.tt-tile[data-state="new"] .tt-face{animation:tt-spawn .2s cubic-bezier(.2,.9,.3,1.3) .13s backwards}
+.tt-tile[data-state="merged"] .tt-face{animation:tt-pop .34s cubic-bezier(.3,.7,.4,1) .13s backwards}
+@keyframes tt-spawn{from{opacity:0;transform:scale(.2) rotate(-25deg)}}
+@keyframes tt-pop{0%{opacity:0;transform:scale(.7)}1%{opacity:1}40%{transform:scale(1.22) rotate(3deg)}70%{transform:scale(.95) rotate(-2deg)}100%{transform:none}}
+.tt-burst{position:absolute;inset:0;border-radius:17%;box-shadow:0 0 0 2px var(--c),0 0 24px 6px var(--c);opacity:0;pointer-events:none;animation:tt-burst .5s ease-out .13s backwards}
+@keyframes tt-burst{from{opacity:.95;transform:scale(.9)}to{opacity:0;transform:scale(1.7)}}
+.tt-spark{position:absolute;top:50%;left:50%;width:7%;height:7%;margin:-3.5%;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px var(--c);rotate:var(--a);opacity:0;pointer-events:none;animation:tt-spark .65s cubic-bezier(.1,.7,.3,1) .13s backwards}
+@keyframes tt-spark{from{opacity:1;transform:translateY(-5cqw) scale(1.4)}to{opacity:0;transform:translateY(calc(-1 * var(--d))) scale(.2)}}
+.tt-flash{position:absolute;inset:0;z-index:4;border-radius:inherit;opacity:0;pointer-events:none}
+
+/* idle motion inside the drawings */
+.tt [class*="tt-a-"]{transform-box:view-box;transform-origin:50px 50px}
+.tt-a-pulse{animation:tt-pulse 2.4s ease-in-out infinite alternate}
+.tt-a-twinkle{animation:tt-twinkle 1.5s ease-in-out infinite alternate}
+.tt-a-late{animation-delay:-.8s}
+.tt-a-spin{animation:tt-spin 24s linear infinite}
+.tt .tt-a-spin-7{transform-origin:50px 64px;animation:tt-spin 40s linear infinite}
+.tt-a-drift{animation:tt-drift 2.6s ease-in-out infinite alternate}
+.tt-a-rise{animation:tt-drift 1.8s ease-in-out infinite alternate-reverse}
+.tt .tt-a-blink{transform-origin:50px 47px;animation:tt-blink 4s infinite}
+@keyframes tt-pulse{from{transform:scale(.9);opacity:.6}to{transform:scale(1.07);opacity:1}}
+@keyframes tt-twinkle{from{opacity:.25}to{opacity:1}}
+@keyframes tt-spin{to{transform:rotate(360deg)}}
+@keyframes tt-drift{from{transform:translate(-2px,1.5px)}to{transform:translate(3px,-2.5px)}}
+@keyframes tt-blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+
+/* ---------- dialog over the board ---------- */
+.tt-overlay{position:absolute;inset:0;z-index:5;display:grid;align-content:safe center;justify-items:center;overflow:auto;padding:var(--space-3);border-radius:inherit;text-align:center;background:color-mix(in srgb,var(--tt-sky) 90%,transparent);animation:tt-fade .35s ease-out var(--delay,0ms) backwards}
+.tt-overlay[hidden]{display:none}
+.tt-overlay>div{display:grid;justify-items:center;gap:6px;max-width:20rem}
+.tt-overlay h2{color:var(--tt-ink)}
+.tt-overlay p{font-size:var(--f-sm);color:var(--tt-mute)}
+.tt-overlay .tt-eyebrow{font-weight:700;color:var(--tt-gold)}
+.tt-overlay .tt-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:var(--space-2)}
+.tt-actions button{min-height:var(--hit);padding:6px var(--space-4);border:1.5px solid var(--tt-mute);border-radius:var(--radius-full);color:var(--tt-ink);font-weight:700}
+.tt-actions button.main{background:var(--tt-gold);border-color:var(--tt-gold);color:var(--tt-sky)}
+@keyframes tt-fade{from{opacity:0;visibility:hidden}}
+
+/* ---------- controls ---------- */
+.tt-bar{display:flex;flex-wrap:wrap;gap:var(--space-2);align-items:center}
+.tt-bar>.btn{flex:1 1 7rem;padding-inline:var(--space-3)}
+.tt-bar>.btn[aria-disabled="true"]{opacity:.55}
+.tt-lang{display:flex;flex:1 1 11rem;gap:4px;padding:3px;border:1.5px solid var(--edge);border-radius:var(--radius-full);background:var(--color-sunken)}
+.tt-lang button{flex:1;min-height:calc(var(--hit) - 6px);padding-inline:var(--space-3);border-radius:var(--radius-full);font-weight:700;color:var(--color-text-2)}
+.tt-lang button[aria-pressed="true"]{background:var(--color-selected);color:var(--color-text);box-shadow:var(--shadow-sm)}
+.tt-toggles button{flex:1 1 8rem;min-height:var(--hit);padding:4px var(--space-3);border:1px solid var(--color-line);border-radius:var(--radius-md);font-size:var(--f-sm);color:var(--color-text-2)}
+.tt-toggles button[aria-pressed="true"]{background:var(--color-surface);color:var(--color-text)}
+
+/* ---------- the week, the verse card, the journal ---------- */
+.tt-week{display:grid;gap:var(--space-2)}
+.tt-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.tt-days button{width:100%;min-height:var(--hit);border:1.5px dashed var(--edge);border-radius:var(--radius-md);font-weight:700;color:var(--color-text-3)}
+.tt-days button.on{border:1.5px solid var(--color-accent);background:var(--color-accent);color:var(--color-on-accent)}
+.tt-days li:last-child button.on{border-color:var(--color-gold);background:var(--color-gold);color:var(--color-inverse)}
+:root[data-theme="dark"] .tt-days li:last-child button.on{color:var(--color-sunken)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tt-days li:last-child button.on{color:var(--color-sunken)}}
+
+.tt-card-body{display:grid;gap:var(--space-3)}
+.tt-card-head{display:flex;gap:var(--space-3);align-items:center}
+.tt-card h2 .tt-alt{display:block;font-family:var(--font-ui);font-size:var(--f-sm);font-weight:500;color:var(--color-text-3)}
+.tt-medal{flex:none;display:grid;place-items:center;width:52px;height:52px;padding:4px;border-radius:50%;background:var(--tt-sky);box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 70%,transparent)}
+.tt-medal svg{width:100%;height:100%;overflow:hidden}
+.tt-medal.big{width:76px;height:76px}
+.tt-medal b{color:var(--tt-mute)}
+.tt-card blockquote{font-family:var(--font-display);font-size:calc(var(--text-read)*var(--scale));line-height:1.55}
+.tt-card blockquote.tt-alt{padding-top:var(--space-3);border-top:1px solid var(--color-line);font-style:italic;color:var(--color-text-2)}
+.tt-card footer{margin-top:4px;font-family:var(--font-ui);font-style:normal;font-size:var(--f-sm);font-weight:700;color:var(--color-highlight)}
+.tt-card-foot{display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center;justify-content:space-between}
+
+.tt-journal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:var(--space-2);margin-top:var(--space-3)}
+.tt-journal button{display:flex;gap:var(--space-3);align-items:center;width:100%;height:100%;min-height:var(--hit);padding:8px;border:1px solid var(--color-line);border-radius:var(--radius-md);background:var(--color-surface);text-align:left}
+.tt-journal button[aria-current="true"]{border:2px solid var(--color-accent);padding:7px}
+.tt-journal button[aria-disabled="true"]{background:none;border-style:dashed;cursor:default}
+.tt-entry{display:grid;min-width:0;line-height:1.35}
+.tt-entry small{font-size:var(--f-xs);color:var(--color-text-3)}
+.tt-entry span{font-size:var(--f-sm);color:var(--color-text-2)}
+.tt-how{font-size:var(--f-sm)}
+
+@media (min-width:900px){
+  .narrow.tt{max-width:960px}
+  .tt-grid{grid-template-columns:minmax(0,480px) minmax(0,1fr);align-items:start}
+}
+/* a phone on its side: keep the whole board in view */
+@media (orientation:landscape) and (max-height:520px){
+  .tt-play{max-width:max(280px,calc(100dvh - 130px))}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .tt [class*="tt-a-"],.tt-burst,.tt-spark,.tt-gain{animation:none}
+  .tt-tile .tt-face{animation:none!important}
+}
