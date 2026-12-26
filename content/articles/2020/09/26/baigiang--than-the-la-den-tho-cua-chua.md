@@ -2,7 +2,7 @@
 title: "Thân Thể Là Đền Thờ Của Chúa"
 date: 2020-09-26
 description: "Khi trở thành Cơ-Đốc nhân, thân thể chúng ta trở nên đền thờ của Đức Thánh Linh. Hãy ý thức điều đó để sống làm sáng danh Đức Chúa Trời trong mọi sinh hoạt hằng ngày."
-tags: ["Đền Thờ Đức Thánh Linh", "Thân Thể", "Cơ-Đốc Nhân", "Sống Thánh Khiết"]
+tags: ["Đền Thờ Đức Thánh Linh", "Thân Thể", "Cơ-đốc Nhân", "Sống Thánh Khiết"]
 authors: ["duong-quang-thoai"]
 plugins: [youtube]
 youtubeIDs: ["2DE7fwNxUZs"]

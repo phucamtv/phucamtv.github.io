@@ -3,7 +3,7 @@ title: "Lời Biện Hộ Của Người Bị Vu Oan"
 date: 2026-05-06
 url: /baigiang/loi-bien-ho-cua-nguoi-bi-vu-oan/
 description: "Bài giảng của Mục sư Dương Quang Thoại tiếp tục hành trình qua Công vụ các sứ đồ 24:10-27 và 25:1-12, lần theo lời biện hộ của sứ đồ Phao-lô khi ông bị người Do Thái vu khống và đứng đơn độc giữa các tổng đốc La Mã. Mục sư rút ra những bài học sống động: người ngay thẳng không cần nịnh bợ mà chỉ bám lấy sự thật; người tin Chúa phải mạnh dạn làm chứng về đức tin ngay cả trước tòa; nỗi oan ức của người bị vu khống vẫn xảy ra khắp nơi trong mọi xã hội; người công minh như Phê-tu xét xử có tình có lý, còn kẻ tham lam như Phê-lít thì giam giữ vô cớ vì chờ hối lộ và muốn lấy lòng người ta. Qua chính trải nghiệm bị quy chụp hối lộ năm 1991, Mục sư khẳng định người tin Chúa phải nương cậy quyền năng Đức Chúa Trời chứ không cậy đồng tiền, và phải giữ nghĩa khí của một Cơ-đốc nhân quân tử: có lỗi thì nhận, có tội thì chịu."
-tags: ["Bài Giảng", "Công vụ các sứ đồ", "Phao-lô", "Công vụ 24", "Công vụ 25", "Vu Khống", "Sự Thật", "Làm Chứng", "Hối Lộ", "Nghĩa Khí", "Tin Cậy Chúa"]
+tags: ["Bài Giảng", "Công Vụ Các Sứ Đồ", "Phao-lô", "Công vụ 24", "Công vụ 25", "Vu Khống", "Sự Thật", "Làm Chứng", "Hối Lộ", "Nghĩa Khí", "Tin Cậy Chúa"]
 authors: ["duong-quang-thoai"]
 plugins: [youtube]
 youtubeIDs: ["_aB6K_dlSng"]

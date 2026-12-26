@@ -3,7 +3,7 @@ title: "Sự Lựa Chọn Quyết Định Số Phận!"
 date: 2021-01-09
 url: /baigiang/su-lua-chon-quyet-dinh-so-phan/
 description: "Mục sư Dương Quang Thoại giảng về Sáng-thế ký 19: Số phận của gia đình Lót đã được Đức Chúa Trời định cho phước hạnh và sự cứu rỗi, nhưng chính sự lựa chọn sai lầm của từng thành viên — hai con rể không tin, vợ Lót quay lại nhìn, hai con gái phạm tội loạn luân — đã biến phước lành thành rủa sả. Bài giảng nhắc nhở rằng mỗi quyết định, dù nhỏ, đều có thể thay đổi số phận đời đời."
-tags: ["Sự Lựa Chọn", "Số Phận", "Sáng-thế ký", "Lót", "Sô-đôm", "Đức Tin", "Sự Cứu Rỗi"]
+tags: ["Sự Lựa Chọn", "Số Phận", "Sáng-thế Ký", "Lót", "Sô-đôm", "Đức Tin", "Sự Cứu Rỗi"]
 authors: ["duong-quang-thoai"]
 plugins: [youtube]
 youtubeIDs: ["PhwEg_P9LKs"]

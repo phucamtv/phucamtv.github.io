@@ -543,7 +543,20 @@ body:has(.player:not([hidden]) .has-sel){padding-bottom:calc(250px + 24px*var(--
 .quarter-h{margin:var(--space-5) 0 var(--space-3)}
 
 /* ---------- chủ đề ---------- */
-.tagcloud .chip{font-weight:500}
+.topics section{margin-top:var(--space-6);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-3)}
+.topics .chip small{font-weight:400;color:var(--color-text-3)}
+.letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--hit),1fr));gap:var(--space-2)}
+.letters a{display:flex;align-items:center;justify-content:center;min-height:var(--hit);border:1.500px solid var(--edge);border-radius:var(--radius-md);text-decoration:none;color:var(--color-text);font:700 var(--f-lg) var(--font-display);font-variant-numeric:lining-nums;white-space:nowrap}
+.letters a:hover{background:var(--color-accent-soft);border-color:var(--color-accent)}
+.letters a[aria-current]{background:var(--color-accent);border-color:var(--color-accent);color:var(--color-on-accent)}
+/* one letter at a time, chosen by the address: works without JavaScript */
+.letter{display:none;scroll-margin-top:80px}
+.letter:target{display:block}
+.letter h3 small{font:400 var(--f-sm) var(--font-ui);color:var(--color-text-3)}
+.topiclist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,calc(200px*var(--ui))),1fr));column-gap:var(--space-5)}
+.topiclist a{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);height:100%;min-height:var(--hit);padding:6px 4px;border-bottom:1px solid var(--color-line);text-decoration:none;color:var(--color-text);line-height:1.35;overflow-wrap:anywhere}
+.topiclist a:hover{background:var(--color-surface);color:var(--color-link)}
+.topiclist small{flex:none;font-size:var(--f-sm);color:var(--color-text-3)}
 
 @media (min-width:900px){
   .doc{grid-template-columns:260px minmax(0,720px);grid-template-areas:"toc head" "toc body";grid-template-rows:auto 1fr;column-gap:var(--space-7)}

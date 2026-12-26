@@ -3,7 +3,7 @@ title: "Tại Sao Tôi Phải Dâng Hiến?"
 date: 2020-06-20
 url: /baigiang/tai-sao-toi-phai-dang-hien/
 description: "Bài giảng giải đáp câu hỏi tại sao Cơ-đốc nhân phải dâng hiến, phân biệt giữa của dâng lạc ý và thuế một phần mười theo lời Kinh Thánh dạy."
-tags: ["Dâng Hiến", "Một Phần Mười", "Phần Mười", "Tài Chính", "Thánh Kinh", "Cơ-đốc nhân"]
+tags: ["Dâng Hiến", "Một Phần Mười", "Phần Mười", "Tài Chính", "Thánh Kinh", "Cơ-đốc Nhân"]
 authors:
   - duong-quang-thoai
 plugins:

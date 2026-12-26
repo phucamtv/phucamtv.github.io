@@ -3,7 +3,7 @@ title: "Cơn Địa Chấn Mở Toang Ngục Thất"
 date: 2017-07-29
 url: /baigiang/con-dia-chan-mo-toang-nguc-that/
 description: "Bài giảng từ Công vụ 16:16-40 về câu chuyện Phao-lô và Si-la bị bỏ tù, cơn động đất mở toang ngục thất, và sự trở lại đạo của người cai ngục cùng gia đình."
-tags: ["Công vụ các sứ đồ", "Phao-lô", "Si-la", "Đức Tin", "Ngợi khen", "Cầu nguyện", "Thử thách"]
+tags: ["Công Vụ Các Sứ Đồ", "Phao-lô", "Si-la", "Đức Tin", "Ngợi Khen", "Cầu Nguyện", "Thử Thách"]
 authors:
   - duong-quang-thoai
 plugins:

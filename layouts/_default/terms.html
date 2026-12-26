@@ -1,11 +1,78 @@
 {{ define "main" }}
-<div class="narrow mid">
-  <div class="phead"><h1>Chủ Đề</h1><p>{{ len .Data.Terms }} đề tài, xếp theo vần</p></div>
+{{- /* 1,000+ topics: search, the busiest ones, then one letter at a time. */ -}}
+{{- $terms := .Data.Terms.Alphabetical -}}
+
+{{- /* Vietnamese letters: tone marks do not make a new letter, ă â ê ô ơ ư do. */ -}}
+{{- $tones := slice
+  (slice "[áàảãạ]" "a") (slice "[ắằẳẵặ]" "ă") (slice "[ấầẩẫậ]" "â") (slice "[éèẻẽẹ]" "e") (slice "[ếềểễệ]" "ê")
+  (slice "[íìỉĩị]" "i") (slice "[óòỏõọ]" "o") (slice "[ốồổỗộ]" "ô") (slice "[ớờởỡợ]" "ơ") (slice "[úùủũụ]" "u")
+  (slice "[ứừửữự]" "ư") (slice "[ýỳỷỹỵ]" "y") (slice "[0-9]" "0") -}}
+{{- $byLetter := newScratch -}}
+{{- range $terms -}}
+  {{- $l := substr (lower .Page.Title) 0 1 -}}
+  {{- range $tones }}{{ $l = replaceRE (index . 0) (index . 1) $l }}{{ end -}}
+  {{- $byLetter.Add $l (slice .) -}}
+{{- end -}}
+{{- /* [letter, id in the address] */ -}}
+{{- $letters := slice }}
+{{- range slice "0:so" "a:a" "ă:aw" "â:aa" "b:b" "c:c" "d:d" "đ:dd" "e:e" "ê:ee" "f:f" "g:g" "h:h" "i:i" "j:j" "k:k" "l:l" "m:m" "n:n" "o:o" "ô:oo" "ơ:ow" "p:p" "q:q" "r:r" "s:s" "t:t" "u:u" "ư:uw" "v:v" "w:w" "x:x" "y:y" "z:z" -}}
+  {{- $p := split . ":" -}}
+  {{- with $byLetter.Get (index $p 0) -}}
+    {{- $letters = $letters | append (dict "name" (cond (eq (index $p 0) "0") "0–9" (upper (index $p 0))) "id" (printf "van-%s" (index $p 1)) "terms" .) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* Topics named after a Bible book, in the order of the books. */ -}}
+{{- $named := dict -}}
+{{- range $terms }}{{ $named = merge $named (dict (lower .Page.Title) .) }}{{ end -}}
+{{- $scripture := slice -}}
+{{- range (partialCached "data/books.html" "all").list -}}
+  {{- with index $named (lower .name) }}{{ $scripture = $scripture | append . }}{{ end -}}
+{{- end -}}
+
+<div class="narrow mid topics">
+  <div class="phead"><h1>Chủ Đề</h1><p>{{ lang.FormatNumberCustom 0 (len $terms) "- , ." }} đề tài để tìm bài viết theo điều bạn đang quan tâm.</p></div>
   {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
-  <ul class="chips tagcloud">
-    {{- range .Data.Terms.Alphabetical }}
-    <li><a class="chip" href="{{ "tags/" | relURL }}{{ partial "tag-slug.html" .Page.Title }}/">{{ .Page.Title }} · {{ .Count }}</a></li>
+  {{ partial "ui/finder.html" (dict "mode" "tags" "id" "q-tags") }}
+
+  <section aria-labelledby="h-nhieu">
+    <h2 id="h-nhieu">Nhiều bài nhất</h2>
+    <ul class="rows cols">
+      {{- range first 12 .Data.Terms.ByCount }}
+      <li>{{ partial "ui/row.html" (dict "href" .Page.RelPermalink "title" .Page.Title "sub" (printf "%d bài" .Count) "t" true) }}</li>
+      {{- end }}
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-van">
+    <h2 id="h-van">Theo vần</h2>
+    <p class="note">Chạm một chữ cái để xem các đề tài.</p>
+    <nav class="letters" aria-label="Chọn chữ cái">
+      {{- range $letters }}
+      <a href="#{{ .id }}">{{ .name }}</a>
+      {{- end }}
+    </nav>
+    {{- range $letters }}
+    <div class="letter" id="{{ .id }}">
+      <h3 class="stalk">{{ if eq .name "0–9" }}Bắt đầu bằng số{{ else }}Vần {{ .name }}{{ end }} <small>{{ len .terms }} đề tài</small></h3>
+      <ul class="topiclist">
+        {{- range .terms }}
+        <li><a href="{{ .Page.RelPermalink }}"><span>{{ .Page.Title }}</span> <small>{{ .Count }}</small></a></li>
+        {{- end }}
+      </ul>
+    </div>
     {{- end }}
-  </ul>
+  </section>
+
+  {{- with $scripture }}
+  <section aria-labelledby="h-sach">
+    <h2 id="h-sach">Theo sách Kinh Thánh</h2>
+    <ul class="chips">
+      {{- range . }}
+      <li><a class="chip" href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <small>{{ .Count }}</small></a></li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
 </div>
 {{ end }}

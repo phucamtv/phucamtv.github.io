@@ -3,7 +3,7 @@ title: "Ba Bức Tường Sụp Đổ — Khi Tin Lành, Nhà Nước Và Chủ 
 date: 2014-03-19
 url: /baigiang/phong-trao-dai-ket-boi-dao/
 description: "Mục sư Stephen Bohr phân tích ba bức tường ngăn cách đang sụp đổ — giữa Tin Lành và Công giáo, giữa giáo hội và nhà nước, giữa chủ nghĩa cộng sản và La Mã — và cách sự sụp đổ ấy mở đường cho quyền lực toàn cầu của giáo hoàng như lời tiên tri Khải Huyền 13 mô tả."
-tags: ["Stephen Bohr", "Phong Trào Đại Kết", "Khải Huyền 13", "Tin Lành và Công Giáo", "Chính Trị và Tôn Giáo", "Luật Chủ Nhật", "Lời Tiên Tri", "Giáo Hoàng"]
+tags: ["Stephen Bohr", "Phong Trào Đại Kết", "Khải Huyền 13", "Tin Lành và Công Giáo", "Chính Trị Và Tôn Giáo", "Luật Chủ Nhật", "Lời Tiên Tri", "Giáo Hoàng"]
 authors: ["stephen-bohr"]
 plugins: [youtube]
 youtubeIDs: ["rUxTHJrUMCo"]

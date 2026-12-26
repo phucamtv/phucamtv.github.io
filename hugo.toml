@@ -2,6 +2,8 @@ baseURL = "https://phucam.tv/"
 locale = "vi"
 title = "Phúc Âm"
 timeZone = "Australia/Brisbane"
+# keep tag names as written: "Cô-rinh-tô", not "Cô-Rinh-Tô"
+capitalizeListTitles = false
 removePathAccents = true
 
 [server]

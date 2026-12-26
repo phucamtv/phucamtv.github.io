@@ -3,7 +3,7 @@ title: "Hành Trang Và Tác Phong Của Sứ Giả"
 date: 2023-11-08
 url: /baigiang/hanh-trang-va-tac-phong-cua-su-gia/
 description: "Bài giảng từ Ma-thi-ơ 10:8b-15 về hành trang và tác phong mà những sứ giả của Đức Chúa Trời cần tuân thủ khi đi truyền giảng Phúc Âm."
-tags: ["Ma-thi-ơ", "Sứ giả", "Truyền giáo", "Hầu việc Chúa"]
+tags: ["Ma-thi-ơ", "Sứ Giả", "Truyền Giáo", "Hầu Việc Chúa"]
 authors:
   - duong-quang-thoai
 plugins:
