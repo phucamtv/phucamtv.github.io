@@ -26,8 +26,8 @@
     {{- with $refs }}
     <section class="sec"><h2>Kinh Thánh trong bài</h2><ul class="chips">{{ range . }}<li><a class="chip" href="{{ .url }}" data-act="ref" data-ref="{{ .label }}">{{ .label }}</a></li>{{ end }}</ul></section>
     {{- end }}
-    {{- with .Params.tags }}
-    <section class="sec"><h2>Chủ đề</h2><ul class="chips">{{ range . }}<li><a class="chip" href="{{ "tags/" | relURL }}{{ . | urlize }}/">{{ . }}</a></li>{{ end }}</ul></section>
+    {{- with .GetTerms "tags" }}
+    <section class="sec"><h2>Chủ đề</h2><ul class="chips">{{ range . }}<li><a class="chip" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}</ul></section>
     {{- end }}
     {{- with .Params.series }}
       {{- $id := index . 0 }}

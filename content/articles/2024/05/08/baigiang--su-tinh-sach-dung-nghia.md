@@ -3,7 +3,7 @@ title: "Sự Tinh Sạch Đúng Nghĩa"
 date: 2024-05-08
 url: /baigiang/su-tinh-sach-dung-nghia/
 description: "Bài giảng về sự tinh sạch đúng nghĩa theo Ma-thi-ơ 15:1-20, phân tích sự khác biệt giữa nghi lễ bên ngoài và tâm lòng bên trong, qua câu chuyện Đức Chúa Giê-su đối đáp những người Pha-ri-si về việc rửa tay trước khi ăn."
-tags: ["Ma-thi-ơ 15", "Tinh Sạch", "Tâm Lòng", "Lời Truyền Khẩu", "Nghi Lễ", "Giả Hình", "Pha-ri-si"]
+tags: ["Ma-thi-ơ 15", "Tinh Sạch", "Tấm Lòng", "Lời Truyền Khẩu", "Nghi Lễ", "Giả Hình", "Pha-ri-si"]
 authors:
   - "duong-quang-thoai"
 plugins:
