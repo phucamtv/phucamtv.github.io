@@ -12,7 +12,7 @@ Bản tính và tích cách của chúng ta thay đổi dựa trên những hạ
 
 **Câu Hỏi Thảo Luận**:
 
-`1. Trong bối cảnh của Khải huyền 14:14-20 và nguyên tắc mùa gặt, mối liên hệ giữa việc được cứu bởi ân điển và lớn lên trong ân điển là gì?`z
+`1. Trong bối cảnh của Khải huyền 14:14-20 và nguyên tắc mùa gặt, mối liên hệ giữa việc được cứu bởi ân điển và lớn lên trong ân điển là gì?`
 
 `2. Thảo luận về những yếu tố cần thiết cho sự phát triển của cây và so sánh điều đó với sự trưởng thành tâm linh. Có những điểm nào giống nhau? Chúng ta có thể học được gì về cách cây phát triển để chúng ta có thể áp dụng cho đời sống của chính chúng ta?`
 

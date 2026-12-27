@@ -16,4 +16,4 @@ NGHIÊN CỨU BỔ TÚC
 
 `Có người đã từng nói: "Chúa cần nhân chứng hơn là luật sư". Bạn nghĩ gì về lời này?`
 
-`Vai trò của lời cầu nguyện trong`Hội Thánh`ban đầu là gì? Có một sự trùng hợp ngẫu nhiên rằng trong hầu hết các khoảnh khắc quyết định trong cuộc đời, chúng ta thấy một sự ưu tiên trong lời cầu nguyện (Công-vụ 1:24; 8:14-17; 9:11,12; 10:4,9,30; 13:2,3)? Lời cầu nguyện trong cuộc sống của chúng ta hôm nay là gì?`
+`Vai trò của lời cầu nguyện trong Hội Thánh ban đầu là gì? Có một sự trùng hợp ngẫu nhiên rằng trong hầu hết các khoảnh khắc quyết định trong cuộc đời, chúng ta thấy một sự ưu tiên trong lời cầu nguyện (Công-vụ 1:24; 8:14-17; 9:11,12; 10:4,9,30; 13:2,3)? Lời cầu nguyện trong cuộc sống của chúng ta hôm nay là gì?`
