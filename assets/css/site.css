@@ -158,7 +158,7 @@ body:not([data-page="home"]) .brand.lock{display:none}
 body:not([data-page="home"]) .brand.mark{display:block}
 
 /* ---------- thanh dưới (điện thoại) ---------- */
-.tabs{position:fixed;inset:auto 0 0 0;z-index:30;display:grid;grid-template-columns:1fr 1fr 1.150fr 1fr;background:var(--color-surface);border-top:1px solid var(--color-line-strong);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+.tabs{position:fixed;inset:auto 0 0 0;z-index:30;display:grid;grid-template-columns:1fr 1fr 1.150fr 1fr 1fr;background:var(--color-surface);border-top:1px solid var(--color-line-strong);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
 .tabs a,.tabs button{min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:var(--f-xs);line-height:1.2;text-align:center;font-weight:600;color:var(--color-text-2);text-decoration:none;border-radius:var(--radius-md)}
 .tabs svg{width:26px;height:26px;flex:none}
 .nw{white-space:nowrap}
@@ -228,6 +228,7 @@ body:not([data-page="home"]) .brand.mark{display:block}
 
 /* ---------- thẻ ---------- */
 .panel{background:var(--color-surface);border:1px solid var(--color-line);border-radius:var(--radius-lg);padding:var(--space-4);display:grid;gap:var(--space-3);min-width:0;align-content:start}
+.panel.promo img{display:block;width:100%;height:auto;max-height:180px;object-fit:cover;border-radius:var(--radius-md)}
 .panel.deep{background:var(--color-inverse);color:var(--color-on-inverse);border-color:var(--color-inverse-active)}
 .panel.deep .eyebrow{color:var(--color-gold)}
 .panel.deep .btn.fill{background:var(--color-gold);border-color:var(--color-gold);color:var(--color-inverse)}

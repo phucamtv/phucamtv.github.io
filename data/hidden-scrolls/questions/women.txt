@@ -1,0 +1,99 @@
+[woman-bible] diff=1
+vi: Hãy kể tên một người nữ trong Kinh Thánh.
+en: Name a woman in the Bible.
+1: mary, eve, sarah, martha
+2: ruth, esther, elizabeth, rachel, rebekah, mary-magdalene, delilah, hannah, leah, lot-wife, mary-bethany@Luke 10:39, samaritan-woman@John 4:9
+3: deborah, miriam, rahab, naomi, bathsheba, jezebel, hagar, abigail, priscilla, lydia, dorcas, sapphira, pharaoh-daughter, tamar-david
+4: jael, dinah, michal, athaliah, zipporah, jochebed, anna, joanna, salome, herodias, orpah, vashti, queen-sheba, tamar-judah, potiphar-wife, widow-zarephath@1 Kings 17:10, shunammite, peter-mother-in-law@Matthew 8:14
+5: huldah, keturah, bilhah, zilpah, phoebe, eunice, lois, rhoda, susanna, peninnah, merab, gomer, candace, pilate-wife, jephthah-daughter
+6: jehosheba, noadiah, achsah, shiphrah, puah, rizpah, damaris, euodia, syntyche, drusilla, bernice, abishag, jemimah, keziah, keren-happuch, mahlah, hoglah, milcah, ahinoam, maacah-david, haggith, abital, eglah
+
+[woman-ot] diff=1
+vi: Hãy kể tên một người nữ trong Cựu Ước.
+en: Name a woman in the Old Testament.
+1: eve, sarah, ruth, esther
+2: rachel, rebekah, leah, delilah, hannah, miriam, deborah
+3: rahab, naomi, bathsheba, jezebel, hagar, jael, abigail, lot-wife, pharaoh-daughter, job-wife
+4: dinah, michal, athaliah, zipporah, jochebed, vashti, queen-sheba, orpah, tamar-judah, potiphar-wife, noah-wife, endor-medium, jephthah-daughter
+5: huldah, keturah, bilhah, zilpah, peninnah, merab, gomer, shunammite, widow-zarephath, tamar-david, manoah-wife, zeresh, naaman-maid, widow-oil-woman, asenath, lot-daughters
+6: jehosheba, noadiah, achsah, shiphrah, puah, rizpah, abishag, jemimah, keziah, keren-happuch, mahlah, hoglah, milcah, noah-daughter, tirzah-daughter, adah-lamech, zillah, cozbi, samson-wife, ahinoam, maacah-david, haggith, abital, eglah
+
+[woman-nt] diff=1
+vi: Hãy kể tên một người nữ trong Tân Ước.
+en: Name a woman in the New Testament.
+1: mary, mary-magdalene, martha
+2: elizabeth, mary-bethany, samaritan-woman, priscilla, lydia, bleeding-woman, jairus-daughter, adulteress
+3: dorcas, sapphira, anna, herodias, peter-mother-in-law, nain-widow, poor-widow, canaanite-woman
+4: joanna, salome, phoebe, pilate-wife, rhoda, herodias-daughter, bent-woman, mary-james
+5: eunice, lois, susanna, candace, mary-mark
+6: damaris, euodia, syntyche, drusilla, bernice, mary-clopas, chloe, claudia, jezebel@Revelation 2:20
+
+[mother] diff=2
+vi: Hãy kể tên một người mẹ được nêu trong Kinh Thánh.
+en: Name a mother mentioned in the Bible.
+1: mary@Matthew 2:11, eve@Genesis 4:1, sarah@Genesis 21:7, hannah, elizabeth
+2: rebekah@Genesis 25:28, rachel@Genesis 30:22, leah@Genesis 29:32, hagar@Genesis 16:15, bathsheba@1 Kings 2:13, jochebed
+3: naomi@Ruth 1:3, ruth@Ruth 4:13, shunammite@2 Kings 4:17, widow-zarephath@1 Kings 17:20, herodias@Matthew 14:6, samson-mother
+4: bilhah@Genesis 30:5, zilpah@Genesis 30:10, eunice, tamar-judah@Matthew 1:3, athaliah@2 Kings 11:1, asenath@Genesis 41:50, rahab@Matthew 1:5, jezebel@2 Kings 9:22, zipporah@Exodus 2:22, abigail@2 Samuel 3:3
+5: rizpah@2 Samuel 21:8, maacah-david, haggith@1 Kings 1:5, lois, zeruiah, ahinoam@2 Samuel 3:2, gomer, pharaoh-daughter@Exodus 2:10, mary-mark
+6: keturah@Genesis 25:4, peninnah, milcah@Genesis 24:15, naamah-rehoboam, abital, eglah, deborah@Judges 5:7
+
+[queen] diff=2
+vi: Hãy kể tên một người nữ là hoàng hậu hoặc nữ vương trong Kinh Thánh.
+en: Name a queen in the Bible.
+1: esther, queen-sheba, jezebel
+2: vashti, athaliah@2 Kings 11:3
+3: bathsheba@1 Kings 2:19, candace
+4: michal@2 Samuel 6:20, herodias@Mark 6:17
+5: bernice@Acts 25:23, maacah-asa
+6: abigail@2 Samuel 2:2, ahinoam@2 Samuel 2:2, tahpenes, haggith, abital, eglah
+
+[patriarch-wife] diff=2
+vi: Hãy kể tên vợ của Áp-ra-ham, Y-sác hoặc Gia-cốp.
+en: Name a wife of Abraham, Isaac or Jacob.
+1: sarah@Genesis 18:9, rebekah, rachel
+2: leah
+3: hagar@Genesis 16:3
+4: bilhah@Genesis 37:2
+5: zilpah@Genesis 37:2
+6: keturah
+
+[prophetess] diff=3
+vi: Hãy kể tên một nữ tiên tri (hoặc người nữ nói tiên tri) trong Kinh Thánh.
+en: Name a prophetess in the Bible.
+1: deborah
+2: miriam
+3: anna, philip-daughters
+4: huldah, isaiah-wife
+5: noadiah
+6: elizabeth@Luke 1:41, hannah@1 Samuel 2:1
+
+[genesis-woman] diff=2
+vi: Hãy kể tên một người nữ trong sách Sáng-thế Ký.
+en: Name a woman in the book of Genesis.
+1: eve, sarah
+2: rachel, rebekah, leah
+3: hagar, lot-wife, dinah@Genesis 34:1
+4: potiphar-wife, tamar-judah, asenath, lot-daughters, noah-wife
+5: keturah, bilhah, zilpah, adah-lamech, zillah
+6: milcah, deborah-nurse, naamah, oholibamah
+
+[david-wife] diff=3
+vi: Hãy kể tên một người vợ của vua Đa-vít.
+en: Name a wife of King David.
+1: bathsheba@2 Samuel 12:24
+2: abigail@1 Samuel 25:42, michal@1 Samuel 18:27
+3: ahinoam
+4: maacah-david
+5: haggith, abital
+6: eglah
+
+[woman-helper] diff=2
+vi: Hãy kể tên một người nữ đã giúp đỡ hoặc cứu người khác trong Kinh Thánh.
+en: Name a woman who helped or rescued someone.
+1: ruth@Ruth 2:2, esther@Esther 7:3, rahab
+2: martha, pharaoh-daughter@Exodus 2:6, abigail@1 Samuel 25:18, miriam@Exodus 2:7, dorcas@Acts 9:36, rebekah@Genesis 24:19, deborah@Judges 4:9
+3: jochebed@Exodus 2:2, shunammite@2 Kings 4:8, widow-zarephath@1 Kings 17:15, lydia@Acts 16:15, priscilla@Romans 16:3, jael, naaman-maid@2 Kings 5:3, naomi@Ruth 3:1, mary-magdalene@Luke 8:2, mary-bethany, zipporah@Exodus 4:25
+4: michal@1 Samuel 19:12, shiphrah@Exodus 1:17, puah@Exodus 1:17, joanna, phoebe@Romans 16:2, samaritan-woman@John 4:39
+5: jehosheba, susanna, wise-woman-abel, peter-mother-in-law@Matthew 8:15
+6: abishag@1 Kings 1:15, bahurim-woman

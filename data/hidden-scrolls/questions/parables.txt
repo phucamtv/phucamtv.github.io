@@ -1,0 +1,39 @@
+[parable] diff=1
+vi: Hãy kể tên một ví dụ (dụ ngôn) của Đức Chúa Giê-su.
+en: Name a parable of Jesus.
+1: good-samaritan, prodigal-son, sower, lost-sheep
+2: talents, ten-virgins, mustard-seed, wise-builder
+3: lost-coin, rich-lazarus, vineyard-workers, wheat-tares, pharisee-publican, rich-fool
+4: hidden-treasure, pearl-price, dragnet, leaven, unforgiving-servant, wedding-feast, barren-fig, two-sons, good-shepherd
+5: wicked-tenants, great-supper, friend-midnight, unjust-judge, new-cloth, new-wine, minas, sheep-goats, lamp-bushel
+6: unjust-steward, two-debtors, growing-seed, unprofitable-servants, watchful-servants, faithful-servant, budding-fig, tower-builder, salt-light
+
+[parable-matthew] diff=3
+vi: Hãy kể tên một ví dụ được chép trong Phúc Âm Ma-thi-ơ.
+en: Name a parable recorded in Matthew.
+1: sower, talents, ten-virgins
+2: lost-sheep@Matthew 18:12, wise-builder, mustard-seed, wheat-tares
+3: hidden-treasure, pearl-price, vineyard-workers, unforgiving-servant
+4: dragnet, leaven, wedding-feast, sheep-goats
+5: two-sons@Matthew 21:28, wicked-tenants@Matthew 21:33, faithful-servant, budding-fig, good-bad-tree, thief-night, salt-light
+6: new-cloth, new-wine, lamp-bushel, children-market, unclean-spirit-return, householder-treasure
+
+[parable-luke] diff=2
+vi: Hãy kể tên một ví dụ được chép trong Phúc Âm Lu-ca.
+en: Name a parable recorded in Luke.
+1: good-samaritan, prodigal-son@Luke 15:12
+2: lost-sheep, rich-lazarus, lost-coin
+3: rich-fool, pharisee-publican, sower@Luke 8:5, mustard-seed@Luke 13:19, wise-builder@Luke 6:48, wicked-tenants@Luke 20:9
+4: great-supper, barren-fig, friend-midnight, unjust-judge
+5: minas, unjust-steward, blind-guide, new-cloth@Luke 5:36, new-wine@Luke 5:37, faithful-servant@Luke 12:42, lamp-bushel@Luke 8:16, budding-fig@Luke 21:29
+6: two-debtors, unprofitable-servants, watchful-servants, leaven@Luke 13:21, tower-builder, lowest-seat, salt-light@Luke 14:34
+
+[parable-nature] diff=2
+vi: Hãy kể tên một ví dụ của Đức Chúa Giê-su nói về gieo trồng hoặc cây cối.
+en: Name a parable of Jesus about sowing or plants.
+1: sower, mustard-seed
+2: wheat-tares
+3: vineyard-workers, barren-fig, vine-branches
+4: wicked-tenants@Matthew 21:33, good-bad-tree
+5: budding-fig, growing-seed, grain-of-wheat
+6: two-sons@Matthew 21:28

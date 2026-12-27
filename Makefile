@@ -1,4 +1,4 @@
-.PHONY: build serve clean find-video-only optimize-images verify-nav
+.PHONY: build serve clean find-video-only optimize-images verify-nav games test-games
 
 build:
 	hugo --minify
@@ -15,6 +15,15 @@ clean:
 # a running server instead. Needs CHROME_BIN outside macOS.
 verify-nav:
 	node scripts/verify-nav.mjs $(if $(URL),--url $(URL),)
+
+# Kho Báu Kinh Thánh: validate and regenerate its data, then test it. The browser
+# run needs Playwright.
+games:
+	node scripts/hidden-scrolls/build.mjs
+
+test-games:
+	node --test tests/hidden-scrolls/*.test.mjs
+	node tests/hidden-scrolls/e2e.mjs
 
 find-video-only:
 	bun scripts/find-video-only-articles.ts

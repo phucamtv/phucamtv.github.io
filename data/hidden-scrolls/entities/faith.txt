@@ -1,0 +1,58 @@
+fruit-love | Lòng yêu thương | Love | Galatians 5:22 | Đứng đầu trái của Thánh Linh. | First named of the fruit of the Spirit. | alt=Yêu thương; Tình yêu thương; Tình yêu | ev=yêu thương
+fruit-joy | Sự vui mừng | Joy | Galatians 5:22 | Niềm vui không tùy hoàn cảnh. | A gladness beyond circumstances. | alt=Vui mừng; Niềm vui | ev=vui mừng
+fruit-peace | Bình an | Peace | Galatians 5:22 | Sự yên ổn trong tâm linh. | Calm of spirit. | alt=Sự bình an; Hòa bình
+fruit-patience | Nhịn nhục | Patience | Galatians 5:22 | Bền lòng chịu đựng người khác. | Long-suffering toward others. | alt=Nhẫn nại; Kiên nhẫn; Nhẫn nhục; Longsuffering
+fruit-kindness | Nhân từ | Kindness | Galatians 5:22 | Lòng tử tế đầy ơn. | Gracious goodwill. | alt=Sự nhân từ; Tử tế; Gentleness
+fruit-goodness | Hiền lành | Goodness | Galatians 5:22 | Điều lành thể hiện qua việc làm. | Goodness shown in deeds. | alt=Sự hiền lành; Tốt lành
+fruit-faithfulness | Trung tín | Faithfulness | Galatians 5:22 | Đáng tin cậy trong mọi sự. | Trustworthiness in all things. | alt=Sự trung tín; Thành tín; Faith
+fruit-gentleness | Mềm mại | Meekness | Galatians 5:22 | Sự khiêm hòa, nhu mì. | Humble gentleness. | alt=Sự mềm mại; Nhu mì; Mềm mỏng; Humility
+fruit-selfcontrol | Tiết độ | Self-control | Galatians 5:22 | Làm chủ bản thân. | Mastery over oneself. | alt=Sự tiết độ; Tự chủ; Temperance
+beat-poor | Kẻ có lòng khó khăn | The poor in spirit | Matthew 5:3 | “Vì nước thiên đàng là của những kẻ ấy!” | Theirs is the kingdom of heaven. | alt=Người có lòng khó khăn; Kẻ nghèo khó tâm linh; Người khiêm nhường trong tâm linh; Poor in spirit | kw=lòng khó khăn; poor spirit; nghèo khó | ev=khó khăn
+beat-mourn | Kẻ than khóc | Those who mourn | Matthew 5:4 | “Vì sẽ được yên ủi!” | They shall be comforted. | alt=Người than khóc; Mourners | kw=than khóc; mourn | ev=than khóc
+beat-meek | Kẻ nhu mì | The meek | Matthew 5:5 | “Vì sẽ hưởng được đất!” | They shall inherit the earth. | alt=Người nhu mì; Nhu mì; Meek | kw=nhu mì; meek | ev=nhu mì
+beat-hunger | Kẻ đói khát sự công bình | Those who hunger for righteousness | Matthew 5:6 | “Vì sẽ được no đủ!” | They shall be filled. | alt=Người đói khát; Đói khát sự công bình | kw=đói khát; hunger; thirst | ev=đói khát
+beat-merciful | Kẻ hay thương xót | The merciful | Matthew 5:7 | “Vì sẽ được thương xót!” | They shall receive mercy. | alt=Người hay thương xót; Merciful | kw=thương xót; merciful; mercy | ev=thương xót
+beat-pure | Kẻ có lòng trong sạch | The pure in heart | Matthew 5:8 | “Vì sẽ thấy Đức Chúa Trời!” | They shall see God. | alt=Người trong sạch; Pure in heart | kw=trong sạch; pure | ev=trong sạch
+beat-peacemaker | Kẻ làm cho người hòa thuận | The peacemakers | Matthew 5:9 | “Vì sẽ được gọi là con Đức Chúa Trời!” | They shall be called sons of God. | alt=Người hòa giải; Người làm hòa; Peacemakers | kw=hòa thuận; hòa giải; peacemaker; peacemakers; làm hòa | ev=hòa thuận
+beat-persecuted | Kẻ chịu bắt bớ vì sự công bình | The persecuted | Matthew 5:10 | “Vì nước thiên đàng là của những kẻ ấy!” | Theirs is the kingdom. | alt=Người bị bắt bớ; Persecuted | kw=bắt bớ; persecuted | ev=bắt bớ
+title-lamb | Chiên Con của Đức Chúa Trời | Lamb of God | John 1:29 | Đấng cất tội lỗi thế gian đi. | Who takes away the sin of the world. | alt=Chiên Con; Chiên của Đức Chúa Trời; Lamb | ev=Chiên con
+title-messiah | Đấng Mê-si | Messiah | John 4:25 | Đấng được xức dầu mà dân trông đợi. | The awaited Anointed One. | alt=Mê-si; Đấng Christ; Christ; Ki-tô; Đấng Cơ-đốc | ev=Mê-si
+title-savior | Cứu Chúa | Saviour | Luke 2:11 | Đấng giáng sinh tại thành Đa-vít để cứu chúng ta. | Born in David's town to save. | alt=Đấng Cứu Thế; Đấng Cứu Chuộc; Savior
+title-immanuel | Em-ma-nu-ên | Immanuel | Matthew 1:23 | Nghĩa là: Đức Chúa Trời ở cùng chúng ta. | It means God with us. | alt=Emmanuel
+title-word | Ngôi Lời | The Word | John 1:1 | Ban đầu có Ngôi Lời. | In the beginning was the Word. | alt=Lời; Đạo
+title-son-god | Con Đức Chúa Trời | Son of God | Mark 1:1 | Danh xưng bày tỏ thần tính của Ngài. | A title declaring his divinity.
+title-son-man | Con người | Son of Man | Matthew 8:20 | Danh Đức Chúa Giê-su thường dùng để gọi mình. | The title Jesus often used of himself. | ev=Con người
+title-son-david | Con cháu Đa-vít | Son of David | Matthew 21:9 | Vị Vua theo lời hứa với Đa-vít. | The king promised to David. | alt=Con vua Đa-vít | ev=con vua Đa-vít
+title-king-jews | Vua dân Giu-đa | King of the Jews | Matthew 27:37 | Dòng chữ treo trên đầu Ngài nơi thập tự. | The inscription over his head. | alt=Vua của dân Do Thái; Vua | ev=Vua dân Giu-đa
+title-king-kings | Vua của muôn vua | King of kings | Revelation 19:16 | Danh ghi trên áo và đùi Đấng đắc thắng. | Written on the victor's robe and thigh. | alt=Vua của các vua; Chúa của các chúa | ev=Vua của các vua
+title-rabbi | Thầy | Teacher | John 13:13 | Các môn đồ gọi Ngài là Thầy và Chúa. | Disciples called him Teacher and Lord. | alt=Ra-bi; Ra-bu-ni; Rabbi; Master
+title-lion-judah | Sư tử của chi phái Giu-đa | Lion of Judah | Revelation 5:5 | Đấng đã thắng và mở được cuốn sách. | Who triumphed to open the scroll. | alt=Sư tử chi phái Giu-đa; Sư tử Giu-đa | kw=sư tử; lion | ev=sư tử
+title-morning-star | Sao mai sáng chói | Bright Morning Star | Revelation 22:16 | Đấng báo hiệu ngày mới. | Herald of the new day. | alt=Sao mai; Ngôi sao mai | ev=sao mai
+title-alpha | An-pha và Ô-mê-ga | Alpha and Omega | Revelation 22:13 | Đầu tiên và cuối cùng. | The first and the last. | alt=An-pha; Đầu tiên và cuối cùng; Đầu và cuối | ev=An-pha
+title-high-priest | Thầy tế lễ thượng phẩm | High Priest | Hebrews 4:14 | Đấng cầu thay cho chúng ta trên trời. | Our intercessor in heaven. | alt=Thầy Tế Lễ; Thầy cả thượng phẩm | ev=thượng phẩm
+title-mediator | Đấng Trung Bảo | Mediator | 1 Timothy 2:5 | Chỉ có một Đấng Trung Bảo giữa Đức Chúa Trời và loài người. | The one mediator between God and humanity. | alt=Trung Bảo
+title-advocate | Đấng cầu thay | Advocate | 1 John 2:1 | Chúng ta có Đấng cầu thay ở nơi Đức Chúa Cha. | We have an advocate with the Father. | alt=Đấng biện hộ | ev=cầu thay
+title-cornerstone | Đá góc nhà | Cornerstone | Ephesians 2:20 | Nền tảng liên kết cả ngôi nhà. | The stone binding the building. | alt=Đá đầu góc; Hòn đá góc nhà
+title-prince-peace | Chúa Bình An | Prince of Peace | Isaiah 9:5 | Một trong các danh xưng trong lời tiên tri Ê-sai. | One of Isaiah's titles. | ev=Chúa Bình an
+title-counselor | Đấng Mưu Luận | Wonderful Counsellor | Isaiah 9:5 | “Đấng Lạ lùng, Đấng Mưu luận.” | Wonderful Counsellor. | alt=Đấng Lạ Lùng; Lạ lùng; Counselor | ev=Mưu luận
+title-holy-one | Đấng Thánh của Đức Chúa Trời | Holy One of God | John 6:69 | Lời xưng nhận của các môn đồ. | A confession of the disciples. | alt=Đấng Thánh | ev=thánh
+iam-bread | Ta là bánh của sự sống | I am the bread of life | John 6:35 | Ai đến cùng Ngài chẳng hề đói. | Whoever comes will never hunger. | alt=Bánh của sự sống; Bánh hằng sống; Bread of life | kw=bánh; bread | ev=bánh của sự sống
+iam-light | Ta là sự sáng của thế gian | I am the light of the world | John 8:12 | Người theo Ngài chẳng đi nơi tối tăm. | Followers never walk in darkness. | alt=Sự sáng của thế gian; Ánh sáng thế gian; Light of the world | kw=sự sáng; ánh sáng; light | ev=sự sáng của thế gian
+iam-door | Ta là cái cửa | I am the door | John 10:9 | Ai bởi Ngài mà vào thì được cứu. | Whoever enters by him is saved. | alt=Cái cửa; Cửa của chiên; Door; Gate | kw=cửa; door; gate | ev=cái cửa
+iam-shepherd | Ta là người chăn hiền lành | I am the good shepherd | John 10:14 | Ngài biết chiên mình và chiên biết Ngài. | He knows his own and they know him. | alt=Người chăn hiền lành; Đấng Chăn Chiên; Good Shepherd | kw=chăn; shepherd | ev=chăn hiền
+iam-resurrection | Ta là sự sống lại và sự sống | I am the resurrection and the life | John 11:25 | Kẻ nào tin Ngài thì sẽ sống. | Whoever believes will live. | alt=Sự sống lại và sự sống; Resurrection and life | kw=sống lại; resurrection | ev=sự sống lại
+iam-way | Ta là đường đi, lẽ thật và sự sống | I am the way, the truth and the life | John 14:6 | Chẳng bởi Ngài thì không ai đến được cùng Cha. | No one comes to the Father except through him. | alt=Đường đi; Lẽ thật; Đường đi lẽ thật và sự sống; Way truth life | kw=đường đi; lẽ thật; way; truth | ev=đường đi
+iam-vine | Ta là gốc nho | I am the vine | John 15:5 | Ai cứ ở trong Ngài thì kết quả nhiều. | Those who abide bear much fruit. | alt=Gốc nho; Gốc nho thật; True vine; Cây nho | kw=nho; vine | ev=gốc nho
+iam-before-abraham | Ta là Đấng Hằng Hữu | Before Abraham was, I am | John 8:58 | “Trước khi chưa có Áp-ra-ham, đã có ta.” | A claim to eternal existence. | alt=Đấng Hằng Hữu; Đã có ta; Trước khi có Áp-ra-ham đã có ta | kw=hằng hữu; trước áp-ra-ham; before abraham | ev=đã có ta
+amram | Am-ram | Amram | Hebrews 11:23 | Cha của Môi-se, bởi đức tin giấu con ba tháng. | Moses' father, who by faith hid him for three months. | ev=cha mẹ người
+iam-king | Ta là vua | I am a king | John 18:37 | Lời Đức Chúa Giê-su đáp Phi-lát. | Jesus' answer to Pilate. | alt=Vua; King | ev=ta là vua
+iam-son-of-god | Ta là Con Đức Chúa Trời | I am the Son of God | John 10:36 | Lời Đức Chúa Giê-su nói với người Do Thái. | What Jesus told those who accused him. | alt=Con Đức Chúa Trời; Son of God | ev=ta là con Đức Chúa Trời
+title-lord | Chúa | Lord | Acts 2:36 | Đức Chúa Trời đã tôn Ngài làm Chúa và Đấng Cơ-đốc. | God made him both Lord and Christ. | alt=Đức Chúa; Chúa Cứu Thế; Lord
+title-god | Đức Chúa Trời | God | John 20:28 | Thô-ma xưng nhận: Lạy Chúa tôi và Đức Chúa Trời tôi. | Thomas confessed: my Lord and my God.
+title-only-son | Con Một | Only Son | John 3:16 | Con Một mà Đức Chúa Trời ban cho thế gian. | The only Son God gave to the world. | alt=Con Một của Đức Chúa Trời; Con độc sanh
+title-prophet | Đấng tiên tri | Prophet | Matthew 21:11 | Đoàn dân gọi Ngài là Đấng tiên tri ở Na-xa-rét. | The crowds called him the prophet from Nazareth. | alt=Tiên tri; Đấng Tiên Tri | ev=Đấng tiên tri
+title-bridegroom | Chàng rể | Bridegroom | Matthew 9:15 | Ngài tự ví mình như chàng rể. | He likened himself to a bridegroom. | alt=Tân lang
+title-head | Đầu Hội Thánh | Head of the Church | Ephesians 5:23 | Đấng Cơ-đốc là đầu, Hội Thánh là thân thể Ngài. | Christ is the head and the church his body. | alt=Đầu của Hội Thánh | ev=đầu Hội thánh
+title-judge | Đấng Phán Xét | Judge | Acts 10:42 | Đấng được lập để đoán xét kẻ sống và kẻ chết. | Appointed to judge the living and the dead. | alt=Quan Án; Đấng Đoán Xét | ev=đoán xét kẻ sống
+title-last-adam | A-đam sau hết | The last Adam | 1 Corinthians 15:45 | A-đam sau hết là thần ban sự sống. | The last Adam became a life-giving spirit. | alt=A-đam sau cùng; A-đam thứ hai
+title-father | Cha Đời Đời | Everlasting Father | Isaiah 9:5 | Một danh xưng trong lời tiên tri Ê-sai. | One of Isaiah's titles. | alt=Đức Chúa Trời Quyền Năng

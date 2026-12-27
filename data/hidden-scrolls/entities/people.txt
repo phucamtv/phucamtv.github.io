@@ -1,0 +1,301 @@
+# id | Tên | Name | câu tham chiếu | mô tả | description | alt= ev= kw= amb= status=
+adam | A-đam | Adam | Genesis 2:20 | Người đầu tiên được Đức Chúa Trời dựng nên và đặt trong vườn Ê-đen. | The first man, placed by God in the garden of Eden.
+cain | Ca-in | Cain | Genesis 4:8 | Con đầu của A-đam và Ê-va, người đã giết em mình. | Adam and Eve's firstborn, who killed his brother.
+abel | A-bên | Abel | Genesis 4:2 | Người chăn chiên, dâng của lễ được Đức Giê-hô-va đoái xem. | A shepherd whose offering the Lord accepted.
+seth | Sết | Seth | Genesis 4:25 | Con trai A-đam sinh ra sau khi A-bên qua đời. | The son born to Adam after Abel's death.
+enoch | Hê-nóc | Enoch | Genesis 5:24 | Đồng đi cùng Đức Chúa Trời, rồi được Ngài tiếp đi. | Walked with God, and God took him.
+methuselah | Mê-tu-sê-la | Methuselah | Genesis 5:27 | Người sống lâu nhất được Kinh Thánh ghi lại: 969 tuổi. | The longest-lived person in Scripture: 969 years.
+noah | Nô-ê | Noah | Genesis 6:9 | Người công bình đóng tàu cứu gia đình mình khỏi nước lụt. | A righteous man who built the ark to save his family from the flood.
+shem | Sem | Shem | Genesis 9:26 | Con trai Nô-ê, tổ phụ của dòng dõi Áp-ra-ham. | Noah's son and ancestor of Abraham.
+ham | Cham | Ham | Genesis 9:22 | Một trong ba con trai của Nô-ê. | One of Noah's three sons.
+japheth | Gia-phết | Japheth | Genesis 9:27 | Một trong ba con trai của Nô-ê. | One of Noah's three sons.
+nimrod | Nim-rốt | Nimrod | Genesis 10:9 | Người thợ săn can đảm, khởi đầu một vương quốc tại Ba-bên. | A mighty hunter whose kingdom began at Babel. | ev=Nước người sơ lập
+abraham | Áp-ra-ham | Abraham | Genesis 17:5 | Tổ phụ đức tin, được Đức Chúa Trời gọi và lập giao ước. | Father of the faithful, called by God into covenant. | alt=Áp-ram; Abram | ev=đấng tiên tri
+lot | Lót | Lot | Genesis 13:11 | Cháu của Áp-ra-ham, được cứu khỏi thành Sô-đôm. | Abraham's nephew, rescued from Sodom.
+melchizedek | Mên-chi-xê-đéc | Melchizedek | Genesis 14:18 | Vua Sa-lem và thầy tế lễ của Đức Chúa Trời Chí Cao. | King of Salem and priest of God Most High.
+isaac | Y-sác | Isaac | Genesis 21:3 | Con trai lời hứa của Áp-ra-ham và Sa-ra. | The son of promise born to Abraham and Sarah. | ev=nhiều bầy chiên; dâu
+ishmael | Ích-ma-ên | Ishmael | Genesis 16:15 | Con trai đầu của Áp-ra-ham, do A-ga sinh. | Abraham's first son, born to Hagar.
+zimran | Xim-ram | Zimran | Genesis 25:2 | Con trai của Áp-ra-ham và Kê-tu-ra. | A son of Abraham and Keturah.
+jokshan | Giốc-chan | Jokshan | Genesis 25:2 | Con trai của Áp-ra-ham và Kê-tu-ra. | A son of Abraham and Keturah.
+medan | Mê-đan | Medan | Genesis 25:2 | Con trai của Áp-ra-ham và Kê-tu-ra. | A son of Abraham and Keturah.
+midian-son | Ma-đi-an | Midian | Genesis 25:2 | Con trai Áp-ra-ham, tổ của dân Ma-đi-an. | A son of Abraham, ancestor of the Midianites.
+ishbak | Dích-bác | Ishbak | Genesis 25:2 | Con trai của Áp-ra-ham và Kê-tu-ra. | A son of Abraham and Keturah.
+shuah | Su-ách | Shuah | Genesis 25:2 | Con trai của Áp-ra-ham và Kê-tu-ra. | A son of Abraham and Keturah.
+laban | La-ban | Laban | Genesis 29:13 | Anh của Rê-bê-ca, cha của Lê-a và Ra-chên. | Rebekah's brother, father of Leah and Rachel. | ev=hớt lông chiên
+bethuel | Bê-tu-ên | Bethuel | Genesis 24:15 | Cha của Rê-bê-ca. | Rebekah's father.
+jacob | Gia-cốp | Jacob | Genesis 25:26 | Con trai Y-sác, được đổi tên là Y-sơ-ra-ên. | Isaac's son, renamed Israel. | alt=Y-sơ-ra-ên; Israel | ev=chiêm bao
+esau | Ê-sau | Esau | Genesis 25:25 | Anh song sinh của Gia-cốp, bán quyền trưởng nam. | Jacob's twin, who sold his birthright. | amb=Ê-đôm
+reuben | Ru-bên | Reuben | Genesis 29:32 | Con trưởng nam của Gia-cốp và Lê-a. | Jacob's firstborn, by Leah. | ev=giam họ chung trong ngục
+simeon-jacob | Si-mê-ôn | Simeon | Genesis 29:33 | Con trai thứ hai của Gia-cốp. | Jacob's second son.
+levi | Lê-vi | Levi | Genesis 29:34 | Con trai Gia-cốp, tổ của chi phái thầy tế lễ. | Jacob's son, father of the priestly tribe.
+judah | Giu-đa | Judah | Genesis 29:35 | Con trai Gia-cốp, tổ của dòng vua Đa-vít và của Đấng Mê-si. | Jacob's son, ancestor of David and the Messiah.
+dan | Đan | Dan | Genesis 30:6 | Con trai Gia-cốp, do Bi-la sinh. | Jacob's son, born to Bilhah.
+naphtali | Nép-ta-li | Naphtali | Genesis 30:8 | Con trai Gia-cốp, do Bi-la sinh. | Jacob's son, born to Bilhah.
+gad-jacob | Gát | Gad | Genesis 30:11 | Con trai Gia-cốp, do Xinh-ba sinh. | Jacob's son, born to Zilpah.
+asher | A-se | Asher | Genesis 30:13 | Con trai Gia-cốp, do Xinh-ba sinh. | Jacob's son, born to Zilpah.
+issachar | Y-sa-ca | Issachar | Genesis 30:18 | Con trai Gia-cốp và Lê-a. | Son of Jacob and Leah.
+zebulun | Sa-bu-lôn | Zebulun | Genesis 30:20 | Con trai Gia-cốp và Lê-a. | Son of Jacob and Leah.
+joseph-jacob | Giô-sép | Joseph | Genesis 37:3 | Bị các anh bán sang Ê-díp-tô, về sau cai trị cả xứ và cứu gia đình. | Sold by his brothers, he rose to rule Egypt and saved his family. | amb=Giô-sép; Joseph | alt=Xa-phơ-nát-Pha-nê-ách
+benjamin | Bên-gia-min | Benjamin | Genesis 35:18 | Con út của Gia-cốp, mẹ là Ra-chên. | Jacob's youngest son, born to Rachel. | alt=Bê-nô-ni
+manasseh-joseph | Ma-na-se | Manasseh | Genesis 41:51 | Con trưởng của Giô-sép, tổ một chi phái. | Joseph's firstborn, father of a tribe.
+ephraim | Ép-ra-im | Ephraim | Genesis 41:52 | Con thứ của Giô-sép, tổ một chi phái. | Joseph's second son, father of a tribe.
+potiphar | Phô-ti-pha | Potiphar | Genesis 39:1 | Quan thị vệ Ê-díp-tô đã mua Giô-sép. | The Egyptian officer who bought Joseph.
+job | Gióp | Job | Job 1:1 | Người trọn lành giữ lòng tin giữa hoạn nạn lớn. | A blameless man who held to God through great suffering.
+moses | Môi-se | Moses | Exodus 3:4 | Người dẫn dân Y-sơ-ra-ên ra khỏi Ê-díp-tô và nhận luật pháp tại Si-na-i. | Led Israel out of Egypt and received the law at Sinai. | alt=Moise; Mô-se
+aaron | A-rôn | Aaron | Exodus 28:1 | Anh của Môi-se, thầy tế lễ thượng phẩm đầu tiên. | Moses' brother and the first high priest.
+jethro | Giê-trô | Jethro | Exodus 18:1 | Thầy tế lễ xứ Ma-đi-an, ông gia của Môi-se. | Priest of Midian and Moses' father-in-law. | alt=Rê-u-ên
+gershom | Ghẹt-sôn | Gershom | Exodus 2:22 | Con trai đầu của Môi-se, sinh tại xứ Ma-đi-an. | Moses' firstborn, born in Midian.
+eliezer-moses | Ê-li-ê-se | Eliezer | Exodus 18:4 | Con trai thứ hai của Môi-se. | Moses' second son.
+nadab | Na-đáp | Nadab | Leviticus 10:1 | Con trai A-rôn, chết vì dâng lửa lạ. | Aaron's son who died offering unauthorised fire.
+abihu | A-bi-hu | Abihu | Leviticus 10:1 | Con trai A-rôn, chết cùng Na-đáp vì dâng lửa lạ. | Aaron's son who died with Nadab.
+eleazar | Ê-lê-a-sa | Eleazar | Numbers 20:28 | Con trai A-rôn, kế vị cha làm thầy tế lễ thượng phẩm. | Aaron's son and successor as high priest.
+ithamar | Y-tha-ma | Ithamar | Exodus 38:21 | Con trai út của A-rôn, coi sóc công việc người Lê-vi. | Aaron's youngest son, who oversaw the Levites' work.
+phinehas | Phi-nê-a | Phinehas | Numbers 25:11 | Cháu A-rôn, thầy tế lễ sốt sắng làm ngừng tai vạ. | Aaron's grandson, whose zeal stopped a plague.
+joshua | Giô-suê | Joshua | Joshua 1:1 | Kế vị Môi-se, dẫn dân vào đất hứa. | Moses' successor, who led Israel into the promised land. | amb=Hô-sê
+caleb | Ca-lép | Caleb | Numbers 14:24 | Thám tử trung tín, được vào đất hứa. | A faithful spy who entered the promised land.
+hur | Hu-rơ | Hur | Exodus 17:12 | Cùng A-rôn đỡ tay Môi-se trong trận đánh A-ma-léc. | Held up Moses' hands with Aaron against Amalek.
+bezalel | Bết-sa-lê-ên | Bezalel | Exodus 31:2 | Nghệ nhân được đầy dẫy Thánh Linh để làm đền tạm. | The craftsman filled with the Spirit to make the tabernacle.
+oholiab | Ô-hô-li-áp | Oholiab | Exodus 31:6 | Người phụ giúp Bết-sa-lê-ên làm đền tạm. | Bezalel's partner in building the tabernacle.
+korah | Cô-rê | Korah | Numbers 16:1 | Người Lê-vi cầm đầu cuộc phản loạn chống Môi-se. | The Levite who led a revolt against Moses.
+balaam | Ba-la-am | Balaam | Numbers 22:28 | Thầy bói được thuê rủa sả Y-sơ-ra-ên nhưng lại phải chúc lành. | Hired to curse Israel, he could only bless. | ev=người tiên tri đó
+achan | A-can | Achan | Joshua 7:1 | Lấy vật đáng diệt tại Giê-ri-cô, khiến Y-sơ-ra-ên bại trận. | Took devoted things at Jericho, bringing defeat on Israel.
+othniel | Ốt-ni-ên | Othniel | Judges 3:9 | Quan xét đầu tiên, giải cứu dân khỏi vua Mê-sô-bô-ta-mi. | The first judge, who freed Israel from Mesopotamia.
+ehud | Ê-hút | Ehud | Judges 3:15 | Quan xét thuận tay trái, hạ vua Mô-áp Éc-lôn. | The left-handed judge who struck down Eglon of Moab.
+shamgar | Sam-ga | Shamgar | Judges 3:31 | Dùng đót đánh bò mà đánh hạ sáu trăm người Phi-li-tin. | Struck down six hundred Philistines with an ox goad.
+barak | Ba-rác | Barak | Judges 4:6 | Tướng cùng Đê-bô-ra đánh bại quân Si-sê-ra. | With Deborah, defeated Sisera's army.
+sisera | Si-sê-ra | Sisera | Judges 4:2 | Tướng của vua Gia-bin, bị Gia-ên giết. | Jabin's general, killed by Jael.
+gideon | Ghê-đê-ôn | Gideon | Judges 7:7 | Với ba trăm người đã đánh bại quân Ma-đi-an. | Routed Midian with three hundred men. | alt=Giê-ru-ba-anh; Jerubbaal
+tola | Thô-la | Tola | Judges 10:1 | Quan xét cai trị Y-sơ-ra-ên hai mươi ba năm. | Judged Israel twenty-three years.
+jair | Giai-rơ | Jair | Judges 10:3 | Quan xét người Ga-la-át. | A judge from Gilead.
+jephthah | Giép-thê | Jephthah | Judges 11:1 | Quan xét người Ga-la-át, đánh bại dân Am-môn. | The Gileadite judge who defeated Ammon. | ev=làm đầu và tướng
+ibzan | Iếp-san | Ibzan | Judges 12:8 | Quan xét quê ở Bết-lê-hem. | A judge from Bethlehem.
+elon | Ê-lôn | Elon | Judges 12:11 | Quan xét thuộc chi phái Sa-bu-lôn. | A judge from Zebulun.
+abdon | Áp-đôn | Abdon | Judges 12:13 | Quan xét quê ở Phi-ra-thôn. | A judge from Pirathon.
+samson | Sam-sôn | Samson | Judges 15:14 | Quan xét người Na-xi-rê có sức mạnh phi thường. | The Nazirite judge of extraordinary strength.
+boaz | Bô-ô | Boaz | Ruth 4:13 | Người có quyền chuộc sản đã cưới Ru-tơ. | The kinsman-redeemer who married Ruth.
+obed | Ô-bết | Obed | Ruth 4:17 | Con của Bô-ô và Ru-tơ, ông nội của Đa-vít. | Son of Boaz and Ruth, grandfather of David.
+jesse | Y-sai | Jesse | 1 Samuel 16:1 | Người Bết-lê-hem, cha của vua Đa-vít. | The Bethlehemite father of King David. | alt=Gie-sê
+eli | Hê-li | Eli | 1 Samuel 1:9 | Thầy tế lễ tại Si-lô đã nuôi dạy Sa-mu-ên. | The priest at Shiloh who raised Samuel. | ev=ông gia
+samuel | Sa-mu-ên | Samuel | 1 Samuel 3:20 | Tiên tri và quan xét đã xức dầu cho Sau-lơ và Đa-vít. | Prophet and judge who anointed Saul and David.
+goliath | Gô-li-át | Goliath | 1 Samuel 17:4 | Dõng sĩ Phi-li-tin bị Đa-vít hạ bằng trành ném đá. | The Philistine champion felled by David's sling.
+jonathan | Giô-na-than | Jonathan | 1 Samuel 18:1 | Con vua Sau-lơ, bạn thân thiết của Đa-vít. | Saul's son and David's devoted friend.
+eliab | Ê-li-áp | Eliab | 1 Samuel 16:6 | Anh cả của Đa-vít. | David's eldest brother.
+abinadab-jesse | A-bi-na-đáp | Abinadab | 1 Samuel 16:8 | Anh thứ hai của Đa-vít. | David's second brother.
+shammah | Sam-ma | Shammah | 1 Samuel 16:8 | Anh thứ ba của Đa-vít. | David's third brother. | alt=Sa-ma; Si-mê-a
+nethanel-jesse | Na-tha-na-ên con Y-sai | Nethanel | 1 Chronicles 2:14 | Con trai thứ tư của Y-sai. | Jesse's fourth son. | alt=Nê-tha-nê-ên; Nethanel son of Jesse | ev=Na-tha-na-ên
+raddai | Ra-đai | Raddai | 1 Chronicles 2:14 | Con trai thứ năm của Y-sai. | Jesse's fifth son.
+ozem | Ô-xem | Ozem | 1 Chronicles 2:15 | Con trai thứ sáu của Y-sai. | Jesse's sixth son.
+abner | Áp-ne | Abner | 1 Samuel 14:50 | Tướng chỉ huy quân đội của vua Sau-lơ. | The commander of Saul's army.
+joab | Giô-áp | Joab | 2 Samuel 8:16 | Tổng binh của vua Đa-vít. | David's army commander.
+benaiah | Bê-na-gia | Benaiah | 2 Samuel 23:20 | Dõng sĩ giết sư tử, về sau làm tổng binh cho Sa-lô-môn. | A hero who killed a lion and later commanded Solomon's army.
+amasa | A-ma-sa | Amasa | 2 Samuel 17:25 | Được Áp-sa-lôm đặt làm tổng binh. | Absalom's army commander.
+uriah-hittite | U-ri | Uriah | 2 Samuel 11:3 | Người Hê-tít trung nghĩa, chồng của Bát-Sê-ba. | The loyal Hittite, husband of Bathsheba.
+nathan | Na-than | Nathan | 2 Samuel 12:7 | Tiên tri đã quở trách Đa-vít bằng câu chuyện con chiên. | The prophet who rebuked David with the story of a lamb.
+gad-seer | Gát (tiên tri) | Gad the seer | 1 Samuel 22:5 | Đấng tiên kiến khuyên Đa-vít trở về xứ Giu-đa. | The seer who advised David to return to Judah. | alt=Gát; Gad
+zadok | Xa-đốc | Zadok | 2 Samuel 15:24 | Thầy tế lễ trung thành với Đa-vít, xức dầu cho Sa-lô-môn. | The priest loyal to David who anointed Solomon.
+abiathar | A-bia-tha | Abiathar | 1 Samuel 22:20 | Thầy tế lễ thoát nạn tại Nóp và theo Đa-vít. | The priest who escaped Nob and followed David.
+ahimelech | A-hi-mê-léc | Ahimelech | 1 Samuel 21:1 | Thầy tế lễ tại Nóp đã trao bánh thánh cho Đa-vít. | The priest of Nob who gave David holy bread.
+amnon | Am-nôn | Amnon | 2 Samuel 3:2 | Con trưởng của Đa-vít. | David's firstborn.
+chileab | Ki-lê-áp | Chileab | 2 Samuel 3:3 | Con thứ hai của Đa-vít, do A-bi-ga-in sinh. | David's second son, born to Abigail. | alt=Đa-ni-ên con Đa-vít | amb=Đa-ni-ên
+absalom | Áp-sa-lôm | Absalom | 2 Samuel 15:10 | Con trai Đa-vít đã nổi loạn chống cha. | David's son who rebelled against him.
+adonijah | A-đô-ni-gia | Adonijah | 1 Kings 1:5 | Con trai Đa-vít muốn giành ngôi vua. | David's son who tried to take the throne.
+shephatiah | Sê-pha-tia | Shephatiah | 2 Samuel 3:4 | Con thứ năm của Đa-vít. | David's fifth son.
+ithream | Dít-rê-am | Ithream | 2 Samuel 3:5 | Con thứ sáu của Đa-vít. | David's sixth son.
+shimea | Si-mê-a | Shimea | 1 Chronicles 3:5 | Con Đa-vít và Bát-Sê-ba, sinh tại Giê-ru-sa-lem. | David's son by Bathsheba.
+shobab | Sô-báp | Shobab | 1 Chronicles 3:5 | Con Đa-vít sinh tại Giê-ru-sa-lem. | A son of David born in Jerusalem.
+nathan-david | Na-than con Đa-vít | Nathan son of David | 1 Chronicles 3:5 | Con Đa-vít; có tên trong gia phổ của Đức Chúa Giê-su trong Lu-ca. | David's son, named in Luke's genealogy. | alt=Na-than; Nathan | ev=Na-than
+ibhar | Gi-ba | Ibhar | 1 Chronicles 3:6 | Con Đa-vít sinh tại Giê-ru-sa-lem. | A son of David born in Jerusalem.
+elishama | Ê-li-sa-ma | Elishama | 1 Chronicles 3:6 | Con Đa-vít sinh tại Giê-ru-sa-lem. | A son of David born in Jerusalem.
+nogah | Nô-ga | Nogah | 1 Chronicles 3:7 | Con Đa-vít sinh tại Giê-ru-sa-lem. | A son of David born in Jerusalem.
+asaph | A-sáp | Asaph | 1 Chronicles 16:5 | Người đứng đầu ban hát, tác giả nhiều Thi Thiên. | A chief musician who wrote many psalms.
+elijah | Ê-li | Elijah | 1 Kings 18:36 | Tiên tri cầu lửa từ trời trên núi Cạt-mên. | The prophet who called down fire on Carmel.
+elisha | Ê-li-sê | Elisha | 2 Kings 2:9 | Người kế vị Ê-li, làm nhiều phép lạ. | Elijah's successor, who worked many miracles.
+ahijah | A-hi-gia | Ahijah | 1 Kings 11:29 | Tiên tri xé áo làm mười hai phần báo trước nước chia đôi. | Tore a cloak into twelve pieces to foretell the divided kingdom.
+shemaiah | Sê-ma-gia | Shemaiah | 1 Kings 12:22 | Người của Đức Chúa Trời ngăn Rô-bô-am gây nội chiến. | The man of God who stopped Rehoboam from civil war.
+jehu-prophet | Giê-hu con Ha-na-ni | Jehu son of Hanani | 1 Kings 16:1 | Tiên tri rao lời quở trách vua Ba-ê-sa. | The prophet who rebuked King Baasha. | alt=Giê-hu | ev=Giê-hu
+micaiah | Mi-chê con Giêm-la | Micaiah | 1 Kings 22:8 | Tiên tri dám nói sự thật với vua A-háp. | The prophet who dared to tell Ahab the truth. | alt=Mi-ca-gia | ev=Mi-chê; bỏ tù
+obadiah-ahab | Áp-đia (quan của A-háp) | Obadiah, Ahab's steward | 1 Kings 18:3 | Quan cung A-háp đã giấu một trăm tiên tri. | Ahab's steward who hid a hundred prophets. | alt=Áp-đia | ev=Áp-đia
+naaman | Na-a-man | Naaman | 2 Kings 5:15 | Tướng Sy-ri được sạch phung sau khi tắm bảy lần dưới sông Giô-đanh. | The Syrian general cleansed after washing seven times in the Jordan.
+gehazi | Ghê-ha-xi | Gehazi | 2 Kings 5:20 | Tôi tớ của Ê-li-sê, bị phung vì tham lam. | Elisha's servant, struck with leprosy for his greed.
+oded | Ô-đết | Oded | 2 Chronicles 28:9 | Tiên tri xin tha những người Giu-đa bị bắt. | The prophet who pleaded for the captives of Judah.
+jahaziel | Gia-ha-xi-ên | Jahaziel | 2 Chronicles 20:14 | Được Thánh Linh cảm động, khích lệ vua Giô-sa-phát trước trận chiến. | Moved by the Spirit to encourage Jehoshaphat before battle.
+isaiah | Ê-sai | Isaiah | Isaiah 7:3 | Tiên tri rao báo về Đấng Mê-si, từng đáp: “Có tôi đây; xin hãy sai tôi.” | The prophet who answered, "Here am I; send me." | ev=sê-ra-phim bay đến tôi
+jeremiah | Giê-rê-mi | Jeremiah | Jeremiah 1:1 | Tiên tri được biệt riêng từ trước khi sinh ra. | The prophet set apart before he was born.
+baruch | Ba-rúc | Baruch | Jeremiah 36:4 | Thư ký chép lại lời của Giê-rê-mi. | The scribe who wrote down Jeremiah's words.
+hananiah-false | Ha-na-nia (tiên tri giả) | Hananiah the false prophet | Jeremiah 28:15 | Tiên tri giả đã chống lại Giê-rê-mi. | A false prophet who opposed Jeremiah. | alt=Ha-na-nia | ev=Ha-na-nia
+ebed-melech | Ê-bết-Mê-lết | Ebed-melech | Jeremiah 38:7 | Người Ê-thi-ô-bi cứu Giê-rê-mi khỏi hố bùn. | The Ethiopian who rescued Jeremiah from the cistern.
+ezekiel | Ê-xê-chi-ên | Ezekiel | Ezekiel 1:3 | Thầy tế lễ kiêm tiên tri giữa những người lưu đày. | Priest and prophet among the exiles.
+daniel | Đa-ni-ên | Daniel | Daniel 6:16 | Người trung tín cầu nguyện, được cứu khỏi hang sư tử. | Faithful in prayer, delivered from the lions' den. | alt=Bên-tơ-xát-sa; Belteshazzar | ev=sai thiên sứ Ngài
+shadrach | Sa-đơ-rắc | Shadrach | Daniel 3:16 | Bạn của Đa-ni-ên, được cứu khỏi lò lửa. | Daniel's friend, saved from the fiery furnace. | alt=Ha-na-nia; Hananiah
+meshach | Mê-sác | Meshach | Daniel 3:16 | Bạn của Đa-ni-ên, từ chối thờ tượng vàng. | Daniel's friend who refused to worship the golden image. | alt=Mi-sa-ên; Mishael
+abednego | A-bết-Nê-gô | Abednego | Daniel 3:16 | Bạn của Đa-ni-ên, được cứu khỏi lò lửa. | Daniel's friend, saved from the furnace. | alt=A-xa-ria; Azariah
+hosea | Ô-sê | Hosea | Hosea 1:2 | Tiên tri lấy đời mình bày tỏ lòng thương xót của Đức Chúa Trời. | His marriage became a picture of God's faithful love.
+joel | Giô-ên | Joel | Joel 1:1 | Tiên tri báo trước việc Thánh Linh được đổ ra. | Foretold the outpouring of the Spirit.
+amos | A-mốt | Amos | Amos 7:14 | Người chăn chiên được Chúa gọi làm tiên tri. | A herdsman called to prophesy. | ev=nói tiên tri
+obadiah | Áp-đia | Obadiah | Obadiah 1:1 | Tiên tri rao sự phán xét trên Ê-đôm. | The prophet who spoke against Edom.
+jonah | Giô-na | Jonah | Jonah 1:15 | Tiên tri ở trong bụng cá ba ngày ba đêm. | The prophet three days and nights in the fish.
+micah | Mi-chê | Micah | Micah 1:1 | Tiên tri báo trước Đấng cai trị sinh tại Bết-lê-hem. | Foretold a ruler born in Bethlehem.
+nahum | Na-hum | Nahum | Nahum 1:1 | Tiên tri rao sự đổ nát của Ni-ni-ve. | Foretold the fall of Nineveh.
+habakkuk | Ha-ba-cúc | Habakkuk | Habakkuk 1:1 | Tiên tri hỏi Chúa vì sao kẻ ác thắng thế. | Asked God why the wicked prevail.
+zephaniah | Sô-phô-ni | Zephaniah | Zephaniah 1:1 | Tiên tri rao về ngày của Đức Giê-hô-va đời vua Giô-si-a. | Preached the day of the Lord in Josiah's reign.
+haggai | A-ghê | Haggai | Haggai 1:1 | Tiên tri thúc giục dân xây lại đền thờ. | Urged the people to rebuild the temple.
+zechariah | Xa-cha-ri | Zechariah | Zechariah 1:1 | Tiên tri khích lệ người hồi hương bằng nhiều dị tượng. | Encouraged the returned exiles with visions. | amb=Xa-cha-ri; Zechariah | ev=thiên sứ nói cùng ta
+malachi | Ma-la-chi | Malachi | Malachi 1:1 | Tiên tri cuối cùng trong Cựu Ước. | The last prophet of the Old Testament.
+mordecai | Mạc-đô-chê | Mordecai | Esther 2:7 | Người nuôi Ê-xơ-tê và giúp cứu dân Giu-đa. | Raised Esther and helped save the Jews.
+haman | Ha-man | Haman | Esther 3:6 | Quan đại thần âm mưu diệt người Giu-đa. | The official who plotted to destroy the Jews.
+ezra | E-xơ-ra | Ezra | Ezra 7:6 | Thầy thông giáo thông thạo luật pháp, dẫn người lưu đày trở về. | The scribe skilled in the law who led exiles home.
+nehemiah | Nê-hê-mi | Nehemiah | Nehemiah 1:1 | Quan tửu chánh xây lại tường thành Giê-ru-sa-lem. | The cupbearer who rebuilt Jerusalem's walls.
+zerubbabel | Xô-rô-ba-bên | Zerubbabel | Ezra 3:8 | Lãnh đạo đợt hồi hương đầu tiên và đặt nền đền thờ. | Led the first return and laid the temple's foundation.
+jeshua | Giê-sua | Jeshua | Ezra 3:2 | Thầy tế lễ thượng phẩm thời hồi hương. | High priest at the return from exile. | alt=Giê-hô-sua
+sanballat | San-ba-lát | Sanballat | Nehemiah 4:1 | Kẻ chống đối việc xây tường thành. | Opposed the rebuilding of the wall.
+john-baptist | Giăng Báp-tít | John the Baptist | Matthew 3:1 | Người dọn đường cho Đức Chúa Giê-su. | The forerunner of Jesus. | alt=Giăng; John | amb=Giăng; John | ev=con nhỏ ở trong lòng
+joseph-nazareth | Giô-sép chồng Ma-ri | Joseph, husband of Mary | Matthew 1:19 | Người công bình ở Na-xa-rét, nuôi dưỡng Đức Chúa Giê-su. | The righteous man of Nazareth who raised Jesus. | alt=Giô-sép; Joseph | ev=Giô-sép | amb=Giô-sép; Joseph
+zacharias | Xa-cha-ri (cha Giăng) | Zacharias | Luke 1:13 | Thầy tế lễ, cha của Giăng Báp-tít. | The priest who fathered John the Baptist. | alt=Xa-cha-ri; Zechariah | ev=Xa-cha-ri | amb=Xa-cha-ri; Zechariah
+simeon-temple | Si-mê-ôn (trong đền thờ) | Simeon at the temple | Luke 2:25 | Cụ già công bình ẵm Hài Nhi Giê-su trong đền thờ. | The devout man who held the infant Jesus in the temple. | alt=Si-mê-ôn; Simeon | ev=Si-mê-ôn
+peter | Phi-e-rơ | Peter | Matthew 16:16 | Sứ đồ xưng Đức Chúa Giê-su là Đấng Christ. | The apostle who confessed Jesus as the Christ. | alt=Si-môn Phi-e-rơ; Simon Peter; Sê-pha; Cephas | ev=sứ đồ | amb=Si-môn; Simon
+andrew | Anh-rê | Andrew | John 1:40 | Anh em của Phi-e-rơ, dẫn anh mình đến với Đức Chúa Giê-su. | Peter's brother, who brought him to Jesus.
+james-zebedee | Gia-cơ | James | Acts 12:2 | Con Xê-bê-đê, sứ đồ đầu tiên chịu tử đạo. | Son of Zebedee, the first apostle martyred. | alt=Gia-cơ con Xê-bê-đê; James son of Zebedee | amb=Gia-cơ; James
+john-apostle | Giăng | John | John 19:26 | Sứ đồ được Đức Chúa Giê-su yêu quý, giao phó mẹ Ngài. | The beloved disciple, entrusted with Jesus' mother. | alt=Sứ đồ Giăng; John the apostle | ev=môn đồ Ngài yêu; Giăng; giam vào ngục | amb=Giăng; John
+philip-apostle | Phi-líp | Philip | John 1:45 | Sứ đồ đã mời Na-tha-na-ên đến xem. | The apostle who invited Nathanael to come and see. | amb=Phi-líp; Philip
+bartholomew | Ba-tê-lê-my | Bartholomew | Matthew 10:3 | Một trong mười hai sứ đồ. | One of the Twelve. | ev=Ba-thê-lê-my | alt=Ba-thê-lê-my
+matthew | Ma-thi-ơ | Matthew | Matthew 9:9 | Người thâu thuế bỏ tất cả đi theo Đức Chúa Giê-su. | The tax collector who left all to follow Jesus. | alt=Lê-vi người thâu thuế; Lê-vi | ev=Lê-vi
+thomas | Thô-ma | Thomas | John 20:28 | Sứ đồ từ nghi ngờ đến xưng: “Lạy Chúa tôi và Đức Chúa Trời tôi!” | Moved from doubt to "My Lord and my God!" | alt=Đi-đim; Didymus | ev=một người trong mười hai sứ đồ
+james-alphaeus | Gia-cơ con A-phê | James son of Alphaeus | Matthew 10:3 | Một trong mười hai sứ đồ. | One of the Twelve. | alt=Gia-cơ; James | amb=Gia-cơ; James | ev=A-phê
+thaddaeus | Tha-đê | Thaddaeus | Matthew 10:3 | Một trong mười hai sứ đồ. | One of the Twelve.
+simon-zealot | Si-môn người Ca-na-an | Simon the Zealot | Matthew 10:4 | Sứ đồ còn được gọi là Xê-lốt. | The apostle called the Zealot. | alt=Si-môn Xê-lốt; Si-môn; Simon | amb=Si-môn; Simon
+judas-iscariot | Giu-đa Ích-ca-ri-ốt | Judas Iscariot | Matthew 26:14 | Sứ đồ đã phản Đức Chúa Giê-su. | The apostle who betrayed Jesus. | alt=Giu-đa; Judas | amb=Giu-đa; Judas | ev=Giu-đa
+judas-james | Giu-đe con Gia-cơ | Judas son of James | Luke 6:16 | Sứ đồ có tên trong danh sách của Lu-ca. | An apostle named in Luke's list. | alt=Giu-đe; Jude; Giu-đa; Judas | amb=Giu-đa; Judas
+matthias | Ma-thia | Matthias | Acts 1:26 | Người được chọn thay Giu-đa trong số mười hai sứ đồ. | Chosen to replace Judas among the Twelve.
+nathanael | Na-tha-na-ên | Nathanael | John 1:47 | Người Y-sơ-ra-ên thật, không có điều gì dối trá. | An Israelite in whom there was no deceit.
+nicodemus | Ni-cô-đem | Nicodemus | John 3:1 | Người Pha-ri-si đến gặp Đức Chúa Giê-su ban đêm. | The Pharisee who came to Jesus by night.
+lazarus | La-xa-rơ | Lazarus | John 11:43 | Được Đức Chúa Giê-su gọi sống lại sau bốn ngày. | Raised by Jesus after four days.
+zacchaeus | Xa-chê | Zacchaeus | Luke 19:5 | Người thâu thuế trèo lên cây sung để thấy Đức Chúa Giê-su. | The tax collector who climbed a sycamore to see Jesus.
+bartimaeus | Ba-ti-mê | Bartimaeus | Mark 10:46 | Người mù ăn xin tại Giê-ri-cô được sáng mắt. | The blind beggar of Jericho who received sight. | ev=đi theo Đức Chúa Giê-su
+joseph-arimathea | Giô-sép người A-ri-ma-thê | Joseph of Arimathea | Mark 15:43 | Người xin xác Đức Chúa Giê-su và chôn trong mộ. | Asked for Jesus' body and buried it. | alt=Giô-sép A-ri-ma-thê | ev=Giô-sép
+simon-cyrene | Si-môn người Sy-ren | Simon of Cyrene | Mark 15:21 | Bị ép vác thập tự giá cho Đức Chúa Giê-su. | Compelled to carry Jesus' cross. | alt=Si-môn; Simon | ev=Si-môn | amb=Si-môn; Simon
+cleopas | Cơ-lê-ô-ba | Cleopas | Luke 24:18 | Một trong hai môn đồ trên đường về Em-ma-út. | One of the two on the road to Emmaus.
+jairus | Giai-ru | Jairus | Mark 5:22 | Người cai nhà hội có con gái được sống lại. | The synagogue ruler whose daughter was raised.
+malchus | Man-chu | Malchus | John 18:10 | Đầy tớ bị Phi-e-rơ chém đứt tai, được Chúa chữa lành. | The servant whose ear Peter cut off.
+barabbas | Ba-ra-ba | Barabbas | Matthew 27:21 | Tên tù được tha thay cho Đức Chúa Giê-su. | The prisoner released instead of Jesus.
+caiaphas | Cai-phe | Caiaphas | Matthew 26:57 | Thầy cả thượng phẩm xét xử Đức Chúa Giê-su. | The high priest who tried Jesus.
+annas | An-ne (thầy tế lễ) | Annas | John 18:13 | Cha vợ của Cai-phe, từng làm thầy cả thượng phẩm. | Caiaphas's father-in-law, a former high priest. | alt=An-ne; Ananus | ev=An-ne
+pilate | Phi-lát | Pilate | Matthew 27:24 | Quan tổng đốc La Mã đã giao Đức Chúa Giê-su chịu đóng đinh. | The Roman governor who handed Jesus to be crucified. | alt=Bôn-xơ Phi-lát; Pontius Pilate
+centurion-cross | Thầy đội dưới chân thập tự | The centurion at the cross | Mark 15:39 | Viên đội trưởng La Mã xưng: “Người nầy quả thật là Con Đức Chúa Trời.” | The officer who declared, "Truly this man was the Son of God." | alt=Thầy đội; Centurion | ev=đội | amb=Thầy đội; Centurion
+stephen | Ê-tiên | Stephen | Acts 7:59 | Chấp sự đầy đức tin, người tử đạo đầu tiên của Hội Thánh. | The first martyr of the church.
+paul | Phao-lô | Paul | Acts 13:9 | Sứ đồ cho dân ngoại, trước có tên là Sau-lơ. | Apostle to the Gentiles, formerly called Saul. | alt=Sau-lơ; Saul | ev=hiện đến cùng ta
+barnabas | Ba-na-ba | Barnabas | Acts 4:36 | “Con trai của sự yên ủi”, bạn đồng lao của Phao-lô. | "Son of encouragement", Paul's fellow worker.
+silas | Si-la | Silas | Acts 16:25 | Cùng Phao-lô hát ngợi khen trong ngục. | Sang praises with Paul in prison. | alt=Sin-vanh; Silvanus
+timothy | Ti-mô-thê | Timothy | Acts 16:1 | Môn đồ trẻ, con thiêng liêng của Phao-lô. | Paul's young disciple and spiritual son.
+titus | Tít | Titus | Titus 1:4 | Bạn đồng lao được Phao-lô để lại tại Cơ-rết. | Paul's helper left in Crete.
+luke | Lu-ca | Luke | Colossians 4:14 | Thầy thuốc yêu dấu, tác giả sách Lu-ca và Công Vụ. | The beloved physician who wrote Luke and Acts.
+mark | Mác | Mark | Colossians 4:10 | Giăng Mác, anh em họ của Ba-na-ba, tác giả sách Mác. | John Mark, cousin of Barnabas and writer of the Gospel. | alt=Giăng Mác; John Mark
+apollos | A-bô-lô | Apollos | Acts 18:24 | Người giảng giỏi, hiểu Kinh Thánh sâu nhiệm. | An eloquent preacher mighty in the Scriptures. | ev=A-bô-lô
+aquila | A-qui-la | Aquila | Acts 18:2 | Người may trại, cùng vợ giúp đỡ Phao-lô. | A tentmaker who with his wife aided Paul.
+cornelius | Cọt-nây | Cornelius | Acts 10:1 | Thầy đội La Mã kính sợ Đức Chúa Trời. | The God-fearing Roman centurion.
+ananias-damascus | A-na-nia | Ananias | Acts 9:17 | Môn đồ tại Đa-mách đặt tay cho Sau-lơ được sáng mắt. | The disciple in Damascus who restored Saul's sight.
+philip-evangelist | Phi-líp người giảng Tin Lành | Philip the evangelist | Acts 8:35 | Chấp sự giảng cho hoạn quan Ê-thi-ô-bi. | The evangelist who taught the Ethiopian official. | alt=Phi-líp; Philip | ev=Phi-líp | amb=Phi-líp; Philip
+ethiopian-eunuch | Hoạn quan Ê-thi-ô-bi | The Ethiopian eunuch | Acts 8:27 | Viên quan kho đang đọc Ê-sai thì được nghe Tin Lành. | The treasurer reading Isaiah who heard the gospel. | alt=Quan hoạn Ê-thi-ô-bi | ev=Ê-thi-ô-bi
+simon-magus | Si-môn thuật sĩ | Simon the magician | Acts 8:9 | Thầy phù thủy muốn dùng tiền mua quyền phép. | A sorcerer who tried to buy power with money. | alt=Si-môn; Simon | ev=Si-môn | amb=Si-môn; Simon
+gamaliel | Ga-ma-li-ên | Gamaliel | Acts 5:34 | Giáo sư luật được kính trọng, thầy của Phao-lô. | The respected teacher of the law who taught Paul.
+agabus | A-ga-bút | Agabus | Acts 21:10 | Tiên tri lấy dây lưng báo trước việc Phao-lô bị trói. | Foretold Paul's arrest using his belt.
+eutychus | Ơ-tích | Eutychus | Acts 20:9 | Chàng trai ngủ gật té lầu, được Phao-lô cứu sống. | Fell from a window while Paul preached, and was restored.
+aeneas | Ê-nê | Aeneas | Acts 9:34 | Người bại liệt tám năm được chữa lành. | Healed after eight years paralysed.
+onesimus | Ô-nê-sim | Onesimus | Philemon 1:10 | Đầy tớ trốn chủ được tin Chúa qua Phao-lô. | A runaway servant converted through Paul.
+philemon | Phi-lê-môn | Philemon | Philemon 1:1 | Chủ của Ô-nê-sim, người nhận thư Phao-lô. | Onesimus's master, recipient of Paul's letter.
+epaphroditus | Ép-ba-phô-đích | Epaphroditus | Philippians 2:25 | Sứ giả của Hội Thánh Phi-líp giúp Phao-lô. | The Philippians' messenger who served Paul. | alt=Ê-ba-phô-đích
+tychicus | Ti-chi-cơ | Tychicus | Ephesians 6:21 | Người đưa thư trung tín của Phao-lô. | Paul's faithful letter carrier.
+aristarchus | A-ri-tạc | Aristarchus | Acts 27:2 | Người Tê-sa-lô-ni-ca đi cùng Phao-lô đến Rô-ma. | The Thessalonian who travelled with Paul to Rome.
+trophimus | Trô-phim | Trophimus | Acts 21:29 | Người Ê-phê-sô đồng hành với Phao-lô. | An Ephesian companion of Paul.
+sopater | Sô-ba-tê | Sopater | Acts 20:4 | Người Bê-rê cùng đi với Phao-lô. | A Berean who travelled with Paul.
+demas | Đê-ma | Demas | 2 Timothy 4:10 | Bạn đồng lao đã bỏ Phao-lô vì ham đời này. | A co-worker who left Paul for love of this world.
+felix | Phê-lít | Felix | Acts 24:25 | Quan tổng đốc run sợ khi nghe Phao-lô giảng. | The governor who trembled at Paul's preaching.
+festus | Phê-tu | Festus | Acts 25:12 | Quan tổng đốc chuẩn cho Phao-lô kêu nài đến Sê-sa. | The governor who sent Paul's appeal to Caesar.
+agrippa | Ạc-ríp-ba | Agrippa | Acts 26:28 | Vua nghe Phao-lô biện hộ. | The king who heard Paul's defence.
+gallio | Ga-li-ôn | Gallio | Acts 18:12 | Quan trấn thủ xứ A-chai không chịu xử Phao-lô. | Proconsul of Achaia who dismissed the case against Paul.
+sergius-paulus | Sê-giút Phau-lút | Sergius Paulus | Acts 13:7 | Quan trấn thủ đảo Chíp-rơ đã tin Chúa. | The proconsul of Cyprus who believed.
+claudius-lysias | Cơ-lốt Ly-sia | Claudius Lysias | Acts 23:26 | Quản cơ cứu Phao-lô khỏi âm mưu ám sát. | The commander who saved Paul from a plot. | ev=quản cơ Ly-sia
+julius | Giu-lơ | Julius | Acts 27:1 | Thầy đội áp giải Phao-lô đến Rô-ma. | The centurion who escorted Paul to Rome.
+augustus | Au-gút-tơ | Augustus | Luke 2:1 | Hoàng đế ra lệnh kiểm tra dân số khi Đức Chúa Giê-su giáng sinh. | The emperor whose census came at Jesus' birth.
+tiberius | Ti-be-rơ | Tiberius | Luke 3:1 | Hoàng đế La Mã khi Giăng Báp-tít bắt đầu giảng. | The emperor when John began to preach.
+claudius | Cơ-lốt | Claudius | Acts 18:2 | Hoàng đế truyền cho người Giu-đa rời Rô-ma. | The emperor who ordered Jews to leave Rome.
+quirinius | Qui-ri-ni-u | Quirinius | Luke 2:2 | Quan tổng đốc Sy-ri thời kiểm tra dân số. | Governor of Syria at the time of the census.
+wise-men | Các thầy bác sĩ | The wise men | Matthew 2:1 | Những người từ đông phương theo ngôi sao đến thờ lạy Hài Nhi. | Travellers from the east who followed the star. | alt=Bác sĩ; Ba nhà thông thái; Nhà thông thái; Magi; Wise men; Ba vua; Đạo sĩ | ev=bác sĩ; mấy thầy
+shepherds | Các gã chăn chiên | The shepherds | Luke 2:8 | Những người được thiên sứ báo tin Chúa giáng sinh. | They heard the angels announce the birth. | alt=Người chăn chiên; Mục đồng; Gã chăn chiên; Shepherds | ev=chăn chiên
+abimelech-gerar | A-bi-mê-léc | Abimelech | Genesis 20:3 | Vua Ghê-ra được Chúa cảnh báo trong chiêm bao. | The king of Gerar warned by God in a dream.
+potiphera | Phô-ti-phê-ra | Potiphera | Genesis 41:45 | Thầy cả thành Ôn, cha vợ của Giô-sép. | The priest of On, Joseph's father-in-law. | ev=thầy cả thành Ôn
+jesus-christ | Đức Chúa Giê-su | Jesus | Hebrews 4:14 | Thầy tế lễ thượng phẩm lớn đã trải qua các tầng trời. | The great high priest who passed through the heavens. | alt=Giê-su; Jesus; Chúa Cứu Thế; Đấng Christ | ev=Đấng tiên tri Giê-su; hiện xuống cùng Ngài
+jehoiada | Giê-hô-gia-đa | Jehoiada | 2 Kings 11:9 | Thầy tế lễ đã tôn Giô-ách làm vua. | The priest who crowned Joash. | alt=Giê-hô-gia-đa thầy tế lễ
+hophni | Hóp-ni | Hophni | 1 Samuel 1:3 | Con Hê-li, làm thầy tế lễ tại Si-lô. | Eli's son, a priest at Shiloh. | alt=Hóp-ni
+hilkiah | Hinh-kia | Hilkiah | 2 Kings 22:8 | Thầy tế lễ tìm được sách luật pháp. | The priest who found the book of the law. | alt=Hinh-kia
+ananias-priest | A-na-nia (thầy cả thượng phẩm) | Ananias the high priest | Acts 23:2 | Sai người vả miệng Phao-lô. | He ordered Paul struck on the mouth. | alt=A-na-nia; Ananias | ev=A-na-nia
+amaziah-bethel | A-ma-xia (thầy tế lễ Bê-tên) | Amaziah of Bethel | Amos 7:10 | Chống đối tiên tri A-mốt. | He opposed the prophet Amos. | alt=A-ma-xia | ev=A-ma-xia
+urijah-priest | U-ri (thầy tế lễ) | Urijah the priest | 2 Kings 16:10 | Lập bàn thờ theo kiểu vua A-cha gửi về. | He built the altar Ahaz designed. | alt=U-ri | ev=U-ri
+eliashib | Ê-li-a-síp | Eliashib | Nehemiah 3:1 | Thầy cả thượng phẩm xây Cửa Chiên. | The high priest who rebuilt the Sheep Gate. | alt=Ê-li-a-síp
+elymas | Ê-ly-ma | Elymas | Acts 13:8 | Thuật sĩ bị mù vì chống đối Phao-lô. | The sorcerer struck blind for opposing Paul. | alt=Ba-Giê-su; Elymas
+demetrius | Đê-mê-triu | Demetrius | Acts 19:24 | Thợ bạc gây rối tại Ê-phê-sô. | The silversmith who stirred a riot in Ephesus. | alt=Đê-mê-triu
+tertullus | Tẹt-tu-lu | Tertullus | Acts 24:1 | Nhà hùng biện kiện Phao-lô. | The orator who accused Paul. | alt=Tertullus
+crispus | Cơ-rít-bu | Crispus | Acts 18:8 | Chủ nhà hội ở Cô-rinh-tô đã tin Chúa. | Synagogue ruler in Corinth who believed. | alt=Crispus
+jason | Gia-sôn | Jason | Acts 17:5 | Tiếp Phao-lô tại Tê-sa-lô-ni-ca. | He hosted Paul in Thessalonica. | alt=Gia-sôn
+publius | Búp-li-u | Publius | Acts 28:7 | Người đứng đầu đảo Man-tơ tiếp đãi Phao-lô. | The chief man of Malta who welcomed Paul. | alt=Publius
+barsabbas | Giô-sép Ba-sa-ba | Joseph Barsabbas | Acts 1:23 | Người được đề cử thay Giu-đa. | A candidate to replace Judas. | alt=Ba-sa-ba; Giúc-tu | ev=Ba-sa-ba
+nicolas | Ni-cô-la | Nicolas | Acts 6:5 | Một trong bảy người được chọn giúp việc. | One of the seven chosen to serve. | alt=Nicolas
+robbers | Hai tên trộm cướp | The two robbers | Matthew 27:38 | Bị đóng đinh hai bên Đức Chúa Giê-su. | Crucified on either side of Jesus. | alt=Tên trộm; Kẻ trộm; Người trộm cướp; Hai tên cướp; Kẻ cướp; Tên cướp; Thief; Robbers | ev=trộm cướp
+soldiers | Quân lính | The soldiers | John 19:34 | Lính La Mã đâm giáo vào sườn Ngài. | Roman soldiers, one of whom pierced his side. | alt=Lính; Lính La Mã; Tên lính; Soldiers | ev=tên lính
+caesar | Sê-sa | Caesar | Matthew 22:21 | Danh hiệu hoàng đế La Mã. | Title of the Roman emperor. | alt=Caesar; Hoàng đế La Mã
+centurion-capernaum | Thầy đội ở Ca-bê-na-um | The centurion of Capernaum | Matthew 8:5 | Có đức tin lớn xin chữa đầy tớ mình. | His great faith won his servant's healing. | alt=Thầy đội; Centurion | amb=Thầy đội; Centurion | ev=thầy đội
+jailer | Người đề lao | The Philippian jailer | Acts 16:27 | Tin Chúa sau cơn động đất tại Phi-líp. | He believed after the earthquake at Philippi. | alt=Đề lao; Viên cai ngục; Jailer | ev=đề lao
+cupbearer | Quan tửu chánh | The chief cupbearer | Genesis 40:5 | Chiêm bao thấy gốc nho trong ngục. | Dreamed of a vine while in prison. | alt=Tửu chánh; Quan dâng rượu; Cupbearer | ev=tửu chánh
+baker | Quan thượng thiện | The chief baker | Genesis 40:5 | Chiêm bao thấy ba giỏ bánh trên đầu. | Dreamed of three baskets on his head. | alt=Thượng thiện; Quan làm bánh; Người làm bánh; Baker | ev=thượng thiện
+midianite-dreamer | Người lính Ma-đi-an | The Midianite soldier | Judges 7:13 | Chiêm bao thấy ổ bánh lúa mạch lăn vào trại quân. | Dreamed of a barley loaf tumbling into the camp. | alt=Lính Ma-đi-an | ev=điềm chiêm bao
+perez | Pha-rê | Perez | Matthew 1:3 | Con của Giu-đa và Ta-ma. | Son of Judah and Tamar. | alt=Pê-rết; Perez
+zerah | Xa-ra (con Giu-đa) | Zerah | Matthew 1:3 | Anh em song sinh của Pha-rê. | Twin of Perez. | alt=Xê-rách; Zerah; Xa-ra | ev=Xa-ra
+hezron | Ếch-rôm | Hezron | Matthew 1:3 | Con của Pha-rê. | Son of Perez. | alt=Hết-rôn; Hezron
+aram-ancestor | A-ram | Ram | Matthew 1:3 | Con của Ếch-rôm. | Son of Hezron. | alt=Ram
+amminadab | A-mi-na-đáp | Amminadab | Matthew 1:4 | Con của A-ram. | Son of Ram. | alt=Amminadab
+nahshon | Na-ách-son | Nahshon | Matthew 1:4 | Con của A-mi-na-đáp. | Son of Amminadab. | alt=Na-ha-sôn; Nahshon
+salmon | Sanh-môn | Salmon | Matthew 1:4 | Cha của Bô-ô. | Father of Boaz. | alt=Sa-môn; Salmon
+shealtiel | Sa-la-thi-ên | Shealtiel | Matthew 1:12 | Cha của Xô-rô-ba-bên. | Father of Zerubbabel. | alt=Sê-anh-thi-ên; Shealtiel
+abiud | A-bi-út | Abiud | Matthew 1:13 | Con của Xô-rô-ba-bên. | Son of Zerubbabel. | alt=Abiud
+eliakim-ancestor | Ê-li-a-kim | Eliakim | Matthew 1:13 | Con của A-bi-út. | Son of Abiud. | alt=Eliakim
+azor | A-xô | Azor | Matthew 1:13 | Con của Ê-li-a-kim. | Son of Eliakim. | alt=Azor
+sadoc-ancestor | Sa-đốc | Zadok | Matthew 1:14 | Con của A-xô. | Son of Azor. | alt=Zadok
+achim | A-chim | Achim | Matthew 1:14 | Con của Sa-đốc. | Son of Zadok. | alt=Achim
+eliud | Ê-li-út | Eliud | Matthew 1:14 | Con của A-chim. | Son of Achim. | alt=Eliud
+eleazar-ancestor | Ê-lê-a-xa | Eleazar | Matthew 1:15 | Con của Ê-li-út. | Son of Eliud. | alt=Ê-lê-a-sa; Eleazar
+matthan | Ma-than | Matthan | Matthew 1:15 | Ông nội của Giô-sép. | Grandfather of Joseph. | alt=Matthan
+joseph-brothers | Các anh của Giô-sép | Joseph's brothers | Genesis 37:12 | Đi chăn chiên của cha tại Si-chem. | Went to pasture their father's flock at Shechem. | alt=Các con trai Gia-cốp | ev=chăn chiên
+doeg | Đô-e | Doeg | 1 Samuel 21:7 | Người Ê-đôm làm đầu các kẻ chăn chiên của Sau-lơ. | An Edomite, chief of Saul's herdsmen.
+anah | A-na | Anah | Genesis 36:24 | Gặp suối nước nóng khi chăn lừa cho cha. | Found hot springs while pasturing donkeys.
+abishai | A-bi-sai | Abishai | 2 Samuel 23:18 | Em Giô-áp, làm đầu các dõng sĩ. | Joab's brother, chief of the mighty men.
+nebuzaradan | Nê-bu-xa-ra-đan | Nebuzaradan | 2 Kings 25:8 | Quan thị vệ Ba-by-lôn đốt phá Giê-ru-sa-lem. | Babylonian captain who burned Jerusalem.
+phicol | Phi-côn | Phicol | Genesis 21:22 | Quan tổng binh của vua A-bi-mê-léc. | Commander of Abimelech's army.
+shobach | Sô-bác | Shobach | 2 Samuel 10:16 | Tổng binh của Ha-đa-rê-xe. | Commander of Hadarezer's army.
+epaphras | Ê-pháp-ra | Epaphras | Colossians 1:7 | Bạn đồng sự yêu dấu, dạy đạo cho người Cô-lô-se. | A beloved fellow servant who taught the Colossians.
+erastus | Ê-rát | Erastus | Acts 19:22 | Người giúp việc Phao-lô, được sai đến Ma-xê-đoan. | Paul's helper, sent to Macedonia.
+gaius | Gai-út | Gaius | Acts 19:29 | Bạn đồng đi với Phao-lô bị bắt tại Ê-phê-sô. | Paul's travel companion, seized at Ephesus.
+clement | Cơ-lê-măn | Clement | Philippians 4:3 | Người cùng làm việc với Phao-lô tại Phi-líp. | A fellow worker at Philippi.
+butler-baker | Quan tửu chánh và quan thượng thiện | Pharaoh's cupbearer and baker | Genesis 40:3 | Bị cầm ngục cùng nơi với Giô-sép. | Held in the same prison as Joseph. | alt=Quan tửu chánh; Tửu chánh; Quan thượng thiện; Thượng thiện | ev=cầm ngục
+hanani | Ha-na-ni | Hanani | 2 Chronicles 16:10 | Đấng tiên kiến bị vua A-sa bỏ tù. | The seer whom King Asa imprisoned. | ev=đem cầm tù người; đấng tiên kiến
+elihu-jesse | Ê-li-hu | Elihu | 1 Chronicles 27:18 | Anh em của Đa-vít, cai quản chi phái Giu-đa. | David's brother, officer over Judah.
+terah | Tha-rê | Terah | Genesis 11:31 | Cha của Áp-ra-ham, ông gia của Sa-ra. | Abraham's father, father-in-law of Sarah.
+shua | Su-a | Shua | Genesis 38:2 | Cha của vợ Giu-đa. | Father of Judah's wife.
+eliam | Ê-li-am | Eliam | 2 Samuel 11:3 | Cha của Bát-sê-ba. | Bathsheba's father.
+talmai | Thanh-mai | Talmai | 2 Samuel 3:3 | Vua Ghê-su-rơ, cha của Ma-a-ca vợ Đa-vít. | King of Geshur, father of David's wife Maacah.
+iddo | Y-đô | Iddo | 2 Chronicles 13:22 | Được gọi là tiên tri, ghi chép việc vua A-bi-gia. | Called a prophet; he recorded the acts of Abijah.
+jabal | Gia-banh | Jabal | Genesis 4:20 | Tổ phụ của những người ở trại và nuôi súc vật. | Father of those who dwell in tents and keep livestock.
+elimelech | Ê-li-mê-léc | Elimelech | Ruth 1:2 | Chồng của Na-ô-mi, cha chồng của Ru-tơ. | Naomi's husband, Ruth's father-in-law.
+nahor | Na-cô | Nahor | Genesis 11:27 | Anh em của Áp-ra-ham. | Abraham's brother. | alt=Nahor
+lamech | Lê-méc | Lamech | Genesis 4:19 | Người đầu tiên được ghi là cưới hai vợ. | The first man recorded as having two wives. | alt=Lamech
+eliezer-damascus | Ê-li-ê-se | Eliezer | Genesis 15:2 | Người Đa-mách quản gia của Áp-ra-ham. | Abraham's steward from Damascus. | alt=Eliezer
+shechem-hamor | Si-chem | Shechem | Genesis 34:2 | Con trai Hê-mô, người đã làm nhục Đi-na. | Hamor's son, who wronged Dinah. | alt=Shechem
+enosh | Ê-nót | Enosh | Genesis 4:26 | Con trai của Sết. | Seth's son. | alt=Enosh
+manoah | Ma-nô-a | Manoah | Judges 13:9 | Cha của Sam-sôn, được thiên sứ báo tin. | Samson's father, visited by the angel. | alt=Manoah
+gabriel | Gáp-ri-ên | Gabriel | Luke 1:26 | Thiên sứ báo tin Chúa giáng sinh cho Ma-ri. | The angel who announced the birth to Mary. | alt=Thiên sứ Gáp-ri-ên; Gabriel
+angels | Các thiên sứ | The angels | Luke 2:13 | Cùng muôn vàn thiên binh ngợi khen Đức Chúa Trời. | With the heavenly host they praised God. | alt=Thiên sứ; Thiên binh; Angels | ev=thiên binh với thiên sứ
+nativity-priests | Các thầy tế lễ cả và thầy thông giáo | Chief priests and scribes | Matthew 2:4 | Được vua Hê-rốt hỏi nơi Đấng Cơ-đốc phải sanh. | Herod asked them where the Christ was to be born. | alt=Thầy tế lễ cả; Thầy thông giáo | ev=thầy thông giáo
+shammua | Sa-mua | Shammua | 2 Samuel 5:14 | Con Đa-vít sinh tại Giê-ru-sa-lem. | A son of David born in Jerusalem. | alt=Sam-mua
+elishua | Ê-li-sua | Elishua | 2 Samuel 5:15 | Con Đa-vít sinh tại Giê-ru-sa-lem. | A son of David born in Jerusalem.
+nepheg | Nê-phết | Nepheg | 1 Chronicles 3:7 | Con Đa-vít sinh tại Giê-ru-sa-lem. | A son of David born in Jerusalem. | alt=Nê-phéc
+japhia-david | Gia-phia | Japhia | 1 Chronicles 3:7 | Con Đa-vít sinh tại Giê-ru-sa-lem. | A son of David born in Jerusalem.
+eliada | Ê-li-gia-đa | Eliada | 1 Chronicles 3:8 | Con Đa-vít sinh tại Giê-ru-sa-lem. | A son of David born in Jerusalem.
+eliphelet | Ê-li-phê-lết | Eliphelet | 1 Chronicles 3:8 | Con Đa-vít sinh tại Giê-ru-sa-lem. | A son of David born in Jerusalem.

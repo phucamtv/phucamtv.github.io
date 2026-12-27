@@ -49,6 +49,7 @@ const PAGES = [
   { path: "/authors/" },
   { path: "/nghien-cuu/" },
   { path: "/tc/" },
+  { path: "/games/" },
   { path: "/games/books-builder/", up: "/games/" },
 ];
 const SECTIONS = ["/", "/kt/", "/truong-sabat/", "/tin-ly/", "/sach/", "/nghien-cuu/", "/tc/", "/authors/", "/tags/", "/games/"];

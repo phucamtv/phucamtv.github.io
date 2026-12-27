@@ -1,12 +1,28 @@
 {{ define "main" }}
 <div class="narrow mid">
-  <div class="phead"><h1>{{ .Title }}</h1>{{ with .Description }}<p>{{ . }}</p>{{ end }}</div>
-  {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
-  <ul class="rows">
-    {{- range .RegularPages }}
-    <li>{{ partial "ui/row.html" (dict "href" .RelPermalink "title" .Title "sub" .Params.summary "t" true) }}</li>
-    {{- end }}
-  </ul>
-  <p class="note sec">Câu Kinh Thánh, tên sách và câu hỏi trong các trò chơi khác hiện đang bằng tiếng Anh; riêng Tạo Thế 2048 và Xếp Sách Kinh Thánh có tiếng Việt.</p>
+  <section class="hs" id="hs" data-base="{{ "games/hidden-scrolls/data/" | relURL }}" data-art="{{ "games/hidden-scrolls/art/" | relURL }}" aria-label="Kho Báu Kinh Thánh">
+    <div class="hs-screen hs-welcome">
+      <img class="hs-land" src="{{ "games/hidden-scrolls/art/landscape.svg" | relURL }}" alt="" width="640" height="360">
+      <p class="hs-eyebrow">Trò chơi mỗi ngày</p>
+      <h1 class="hs-title">Kho Báu Kinh Thánh</h1>
+      <p class="hs-sub" lang="en">Hidden Scrolls</p>
+      <p class="hs-pitch">Bảy câu hỏi mỗi ngày. Ai cũng chơi được. Càng hiểu Kinh Thánh sâu, bạn càng tìm được kho báu quý.</p>
+      <p class="js-only" role="status">Đang mở cuộn sách…</p>
+      <noscript><p class="hs-note">Trò chơi này cần bật JavaScript.</p></noscript>
+    </div>
+  </section>
+  <section class="hs-more" aria-labelledby="h-more">
+    <h2 id="h-more">{{ .Title }} khác</h2>
+    {{- with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+    <ul class="rows">
+      {{- range .RegularPages }}
+      <li>{{ partial "ui/row.html" (dict "href" .RelPermalink "title" .Title "sub" .Params.summary "t" true) }}</li>
+      {{- end }}
+    </ul>
+    <p class="note sec">Câu Kinh Thánh, tên sách và câu hỏi trong các trò chơi khác hiện đang bằng tiếng Anh; riêng Tạo Thế 2048 và Xếp Sách Kinh Thánh có tiếng Việt.</p>
+  </section>
 </div>
+{{ end }}
+{{ define "scripts" }}
+<script type="module" src="{{ "games/js/hidden-scrolls/app.js" | relURL }}"></script>
 {{ end }}

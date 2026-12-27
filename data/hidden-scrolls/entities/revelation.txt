@@ -1,0 +1,37 @@
+rev-lamb | Chiên Con | The Lamb | Revelation 5:6 | Chiên Con dường như đã bị giết, đứng giữa ngôi. | A Lamb as though slain, amid the throne. | alt=Con chiên; Lamb | ev=Chiên Con
+rev-dragon | Con rồng đỏ | The red dragon | Revelation 12:3 | Hình ảnh Sa-tan, kẻ thù của Hội Thánh. | Satan, the enemy of God's people. | alt=Con rồng; Rồng; Dragon | ev=con rồng
+rev-beast-sea | Con thú từ dưới biển lên | The beast from the sea | Revelation 13:1 | Con thú có mười sừng bảy đầu. | Ten horns and seven heads. | alt=Con thú; Thú dữ; Beast | ev=con thú
+rev-beast-earth | Con thú từ dưới đất lên | The beast from the earth | Revelation 13:11 | Con thú có hai sừng như chiên con. | Two horns like a lamb. | alt=Con thú hai sừng; Tiên tri giả; False prophet | ev=con thú
+rev-living-creatures | Bốn con sinh vật | Four living creatures | Revelation 4:6 | Đầy dẫy mắt, ở chung quanh ngôi. | Full of eyes, around the throne. | alt=Bốn sanh vật; Con sinh vật; Living creatures | ev=con sinh vật; bốn con sinh vật
+rev-elders | Hai mươi bốn trưởng lão | Twenty-four elders | Revelation 4:4 | Mặc áo trắng, đội mão vàng trước ngôi. | In white with golden crowns. | alt=24 trưởng lão; Trưởng lão; Elders | ev=trưởng lão
+rev-lampstands | Bảy chân đèn | Seven lampstands | Revelation 1:20 | Tượng trưng cho bảy Hội Thánh. | They stand for the seven churches. | alt=Chân đèn; Lampstands | ev=chân đèn
+rev-stars | Bảy ngôi sao | Seven stars | Revelation 1:20 | Ở trong tay hữu Đấng giống như Con người. | Held in the right hand of the Son of Man. | alt=Ngôi sao; Stars | ev=ngôi sao
+rev-seals | Bảy cái ấn | Seven seals | Revelation 5:1 | Niêm phong cuốn sách chỉ Chiên Con mở được. | They seal the scroll only the Lamb can open. | alt=Ấn; Bảy ấn; Seals | ev=ấn
+rev-trumpets | Bảy ống loa | Seven trumpets | Revelation 8:2 | Bảy thiên sứ thổi lên báo sự phán xét. | Seven angels sound them in judgement. | alt=Bảy cái loa; Bảy tiếng loa; Loa; Trumpets; Kèn | ev=ống loa
+rev-bowls | Bảy cái bát | Seven bowls | Revelation 15:7 | Đầy cơn thịnh nộ của Đức Chúa Trời. | Filled with God's wrath. | alt=Bảy bát; Bát; Chén thịnh nộ; Bowls; Vials | ev=bát bằng vàng
+rev-white-horse | Ngựa bạch | White horse | Revelation 6:2 | Con ngựa đầu tiên khi ấn được mở. | The first horse released. | alt=Ngựa trắng | ev=ngựa bạch
+rev-red-horse | Ngựa hồng | Red horse | Revelation 6:4 | Người cưỡi cất sự hòa bình khỏi đất. | Its rider takes peace from the earth. | alt=Ngựa đỏ; Ngựa sắc đỏ | ev=sắc hồng
+rev-black-horse | Ngựa ô | Black horse | Revelation 6:5 | Người cưỡi cầm cái cân. | Its rider holds scales. | alt=Ngựa đen | ev=ngựa ô
+rev-pale-horse | Ngựa vàng vàng | Pale horse | Revelation 6:8 | Người cưỡi tên là Sự Chết. | Its rider is named Death. | alt=Ngựa vàng; Ngựa xanh xám | ev=ngựa vàng
+rev-woman-sun | Người đàn bà mặc áo mặt trời | The woman clothed with the sun | Revelation 12:1 | Đầu đội mão triều thiên mười hai ngôi sao. | Crowned with twelve stars. | alt=Người đàn bà; Người nữ; Woman | ev=người đàn bà
+rev-babylon | Ba-by-lôn lớn | Babylon the great | Revelation 17:5 | Biểu tượng cho sự bội đạo và kiêu ngạo. | A symbol of apostasy and pride. | alt=Ba-by-lôn; Dâm phụ; Babylon | ev=Ba-by-lôn
+rev-new-jerusalem | Giê-ru-sa-lem mới | New Jerusalem | Revelation 21:2 | Thành thánh từ trời xuống. | The holy city coming down from heaven. | alt=Thành thánh | ev=Giê-ru-sa-lem mới
+rev-tree-life | Cây sự sống | Tree of life | Revelation 22:2 | Sinh trái mười hai mùa, lá chữa lành các dân. | Twelve fruits; leaves for healing. | alt=Tree of life | ev=cây sự sống
+rev-book-life | Sách sự sống | Book of life | Revelation 20:12 | Ghi tên những người được cứu. | Records the names of the saved. | ev=sự sống
+rev-144000 | Mười bốn vạn bốn ngàn người | The 144,000 | Revelation 14:1 | Đứng cùng Chiên Con trên núi Si-ôn. | Standing with the Lamb on Zion. | alt=144000; 144.000; 14 vạn 4 ngàn | ev=mười bốn vạn
+rev-great-multitude | Đoàn người đông vô số | The great multitude | Revelation 7:9 | Từ mọi nước, mọi chi phái, mọi tiếng. | From every nation and language. | alt=Đoàn dân đông; Vô số người; Multitude | ev=vô số người
+rev-locusts | Đàn châu chấu từ vực sâu | Locusts from the abyss | Revelation 9:3 | Xuất hiện khi loa thứ năm thổi. | Released at the fifth trumpet. | alt=Châu chấu; Locusts | ev=châu chấu
+rev-witnesses | Hai người làm chứng | The two witnesses | Revelation 11:3 | Mặc áo bao gai mà nói tiên tri. | Prophesying in sackcloth. | alt=Hai chứng nhân; Two witnesses | ev=người làm chứng
+rev-scroll | Sách đóng bảy ấn | The sealed scroll | Revelation 5:1 | Cuốn sách viết cả trong lẫn ngoài. | Written inside and out. | alt=Cuốn sách; Quyển sách; Scroll | ev=sách
+rev-throne | Ngôi trên trời | The throne | Revelation 4:2 | Trung tâm của cảnh thờ phượng trên trời. | The centre of heaven's worship. | alt=Ngai; Ngai vàng; Ngôi; Throne | ev=ngôi
+rev-rainbow | Cầu vồng quanh ngôi | The rainbow round the throne | Revelation 4:3 | Cái mống giống như bích ngọc bao quanh ngôi. | A rainbow like emerald encircles the throne. | alt=Cầu vồng; Cái mống; Rainbow | ev=mống
+rev-eagle | Chim ưng báo khốn nạn | The crying eagle | Revelation 8:13 | Bay giữa trời kêu: “Khốn thay!” | Crying "Woe!" in midheaven. | alt=Chim ưng; Eagle; Chim phụng hoàng; Phụng hoàng | ev=phụng hoàng; chim ưng
+
+seal-death | Sự chết và Âm phủ | Death and Hades | Revelation 6:8 | Được ban quyền trên một phần tư thế gian. | Given power over a fourth of the earth. | alt=Sự chết; Âm phủ; Death; Hades | ev=sự chết; Sự chết
+seal-souls | Linh hồn các người bị giết dưới bàn thờ | Souls under the altar | Revelation 6:9 | Hiện ra khi ấn thứ năm được mở. | Seen at the fifth seal. | alt=Các linh hồn dưới bàn thờ; Linh hồn dưới bàn thờ; Linh hồn | kw=linh hồn; bàn thờ; souls; martyrs | ev=linh hồn
+seal-quake | Cơn động đất lớn | The great earthquake | Revelation 6:12 | Xảy ra khi ấn thứ sáu được mở. | It follows the sixth seal. | alt=Động đất; Earthquake | kw=động đất; earthquake | ev=động đất
+four-horsemen | Bốn kỵ sĩ | The four horsemen | Revelation 6:2 | Bốn người cưỡi ngựa hiện ra khi mở ấn. | Four riders released as the seals are opened. | alt=Bốn người cưỡi ngựa; Bốn con ngựa | ev=Người cỡi ngựa
+mark-666 | Số 666 và dấu con thú | 666 and the mark of the beast | Revelation 13:18 | Số của con thú. | The number of the beast. | alt=666; Dấu con thú; Con số 666 | ev=sáu trăm sáu mươi sáu
+new-heaven-earth | Trời mới đất mới | New heaven and new earth | Revelation 21:1 | Trời đất cũ qua đi. | The first heaven and earth passed away. | ev=trời mới và đất mới
+sickle | Lưỡi liềm | The sickle | Revelation 14:14 | Con người cầm liềm bén để gặt đất. | The Son of Man reaps the earth with it. | ev=liềm
+abyss | Vực sâu không đáy | The bottomless pit | Revelation 9:1 | Nơi châu chấu ra và Sa-tan bị giam. | Source of the locusts and Satan's prison. | alt=Vực sâu | ev=vực sâu không đáy

@@ -1,0 +1,69 @@
+[minor-prophet] diff=2
+vi: Hãy kể tên một sách tiểu tiên tri.
+en: Name a book of the Minor Prophets.
+1: book-jonah
+2: book-hosea, book-amos
+3: book-joel, book-malachi, book-micah
+4: book-habakkuk, book-zechariah, book-obadiah
+5: book-haggai, book-nahum
+6: book-zephaniah
+
+[paul-letter] diff=2
+vi: Hãy kể tên một thư tín trong Tân Ước mở đầu bằng tên Phao-lô là người viết.
+en: Name a New Testament letter that names Paul as its author.
+1: book-romans, book-1-corinthians, book-2-corinthians
+2: book-galatians, book-ephesians
+3: book-philippians, book-1-timothy, book-2-timothy
+4: book-colossians, book-1-thessalonians
+5: book-titus, book-2-thessalonians
+6: book-philemon
+
+[nt-book] diff=1
+vi: Hãy kể tên một sách trong Tân Ước.
+en: Name a book of the New Testament.
+1: book-matthew, book-john, book-revelation
+2: book-luke, book-mark, book-acts, book-romans
+3: book-1-corinthians, book-2-corinthians, book-galatians, book-ephesians, book-hebrews, book-james
+4: book-philippians, book-colossians, book-1-peter, book-1-john, book-1-timothy, book-1-thessalonians
+5: book-2-timothy, book-titus, book-2-peter, book-2-thessalonians, book-jude, book-philemon
+6: book-2-john, book-3-john
+
+[ot-book] diff=1
+vi: Hãy kể tên một sách trong Cựu Ước.
+en: Name a book of the Old Testament.
+1: book-genesis, book-exodus, book-psalms
+2: book-proverbs, book-isaiah, book-job, book-daniel
+3: book-leviticus, book-numbers, book-deuteronomy, book-joshua, book-judges, book-ruth, book-jonah, book-ecclesiastes, book-jeremiah
+4: book-1-samuel, book-2-samuel, book-1-kings, book-2-kings, book-esther, book-ezekiel, book-song-of-solomon, book-hosea, book-amos, book-malachi
+5: book-1-chronicles, book-2-chronicles, book-ezra, book-nehemiah, book-lamentations, book-joel, book-micah, book-zechariah
+6: book-obadiah, book-nahum, book-habakkuk, book-zephaniah, book-haggai
+
+[history-book] diff=2
+vi: Hãy kể tên một sách lịch sử trong Cựu Ước (từ Giô-suê đến Ê-xơ-tê).
+en: Name an Old Testament history book (Joshua to Esther).
+1: book-joshua, book-judges
+2: book-ruth, book-esther
+3: book-1-samuel, book-1-kings
+4: book-2-samuel, book-2-kings, book-nehemiah
+5: book-ezra, book-1-chronicles
+6: book-2-chronicles
+
+[general-letter] diff=3
+vi: Hãy kể tên một thư tín chung trong Tân Ước (từ Gia-cơ đến Giu-đe).
+en: Name a general epistle (James to Jude).
+1: book-james
+2: book-1-peter, book-1-john
+3: book-2-peter
+4: book-jude
+5: book-2-john
+6: book-3-john
+
+[named-book] diff=1
+vi: Hãy kể tên một sách Kinh Thánh mang tên một người.
+en: Name a Bible book named after a person.
+1: book-john@Matthew 10:2, book-matthew@Matthew 9:9, book-luke@Colossians 4:14, book-mark@Acts 12:12
+2: book-ruth@Ruth 1:16, book-daniel@Daniel 1:6, book-esther@Esther 2:7, book-job, book-joshua
+3: book-isaiah, book-jeremiah, book-jonah, book-james, book-1-samuel@1 Samuel 1:20, book-1-peter
+4: book-ezekiel@Ezekiel 1:3, book-ezra@Ezra 7:6, book-nehemiah, book-hosea, book-amos, book-1-timothy@1 Timothy 1:2, book-titus@Titus 1:4, book-2-samuel@1 Samuel 1:20, book-2-timothy@2 Timothy 1:2, book-2-peter@Matthew 10:2, book-1-john@Matthew 10:2
+5: book-joel, book-micah, book-malachi, book-jude, book-philemon, book-zechariah, book-2-john@Matthew 10:2
+6: book-obadiah, book-nahum, book-habakkuk, book-zephaniah, book-haggai, book-3-john@Matthew 10:2, book-leviticus

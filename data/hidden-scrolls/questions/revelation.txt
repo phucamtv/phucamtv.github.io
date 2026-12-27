@@ -1,0 +1,39 @@
+[seven-church] diff=1
+vi: Hãy kể tên một trong bảy Hội Thánh trong sách Khải Huyền.
+en: Name one of the seven churches of Revelation.
+1: ephesus@Revelation 2:1
+2: laodicea
+3: smyrna, philadelphia
+4: pergamum
+5: sardis
+6: thyatira
+
+[rev-symbol] diff=2
+vi: Hãy kể tên một hình ảnh, vật hoặc sinh vật trong các khải tượng của sách Khải Huyền.
+en: Name a symbol, object or creature in the visions of Revelation.
+1: rev-lamb, rev-dragon, rev-beast-sea
+2: rev-seals, rev-trumpets, rev-new-jerusalem, rev-throne, four-horsemen, mark-666
+3: rev-lampstands, rev-bowls, rev-white-horse, rev-144000, rev-tree-life, rev-book-life, rev-babylon, new-heaven-earth
+4: rev-living-creatures, rev-elders, rev-stars, rev-woman-sun, rev-beast-earth, rev-scroll, seal-death, lion@Revelation 5:5, ark@Revelation 11:19, river-of-life, horse@Revelation 6:2, lake-of-fire
+5: rev-red-horse, rev-black-horse, rev-pale-horse, rev-rainbow, rev-great-multitude, rev-witnesses, sickle, abyss, seal-souls, seal-quake, censer@Revelation 8:3, burnt-altar@Revelation 6:9, sword@Revelation 1:16, harp@Revelation 5:8
+6: rev-locusts, rev-eagle, pearl@Revelation 21:21
+
+[rev-horse] diff=2
+vi: Hãy kể tên một con ngựa (theo màu), một nhân vật hoặc sự việc xuất hiện khi Chiên Con mở ấn (Khải Huyền 6).
+en: Name a horse (by colour), a figure or an event that appears when the Lamb opens the seals (Revelation 6).
+1: rev-white-horse, rev-red-horse
+2: rev-black-horse
+3: rev-pale-horse, rev-living-creatures@Revelation 6:1
+4: seal-death
+5: seal-souls
+6: seal-quake
+
+[foundation-stone] diff=3
+vi: Hãy kể tên một loại đá quý làm nền tường thành Giê-ru-sa-lem mới (Khải Huyền 21).
+en: Name a foundation stone of the New Jerusalem's wall (Revelation 21).
+1: jasper@Revelation 21:19, sapphire@Revelation 21:19
+2: onyx@Revelation 21:20, amethyst@Revelation 21:20
+3: chalcedony, luc-cam
+4: hoang-ngoc, jacinth@Revelation 21:20
+5: topaz@Revelation 21:20, hoang-bich
+6: chrysoprase, phi-tuy-ten

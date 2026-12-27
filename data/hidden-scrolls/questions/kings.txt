@@ -1,0 +1,69 @@
+[king-any] diff=1
+vi: Hãy kể tên một vị vua được nhắc đến trong Kinh Thánh.
+en: Name a king mentioned in the Bible.
+1: david, solomon@1 Kings 4:1, saul@1 Samuel 11:15, pharaoh@Exodus 6:11, herod-great@Matthew 2:1
+2: nebuchadnezzar, ahab, hezekiah@2 Kings 19:1, josiah, ahasuerus@Esther 1:1
+3: rehoboam@1 Kings 14:21, jeroboam1, cyrus, darius, belshazzar, melchizedek, joash-judah@2 Kings 12:1, manasseh-king, jehoshaphat@1 Kings 22:41, jesus-christ@John 18:37
+4: asa@1 Kings 15:9, uzziah@2 Chronicles 26:3, jehu-king, hiram, sennacherib, og, sihon@Numbers 21:21, balak, agag, zedekiah, omri@1 Kings 16:23, artaxerxes, agrippa@Acts 25:13
+5: hazael, ben-hadad, shishak, neco, eglon, jabin, hoshea, pekah, menahem, amaziah, jotham@2 Chronicles 27:1, ahaz, abimelech-gerar@Genesis 20:2, ishbosheth, jeroboam2, amon, jehoiakim, jehoiachin, jehoram-judah@2 Kings 8:16, joram-israel, joash-israel, baasha@1 Kings 15:33, achish
+6: hoham, piram, japhia, debir, adonizedek, sargon, tirhakah, hophra, mesha, aretas, pul, abijam, ahaziah-judah@2 Chronicles 22:1, ahaziah-israel, jehoahaz-judah, jehoahaz-israel, nadab-king, elah, zimri, zechariah-king, shallum, pekahiah, tiglath-pileser, shalmaneser, esarhaddon, merodach-baladan, evil-merodach
+
+[king-judah] diff=2
+vi: Hãy kể tên một vị vua trị vì nước Giu-đa (sau khi vương quốc chia đôi).
+en: Name a king of Judah (after the kingdom divided).
+1: hezekiah@2 Kings 18:1, josiah@2 Kings 23:25
+2: rehoboam, jehoshaphat@1 Kings 22:41, zedekiah, manasseh-king, asa@1 Kings 15:9
+3: uzziah@2 Chronicles 26:1, joash-judah@2 Kings 12:19, ahaz, jehoiakim, jehoiachin
+4: abijam, jotham@2 Kings 15:32, amaziah, amon
+5: jehoram-judah@2 Kings 8:16, ahaziah-judah@2 Kings 8:25
+6: jehoahaz-judah
+
+[good-king] diff=3
+vi: Hãy kể tên một vua Giu-đa được Kinh Thánh ghi là đã làm điều thiện trước mặt Đức Giê-hô-va.
+en: Name a king of Judah who is said to have done right in the Lord's sight.
+1: david@1 Kings 15:5, josiah@2 Kings 22:2, hezekiah@2 Kings 18:3
+2: asa@1 Kings 15:11
+3: jehoshaphat@1 Kings 22:43, joash-judah@2 Kings 12:2
+4: uzziah@2 Chronicles 26:4
+5: amaziah@2 Kings 14:3
+6: jotham@2 Chronicles 27:2
+
+[king-israel] diff=3
+vi: Hãy kể tên một vị vua của nước Y-sơ-ra-ên phía bắc (sau khi vương quốc chia đôi).
+en: Name a king of the northern kingdom of Israel.
+1: ahab, jeroboam1
+2: jehu-king@2 Kings 10:36, omri@1 Kings 16:23
+3: hoshea, joram-israel, jeroboam2, baasha@1 Kings 15:33
+4: ahaziah-israel, zimri, pekah, menahem
+5: joash-israel, jehoahaz-israel, nadab-king, elah
+6: shallum, zechariah-king, pekahiah, tibni
+
+[foreign-king] diff=2
+vi: Hãy kể tên một vị vua ngoại bang (không phải vua của Y-sơ-ra-ên hay Giu-đa) trong Cựu Ước.
+en: Name a foreign (non-Israelite) king in the Old Testament.
+1: pharaoh, nebuchadnezzar@2 Kings 24:1
+2: cyrus, darius@Ezra 4:24, ahasuerus, melchizedek
+3: belshazzar@Daniel 5:30, sennacherib, og, balak, sihon, hiram, artaxerxes@Ezra 7:1
+4: agag, achish, shishak, abimelech-gerar@Genesis 20:2, nimrod@Genesis 10:10
+5: ben-hadad, hazael, eglon, jabin, neco, mesha, nahash, rezin, lemuel
+6: hophra, tirhakah, sargon, evil-merodach, merodach-baladan, tiglath-pileser, shalmaneser, esarhaddon, pul, chedorlaomer, amraphel, hadadezer, hanun, so-egypt, cushan, zebah, zalmunna, adonizedek, hoham, piram, japhia, debir
+
+[joshua-kings] diff=3
+vi: Hãy kể tên một vị vua đã giao chiến với Môi-se hoặc Giô-suê.
+en: Name a king who fought against Moses or Joshua.
+1: pharaoh@Exodus 14:8
+2: og@Numbers 21:33, sihon@Numbers 21:23
+3: jabin@Joshua 11:1, king-jericho, king-ai
+4: adonizedek@Joshua 10:5, king-arad, balak@Joshua 24:9
+5: hoham@Joshua 10:5, piram@Joshua 10:5, horam, midian-kings
+6: japhia@Joshua 10:5, debir@Joshua 10:5, jobab-madon
+
+[babylon-persia-king] diff=2
+vi: Hãy kể tên một vị vua của Ba-by-lôn hoặc Phe-rơ-sơ.
+en: Name a king of Babylon or Persia.
+1: nebuchadnezzar@2 Kings 25:1
+2: cyrus, darius@Ezra 4:5
+3: ahasuerus@Esther 1:3, belshazzar@Daniel 7:1
+4: artaxerxes@Ezra 7:1
+5: evil-merodach
+6: merodach-baladan
