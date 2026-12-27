@@ -42,6 +42,8 @@
     {{- range $i, $day := $days }}
     {{- $name := $day.Params.dayLabel | default (index $names $i) }}
     {{- $content := replaceRE `(<h[1-6]) id="[^"]*"` "$1" (string $day.Content) }}
+    {{- /* a paragraph written wholly in backticks is a study question; as <code> its verses could not be linked */}}
+    {{- $content = replaceRE `<p><code>([^<]*)</code></p>` `<p class="ask">$1</p>` $content }}
     <section class="day" id="d{{ $i }}" aria-labelledby="h-d{{ $i }}"{{ if findRE `(?i)Câu gốc` $day.RawContent 1 }} data-memory{{ end }}>
       <p class="eyebrow">{{ $name }}{{ with $start }}{{ $d := .AddDate 0 0 $i }}, {{ $d.Day }} tháng {{ int $d.Month }}{{ end }}</p>
       <h2 class="dtitle" id="h-d{{ $i }}" tabindex="-1">{{ $day.Title }}</h2>

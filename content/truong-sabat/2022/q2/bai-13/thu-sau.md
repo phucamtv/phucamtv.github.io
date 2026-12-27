@@ -16,6 +16,8 @@ Ellen G. White, “Giô-sép và các anh em mình”, Tộc Trưởng và Tiên
 
 **Câu hỏi thảo luận**:
 
-``` 1. Một khi Gia-cốp qua đời, các anh của Giô-sép sợ rằng bây giờ Giô-sép sẽ trả thù. Điều này dạy gì về cảm giác tội lỗi mà họ vẫn đang âm ỉ? Phản ứng của Giô-sép dạy chúng ta điều gì về sự tha thứ cho kẻ có tội? ``2. Bạn có thể tìm thấy những điểm tương đồng nào khác giữa cuộc đời của Giô-sép và Đức Chúa Giê-su? ```
+`1. Một khi Gia-cốp qua đời, các anh của Giô-sép sợ rằng bây giờ Giô-sép sẽ trả thù. Điều này dạy gì về cảm giác tội lỗi mà họ vẫn đang âm ỉ? Phản ứng của Giô-sép dạy chúng ta điều gì về sự tha thứ cho kẻ có tội?`
+
+`2. Bạn có thể tìm thấy những điểm tương đồng nào khác giữa cuộc đời của Giô-sép và Đức Chúa Giê-su?`
 
 `Tập trung vào sự thật rằng mặc dù Đức Chúa Trời biết trước tương lai một cách rõ ràng nhưng chúng ta vẫn tự do đối với những lựa chọn mà chúng ta đưa ra. Làm thế nào để chúng ta dung hòa hai ý tưởng này?`

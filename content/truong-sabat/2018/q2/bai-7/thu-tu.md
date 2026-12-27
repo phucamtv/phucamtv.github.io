@@ -4,7 +4,9 @@ title: "Mười người nữ đồng trinh"
 dayLabel: "Thứ Tư"
 weight: 5
 ---
-Sau bài giảng của Ngài trong Ma-thi-ơ 24 về những dấu chỉ về sự trở lại của Ngài trong kì sau rốt, trong Ma-thi-ơ 25 Đức Chúa Giê-su nói về việc làm thế nào để chuẩn bị. `Hãy đọc Ma-thi-ơ 25: 1-13, ví dụ về mười người nữ đồng trinh. Làm thế nào để chúng ta chuẩn bị cho sự trở lại của Chúa?`
+Sau bài giảng của Ngài trong Ma-thi-ơ 24 về những dấu chỉ về sự trở lại của Ngài trong kì sau rốt, trong Ma-thi-ơ 25 Đức Chúa Giê-su nói về việc làm thế nào để chuẩn bị.
+
+`Hãy đọc Ma-thi-ơ 25: 1-13, ví dụ về mười người nữ đồng trinh. Làm thế nào để chúng ta chuẩn bị cho sự trở lại của Chúa?`
 
 Đức Chúa Giê-su bắt đầu bài giảng của Ngài bằng cách kể về câu chuyện của Mười Người Nữ Đồng Trinh. Được gọi là "đồng trinh" gợi ý rằng họ đại diện cho những người xưng mình là Cơ đốc nhân. Họ không thuộc về cuộc tranh luận của Sa-tan. Họ được ví như vương quốc thiên đàng (Ma-thi-ơ 25: 1). Nhưng trong thời điểm quan trọng, tất cả họ đều ngủ (Ma-thi-ơ 25: 5). Đức Chúa Giê-su đã cảnh báo về việc tỉnh thức (Ma-thi-ơ 24:42), hoặc tỉnh thức để họ sẽ không trở nên vô ích khi Ngài trở lại.
 

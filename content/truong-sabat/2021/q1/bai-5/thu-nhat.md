@@ -18,4 +18,4 @@ Không phải ngẫu nhiên, chức vụ ban đầu của Đức Chúa Giê-su �
 
 Đây là nơi chúng ta thấy một ví dụ hoàn hảo về cách Kinh Thánh lấy các sự kiện xảy ra trong thời Cựu Ước và sử dụng để tiên tri trước những điều sẽ xảy ra trong thời Tân Ước. Chúa đã trộn lẫn các hình ảnh từ thời đại này với thời đại khác, như trong Ma-thi-ơ 24, khi Đức Chúa Giê-su trộn lẫn sự hủy diệt của Giê-ru-sa-lem vào năm 70 sau Công nguyên với sự hủy diệt lúc tận thế.
 
-`Nếu ai đó hỏi chúng ta, Đức Chúa Giê-su đã giải cứu chúng ta từ đâu, chúng ta sẽ trả lời ra sao? Bằng chứng cá nhân nào chúng ta có thể đưa ra về quyền năng của Chúa trong cuộc sống của mỗi chúng ta?`\\
+`Nếu ai đó hỏi chúng ta, Đức Chúa Giê-su đã giải cứu chúng ta từ đâu, chúng ta sẽ trả lời ra sao? Bằng chứng cá nhân nào chúng ta có thể đưa ra về quyền năng của Chúa trong cuộc sống của mỗi chúng ta?`

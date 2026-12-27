@@ -12,6 +12,8 @@ Chú ý vương quốc của Nê-bu-cát-nết-sa được xem như là cái đ�
 
 Trong Đa-ni-ên 7 và 8, thay vì một bức tượng, thì các biểu tượng về con thú đặc trưng được sử dụng, nhưng đều nói về một sự việc giống nhau. Chúng ta được cho thấy một chuỗi liên tục của bốn vương quốc trên đất (ba vương quốc trong Đa-ni-ên 8). Chúng bắt đầu từ thời cổ đại và xuyên suốt lịch sử, cho đến hiện tại và tương lai, khi Đấng Cơ-đốc trở lại và Chúa thiết lập vương quốc vĩnh cửu của Ngài.
 
-``` Do đó, bức tượng trong Đa-ni-ên 2 và những sự hiện thấy tiếp theo của Đa-ni-ên 7 và 8 đã cung cấp nền tảng cho sự giải thích lời tiên tri về sự cải chánh trong lịch sử, mà những người Cơ-đốc Phục Lâm vẫn duy trì cho đến ngày nay.``Đọc Giăng 14:29. Đức Chúa Giê-su phán gì để giúp chúng ta hiểu lời tiên tri có thể xảy ra như thế nào? ```
+Do đó, bức tượng trong Đa-ni-ên 2 và những sự hiện thấy tiếp theo của Đa-ni-ên 7 và 8 đã cung cấp nền tảng cho sự giải thích lời tiên tri về sự cải chánh trong lịch sử, mà những người Cơ-đốc Phục Lâm vẫn duy trì cho đến ngày nay.
+
+`Đọc Giăng 14:29. Đức Chúa Giê-su phán gì để giúp chúng ta hiểu lời tiên tri có thể xảy ra như thế nào?`
 
 `Sống trong thời nay, chúng ta có những lợi thế nào khi mà quá nhiều các sự kiện lịch sử đã được tỏ bày, trong khi những người sống trong thời của Ba-by-lôn không có?`
