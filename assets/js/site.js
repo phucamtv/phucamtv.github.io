@@ -182,8 +182,19 @@ function artsFor(i, c) {
   return data.articles.filter((a, k) => TREFS[k].some(x => x.i === i && (!c || x.c === c)));
 }
 const HEAD = { places: 'Trong thư viện' };
+/* /tags/ searches the topics already on the page, busiest first */
+let TOPICS;
+function findTopics(q, max) {
+  TOPICS = TOPICS || $$('.letter .topiclist a').map(a => { const key = keyOf($('span', a).textContent); return { a, key, head: key, n: +$('small', a).textContent }; })
+    .sort((a, b) => b.n - a.n);
+  const hits = search(TOPICS, q);
+  if (!hits.length) return `<p class="panel">${q.trim().length < 2 ? 'Gõ thêm một chữ nữa.' : 'Không thấy đề tài này. Thử bớt chữ.'}</p>`;
+  return `<h3>${hits.length} đề tài</h3>${rows(hits.slice(0, max).map(x => row(x.a.getAttribute('href'), $('span', x.a).textContent, `${x.n} bài`, true)))}`
+    + (hits.length > max ? `<button class="btn quiet" data-act="morehits" data-n="${max + 30}">Xem thêm</button>` : '');
+}
 function results(mode, q, limit) {
   if (!q.trim()) return '';
+  if (mode === 'tags') return findTopics(q, limit || 30);
   let h = '';
   const bible = mode === 'art' ? [] : findBible(q), p = parseBible(q);
   if (bible.length) h += `<h3>Kinh Thánh</h3>${rows(bible.slice(0, mode === 'all' ? 4 : 10).map(bibleRow))}`;
@@ -210,7 +221,7 @@ document.addEventListener('input', e => {
   const box = e.target.closest('.find'); if (!box) return;
   paintFind(box); $('.clear', box).hidden = !e.target.value;
 });
-document.addEventListener('focusin', e => { const box = e.target.closest('.find'); if (box && box.dataset.mode !== 'bible') { load('places'); load('articles'); } });
+document.addEventListener('focusin', e => { const box = e.target.closest('.find'); if (box && box.dataset.mode !== 'bible' && box.dataset.mode !== 'tags') { load('places'); load('articles'); } });
 document.addEventListener('keydown', e => {
   if (e.key !== 'Enter' || e.target.tagName !== 'INPUT' || !e.target.closest('.find')) return;
   e.preventDefault();
@@ -312,6 +323,9 @@ function paintMemory() {
   });
   const fresh = $('#newcomer'); if (fresh) fresh.hidden = !!cards.length || !!get('pa-seen', false);
 }
+/* /tags/: the breeze over the grapes, remembered on this device */
+const wind = on => { const a = $('.arbor'), b = $('[data-act="wind"]', a); a.classList.toggle('wind', on); b.textContent = on ? 'Dừng chuyển động' : 'Cho gió thổi'; };
+act.wind = () => { const on = !$('.arbor').classList.contains('wind'); wind(on); raw('pa-wind', on ? null : 'off'); };
 act.dismiss = el => { set('pa-seen', true); el.closest('#newcomer').hidden = true; };
 
 /* ---------- page parts ---------- */
@@ -362,6 +376,11 @@ if (page === 'book') {
 $$('.doc > aside details').forEach(d => { d.open = wide(); });
 const toc = $('.doc > aside');
 if (toc && wide()) { const cur = $('[aria-current]', toc); if (cur) toc.scrollTop = cur.offsetTop - toc.clientHeight / 2; }
+if (page === 'tags') {
+  wind(raw('pa-wind') !== 'off');
+  const mark = () => $$('.letters a').forEach(a => { if (a.hash === location.hash) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  addEventListener('hashchange', mark); mark();
+}
 const bar = $('#progress');
 if (['article', 'reading', 'doctrine', 'episode'].includes(page)) {
   const paint = () => { const max = root.scrollHeight - innerHeight; bar.style.width = max > 0 ? Math.min(100, scrollY / max * 100) + '%' : '0'; };

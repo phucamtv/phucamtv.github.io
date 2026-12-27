@@ -1,11 +1,145 @@
 {{ define "main" }}
-<div class="narrow mid">
-  <div class="phead"><h1>Chủ Đề</h1><p>{{ len .Data.Terms }} đề tài, xếp theo vần</p></div>
+{{- /* 1,000+ topics as a vineyard: the busiest hang as grapes, the letters
+       form one bunch, the Bible books are leaves. */ -}}
+{{- $terms := .Data.Terms.Alphabetical -}}
+
+{{- /* Vietnamese letters: tone marks do not make a new letter, ă â ê ô ơ ư do. */ -}}
+{{- $tones := slice
+  (slice "[áàảãạ]" "a") (slice "[ắằẳẵặ]" "ă") (slice "[ấầẩẫậ]" "â") (slice "[éèẻẽẹ]" "e") (slice "[ếềểễệ]" "ê")
+  (slice "[íìỉĩị]" "i") (slice "[óòỏõọ]" "o") (slice "[ốồổỗộ]" "ô") (slice "[ớờởỡợ]" "ơ") (slice "[úùủũụ]" "u")
+  (slice "[ứừửữự]" "ư") (slice "[ýỳỷỹỵ]" "y") (slice "[0-9]" "0") -}}
+{{- /* text pasted from a Mac arrives decomposed: drop the tones, then rebuild the letter */ -}}
+{{- $marks := slice
+  (slice `[\x{0300}\x{0301}\x{0303}\x{0309}\x{0323}]` "") (slice `^a\x{0306}` "ă") (slice `^a\x{0302}` "â")
+  (slice `^e\x{0302}` "ê") (slice `^o\x{0302}` "ô") (slice `^o\x{031B}` "ơ") (slice `^u\x{031B}` "ư") -}}
+{{- $known := split "0 a ă â b c d đ e ê f g h i j k l m n o ô ơ p q r s t u ư v w x y z" " " -}}
+{{- $byLetter := newScratch -}}
+{{- range $terms -}}
+  {{- $l := substr (lower .Page.Title) 0 3 -}}
+  {{- range $marks }}{{ $l = replaceRE (index . 0) (index . 1) $l }}{{ end -}}
+  {{- $l = substr $l 0 1 -}}
+  {{- range $tones }}{{ $l = replaceRE (index . 0) (index . 1) $l }}{{ end -}}
+  {{- if not (in $known $l) }}{{ $l = "?" }}{{ end -}}
+  {{- $byLetter.Add $l (slice .) -}}
+{{- end -}}
+{{- /* [letter, id in the address] */ -}}
+{{- $letters := slice }}
+{{- range slice "0:so" "a:a" "ă:aw" "â:aa" "b:b" "c:c" "d:d" "đ:dd" "e:e" "ê:ee" "f:f" "g:g" "h:h" "i:i" "j:j" "k:k" "l:l" "m:m" "n:n" "o:o" "ô:oo" "ơ:ow" "p:p" "q:q" "r:r" "s:s" "t:t" "u:u" "ư:uw" "v:v" "w:w" "x:x" "y:y" "z:z" "?:khac" -}}
+  {{- $p := split . ":" -}}
+  {{- with $byLetter.Get (index $p 0) -}}
+    {{- $letters = $letters | append (dict "name" (cond (eq (index $p 0) "0") "0–9" (cond (eq (index $p 0) "?") "Khác" (upper (index $p 0)))) "id" (printf "van-%s" (index $p 1)) "terms" .) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* Topics named after a Bible book, in the order of the books. Hyphens and
+       I/1 do not matter; of two spellings the busier one is linked. */ -}}
+{{- $named := newScratch -}}
+{{- range .Data.Terms.ByCount -}}
+  {{- $key := partial "data/norm.html" .Page.Title -}}
+  {{- if eq $key "công vụ" }}{{ $key = "công vụ các sứ đồ" }}{{ end -}}
+  {{- if not ($named.Get $key) }}{{ $named.Set $key . }}{{ end -}}
+{{- end -}}
+{{- $old := slice }}{{ $new := slice -}}
+{{- range (partialCached "data/books.html" "all").list -}}
+  {{- $testament := .testament -}}
+  {{- with $named.Get (partial "data/norm.html" .name) -}}
+    {{- if eq $testament "new" }}{{ $new = $new | append . }}{{ else }}{{ $old = $old | append . }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* The grapes: the 24 busiest and any that tie with the last. Size follows
+       the count (equal counts, equal grapes). They are mixed so the big ones
+       spread through the bunch: place p takes rank 7p mod n. */ -}}
+{{- $byCount := .Data.Terms.ByCount -}}
+{{- $top := slice }}{{ $big := 0 }}{{ $mid := 0 }}{{ $small := 0 -}}
+{{- with $byCount -}}
+  {{- $last := sub (len .) 1 -}}
+  {{- $big = (index . (cond (lt $last 2) $last 2)).Count -}}
+  {{- $mid = (index . (cond (lt $last 7) $last 7)).Count -}}
+  {{- $small = (index . (cond (lt $last 15) $last 15)).Count -}}
+  {{- $top = where . "Count" "ge" (index . (cond (lt $last 23) $last 23)).Count -}}
+{{- end -}}
+
+{{- /* The letters hang as one bunch: rows of these sizes. */ -}}
+{{- $rows := slice -}}
+{{- $rest := $letters -}}
+{{- range slice 5 6 5 6 4 3 2 1 1 1 -}}
+  {{- if $rest }}{{ $rows = $rows | append (dict "letters" (first . $rest)) }}{{ $rest = after . $rest }}{{ end -}}
+{{- end -}}
+
+<div class="narrow mid topics">
+  <div class="phead">
+    <p class="eyebrow">Vườn nho</p>
+    <h1>Chủ Đề</h1>
+    <p class="quote">“Ta là gốc nho, các ngươi là nhánh.” <a href="{{ "kt/nt04/15/#c15-5" | relURL }}">Giăng 15:5</a></p>
+    <p>{{ lang.FormatNumberCustom 0 (len $terms) "- , ." }} đề tài để tìm bài viết theo điều bạn đang quan tâm.</p>
+  </div>
   {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
-  <ul class="chips tagcloud">
-    {{- range .Data.Terms.Alphabetical }}
-    <li><a class="chip" href="{{ "tags/" | relURL }}{{ partial "tag-slug.html" .Page.Title }}/">{{ .Page.Title }} · {{ .Count }}</a></li>
+  {{ partial "ui/finder.html" (dict "mode" "tags" "id" "q-tags") }}
+
+  <nav class="chips" aria-label="Đi tới">
+    <a class="chip" href="#h-van">Theo vần ↓</a>
+    {{- if or $old $new }}<a class="chip" href="#h-sach">Theo sách Kinh Thánh ↓</a>{{ end }}
+  </nav>
+
+  {{- with $top }}
+  <section class="arbor" aria-labelledby="h-nhieu">
+    <div class="arbor-head">
+      <h2 id="h-nhieu">Nhiều bài nhất</h2>
+      <button class="btn quiet js-only" data-act="wind">Dừng chuyển động</button>
+    </div>
+    <p class="note">Trái càng lớn, càng nhiều bài. Chạm một trái để đọc.</p>
+    {{ partial "topics/vine.html" $ }}
+    <ul class="grapes">
+      {{- $n := len . }}
+      {{- range $p := seq 0 (sub $n 1) }}
+      {{- $r := $p }}{{ if mod $n 7 }}{{ $r = mod (mul $p 7) $n }}{{ end }}
+      {{- with index $top $r }}
+      <li class="g{{ if ge .Count $big }}1{{ else if ge .Count $mid }}2{{ else if ge .Count $small }}3{{ else }}4{{ end }}" style="--i:{{ $p }}"><a href="{{ .Page.RelPermalink }}"><span>{{ .Page.Title }}&nbsp;<small>{{ .Count }}</small></span></a></li>
+      {{- end }}
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+
+  <section aria-labelledby="h-van">
+    <h2 id="h-van">Theo vần</h2>
+    <p class="note">Chạm một chữ cái để xem các đề tài.</p>
+    <nav class="letters" aria-label="Chọn chữ cái">
+      <svg class="stalk-top" viewBox="0 0 120 56" aria-hidden="true"><path class="wood" d="M60 56C58 36 64 20 60 4M61 24C76 22 84 30 80 37S70 38 74 32"/><g transform="translate(59 20) rotate(68) scale(1.15)"><use href="#leaf"/></g></svg>
+      {{- range $rows }}
+      <span>
+        {{- range .letters }}<a href="#{{ .id }}">{{ .name }}</a>{{ end -}}
+      </span>
+      {{- end }}
+    </nav>
+    {{- range $letters }}
+    <div class="letter" id="{{ .id }}">
+      <h3 class="stalk">{{ if eq .name "0–9" }}Bắt đầu bằng số{{ else if eq .name "Khác" }}Đề tài khác{{ else }}Vần {{ .name }}{{ end }} <small>{{ len .terms }} đề tài</small></h3>
+      <ul class="topiclist">
+        {{- range .terms }}
+        <li><a href="{{ .Page.RelPermalink }}"><span>{{ .Page.Title }}</span> <small>{{ .Count }}</small></a></li>
+        {{- end }}
+      </ul>
+      <p><a class="btn quiet" href="#h-van">↑ Chọn chữ khác</a></p>
+    </div>
     {{- end }}
-  </ul>
+  </section>
+
+  {{- if or $old $new }}
+  <section aria-labelledby="h-sach">
+    <h2 id="h-sach">Theo sách Kinh Thánh</h2>
+    {{- range slice (dict "name" "Cựu Ước" "terms" $old) (dict "name" "Tân Ước" "terms" $new) }}
+    {{- if .terms }}
+    <h3 class="stalk">{{ .name }}</h3>
+    <ul class="chips leaves">
+      {{- range .terms }}
+      <li><a class="chip" href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <small>{{ .Count }}</small></a></li>
+      {{- end }}
+    </ul>
+    {{- end }}
+    {{- end }}
+  </section>
+  {{- end }}
 </div>
 {{ end }}

@@ -3,7 +3,7 @@ title: "Đức Chúa Giê-su Chứng Đạo Như Thế Nào?"
 date: 2020-07-18
 url: /baigiang/chua-giesu-chung-dao-nhu-the-nao/
 description: "Mục sư Dương Quang Thoại rút ra 10 bài học thực tiễn từ cách Đức Chúa Giê-su tiếp xúc và chứng đạo cho người đàn bà Sa-ma-ri bên giếng Gia-cốp (Giăng 4:4-42): không chọn lọc đối tượng, xóa bỏ thành kiến, vượt qua rào cản, khiêm tốn trân trọng, dùng ngôn ngữ gần gũi, và chủ động dẫn dắt cuộc trò chuyện."
-tags: ["Truyền Giảng", "Chứng Đạo", "Giăng", "Sa-ma-ri", "Phúc Âm", "Môn Đồ Hoá"]
+tags: ["Truyền Giảng", "Chứng Đạo", "Giăng", "Sa-ma-ri", "Phúc Âm", "Môn Đồ Hóa"]
 authors: ["duong-quang-thoai"]
 plugins: [youtube]
 youtubeIDs: ["9v6xG6BCPrM"]

@@ -3,7 +3,7 @@ title: "Lòng Kiêu Ngạo Bị Trừng Phạt"
 date: 2025-10-29
 url: /baigiang/long-kieu-ngao-bi-trung-phat/
 description: "Bài giảng từ Công-vụ 12:20-25 và 13:1-12 về sự kiêu ngạo của vua Hê-rốt khi không nhường vinh hiển cho Đức Chúa Trời, cùng với bài học về sự hiệp nhất trong Hội Thánh và quyền năng Chúa qua chức vụ truyền giáo của Phao-lô và Ba-na-ba."
-tags: ["Kiêu Ngạo", "Công-vụ các Sứ-đồ", "Hê-rốt", "Trừng Phạt", "Vinh Hiển Đức Chúa Trời", "Truyền Giáo", "Phao-lô", "Ba-na-ba"]
+tags: ["Kiêu Ngạo", "Công Vụ Các Sứ Đồ", "Hê-rốt", "Trừng Phạt", "Vinh Hiển Đức Chúa Trời", "Truyền Giáo", "Phao-lô", "Ba-na-ba"]
 authors:
   - "duong-quang-thoai"
 plugins:

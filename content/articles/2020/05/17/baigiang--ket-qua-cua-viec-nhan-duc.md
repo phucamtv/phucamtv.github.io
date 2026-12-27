@@ -2,7 +2,7 @@
 title: "Chắp Cánh Bay Cao - Kết Quả Của Việc Nhân Đức"
 date: 2020-05-17
 description: "Câu chuyện về chàng sinh viên nghèo bố thí cho một người ăn mày, không ngờ đó lại là Nam tước giàu có — minh họa sống động cho lời hứa của Chúa về sự đền đáp khi ta thương xót kẻ nghèo."
-tags: ["Chắp Cánh Bay Cao", "Nhân đức", "Bố Thí", "Thương Xót"]
+tags: ["Chắp Cánh Bay Cao", "Nhân Đức", "Bố Thí", "Thương Xót"]
 authors: ["duong-quang-thoai"]
 plugins: [youtube]
 youtubeIDs: ["BTOzUxIWxqQ"]

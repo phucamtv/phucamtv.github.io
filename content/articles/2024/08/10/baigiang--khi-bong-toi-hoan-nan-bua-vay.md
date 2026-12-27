@@ -3,7 +3,7 @@ title: "Khi Bóng Tối Hoạn Nạn Bủa Vây | Thi-thiên 31:10"
 date: 2024-08-10
 url: /baigiang/khi-bong-toi-hoan-nan-bua-vay/
 description: "Mục sư Dương Quang Thoại dựa trên Thi-thiên 31:10 và nhiều nhân vật Kinh Thánh để khám phá: ngay cả khi có Chúa, bóng tối hoạn nạn vẫn có thể vây hãm — nhưng điều quan trọng không phải là thoát ra, mà là có Chúa ở cùng trong bóng tối đó."
-tags: ["Hoạn Nạn", "Đức Tin", "Thử Thách", "Thi-thiên", "Hy Vọng", "Đời Sống Tâm Linh", "Khổ Đau", "Sự Tin Cậy"]
+tags: ["Hoạn Nạn", "Đức Tin", "Thử Thách", "Thi Thiên", "Hy Vọng", "Đời Sống Tâm Linh", "Khổ Đau", "Sự Tin Cậy"]
 authors: ["duong-quang-thoai"]
 plugins: [youtube]
 youtubeIDs: ["J9JGMOv_bR0"]

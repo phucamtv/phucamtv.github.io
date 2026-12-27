@@ -3,7 +3,7 @@ title: "Nghe Tiếng Kêu Của Kẻ Nghèo"
 date: 2020-09-10
 url: /baigiang/nghe-tieng-keu-cua-ke-ngheo/
 description: "Bài tĩnh nguyện Chắp Cánh Bay Cao ngày 10.9 do Mục sư Dương Quang Thoại chia sẻ — câu chuyện về tấm lòng thương xót qua gương ông Martin ở Tours, và lời nhắc nhở về việc lắng nghe tiếng kêu của người nghèo khổ từ Châm ngôn 21:13."
-tags: ["Châm-ngôn", "Thương Xót", "Giúp Đỡ Người Nghèo", "Chắp Cánh Bay Cao"]
+tags: ["Châm Ngôn", "Thương Xót", "Giúp Đỡ Người Nghèo", "Chắp Cánh Bay Cao"]
 authors:
   - duong-quang-thoai
 plugins:

@@ -3,7 +3,7 @@ title: "Gian Nan Khi Nói Về Chúa | Công-vụ các Sứ-đồ 13:42-52; 14:1
 date: 2025-11-26
 url: /baigiang/gian-nan-khi-noi-ve-chua/
 description: "Học hỏi Công-vụ các Sứ-đồ 13:42-52 và 14:1-18 — Phao-lô và Ba-na-ba đối diện sự chống đối dữ dội tại An-ti-ốt và Y-cô-ni, rồi bị tôn làm thần tại Lít-trơ sau khi chữa lành người què từ lúc mới sinh."
-tags: ["Phao-lô", "Ba-na-ba", "Công-vụ các Sứ-đồ", "Truyền Giáo", "Bắt Bớ", "Đức Tin"]
+tags: ["Phao-lô", "Ba-na-ba", "Công Vụ Các Sứ Đồ", "Truyền Giáo", "Bắt Bớ", "Đức Tin"]
 authors: ["duong-quang-thoai"]
 plugins: [youtube]
 youtubeIDs: ["Bmcx1aTjiRI"]

@@ -2,7 +2,7 @@
 title: "Dịch Bệnh Có Phải Do Chúa Làm?"
 date: 2021-07-31
 description: "Giữa đại dịch Covid-19, bài giảng đặt ra câu hỏi quan trọng: dịch bệnh có phải do Chúa gây ra? Qua Kinh Thánh, Mục sư khẳng định Đức Chúa Trời tốt lành, không tạo nên dịch bệnh, nhưng đôi khi Ngài dùng hoạn nạn để kêu gọi con người ăn năn trở lại."
-tags: ["Dịch Bệnh", "Covid-19", "Chúa Tái Lâm", "Ăn Năn", "Đức Chúa Trời"]
+tags: ["Dịch Bệnh", "COVID-19", "Chúa Tái Lâm", "Ăn Năn", "Đức Chúa Trời"]
 authors: ["duong-quang-thoai"]
 plugins: [youtube]
 youtubeIDs: ["a0eKM4sYu48"]

@@ -3,7 +3,7 @@ title: "Người Châu Âu Đầu Tiên Tin Chúa | Công-vụ 16:1-15"
 date: 2026-01-14
 url: /baigiang/nguoi-chau-au-dau-tien-tin-chua/
 description: "Công-vụ 16:1-15 ghi lại ba sự kiện định hình sự mở rộng của Tin Lành sang châu Âu: Ti-mô-thê được Phao-lô kêu gọi đồng hành, Đức Thánh Linh hướng dẫn Phao-lô qua khải tượng người Ma-xê-đô-ni-a, và Li-đi — người phụ nữ bán vải điều tại Phi-líp — trở thành tín nhân châu Âu đầu tiên và mở nhà đón tiếp đoàn truyền giáo."
-tags: ["Công-vụ", "Phao-lô", "Truyền Giáo", "Ti-mô-thê", "Gia Đình", "Đức Thánh Linh", "Châu Âu", "Hội Thánh Đầu Tiên"]
+tags: ["Công Vụ", "Phao-lô", "Truyền Giáo", "Ti-mô-thê", "Gia Đình", "Đức Thánh Linh", "Châu Âu", "Hội Thánh Đầu Tiên"]
 authors: ["duong-quang-thoai"]
 plugins: [youtube]
 youtubeIDs: ["WtZ0zMoIc0o"]

@@ -3,7 +3,7 @@ title: "Sự Phòng Vệ Thuộc Linh"
 date: 2020-08-08
 url: /baigiang/su-phong-ve-thuoc-linh/
 description: "Bài giảng về sự trang bị thuộc linh cho đời sống cơ đốc nhân dựa trên Ê-phê-sô 6:14-17, với hình ảnh khí giới của Đức Chúa Trời để chống lại quyền lực tối tăm."
-tags: ["Ê-phê-sô", "Phòng vệ thuộc linh", "Khí giới của Đức Chúa Trời", "Đức Tin", "Lời Chúa"]
+tags: ["Ê-phê-sô", "Phòng vệ thuộc linh", "Khí Giới Của Đức Chúa Trời", "Đức Tin", "Lời Chúa"]
 authors:
   - nguyen-tuan
 plugins:

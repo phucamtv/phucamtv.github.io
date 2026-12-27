@@ -3,7 +3,7 @@ title: "Áp-ra-ham, Chứng Nhân Trong Gia Đình Và Ngoài Xã Hội"
 date: 2023-11-15
 url: /baigiang/ap-ra-ham-chung-nhan-trong-gia-dinh-va-ngoai-xa-hoi/
 description: "Bài giảng bồi linh về cuộc đời Áp-ra-ham dưới góc nhìn chứng nhân cho Đức Chúa Trời -- từ việc rời bỏ quê hương, sống trung tín yêu chuộng hòa bình, cho đến đức tin vâng phục làm nên điều vĩ đại."
-tags: ["Áp-ra-ham", "Chứng nhân", "Đức tin", "Gia đình", "Sáng-thế ký"]
+tags: ["Áp-ra-ham", "Chứng Nhân", "Đức Tin", "Gia Đình", "Sáng Thế Ký"]
 authors:
   - duong-quang-thoai
 plugins:

@@ -3,7 +3,7 @@ title: "Vì Bạn Sống Trong Niềm Hy Vọng | Thi-thiên 90:10, I Giăng 2:1
 date: 2024-12-07
 url: /baigiang/vi-ban-song-trong-niem-hy-vong/
 description: "Bài giảng truyền giảng về niềm hy vọng mà Chúa Cứu Thế mang đến cho con người giữa một thế giới đầy tuyệt vọng — từ ánh sáng giữa bóng tối, sự giải phóng khỏi xiềng xích tội lỗi, cho đến niềm hy vọng lớn nhất: sự sống lại từ cõi chết."
-tags: ["Hy Vọng", "Sự Sống Lại", "Truyền Giảng", "Chúa Cứu Thế", "Thi-thiên", "I Cô-rinh-tô"]
+tags: ["Hy Vọng", "Sự Sống Lại", "Truyền Giảng", "Chúa Cứu Thế", "Thi Thiên", "I Cô-rinh-tô"]
 authors: ["duong-quang-thoai"]
 plugins: [youtube]
 youtubeIDs: ["PDkzFvd2AnA"]

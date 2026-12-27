@@ -3,7 +3,7 @@ title: "Bốn Giai Đoạn Của Đạo Thật"
 date: 2026-05-31
 url: /baigiang/bon-giai-doan-cua-dao-that/
 description: "Mục Sư Đặng Thanh Phong giảng giải từ Sáng Thế Ký 3 về bốn giai đoạn của đạo thật: Đức Chúa Trời đến tìm con người, con người nhận biết tội lỗi, tin nhận sự cứu rỗi nơi Đức Chúa Giê-su, và bày tỏ đức tin sống động cho đến cuối cùng."
-tags: ["Đạo Thật", "Sự Cứu Rỗi", "Ăn Năn", "Đức Tin", "Ân Điển", "Sáng Thế Ký", "A-đam và Ê-va"]
+tags: ["Đạo Thật", "Sự Cứu Rỗi", "Ăn Năn", "Đức Tin", "Ân Điển", "Sáng Thế Ký", "A-đam Và Ê-va"]
 authors: ["dang-thanh-phong"]
 plugins: [youtube]
 youtubeIDs: ["KSxqSIa2Y84"]

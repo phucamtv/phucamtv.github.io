@@ -3,7 +3,7 @@ title: "Lòng Biết Ơn — Một Đức Tính Cao Quí!"
 date: 2021-11-20
 url: /baigiang/long-biet-on-mot-duc-tinh-cao-qui/
 description: "Lòng biết ơn không chỉ là đức hạnh cao quý nhất mà còn là mẹ của mọi đức hạnh khác. Bài giảng nhắc nhở chúng ta biết ơn Chúa, biết ơn cha mẹ, biết ơn những người đã giúp đỡ mình — và phải bày tỏ lòng biết ơn ấy ra bằng lời nói, hành động, và một đời sống xứng đáng."
-tags: ["Lòng Biết Ơn", "Tạ Ơn", "Thi-thiên", "Phi-líp", "Lu-ca", "Đức Tính"]
+tags: ["Lòng Biết Ơn", "Tạ Ơn", "Thi Thiên", "Phi-líp", "Lu-ca", "Đức Tính"]
 authors: ["duong-quang-thoai"]
 plugins: [youtube]
 youtubeIDs: ["WRGU8sukygc"]

@@ -3,7 +3,7 @@ title: "Những Đặc Tính Mà Hội Thánh Chúa Cần Có | Công-vụ 2:42-
 date: 2025-06-18
 url: /baigiang/nhung-dac-tinh-ma-hoi-thanh-chua-can-co/
 description: "Từ Công-vụ 2:42-47, bài giảng phân tích chín đặc tính nền tảng của Hội Thánh đầu tiên: học hỏi lời Chúa, thông công yêu thương, cầu nguyện liên tục, kính sợ Đức Chúa Trời, kinh nghiệm phép lạ qua đức tin, chia sẻ tài sản cho nhau, thờ phượng cộng đồng, sống vui vẻ thật thà, và tạo sức thu hút khiến người ngoài khao khát tin Chúa."
-tags: ["Công-vụ", "Hội Thánh", "Thông Công", "Cầu Nguyện", "Đức Tin", "Phép Lạ", "Chia Sẻ", "Thờ Phượng", "Đời Sống Cơ-đốc"]
+tags: ["Công Vụ", "Hội Thánh", "Thông Công", "Cầu Nguyện", "Đức Tin", "Phép Lạ", "Chia Sẻ", "Thờ Phượng", "Đời Sống Cơ-đốc"]
 authors: ["duong-quang-thoai"]
 plugins: [youtube]
 youtubeIDs: ["0ba70m4OTbg"]

@@ -2,7 +2,7 @@
 title: "Thi-thiên 146 - Phước Cho Người Nào Có Đức Chúa Trời"
 date: 2022-01-01
 description: "Suy gẫm Thi-thiên 146 về phước hạnh lớn nhất của đời người: có Đức Chúa Trời làm Chúa của cuộc đời mình. Kính sợ Đức Giê-hô-va là khởi đầu sự khôn ngoan, và phước cho người nào đặt lòng tin cậy nơi Ngài."
-tags: ["Thi-thiên", "Phước Hạnh", "Đức Chúa Trời", "Khôn Ngoan", "Tin Cậy"]
+tags: ["Thi Thiên", "Phước Hạnh", "Đức Chúa Trời", "Khôn Ngoan", "Tin Cậy"]
 authors: ["duong-quang-thoai"]
 plugins: [youtube]
 youtubeIDs: ["NFOe_vGGGD4"]

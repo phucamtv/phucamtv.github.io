@@ -3,7 +3,7 @@ title: "Sự Vui Vẻ Của Chúa Là Sức Lực Chúng Ta | Nê-hê-mi 8:10"
 date: 2024-08-17
 url: /baigiang/su-vui-ve-cua-chua-la-suc-luc-chung-ta/
 description: "Dựa trên Nê-hê-mi 8:10, Mục sư Dương Quang Thoại khám phá niềm vui trong Chúa không phải là cảm xúc nhất thời mà là nguồn sức lực thật — qua nụ cười chữa lành, đời sống vui mừng trong Đức Chúa Trời, và sự tập luyện niềm vui ngay cả giữa nghịch cảnh."
-tags: ["Nê-hê-mi", "Niềm Vui", "Sức Lực", "Thánh Linh", "Đời Sống Tâm Linh", "Nghịch Cảnh", "Sức Khoẻ", "Cầu Nguyện"]
+tags: ["Nê-hê-mi", "Niềm Vui", "Sức Lực", "Thánh Linh", "Đời Sống Tâm Linh", "Nghịch Cảnh", "Sức Khỏe", "Cầu Nguyện"]
 authors: ["duong-quang-thoai"]
 plugins: [youtube]
 youtubeIDs: ["9pENsaOxDZo"]

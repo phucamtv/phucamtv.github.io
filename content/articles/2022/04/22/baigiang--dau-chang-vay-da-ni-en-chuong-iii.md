@@ -3,7 +3,7 @@ title: '"Dầu Chẳng Vậy" Đa-ni-ên Chương III'
 date: 2022-04-22
 url: /baigiang/dau-chang-vay-da-ni-en-chuong-iii/
 description: Mục Sư Đặng Thanh Phong giảng về Đa-ni-ên chương 3 — câu chuyện ba người bạn Sa-ra-đơ-rác, Mê-sác và A-bết-Nê-gô đứng vững đức tin trước pho tượng vàng của vua Nê-bu-cát-nết-sa, và những bài học sống động cho con cái Chúa trong ngày cuối cùng.
-tags: ["Đa-ni-ên", "Đức Tin", "Thời Kỳ Cuối Cùng", "Hình-tượng", "Lò-lửa"]
+tags: ["Đa-ni-ên", "Đức Tin", "Thời Kỳ Cuối Cùng", "Hình Tượng", "Lò-lửa"]
 authors:
   - dang-thanh-phong
 plugins:

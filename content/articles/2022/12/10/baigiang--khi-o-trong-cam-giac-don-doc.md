@@ -2,7 +2,7 @@
 title: "Khi Ở Trong Cảm Giác Đơn Độc"
 date: 2022-12-10
 description: "Bài giảng của Mục sư Dương Quang Thoại về cảm giác cô đơn, đơn độc trong đời sống cơ đốc nhân. Nhìn vào các nhân vật Kinh Thánh từng trải qua sự đơn độc và cách Đức Chúa Trời không bao giờ để chúng ta thật sự một mình."
-tags: ["Cô Đơn", "Đơn Độc", "Đức Tin", "Cầu Nguyện", "Thi-thiên", "Sự Yên Ủi"]
+tags: ["Cô Đơn", "Đơn Độc", "Đức Tin", "Cầu Nguyện", "Thi Thiên", "Sự Yên Ủi"]
 authors: ["duong-quang-thoai"]
 plugins: [youtube]
 youtubeIDs: ["99QoRxiAEWY"]

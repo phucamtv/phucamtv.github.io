@@ -3,7 +3,7 @@ title: "Tình Bằng Hữu"
 date: 2020-05-08
 url: /baigiang/tinh-bang-huu/
 description: "Suy gẫm về tình bằng hữu thiêng liêng giữa Thượng Đế và con người qua câu chuyện Hoàng đế Ba Tư Shah Abbas và bài học từ Giăng 15:14-15."
-tags: ["Tình bạn", "Tình yêu Chúa", "Chắp Cánh Bay Cao", "Suy gẫm"]
+tags: ["Tình Bạn", "Tình Yêu Chúa", "Chắp Cánh Bay Cao", "Suy Gẫm"]
 authors:
   - duong-quang-thoai
 plugins:

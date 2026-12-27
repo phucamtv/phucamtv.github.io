@@ -3,7 +3,7 @@ title: "Con Đường Khó Khăn Phía Trước"
 date: 2023-11-22
 url: /baigiang/con-duong-kho-khan-phia-truoc/
 description: "Bài giảng từ Ma-thi-ơ 10:16-23 về những thử thách mà người theo Chúa phải đối diện từ thế quyền, giáo quyền và gia đình, cùng lời hứa của Đức Chúa Trời đồng hành trên con đường ấy."
-tags: ["Ma-thi-ơ", "Thử thách", "Bắt bớ", "Đức tin", "Môn đồ hóa"]
+tags: ["Ma-thi-ơ", "Thử Thách", "Bắt Bớ", "Đức Tin", "Môn Đồ Hóa"]
 authors:
   - duong-quang-thoai
 plugins:
