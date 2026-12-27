@@ -512,7 +512,7 @@ a.crumb:not([href]){color:var(--color-text)}
 .prose th,.prose td{border:1px solid var(--color-line-strong);padding:6px 8px;text-align:left;vertical-align:top}
 .prose th{background:var(--color-surface)}
 .prose sup{line-height:0}
-.prose iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:var(--radius-lg);background:var(--color-inverse)}
+.prose iframe,.vid iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:var(--radius-lg);background:var(--color-inverse)}
 .vid{margin-bottom:var(--space-3)}
 .video{text-decoration:none;cursor:pointer}
 .video .play{display:grid;margin:0 auto var(--space-2)}
