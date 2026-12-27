@@ -1,0 +1,58 @@
+[plague] diff=1
+vi: Hãy kể tên một trong mười tai vạ trên xứ Ê-díp-tô.
+en: Name one of the ten plagues of Egypt.
+1: plague-blood, plague-frogs
+2: plague-locusts, plague-firstborn
+3: plague-darkness, plague-hail
+4: plague-flies
+5: plague-boils, plague-lice
+6: plague-livestock
+
+[feast] diff=2
+vi: Hãy kể tên một kỳ lễ hoặc thời điểm thánh trong Kinh Thánh.
+en: Name a feast or sacred time in the Bible.
+1: feast-passover, feast-sabbath
+2: feast-weeks, feast-tabernacles
+3: feast-atonement, feast-unleavened
+4: feast-trumpets, feast-firstfruits, jubilee, new-moon-feast
+5: feast-purim
+6: feast-dedication, sabbath-year
+
+[commandment] diff=1
+vi: Hãy kể tên một trong Mười Điều Răn.
+en: Name one of the Ten Commandments.
+1: cmd-murder, cmd-steal
+2: cmd-sabbath, cmd-honor
+3: cmd-adultery, cmd-no-idols
+4: cmd-false-witness, cmd-no-gods, cmd-name
+6: cmd-covet
+
+[creation] diff=1
+vi: Hãy kể tên một điều Đức Chúa Trời dựng nên trong sáu ngày sáng tạo.
+en: Name something God made during the six days of creation.
+1: day-light, day-man
+2: day-sun, day-animals, day-plants, adam@1 Timothy 2:13, eve@1 Timothy 2:13
+3: day-moon, day-stars, day-fish
+4: day-birds
+5: day-sky
+6: day-land
+
+[genesis-event] diff=2
+vi: Hãy kể tên một sự kiện trong sách Sáng-thế Ký.
+en: Name an event in the book of Genesis.
+1: gen-creation, flood, gen-fall
+2: gen-babel, gen-cain, sodom-fire
+3: gen-joseph-sold, gen-isaac-offering, gen-abram-call, gen-birthright, gen-lot-wife, gen-expulsion
+4: gen-ladder, gen-rainbow, gen-blessing, gen-isaac-marriage, gen-pharaoh-dream, gen-ark
+5: gen-wrestle, gen-famine, gen-reunion
+6: gen-circumcision
+
+[passion-week] diff=2
+vi: Hãy kể tên một sự kiện trong tuần lễ cuối cùng của Đức Chúa Giê-su trên đất (đến khi Ngài sống lại).
+en: Name an event from the last week of Jesus' earthly life, up to the resurrection.
+1: week-crucify, week-resurrection, week-supper
+2: week-entry, week-gethsemane@Matthew 26:36, week-arrest
+3: week-denial, week-footwash, week-burial, week-anointing, week-judas-death
+4: week-cleanse, week-trial, week-thorns, week-veil, week-olivet
+5: fig-withered@Matthew 21:19, week-simon-cyrene, week-herod, week-caiaphas, week-widow-mite
+6: heal-malchus

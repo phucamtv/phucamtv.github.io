@@ -18,6 +18,12 @@
 <meta property="og:url" content="{{ $canonicalURL }}">
 <meta property="og:site_name" content="{{ .Site.Title }}">
 <meta property="og:locale" content="vi_VN">
+{{- if and (eq .Section "games") .Params.image }}
+<meta property="og:image" content="{{ .Params.image | absURL }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+{{- end }}
 {{ if .IsPage }}<meta property="og:type" content="article">
 <meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
 {{ with .Params.tags }}{{ range . }}<meta property="article:tag" content="{{ . }}">
@@ -51,6 +57,9 @@
 <link rel="stylesheet" href="{{ partialCached "ui/asset.html" "css/site.css" "css/site.css" }}">
 {{- if eq .Section "games" }}
 <link rel="stylesheet" href="{{ partialCached "ui/asset.html" "css/games.css" "css/games.css" }}">
+{{- end }}
+{{- if and (eq .Section "games") (eq .Kind "section") }}
+<link rel="stylesheet" href="{{ partialCached "ui/asset.html" "css/hidden-scrolls.css" "css/hidden-scrolls.css" }}">
 {{- end }}
 {{- if eq .Layout "books-builder" }}
 <link rel="stylesheet" href="{{ partialCached "ui/asset.html" "css/books-builder.css" "css/books-builder.css" }}">

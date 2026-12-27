@@ -1,0 +1,99 @@
+[city-bible] diff=1
+vi: Hãy kể tên một thành hoặc làng trong Kinh Thánh.
+en: Name a city or village in the Bible.
+1: jerusalem, bethlehem, nazareth, jericho
+2: nineveh, babylon, sodom, gomorrah, capernaum, damascus, rome
+3: bethany, cana, hebron, bethel, antioch, corinth, ephesus, samaria-city, shechem, tyre, sidon, babel, caesarea, thessalonica, laodicea
+4: shiloh, gaza, nain, bethsaida, emmaus, joppa, athens, philippi, tarsus, beersheba, gath, caesarea-philippi, dan-city@Judges 18:29, colossae, smyrna, pergamum, thyatira, sardis, philadelphia
+5: ziklag, nob, endor, megiddo, hazor, lachish, berea, troas, derbe, lystra, iconium, shushan, ur, haran, tiberias, arimathea, ramah, gilgal, gibeah, ashdod, ashkelon, ekron, jezreel-city, shunem, zarephath, miletus, kadesh@Numbers 20:16
+6: tirzah, zoar, ai, chorazin, sychar, attalia, amphipolis, ptolemais, puteoli, gibeon, mizpah, kirjath-jearim, ramoth-gilead, kedesh, bezer, golan, lydda, paphos, salamis, perga, cenchreae, ramses, succoth
+
+[city-nt] diff=1
+vi: Hãy kể tên một thành hoặc làng được nhắc đến trong Tân Ước.
+en: Name a city or village in the New Testament.
+1: jerusalem@Matthew 21:10, bethlehem@Luke 2:4, nazareth, capernaum
+2: jericho@Luke 19:1, bethany, cana, rome, damascus, antioch@Acts 13:1, ephesus, corinth@1 Corinthians 1:2
+3: nain, bethsaida, emmaus, athens, philippi, thessalonica, caesarea, tarsus, joppa@Acts 9:43, tyre@Matthew 15:21, sidon@Matthew 15:21, sodom@Matthew 11:23, samaria-city@Acts 8:5
+4: berea, troas, derbe, lystra, iconium, sychar, chorazin, lydda, miletus, colossae, caesarea-philippi, nineveh@Matthew 12:41, babylon@Revelation 18:10, gaza@Acts 8:26
+5: tiberias, arimathea, perga, salamis, paphos, smyrna, pergamum, thyatira, sardis, philadelphia, laodicea, zarephath@Luke 4:26, ramah@Matthew 2:18, shechem@Acts 7:16
+6: attalia, amphipolis, ptolemais, puteoli, cenchreae, hierapolis, nicopolis, haran@Acts 7:4, gomorrah@Jude 1:7, neapolis, syracuse, myra
+
+[city-ot] diff=2
+vi: Hãy kể tên một thành được nhắc đến trong Cựu Ước.
+en: Name a city in the Old Testament.
+1: jerusalem@2 Kings 25:1, jericho, sodom, bethlehem@Ruth 1:19
+2: nineveh, babylon, gomorrah, hebron, bethel
+3: shiloh, shechem, samaria-city, gaza, gath@2 Chronicles 26:6, beersheba, damascus@Isaiah 17:1, tyre, ur, babel
+4: haran, ai, shushan, megiddo, sidon@Judges 18:28, ashdod, ekron, ashkelon, gibeah, ramah, joppa@Jonah 1:3, tarshish
+5: hazor, lachish, mizpah, gibeon@Joshua 10:2, nob@1 Samuel 22:19, ziklag, endor, zoar, dan-city@Judges 18:29, shunem, rabbah, gerar, ramses@Exodus 1:11, succoth@Judges 8:14
+6: tirzah, kirjath-jearim, zarephath, jezreel-city, gilgal, gezer, kedesh, ramoth-gilead, golan, bezer
+
+[paul-city] diff=2
+vi: Hãy kể tên một thành mà Phao-lô đã đặt chân đến.
+en: Name a city Paul visited.
+1: damascus, rome, corinth, ephesus@Acts 19:1
+2: antioch@Acts 14:26, jerusalem@Acts 21:17, philippi, athens, thessalonica
+3: berea, troas@Acts 20:6, lystra@Acts 16:1, derbe@Acts 16:1, iconium, caesarea@Acts 21:8, tarsus@Acts 11:25
+4: miletus@Acts 20:15, paphos, perga, salamis, neapolis
+5: attalia, amphipolis, ptolemais, puteoli, syracuse, myra, seleucia
+6: sidon, tyre@Acts 21:3, cenchreae@Acts 18:18, rhegium, patara, apollonia, assos, mitylene
+
+[jerusalem-place] diff=2
+vi: Hãy kể tên một địa điểm trong hoặc ngay cạnh thành Giê-ru-sa-lem.
+en: Name a place in or right beside Jerusalem.
+1: temple, golgotha, gethsemane
+2: mt-olives@Luke 19:37, siloam, bethany@John 11:18
+3: bethesda, upper-room
+4: kidron, mt-zion@2 Samuel 5:7, beautiful-gate, sheep-gate, praetorium, bethphage
+5: solomon-porch, hinnom, gabbatha, akeldama
+6: mt-moriah, gihon-spring@2 Chronicles 32:30, en-rogel@2 Samuel 17:17
+
+[country] diff=1
+vi: Hãy kể tên một xứ, nước hoặc miền đất trong Kinh Thánh.
+en: Name a country or region in the Bible.
+1: egypt, canaan, galilee, judea, israel-land, judah-land
+2: babylon@Matthew 1:11, moab, assyria, samaria-region
+3: edom, syria, persia, midian, philistia, ethiopia, macedonia@Acts 19:21, lebanon-land, greece
+4: ammon, goshen, media, arabia, italy, india, eden-land, chaldea, asia-province, galatia, gilead-land
+5: spain, ophir, uz, bashan, mesopotamia, achaia, cilicia, phoenicia, cush, decapolis
+6: tarshish, phrygia, cappadocia, elam, nod, idumea
+
+[refuge] diff=3
+vi: Hãy kể tên một trong sáu thành ẩn náu.
+en: Name one of the six cities of refuge.
+1: hebron@Joshua 20:7
+2: shechem@Joshua 20:7
+3: kedesh
+4: ramoth-gilead
+5: golan
+6: bezer
+
+[jesus-place] diff=1
+vi: Hãy kể tên một nơi Đức Chúa Giê-su đã đến hoặc sống.
+en: Name a place where Jesus lived or visited.
+1: jerusalem@Matthew 21:10, bethlehem, nazareth, galilee
+2: capernaum@Mark 2:1, egypt@Matthew 2:14, jordan, cana, bethany@John 12:1, temple, gethsemane
+3: jericho@Luke 19:1, sea-galilee, golgotha, judea, mt-olives@John 8:1, samaria-region, temptation-wilderness
+4: nain, bethsaida@Mark 8:22, sychar, caesarea-philippi, emmaus, upper-room@Luke 22:12
+5: tyre@Mark 7:24, sidon@Mark 7:31, jacob-well, bethesda, gerasa, chorazin
+6: solomon-porch, kidron, decapolis@Mark 7:31, magadan
+
+[camp] diff=3
+vi: Hãy kể tên một nơi dân Y-sơ-ra-ên đã dừng chân trên đường từ Ê-díp-tô đến đất hứa.
+en: Name a place Israel stopped on the way from Egypt to the promised land.
+1: mt-sinai@Exodus 19:11, marah, elim
+2: rephidim, kadesh, succoth
+3: wild-sin@Exodus 17:1, wild-paran@Numbers 12:16, plains-moab, massah, mt-horeb@Deuteronomy 1:6, wild-sinai, red-sea@Numbers 33:10
+4: etham, pi-hahiroth, mt-hor@Numbers 33:37, gilgal@Joshua 4:19, shittim
+5: hazeroth, kibroth, wild-shur, taberah, arnon, jordan@Joshua 3:1
+6: ramses, wild-zin, oboth, ezion-geber
+
+[island] diff=3
+vi: Hãy kể tên một hòn đảo được nhắc đến trong Tân Ước.
+en: Name an island mentioned in the New Testament.
+1: cyprus, patmos
+2: crete@Acts 27:7
+3: malta
+4: rhodes
+5: cauda, chios, samos, sicily
+6: cos, samothrace

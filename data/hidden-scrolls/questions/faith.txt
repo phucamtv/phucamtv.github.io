@@ -1,0 +1,49 @@
+[hebrews-11] diff=2
+vi: Hãy kể tên một người được nêu trong Hê-bơ-rơ chương 11.
+en: Name someone mentioned in Hebrews 11.
+1: abraham@Hebrews 11:8, moses@Hebrews 11:24, noah@Hebrews 11:7
+2: abel@Hebrews 11:4, enoch@Hebrews 11:5, sarah@Hebrews 11:11, david@Hebrews 11:32, joseph-jacob@Hebrews 11:22
+3: isaac@Hebrews 11:20, jacob@Hebrews 11:21, rahab@Hebrews 11:31, samson@Hebrews 11:32, gideon@Hebrews 11:32
+4: samuel@Hebrews 11:32, esau@Hebrews 11:20, cain@Hebrews 11:4
+5: barak@Hebrews 11:32, pharaoh@Hebrews 11:24
+6: jephthah@Hebrews 11:32, pharaoh-daughter@Hebrews 11:24, amram, jochebed@Hebrews 11:23
+
+[fruit-spirit] diff=1
+vi: Hãy kể tên một đức tính trong trái của Đức Thánh Linh (Ga-la-ti 5).
+en: Name a part of the fruit of the Spirit (Galatians 5).
+1: fruit-love, fruit-joy
+2: fruit-peace, fruit-patience
+3: fruit-kindness, fruit-faithfulness
+4: fruit-goodness
+5: fruit-selfcontrol
+6: fruit-gentleness
+
+[beatitude] diff=2
+vi: Trong các phước lành (Ma-thi-ơ 5), hãy kể tên một nhóm người được gọi là có phước.
+en: Name a group called blessed in the Beatitudes (Matthew 5).
+1: beat-poor, beat-mourn
+2: beat-meek, beat-pure
+3: beat-peacemaker
+4: beat-hunger
+5: beat-merciful
+6: beat-persecuted
+
+[title-jesus] diff=1
+vi: Hãy kể tên một danh xưng Kinh Thánh dùng cho Đức Chúa Giê-su.
+en: Name a title Scripture gives to Jesus.
+1: title-messiah@John 1:41, title-savior, title-son-god, title-lamb, title-lord
+2: title-son-man, title-immanuel, title-king-jews, iam-shepherd, iam-light, iam-way
+3: title-word, title-son-david, title-king-kings, title-rabbi, title-prince-peace, title-god, title-only-son, iam-bread, iam-door, iam-vine, iam-resurrection
+4: title-alpha, title-lion-judah, title-high-priest, title-cornerstone, title-prophet, title-bridegroom, title-head
+5: title-mediator, title-morning-star, title-advocate, title-judge
+6: title-counselor, title-holy-one, title-last-adam, title-father, iam-before-abraham
+
+[i-am] diff=2
+vi: Hãy hoàn thành một lời Đức Chúa Giê-su phán: “Ta là…” (sách Giăng).
+en: Complete one of Jesus' "I am…" sayings in John.
+1: iam-way, iam-light
+2: iam-shepherd, iam-bread
+3: iam-vine
+4: iam-resurrection
+5: iam-door
+6: iam-king, iam-son-of-god

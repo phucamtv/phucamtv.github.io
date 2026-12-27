@@ -1,0 +1,49 @@
+[plant] diff=1
+vi: Hãy kể tên một loài cây hoặc thực vật trong Kinh Thánh.
+en: Name a tree or plant in the Bible.
+1: olive, fig, vine
+2: wheat, cedar, mustard, date-palm, pomegranate, lily, tree-knowledge, rev-tree-life@Genesis 2:9
+3: sycamore, barley, bramble, reed, tares, hyssop, oak, willow, apple
+4: almond, myrrh, frankincense, acacia, papyrus, fir, gourd, mandrake, rose, mulberry, gopher, grass
+5: cinnamon, aloes, spikenard, mint, cumin, dill, myrtle, tamarisk, garlic, onion, lentils, thistle, wormwood, sandalwood, beans, cucumber, melon, bitter-herbs
+6: broom, calamus, saffron, leek, spelt, millet, rue, coriander
+
+[tree] diff=1
+vi: Hãy kể tên một loại cây thân gỗ trong Kinh Thánh.
+en: Name a tree in the Bible.
+1: olive@Romans 11:24, fig@Luke 13:6, cedar@1 Kings 5:6
+2: date-palm@Exodus 15:27, sycamore, vine@Judges 9:12
+3: oak, acacia, willow, pomegranate, tree-knowledge, rev-tree-life@Genesis 2:9
+4: almond, fir@Psalms 104:17, apple, mulberry
+5: myrtle, tamarisk
+6: broom, boxwood
+
+[fruit] diff=2
+vi: Hãy kể tên một loại trái cây hoặc quả hạt ăn được trong Kinh Thánh.
+en: Name an edible fruit or nut in the Bible.
+1: vine@Numbers 13:23, fig@Numbers 13:23
+2: pomegranate@Numbers 13:23, olive@Deuteronomy 8:8
+3: date-palm@Exodus 15:27, apple@Song of Solomon 2:3
+4: almond@Genesis 43:11, sycamore@1 Chronicles 27:28
+5: melon
+6: mandrake, pistachio
+
+[crop] diff=2
+vi: Hãy kể tên một loại ngũ cốc hoặc rau củ trong Kinh Thánh.
+en: Name a grain or vegetable in the Bible.
+1: wheat, barley
+2: lentils, beans
+3: cucumber, onion
+4: garlic, leek, melon, mustard
+5: spelt, millet, bitter-herbs
+6: mint@Luke 11:42, dill, cumin, rue
+
+[spice] diff=2
+vi: Hãy kể tên một loại hương liệu hoặc thảo mộc thơm trong Kinh Thánh.
+en: Name a spice or aromatic in the Bible.
+1: myrrh, frankincense
+2: aloes, spikenard
+3: cinnamon, hyssop, mint
+4: cumin, dill, mustard
+5: calamus, saffron, cassia
+6: rue, mandrake@Song of Solomon 7:13, stacte, galbanum, onycha

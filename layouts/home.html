@@ -26,6 +26,14 @@
       </ul>
       <button class="btn quiet" data-act="dismiss">Đóng phần này</button>
     </section>
+    <section class="panel promo" aria-labelledby="h-hs">
+      <img src="{{ "games/hidden-scrolls/art/landscape.svg" | relURL }}" alt="" width="640" height="360" loading="lazy">
+      <p class="eyebrow">Trò chơi mỗi ngày</p>
+      <h2 id="h-hs">Kho Báu Kinh Thánh</h2>
+      <p>Bảy câu đố Kinh Thánh mỗi ngày. Đáp án càng hiếm, kho báu càng quý.</p>
+      <div class="btns"><a class="btn" id="hs-cta" href="{{ "games/" | relURL }}">Chơi hôm nay</a></div>
+      <script>try{var r=JSON.parse(localStorage.getItem('hs-v1')).runs[new Date().toISOString().slice(0,10)];if(r&&r.answers.length>=r.q.length)document.getElementById('hs-cta').textContent='Xem kết quả hôm nay'}catch(e){}</script>
+    </section>
   </div>
   <section aria-labelledby="h-moi"><h2 id="h-moi" style="margin-bottom:var(--space-3)">Bài mới</h2>
     <ul class="vine">{{ range first 5 (partialCached "data/dated.html" "all") }}<li>{{ partial "ui/article-row.html" . }}</li>{{ end }}</ul>

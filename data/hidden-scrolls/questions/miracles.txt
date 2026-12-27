@@ -1,0 +1,59 @@
+[jesus-miracle] diff=1
+vi: Hãy kể tên một phép lạ Đức Chúa Giê-su đã làm.
+en: Name a miracle performed by Jesus.
+1: water-wine, feed-5000, walk-water, raise-lazarus
+2: calm-storm, heal-leper, heal-blind-born, heal-paralytic@Mark 2:12, feed-4000, raise-jairus
+3: cast-gadarene, heal-bleeding, heal-ten-lepers, catch-fish, heal-bartimaeus, raise-nain, heal-demon-boy
+4: heal-peter-mil, heal-centurion-servant, heal-deaf, coin-fish, fig-withered, heal-withered-hand, heal-bethesda@John 5:9, heal-two-blind, heal-mute
+5: heal-malchus, cast-canaanite, heal-noble-son, heal-bent-woman, heal-bethsaida-blind, heal-synagogue-demon@Mark 1:25, transfiguration
+6: heal-dropsy
+
+[jesus-healing] diff=2
+vi: Hãy kể tên một người hoặc một bệnh mà Đức Chúa Giê-su đã chữa lành.
+en: Name a person or illness Jesus healed.
+1: heal-blind-born, heal-leper
+2: heal-paralytic@Mark 2:12, heal-ten-lepers@Luke 17:14, heal-bartimaeus, heal-bleeding
+3: heal-peter-mil, heal-deaf, heal-centurion-servant, cast-gadarene, heal-demon-boy
+4: heal-withered-hand, heal-bethesda@John 5:9, cast-canaanite, heal-two-blind, mary-magdalene@Luke 8:2, raise-jairus
+5: heal-bent-woman, heal-malchus, heal-noble-son, heal-bethsaida-blind, heal-synagogue-demon, heal-blind-mute, raise-lazarus
+6: heal-dropsy, heal-mute
+
+[prophet-miracle] diff=2
+vi: Hãy kể tên một phép lạ xảy ra trong chức vụ của Ê-li hoặc Ê-li-sê.
+en: Name a miracle from the ministry of Elijah or Elisha.
+1: fire-carmel, naaman-healed, elijah-chariot
+2: widow-oil, flour-oil, raise-shunem, ravens-elijah, elijah-rain
+3: axe-float, raise-zarephath, jordan-mantle, elisha-bones, bears-elisha
+4: heal-water-jericho, pottage, fire-captains, angel-feeds-elijah, gehazi-leprosy, fiery-chariots
+5: blind-syrians, valley-water, shunem-birth
+6: barley-loaves
+
+[moses-miracle] diff=2
+vi: Hãy kể tên một phép lạ xảy ra khi Môi-se lãnh đạo dân (không tính mười tai vạ).
+en: Name a miracle under Moses' leadership (excluding the ten plagues).
+1: red-sea-parting, burning-bush, manna-miracle
+2: water-rock, cloud-fire-pillar
+3: rod-serpent, amalek-hands, korah-swallowed
+4: marah-sweet, bronze-serpent, quail-miracle, shining-face
+5: aaron-rod-bud, miriam-leprosy, fire-korah
+6: clothes-lasting, leprous-hand
+
+[acts-miracle] diff=3
+vi: Hãy kể tên một phép lạ được chép trong sách Công Vụ các Sứ Đồ.
+en: Name a miracle recorded in Acts.
+1: pentecost-tongues, saul-damascus
+2: peter-freed, heal-lame-temple, ascension
+3: dorcas-raised, paul-earthquake, ananias-sapphira, apostles-freed
+4: paul-viper, eutychus-raised@Acts 20:12, elymas-blind, lystra-lame, slave-girl, herod-struck
+5: aeneas-healed, handkerchiefs, peter-shadow, philip-carried, place-shaken
+6: publius-father
+
+[ot-miracle] diff=1
+vi: Hãy kể tên một phép lạ hoặc sự kiện siêu nhiên trong Cựu Ước.
+en: Name a miracle or supernatural event in the Old Testament.
+1: red-sea-parting, flood, lions-den, jonah-fish@Jonah 2:1
+2: fiery-furnace, jericho-walls, manna-miracle, burning-bush, sun-still, ten-plagues, gen-creation, plague-blood, plague-frogs
+3: water-rock, fire-carmel, sodom-fire, balaam-donkey, elijah-chariot, jordan-stop, cloud-fire-pillar, plague-darkness, plague-locusts, plague-hail, plague-firstborn, gen-babel, quail-miracle, gen-lot-wife
+4: rod-serpent, gideon-fleece, bronze-serpent, naaman-healed, writing-wall, ravens-elijah, enoch-taken, plague-flies, plague-lice, plague-boils, marah-sweet, raise-zarephath, raise-shunem
+5: axe-float, shadow-back, widow-oil, flour-oil, aaron-rod-bud, korah-swallowed, assyrian-army, sarah-bears, plague-livestock, jordan-mantle, heal-water-jericho
+6: blind-syrians, pottage, barley-loaves, elisha-bones

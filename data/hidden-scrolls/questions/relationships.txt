@@ -1,0 +1,78 @@
+[son-jacob] diff=1
+vi: Hãy kể tên một người con trai của Gia-cốp.
+en: Name a son of Jacob.
+1: joseph-jacob@Genesis 35:24, judah@Genesis 35:23
+2: benjamin@Genesis 35:24, reuben@Genesis 35:23
+3: levi@Genesis 35:23, simeon-jacob@Genesis 35:23, dan@Genesis 35:25
+4: asher@Genesis 35:26, gad-jacob@Genesis 35:26, naphtali@Genesis 35:25
+5: issachar@Genesis 35:23
+6: zebulun@Genesis 35:23
+
+[son-david] diff=2
+vi: Hãy kể tên một người con trai của vua Đa-vít.
+en: Name a son of King David.
+1: solomon@1 Kings 2:1, absalom@2 Samuel 13:1
+2: amnon
+3: adonijah@2 Samuel 3:4
+4: nathan-david
+5: chileab, shephatiah, ithream
+6: shimea, shobab, ibhar, elishama, nogah, shammua, elishua, nepheg, japhia-david, eliada, eliphelet
+
+[son-abraham] diff=2
+vi: Hãy kể tên một người con trai của Áp-ra-ham.
+en: Name a son of Abraham.
+1: isaac
+2: ishmael@Genesis 25:9
+3: midian-son
+4: zimran, jokshan
+5: medan, ishbak
+6: shuah
+
+[son-jesse] diff=3
+vi: Hãy kể tên một người con trai của Y-sai.
+en: Name a son of Jesse.
+1: david@1 Samuel 16:19
+2: eliab
+3: abinadab-jesse
+4: shammah
+5: nethanel-jesse, raddai
+6: ozem, elihu-jesse
+
+[daughter] diff=3
+vi: Hãy kể tên một người con gái mà Kinh Thánh ghi cả tên người ấy lẫn tên cha hoặc mẹ.
+en: Name a daughter for whom the Bible records both her name and a parent’s.
+1: dinah@Genesis 34:1, michal@1 Samuel 14:49
+2: miriam@Numbers 26:59, rachel@Genesis 29:6, leah@Genesis 29:16, esther@Esther 2:15
+3: merab@1 Samuel 14:49, tamar-david, bathsheba@2 Samuel 11:3, jezebel, jochebed
+4: rebekah@Genesis 24:15, achsah, asenath, zipporah, anna
+5: jemimah, keziah, keren-happuch, jehosheba, gomer, milcah
+6: mahlah, hoglah, noah-daughter, tirzah-daughter, rizpah@2 Samuel 21:8, maacah-david
+
+[aaron-moses-son] diff=3
+vi: Hãy kể tên một người con trai của A-rôn hoặc của Môi-se.
+en: Name a son of Aaron or of Moses.
+1: eleazar@Exodus 6:23, gershom
+2: nadab@Exodus 6:23
+3: abihu@Exodus 6:23
+4: ithamar@Exodus 6:23
+6: eliezer-moses
+
+[father-in-law] diff=3
+vi: Hãy kể tên một người là cha vợ hoặc cha chồng của một nhân vật Kinh Thánh.
+en: Name a father-in-law in the Bible.
+1: jethro@Exodus 18:12, laban@Genesis 29:28
+2: saul@1 Samuel 18:27, judah@Genesis 38:11
+3: annas@John 18:13, caleb@Judges 1:12
+4: bethuel@Genesis 25:20, elimelech, pharaoh@1 Kings 3:1
+5: ahab@2 Kings 8:18, potiphera, terah, noah@Genesis 7:13
+6: sanballat@Nehemiah 13:28, shua, eliam, talmai, eli@1 Samuel 4:19, isaac@Genesis 26:35
+
+[ancestor] diff=2
+vi: Hãy kể tên một người có trong gia phổ Đức Chúa Giê-su ở Ma-thi-ơ chương 1.
+en: Name someone in Jesus' genealogy in Matthew 1.
+1: abraham@Matthew 1:1, david@Matthew 1:6, joseph-nazareth@Matthew 1:16, mary@Matthew 1:16
+2: isaac@Matthew 1:2, jacob@Matthew 1:2, solomon@Matthew 1:6
+3: judah@Matthew 1:2, ruth@Matthew 1:5, boaz@Matthew 1:5, jesse@Matthew 1:5, rahab@Matthew 1:5, hezekiah@Matthew 1:9
+4: obed@Matthew 1:5, tamar-judah@Matthew 1:3, josiah@Matthew 1:10, rehoboam@Matthew 1:7, jehoshaphat@Matthew 1:8, uzziah@Matthew 1:8, bathsheba@Matthew 1:6
+5: asa@Matthew 1:7, jotham@Matthew 1:9, ahaz@Matthew 1:9, zerubbabel@Matthew 1:12, manasseh-king@Matthew 1:10, perez, salmon, jehoram-judah@Matthew 1:8
+6: jehoiachin@Matthew 1:12, amon@Matthew 1:10, abijam@Matthew 1:7, zerah, hezron, aram-ancestor, amminadab, nahshon, shealtiel, abiud, eliakim-ancestor, azor, sadoc-ancestor, achim, eliud, eleazar-ancestor, matthan, uriah-hittite@Matthew 1:6

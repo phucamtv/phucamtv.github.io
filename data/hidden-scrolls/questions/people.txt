@@ -1,0 +1,169 @@
+[prophet] diff=1
+vi: Hãy kể tên một tiên tri trong Kinh Thánh.
+en: Name a prophet in the Bible.
+1: moses@Deuteronomy 34:10, elijah, isaiah@Isaiah 39:3, daniel@Matthew 24:15, jonah@Matthew 12:39
+2: elisha@2 Kings 6:12, jeremiah@2 Chronicles 36:12, samuel, john-baptist@Matthew 14:5, ezekiel, jesus-christ@Matthew 21:11
+3: nathan@2 Samuel 7:2, hosea, amos@Amos 7:15, joel@Acts 2:16, miriam@Exodus 15:20, deborah, zechariah
+4: micah@Jeremiah 26:18, habakkuk, malachi, haggai, obadiah, zephaniah, nahum, huldah, balaam@2 Peter 2:16, abraham@Genesis 20:7, aaron@Exodus 7:1
+5: ahijah, agabus, gad-seer, shemaiah@2 Chronicles 12:5, anna, enoch@Jude 1:14, david@Acts 2:30
+6: micaiah, oded, jehu-prophet@1 Kings 16:7, noadiah, jahaziel@2 Chronicles 20:14, iddo, silas@Acts 15:32, hanani@2 Chronicles 16:7
+
+[judge] diff=2
+vi: Hãy kể tên một quan xét của Y-sơ-ra-ên.
+en: Name one of Israel's judges.
+1: samson@Judges 15:20, gideon@Judges 8:28, deborah
+2: samuel@1 Samuel 7:15, jephthah@Judges 12:7
+3: ehud, othniel, eli@1 Samuel 4:18
+4: shamgar, barak@Hebrews 11:32
+5: tola, jair, ibzan
+6: elon, abdon
+
+[priest] diff=2
+vi: Hãy kể tên một thầy tế lễ trong Kinh Thánh.
+en: Name a priest in the Bible.
+1: aaron, zacharias@Luke 1:5, caiaphas
+2: eli, melchizedek, annas@Luke 3:2, eleazar@Numbers 27:19, jesus-christ
+3: zadok@1 Kings 1:39, ezra@Ezra 7:11, phinehas@Joshua 22:30, nadab@Exodus 28:1, abihu@Exodus 28:1, jehoiada
+4: abiathar@1 Samuel 30:7, ahimelech@1 Samuel 22:11, jethro@Exodus 3:1, ithamar@Exodus 28:1, hophni, hilkiah, samuel@1 Samuel 7:9, moses@Psalms 99:6
+5: jeshua, ezekiel@Ezekiel 1:3, ananias-priest
+6: jeremiah@Jeremiah 1:1, amaziah-bethel, urijah-priest, eliashib, potiphera
+
+[genesis-person] diff=1
+vi: Hãy kể tên một người đàn ông trong sách Sáng-thế Ký.
+en: Name a man in the book of Genesis.
+1: adam, noah, abraham, joseph-jacob, jacob
+2: isaac, cain, abel, esau, lot
+3: seth, enoch, judah@Genesis 37:26, benjamin, shem, ham, japheth, laban, ishmael, reuben@Genesis 37:21, pharaoh@Genesis 41:14
+4: methuselah, nimrod, melchizedek, levi, simeon-jacob, potiphar, dan, manasseh-joseph, ephraim, terah@Genesis 11:27, abimelech-gerar@Genesis 20:2
+5: naphtali, gad-jacob, asher, issachar, zebulun, bethuel, nahor, lamech, eliezer-damascus, shechem-hamor
+6: zimran, jokshan, medan, midian-son, ishbak, shuah, enosh, potiphera
+
+[new-name] diff=3
+vi: Hãy kể tên một người trong Kinh Thánh được đổi tên hoặc có thêm tên mới.
+en: Name someone in the Bible who was renamed or given a second name.
+1: paul@Acts 13:9, abraham@Genesis 17:5, jacob@Genesis 32:28, peter@John 1:42
+2: sarah@Genesis 17:15, daniel@Daniel 1:7
+3: joshua@Numbers 13:16, gideon@Judges 6:32, matthew@Luke 5:27, benjamin, mark@Acts 12:12, esau@Genesis 25:30
+4: shadrach@Daniel 1:7, meshach@Daniel 1:7, abednego@Daniel 1:7, esther@Esther 2:7, dorcas@Acts 9:36
+5: naomi@Ruth 1:20, barnabas@Acts 4:36, joseph-jacob@Genesis 41:45, thomas@John 11:16, james-zebedee@Mark 3:17, john-apostle@Mark 3:17
+6: jehoiakim@2 Kings 23:34, zedekiah@2 Kings 24:17, solomon@2 Samuel 12:25
+
+[shepherd] diff=2
+vi: Hãy kể tên một người từng chăn bầy súc vật trong Kinh Thánh.
+en: Name someone in the Bible who tended flocks.
+1: david@1 Samuel 16:19, moses@Exodus 3:1
+2: abel@Genesis 4:2, jacob@Genesis 30:36, shepherds
+3: rachel@Genesis 29:9, amos@Amos 1:1, joseph-jacob@Genesis 37:2
+4: abraham@Genesis 13:7, lot@Genesis 13:5
+5: zipporah@Exodus 2:16, mesha, joseph-brothers
+6: isaac@Genesis 26:14, laban@Genesis 31:19, doeg, anah, jabal
+
+[acts-person] diff=1
+vi: Hãy kể tên một người đàn ông xuất hiện trong sách Công Vụ các Sứ Đồ.
+en: Name a man who appears in the book of Acts.
+1: paul, peter@Acts 2:14, stephen
+2: barnabas, silas, john-apostle@Acts 3:1, cornelius, philip-evangelist, matthias, jesus-christ@Acts 9:5
+3: timothy, james-zebedee, ananias-damascus, gamaliel, apollos, aquila, mark@Acts 12:25, felix, agrippa, festus, andrew@Acts 1:13, thomas@Acts 1:13, matthew@Acts 1:13, judas-iscariot@Acts 1:16
+4: simon-magus, ethiopian-eunuch, eutychus, agabus, aeneas, gallio, herod-great@Acts 12:1, philip-apostle@Acts 1:13, bartholomew@Acts 1:13, caiaphas@Acts 4:6, annas@Acts 4:6
+5: sergius-paulus, claudius-lysias, julius, aristarchus, trophimus, elymas, demetrius, james-alphaeus@Acts 1:13, simon-zealot@Acts 1:13, tychicus@Acts 20:4
+6: sopater, claudius, tertullus, crispus, jason, publius, barsabbas, nicolas
+
+[saw-angel] diff=2
+vi: Hãy kể tên một người (hoặc nhóm người) được thiên sứ hiện ra hoặc phán cùng.
+en: Name a person (or group) whom an angel appeared to or spoke with.
+1: mary, joseph-nazareth@Matthew 1:20
+2: zacharias@Luke 1:11, daniel@Daniel 6:22, abraham@Genesis 22:11, gideon@Judges 6:22, peter@Acts 12:7, shepherds@Luke 2:15, jacob@Genesis 31:11
+3: hagar@Genesis 21:17, balaam@Numbers 22:31, moses@Acts 7:35, lot@Genesis 19:1, elijah@2 Kings 1:3, manoah, jesus-christ@Luke 22:43
+4: cornelius@Acts 10:3, paul@Acts 27:23, mary-magdalene@John 20:12, john-apostle@Revelation 1:1, manoah-wife@Judges 13:3
+5: philip-evangelist@Acts 8:26, joshua@Joshua 5:15, david@2 Samuel 24:17
+6: zechariah@Zechariah 1:9, isaiah@Isaiah 6:6
+
+[exile] diff=2
+vi: Hãy kể tên một người sống ở Ba-by-lôn hoặc Phe-rơ-sơ thời lưu đày và sau đó.
+en: Name someone who lived in Babylon or Persia during or after the exile.
+1: daniel@Daniel 2:48, esther, nehemiah
+2: mordecai@Esther 2:5, shadrach@Daniel 2:49, meshach@Daniel 2:49, abednego@Daniel 2:49, ezekiel
+3: ezra, haman, nebuchadnezzar@Daniel 1:1, cyrus
+4: zerubbabel@Ezra 2:2, belshazzar, darius, ahasuerus, vashti
+5: jeshua@Ezra 2:2, artaxerxes@Ezra 7:1
+6: jehoiachin@2 Kings 25:27, evil-merodach
+
+[nativity] diff=1
+vi: Hãy kể tên một người (hoặc một nhóm người) trong câu chuyện Đức Chúa Giê-su giáng sinh.
+en: Name a person or group in the story of Jesus' birth.
+1: mary, joseph-nazareth@Matthew 1:20, wise-men, shepherds
+2: herod-great@Matthew 2:1, elizabeth@Luke 1:41, gabriel, angels, jesus-christ@Matthew 2:1
+3: zacharias@Luke 1:40, simeon-temple
+4: augustus, anna
+5: john-baptist@Luke 1:41, nativity-priests
+6: quirinius
+
+[at-cross] diff=2
+vi: Hãy kể tên một người có mặt trong ngày Đức Chúa Giê-su chịu đóng đinh và chôn cất.
+en: Name someone present on the day Jesus was crucified and buried.
+1: mary@John 19:25, john-apostle, pilate, mary-magdalene@John 19:25
+2: simon-cyrene, barabbas, joseph-arimathea, centurion-cross, robbers
+3: nicodemus@John 19:39, peter@Matthew 26:75, caiaphas, judas-iscariot@Matthew 27:3
+4: annas, salome@Mark 15:40, herod-great@Luke 23:7, soldiers
+5: pilate-wife
+6: malchus
+
+[commander] diff=3
+vi: Hãy kể tên một người chỉ huy quân đội trong Kinh Thánh.
+en: Name a military commander in the Bible.
+1: joshua@Joshua 8:3, naaman@2 Kings 5:1, gideon@Judges 7:19
+2: joab, sisera@Judges 4:7, cornelius@Acts 10:1
+3: abner, barak@Judges 4:10, jephthah@Judges 11:11, centurion-cross, david@1 Samuel 18:13
+4: benaiah@1 Kings 2:35, omri@1 Kings 16:16, abishai, centurion-capernaum
+5: amasa, claudius-lysias@Acts 24:22, julius, nebuzaradan, saul@1 Samuel 11:11
+6: jehu-king@2 Kings 9:5, zimri@1 Kings 16:9, phicol, shobach, potiphar
+
+[gentile] diff=3
+vi: Hãy kể tên một người ngoại bang (thuộc dân khác) có liên hệ với dân Đức Chúa Trời trong Cựu Ước.
+en: Name a Gentile who had dealings with God’s people in the Old Testament.
+1: ruth@Ruth 1:4, goliath, pharaoh, rahab@Joshua 2:1
+2: naaman@2 Kings 5:1, nebuchadnezzar@Daniel 1:1, cyrus, jezebel@1 Kings 16:31, balaam@Numbers 22:5, pharaoh-daughter
+3: jethro, melchizedek, uriah-hittite, hagar, job@Job 1:1, sennacherib, haman@Esther 3:1, queen-sheba, ahasuerus, darius@Daniel 5:31, belshazzar@Daniel 5:30, widow-zarephath, vashti@Esther 1:9
+4: potiphar, balak, ebed-melech, achish, hiram, orpah@Ruth 1:4, og, sihon@Numbers 21:21, zipporah, potiphar-wife, laban@Genesis 28:5, sisera, abimelech-gerar@Genesis 20:2, artaxerxes
+5: shishak, hazael@2 Kings 8:13, mesha, eglon, jabin, neco
+6: hophra, tirhakah, ben-hadad, agag, esarhaddon, pul, tiglath-pileser, shalmaneser, sargon, merodach-baladan, evil-merodach, adonizedek
+
+[roman] diff=3
+vi: Hãy kể tên một người La Mã (quan chức, quân nhân hoặc hoàng đế) trong Tân Ước.
+en: Name a Roman official, soldier or emperor in the New Testament.
+1: pilate, cornelius
+2: felix@Acts 23:24, festus@Acts 24:27, augustus, centurion-cross, caesar
+3: gallio, tiberius, centurion-capernaum
+4: claudius, sergius-paulus, claudius-lysias
+5: julius, jailer
+6: quirinius, publius
+
+[paul-companion] diff=2
+vi: Hãy kể tên một người đồng hành hoặc đồng lao với Phao-lô.
+en: Name a companion or fellow worker of Paul.
+1: barnabas@Acts 13:2, silas@Acts 15:40, timothy@Romans 16:21, luke@Philemon 1:24
+2: mark@2 Timothy 4:11, titus@2 Corinthians 8:23, priscilla@Romans 16:3, aquila@Romans 16:3
+3: apollos@1 Corinthians 3:6, epaphroditus, onesimus@Colossians 4:9
+4: tychicus, philemon, aristarchus, phoebe@Romans 16:2, epaphras
+5: demas@Philemon 1:24, trophimus, euodia@Philippians 4:3, erastus, gaius, lydia@Acts 16:40
+6: sopater, syntyche@Philippians 4:3, clement
+
+[dreamer] diff=2
+vi: Hãy kể tên một người đã thấy điềm chiêm bao được Kinh Thánh ghi lại.
+en: Name someone whose dream is recorded in Scripture.
+1: joseph-jacob@Genesis 37:5, joseph-nazareth@Matthew 2:13, pharaoh@Genesis 41:1
+2: jacob@Genesis 28:12, nebuchadnezzar@Daniel 2:1, daniel@Daniel 7:1
+3: solomon@1 Kings 3:5, pilate-wife, cupbearer
+4: laban@Genesis 31:24, wise-men@Matthew 2:12, baker
+5: abimelech-gerar
+6: midianite-dreamer
+
+[prisoner] diff=2
+vi: Hãy kể tên một người từng bị giam cầm hoặc bỏ tù trong Kinh Thánh.
+en: Name someone who was imprisoned in the Bible.
+1: joseph-jacob@Genesis 39:21, paul@Acts 16:25, peter@Acts 12:5
+2: john-baptist@Matthew 14:3, silas@Acts 16:25, samson@Judges 16:25, jeremiah@Jeremiah 37:15, barabbas@Mark 15:7
+3: john-apostle@Acts 4:3, zedekiah@Jeremiah 52:11
+4: jehoiachin@2 Kings 25:27, micaiah@1 Kings 22:27, manasseh-king@2 Chronicles 33:11
+5: simeon-jacob@Genesis 42:24, hoshea@2 Kings 17:4, butler-baker, daniel@Daniel 6:17
+6: aristarchus@Colossians 4:10, reuben@Genesis 42:17, hanani, jehoahaz-judah@2 Kings 23:33, epaphras@Philemon 1:23

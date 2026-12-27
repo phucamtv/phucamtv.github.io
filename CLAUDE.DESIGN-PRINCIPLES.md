@@ -30,8 +30,8 @@ footer menu, the settings and picker dialogs, and two widths of navigation:
 
 | Width | Navigation |
 | --- | --- |
-| below 900px | bottom tabs (Khám Phá, Kinh Thánh, Trường Sa-bát, Mục lục); header shows the mark, a back link and the page's picker |
-| 900px and up | top nav with the same four; a trail under the header |
+| below 900px | bottom tabs (Khám Phá, Kinh Thánh, Trường Sa-bát, Trò Chơi, Mục lục); header shows the mark, a back link and the page's picker |
+| 900px and up | top nav with the same five; a trail under the header |
 
 To add a section: give it a kind in `partials/ui/kind.html`, a trail in
 `partials/ui/trail.html`, and list it in `partials/ui/sections.html` (menu,
@@ -68,6 +68,11 @@ label for the phone back link.
   offers "Nghe tiếp".
 - Games have their own stylesheet (`assets/css/games.css`), loaded only there.
   Everything in a game must work by tap and by keyboard.
+- Kho Báu Kinh Thánh (`/games/`, `assets/css/hidden-scrolls.css`) has its own
+  art direction and `--hs-*` colour tokens (parchment, forest, gold, teal), one
+  set per theme. Type, sizes, touch targets and the page frame stay the site's.
+  While a question or its answer is open it hides the bottom tabs, so the answer
+  box, the phone keyboard and the "next" button have room.
 
 ## Accessibility
 

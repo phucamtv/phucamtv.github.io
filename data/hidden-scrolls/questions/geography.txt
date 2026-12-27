@@ -1,0 +1,59 @@
+[mountain] diff=1
+vi: Hãy kể tên một ngọn núi hoặc dãy núi trong Kinh Thánh.
+en: Name a mountain in the Bible.
+1: mt-sinai, mt-olives, mt-ararat
+2: mt-carmel@1 Kings 18:20, mt-zion, mt-horeb@Exodus 3:1
+3: mt-nebo, mt-moriah, mt-hermon@Deuteronomy 3:8, mt-gilboa, mt-lebanon@1 Kings 5:6
+4: mt-tabor, mt-pisgah@Deuteronomy 34:1, mt-gerizim, mt-hor, mt-ephraim
+5: mt-ebal, mt-gilead, mt-paran, mt-bashan
+6: mt-seir, mt-peor, mt-zalmon
+
+[river] diff=1
+vi: Hãy kể tên một con sông hoặc khe nước trong Kinh Thánh.
+en: Name a river or brook in the Bible.
+1: jordan, nile@Isaiah 19:7
+2: euphrates, river-of-life
+3: tigris, jabbok, kidron@2 Samuel 15:23, kishon, cherith
+4: pishon, gihon-river, chebar, arnon
+5: abana, pharpar, river-egypt, eshcol
+6: ulai, ahava, besor, zered, habor
+
+[sea] diff=1
+vi: Hãy kể tên một biển hoặc hồ trong Kinh Thánh.
+en: Name a sea or lake in the Bible.
+1: red-sea, sea-galilee
+2: dead-sea
+3: great-sea
+4: glass-sea, lake-of-fire
+5: adriatic-sea
+6: sea-jazer, waters-merom
+
+[valley] diff=3
+vi: Hãy kể tên một trũng (thung lũng) hoặc khe trong Kinh Thánh.
+en: Name a valley in the Bible.
+1: elah-valley, kidron@John 18:1
+2: jezreel-valley, hinnom, shadow-valley
+3: achor@Joshua 7:24, eshcol, jehoshaphat-valley, kishon@1 Kings 18:40
+4: aijalon, rephaim, cherith@1 Kings 17:3
+5: siddim, sorek-valley, salt-valley, arnon@Deuteronomy 2:24
+6: beracah, hebron-valley, shaveh-valley, besor
+
+[wilderness] diff=3
+vi: Hãy kể tên một đồng vắng trong Kinh Thánh.
+en: Name a wilderness in the Bible.
+1: wild-sinai, wild-judea
+2: wild-paran, wild-sin
+3: wild-shur, wild-zin
+4: wild-beersheba, wild-engedi@1 Samuel 24:2, wild-ziph, kadesh@Psalms 29:8
+5: wild-maon, wild-tekoa, wild-edom, wild-moab, etham@Numbers 33:8
+6: damascus@1 Kings 19:15, wild-gibeon, wild-jeruel, wild-kedemoth, wild-bethaven
+
+[well] diff=3
+vi: Hãy kể tên một giếng, suối hoặc ao nước trong Kinh Thánh.
+en: Name a well, spring or pool in the Bible.
+1: jacob-well, siloam
+2: bethesda, beersheba-well
+3: bethlehem-well
+4: rehoboth-well, gihon-spring@2 Chronicles 32:30, marah@Exodus 15:23, elim@Exodus 15:27, pool-gibeon, cherith@1 Kings 17:3, waters-meribah
+5: en-rogel, beer-lahai-roi, pool-samaria, spring-harod
+6: esek-well, sitnah-well, pool-hebron, kings-pool

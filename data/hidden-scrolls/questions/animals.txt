@@ -1,0 +1,68 @@
+[animal] diff=1
+vi: Hãy kể tên một con vật được nhắc đến trong Kinh Thánh.
+en: Name an animal mentioned in Scripture.
+1: sheep, lion, serpent, donkey, dove
+2: camel, horse, goat, ox, fish, great-fish, raven
+3: dog, pig, wolf, bear, frog, eagle, locust, rooster, dragon, fly, gnat
+4: fox, leopard, deer, ant, sparrow, mule, quail, scorpion, vulture, worm, swallow, hen, turtledove
+5: bee, flea, mouse, bat, ostrich, stork, owl, spider, lizard, hare, peacock, ape, leviathan, behemoth, moth
+6: leech, gazelle, rock-badger, heron, crane, pelican, hawk, partridge, porcupine, cricket
+
+[bird] diff=2
+vi: Hãy kể tên một loài chim trong Kinh Thánh.
+en: Name a bird in the Bible.
+1: dove, raven, eagle, rooster
+2: sparrow, quail, vulture
+3: ostrich, turtledove, hen
+4: stork, owl, swallow, peacock
+5: hawk, heron, partridge@1 Samuel 26:20
+6: pelican, crane, duck, cormorant
+
+[unclean] diff=2
+vi: Hãy kể tên một con vật không sạch theo luật ăn uống (Lê-vi Ký 11, Phục-truyền 14).
+en: Name an animal that was unclean under the food laws (Leviticus 11, Deuteronomy 14).
+1: pig@Leviticus 11:7, camel@Leviticus 11:4
+2: hare@Leviticus 11:6, rock-badger, eagle@Leviticus 11:13, raven@Leviticus 11:15
+3: bat, owl, hawk@Leviticus 11:16, dog@Leviticus 11:27
+4: mouse@Leviticus 11:29, ostrich@Deuteronomy 14:15, stork@Leviticus 11:19, vulture@Deuteronomy 14:12, serpent@Leviticus 11:42
+5: lizard@Leviticus 11:29, heron, crane@Leviticus 11:18, donkey@Leviticus 11:26, horse@Leviticus 11:26, lion@Leviticus 11:27, bear@Leviticus 11:27
+6: pelican
+
+[clean] diff=2
+vi: Hãy kể tên một con vật được dân Y-sơ-ra-ên phép ăn (Lê-vi Ký 11, Phục-truyền 14, Xuất Ê-díp-tô 16).
+en: Name an animal that Israel was permitted to eat (Leviticus 11, Deuteronomy 14, Exodus 16).
+1: ox@Deuteronomy 14:4, sheep@Deuteronomy 14:4
+2: goat@Deuteronomy 14:4, fish@Deuteronomy 14:9
+3: deer@Deuteronomy 14:5, quail@Exodus 16:13, locust@Leviticus 11:22, dove@Deuteronomy 14:11
+4: turtledove@Deuteronomy 14:11, rooster@Deuteronomy 14:11
+6: gazelle
+
+[small-creature] diff=2
+vi: Hãy kể tên một loài côn trùng hoặc sinh vật bò sát nhỏ trong Kinh Thánh.
+en: Name an insect or small creeping creature in the Bible.
+1: locust, ant, serpent
+2: frog, bee, fly
+3: scorpion, worm, gnat
+4: spider, moth
+5: flea, lizard
+6: leech, cricket, cicada, mouse@Leviticus 11:29
+
+[teaching-animal] diff=2
+vi: Hãy kể tên một con vật Đức Chúa Giê-su nhắc đến khi giảng dạy.
+en: Name an animal Jesus mentioned in his teaching.
+1: sheep, camel@Matthew 19:24, dove@Matthew 10:16, serpent@Matthew 10:16
+2: wolf@Matthew 10:16, sparrow@Luke 12:6, fox, pig@Matthew 7:6, goat@Matthew 25:32
+3: dog@Matthew 7:6, donkey@Luke 13:15, fish@Matthew 7:10, hen, ox@Luke 14:5, rooster@Mark 14:30, fly@Matthew 23:24
+4: scorpion@Luke 10:19, raven@Luke 12:24, gnat, vulture, great-fish@Matthew 12:40
+5: moth@Matthew 6:19, eagle@Matthew 24:28
+6: worm@Mark 9:48
+
+[proverbs-animal] diff=3
+vi: Hãy kể tên một con vật được nhắc đến trong sách Châm Ngôn.
+en: Name an animal mentioned in Proverbs.
+1: ant@Proverbs 6:6, lion@Proverbs 28:1
+2: dog@Proverbs 26:11, serpent@Proverbs 23:32, horse@Proverbs 26:3
+3: ox@Proverbs 14:4, eagle@Proverbs 23:5, bear@Proverbs 17:12, pig@Proverbs 11:22, raven@Proverbs 30:17, day-birds@Proverbs 6:5
+4: lizard@Proverbs 30:28, locust@Proverbs 30:27, donkey@Proverbs 26:3, sparrow@Proverbs 26:2, deer@Proverbs 5:19
+5: leech, sheep@Proverbs 27:26, goat@Proverbs 27:26, swallow@Proverbs 26:2, gazelle@Proverbs 6:5
+6: hare@Proverbs 30:26, bee@Proverbs 16:24

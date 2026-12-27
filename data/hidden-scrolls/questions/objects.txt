@@ -1,0 +1,68 @@
+[sanctuary] diff=1
+vi: Hãy kể tên một vật dụng trong đền tạm hoặc đền thờ.
+en: Name an object in the sanctuary.
+1: ark@1 Kings 8:6, lampstand, burnt-altar
+2: table-showbread, incense-altar, showbread, veil, laver
+3: mercy-seat, cherubim, tablets@1 Kings 8:9, bronze-sea
+4: censer, manna-jar@Hebrews 9:4, aaron-rod, tent-curtains, anointing-oil, holy-incense
+5: trumpet@2 Chronicles 5:12, holy-vessels, temple-pillars
+6: flesh-hook
+
+[priest-garment] diff=3
+vi: Hãy kể tên một phần trong y phục của thầy tế lễ thượng phẩm.
+en: Name part of the high priest's garments.
+1: ephod, breastplate
+2: robe, turban
+3: urim, sash
+4: bells
+5: priest-pomegranates, shoulder-stones
+6: gold-plate, linen-breeches
+
+[instrument] diff=1
+vi: Hãy kể tên một nhạc cụ trong Kinh Thánh.
+en: Name a musical instrument in the Bible.
+1: harp@2 Samuel 6:5, trumpet
+2: timbrel, cymbals
+3: flute
+4: shofar
+6: psaltery
+
+[weapon] diff=2
+vi: Hãy kể tên một vũ khí hoặc đồ đeo ra trận trong Kinh Thánh.
+en: Name a weapon or piece of armour in the Bible.
+1: sword, sling
+2: shield@2 Samuel 1:21, spear, bow@2 Samuel 1:22
+3: helmet, armor, stone-weapon
+4: jawbone, staff-weapon, belt-truth, breastplate-righteousness
+5: ox-goad, hammer-weapon, shoes-peace
+6: tent-peg, millstone-weapon, greaves
+
+[armor-god] diff=2
+vi: Hãy kể tên một món trong bộ khí giới của Đức Chúa Trời (Ê-phê-sô 6).
+en: Name a piece of the armour of God (Ephesians 6).
+1: shield-faith
+2: sword-spirit
+3: helmet-salvation
+4: breastplate-righteousness
+5: belt-truth
+6: shoes-peace
+
+[material] diff=2
+vi: Hãy kể tên một kim loại hoặc đá quý trong Kinh Thánh.
+en: Name a metal or precious stone in the Bible.
+1: gold, silver
+2: bronze, iron, pearl
+3: onyx, sapphire, lead, diamond
+4: emerald, jasper, crystal, tin
+5: amethyst, topaz, sardius, beryl, coral
+6: carbuncle, jacinth, agate, chalcedony, chrysoprase, luc-cam, hoang-ngoc, hoang-bich
+
+[breast-stone] diff=3
+vi: Hãy kể tên một loại ngọc trên bảng đeo ngực của thầy tế lễ thượng phẩm.
+en: Name a stone on the high priest's breastpiece.
+1: diamond, sapphire
+2: emerald, jasper
+3: onyx, sardius
+4: amethyst, topaz
+5: beryl, agate
+6: carbuncle, jacinth

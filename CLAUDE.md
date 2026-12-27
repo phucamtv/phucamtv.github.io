@@ -33,5 +33,6 @@ Each content type has its own format spec under `docs/content/`. Read the releva
 - [Trường Sa-bát](docs/content/truong-sabat.md) — `content/truong-sabat/`: Sabbath School lessons (use the `sabat-school` and `fetch-sabat-school-lesson` skills)
 - [Loạt Bài](docs/content/series.md) — `content/series/`: thin series index entries
 - [Posts](docs/content/posts.md) — `content/posts/`: reserved blog section
+- [Kho Báu Kinh Thánh](docs/hidden-scrolls/content-guide.md) — `data/hidden-scrolls/`: questions of the daily game ([architecture](docs/hidden-scrolls/architecture.md))
 
 [Cross-cutting rules](docs/content/cross-cutting-rules.md) apply to every type (URL conventions, author references, language and terminology).

@@ -1,0 +1,66 @@
+book-genesis | Sáng-thế Ký | Genesis | Genesis 1:1 | Sách về khởi nguyên muôn vật và các tổ phụ. | Beginnings and the patriarchs. | alt=Sáng Thế; Sáng; Sáng-thế
+book-exodus | Xuất Ê-díp-tô Ký | Exodus | Exodus 1:1 | Dân Chúa được giải cứu và nhận luật pháp. | Deliverance from Egypt and the law. | alt=Xuất Ê-díp-tô; Xuất; Xuất hành
+book-leviticus | Lê-vi Ký | Leviticus | Leviticus 1:1 | Luật về của lễ, chức tế lễ và sự thánh khiết. | Offerings, priesthood and holiness. | alt=Lê-vi
+book-numbers | Dân-số Ký | Numbers | Numbers 1:1 | Kiểm tra dân số và hành trình trong đồng vắng. | Censuses and wilderness journeys. | alt=Dân Số; Dân-số
+book-deuteronomy | Phục-truyền Luật-lệ Ký | Deuteronomy | Deuteronomy 1:1 | Môi-se nhắc lại luật pháp trước khi qua đời. | Moses restates the law. | alt=Phục Truyền; Phục-truyền Luật-lệ
+book-joshua | Giô-suê | Joshua | Joshua 1:1 | Chinh phục và chia đất hứa. | Conquest and division of the land.
+book-judges | Các Quan Xét | Judges | Judges 1:1 | Vòng lặp sa ngã và giải cứu thời các quan xét. | Cycles of failure and rescue. | alt=Quan Xét; Thẩm phán
+book-ruth | Ru-tơ | Ruth | Ruth 1:1 | Lòng trung tín dẫn đến dòng dõi Đa-vít. | Loyalty leading to David's line.
+book-1-samuel | I Sa-mu-ên | 1 Samuel | 1 Samuel 1:1 | Từ Sa-mu-ên đến vua Sau-lơ và Đa-vít. | From Samuel to Saul and David. | alt=1 Sa-mu-ên; Sa-mu-ên thứ nhất | amb=Sa-mu-ên; Samuel
+book-2-samuel | II Sa-mu-ên | 2 Samuel | 2 Samuel 1:1 | Triều đại vua Đa-vít. | The reign of David. | alt=2 Sa-mu-ên; Sa-mu-ên thứ hai | amb=Sa-mu-ên; Samuel
+book-1-kings | I Các Vua | 1 Kings | 1 Kings 1:1 | Sa-lô-môn và vương quốc chia đôi. | Solomon and the divided kingdom. | alt=1 Các Vua; Các Vua thứ nhất | amb=Các Vua; Kings
+book-2-kings | II Các Vua | 2 Kings | 2 Kings 1:1 | Sự suy vong của hai vương quốc. | The fall of both kingdoms. | alt=2 Các Vua; Các Vua thứ hai | amb=Các Vua; Kings
+book-1-chronicles | I Sử-ký | 1 Chronicles | 1 Chronicles 1:1 | Gia phổ và triều Đa-vít. | Genealogies and David. | alt=1 Sử-ký; Sử-ký thứ nhất | amb=Sử-ký; Chronicles
+book-2-chronicles | II Sử-ký | 2 Chronicles | 2 Chronicles 1:1 | Các vua Giu-đa và đền thờ. | Judah's kings and the temple. | alt=2 Sử-ký; Sử-ký thứ hai | amb=Sử-ký; Chronicles
+book-ezra | E-xơ-ra | Ezra | Ezra 1:1 | Hồi hương và xây lại đền thờ. | Return and rebuilding the temple. | alt=Ê-xơ-ra
+book-nehemiah | Nê-hê-mi | Nehemiah | Nehemiah 1:1 | Xây lại tường thành Giê-ru-sa-lem. | Rebuilding Jerusalem's wall.
+book-esther | Ê-xơ-tê | Esther | Esther 1:1 | Sự giải cứu dân Giu-đa tại Phe-rơ-sơ. | Deliverance in Persia.
+book-job | Gióp | Job | Job 1:1 | Đau khổ và sự công bình của Đức Chúa Trời. | Suffering and God's justice.
+book-psalms | Thi-thiên | Psalms | Psalms 1:1 | Những bài ca cầu nguyện và ngợi khen. | Songs of prayer and praise. | alt=Thánh Thi; Thi Thiên; Psalm
+book-proverbs | Châm-ngôn | Proverbs | Proverbs 1:1 | Lời khôn ngoan cho đời sống. | Wisdom for daily life. | alt=Châm Ngôn
+book-ecclesiastes | Truyền-đạo | Ecclesiastes | Ecclesiastes 1:1 | Tìm ý nghĩa đời người dưới mặt trời. | The search for meaning under the sun. | alt=Truyền Đạo
+book-song-of-solomon | Nhã-ca | Song of Solomon | Song of Solomon 1:1 | Bài ca về tình yêu. | A song of love. | alt=Nhã Ca; Song of Songs
+book-isaiah | Ê-sai | Isaiah | Isaiah 1:1 | Sự phán xét và niềm trông cậy nơi Đấng Mê-si. | Judgement and messianic hope.
+book-jeremiah | Giê-rê-mi | Jeremiah | Jeremiah 1:1 | Lời cảnh báo trước khi Giê-ru-sa-lem sụp đổ. | Warnings before Jerusalem fell.
+book-lamentations | Ca-thương | Lamentations | Lamentations 1:1 | Khóc thương thành thánh bị hủy phá. | Grief over the ruined city. | alt=Ca Thương; Ai Ca
+book-ezekiel | Ê-xê-chi-ên | Ezekiel | Ezekiel 1:1 | Các dị tượng giữa những người lưu đày. | Visions among the exiles.
+book-daniel | Đa-ni-ên | Daniel | Daniel 1:1 | Trung tín tại Ba-by-lôn và các lời tiên tri. | Faithfulness in Babylon and prophecy.
+book-hosea | Ô-sê | Hosea | Hosea 1:1 | Tình yêu bền bỉ đối với dân bội nghịch. | Steadfast love for a faithless people.
+book-joel | Giô-ên | Joel | Joel 1:1 | Ngày của Đức Giê-hô-va và Thánh Linh đổ ra. | The day of the Lord and the Spirit.
+book-amos | A-mốt | Amos | Amos 1:1 | Tiếng kêu đòi công lý. | A cry for justice.
+book-obadiah | Áp-đia | Obadiah | Obadiah 1:1 | Sách ngắn nhất Cựu Ước, rao phạt Ê-đôm. | The shortest Old Testament book.
+book-jonah | Giô-na | Jonah | Jonah 1:1 | Lòng thương xót dành cho Ni-ni-ve. | Mercy for Nineveh.
+book-micah | Mi-chê | Micah | Micah 1:1 | Công bình, nhân từ và khiêm nhường. | Justice, mercy and humility.
+book-nahum | Na-hum | Nahum | Nahum 1:1 | Sự đổ nát của Ni-ni-ve. | The fall of Nineveh.
+book-habakkuk | Ha-ba-cúc | Habakkuk | Habakkuk 1:1 | Người công bình sống bởi đức tin. | The righteous live by faith.
+book-zephaniah | Sô-phô-ni | Zephaniah | Zephaniah 1:1 | Ngày phán xét và phục hồi. | Judgement and restoration.
+book-haggai | A-ghê | Haggai | Haggai 1:1 | Hãy xây lại đền thờ. | Rebuild the temple.
+book-zechariah | Xa-cha-ri | Zechariah | Zechariah 1:1 | Dị tượng về sự phục hưng và Vua đến. | Visions of renewal and the coming King.
+book-malachi | Ma-la-chi | Malachi | Malachi 1:1 | Lời cuối của Cựu Ước, báo trước sứ giả dọn đường. | Foretells the forerunner.
+book-matthew | Ma-thi-ơ | Matthew | Matthew 1:1 | Đức Chúa Giê-su là Vua được hứa trước. | Jesus the promised King. | alt=Phúc Âm Ma-thi-ơ
+book-mark | Mác | Mark | Mark 1:1 | Phúc Âm ngắn gọn, đầy hành động. | The brisk Gospel of action. | alt=Phúc Âm Mác
+book-luke | Lu-ca | Luke | Luke 1:1 | Tường thuật có thứ tự về đời Chúa. | An orderly account. | alt=Phúc Âm Lu-ca
+book-john | Giăng | John | John 1:1 | Để tin Đức Chúa Giê-su là Con Đức Chúa Trời. | Written that we may believe. | alt=Phúc Âm Giăng
+book-acts | Công-vụ các Sứ-đồ | Acts | Acts 1:1 | Hội Thánh đầu tiên và công việc Đức Thánh Linh. | The early church and the Spirit. | alt=Công Vụ; Công Vụ các Sứ Đồ; Công Vụ Sứ Đồ
+book-romans | Rô-ma | Romans | Romans 1:1 | Sự công bình bởi đức tin. | Righteousness by faith.
+book-1-corinthians | I Cô-rinh-tô | 1 Corinthians | 1 Corinthians 1:1 | Sửa dạy một Hội Thánh chia rẽ. | Correcting a divided church. | alt=1 Cô-rinh-tô; Cô-rinh-tô thứ nhất | amb=Cô-rinh-tô; Corinthians
+book-2-corinthians | II Cô-rinh-tô | 2 Corinthians | 2 Corinthians 1:1 | Chức vụ trong sự yếu đuối. | Ministry in weakness. | alt=2 Cô-rinh-tô; Cô-rinh-tô thứ hai | amb=Cô-rinh-tô; Corinthians
+book-galatians | Ga-la-ti | Galatians | Galatians 1:1 | Tự do trong Đấng Christ. | Freedom in Christ.
+book-ephesians | Ê-phê-sô | Ephesians | Ephesians 1:1 | Hội Thánh là thân thể Đấng Christ. | The church as Christ's body.
+book-philippians | Phi-líp | Philippians | Philippians 1:1 | Thư của sự vui mừng. | The letter of joy.
+book-colossians | Cô-lô-se | Colossians | Colossians 1:1 | Sự tối cao của Đấng Christ. | The supremacy of Christ.
+book-1-thessalonians | I Tê-sa-lô-ni-ca | 1 Thessalonians | 1 Thessalonians 1:1 | Khích lệ và trông đợi Chúa tái lâm. | Encouragement and Christ's return. | alt=1 Tê-sa-lô-ni-ca; Tê-sa-lô-ni-ca thứ nhất | amb=Tê-sa-lô-ni-ca; Thessalonians
+book-2-thessalonians | II Tê-sa-lô-ni-ca | 2 Thessalonians | 2 Thessalonians 1:1 | Đứng vững trước ngày Chúa đến. | Stand firm before that day. | alt=2 Tê-sa-lô-ni-ca; Tê-sa-lô-ni-ca thứ hai | amb=Tê-sa-lô-ni-ca; Thessalonians
+book-1-timothy | I Ti-mô-thê | 1 Timothy | 1 Timothy 1:1 | Chỉ dẫn cho người chăn trẻ. | Guidance for a young pastor. | alt=1 Ti-mô-thê; Ti-mô-thê thứ nhất | amb=Ti-mô-thê; Timothy
+book-2-timothy | II Ti-mô-thê | 2 Timothy | 2 Timothy 1:1 | Lời dặn cuối của Phao-lô. | Paul's last charge. | alt=2 Ti-mô-thê; Ti-mô-thê thứ hai | amb=Ti-mô-thê; Timothy
+book-titus | Tít | Titus | Titus 1:1 | Sắp đặt Hội Thánh tại Cơ-rết. | Ordering the churches of Crete.
+book-philemon | Phi-lê-môn | Philemon | Philemon 1:1 | Xin tiếp nhận Ô-nê-sim như anh em. | Receive Onesimus as a brother.
+book-hebrews | Hê-bơ-rơ | Hebrews | Hebrews 1:1 | Đấng Christ là thầy tế lễ thượng phẩm trổi hơn. | Christ the greater high priest.
+book-james | Gia-cơ | James | James 1:1 | Đức tin bày tỏ qua việc làm. | Faith shown by works.
+book-1-peter | I Phi-e-rơ | 1 Peter | 1 Peter 1:1 | Hy vọng giữa sự bắt bớ. | Hope under persecution. | alt=1 Phi-e-rơ; Phi-e-rơ thứ nhất | amb=Phi-e-rơ; Peter
+book-2-peter | II Phi-e-rơ | 2 Peter | 2 Peter 1:1 | Coi chừng giáo sư giả và trông đợi ngày Chúa. | Beware false teachers. | alt=2 Phi-e-rơ; Phi-e-rơ thứ hai | amb=Phi-e-rơ; Peter
+book-1-john | I Giăng | 1 John | 1 John 1:1 | Đức Chúa Trời là sự yêu thương. | God is love. | alt=1 Giăng; Giăng thứ nhất
+book-2-john | II Giăng | 2 John | 2 John 1:1 | Bước đi trong lẽ thật. | Walk in truth. | alt=2 Giăng; Giăng thứ hai
+book-3-john | III Giăng | 3 John | 3 John 1:1 | Khen Gai-út về lòng tiếp đãi. | Commending Gaius's hospitality. | alt=3 Giăng; Giăng thứ ba
+book-jude | Giu-đe | Jude | Jude 1:1 | Hãy tranh chiến cho đạo. | Contend for the faith.
+book-revelation | Khải-huyền | Revelation | Revelation 1:1 | Khải tượng về sự đắc thắng của Chiên Con. | The Lamb's victory. | alt=Khải Huyền; Khải thị
