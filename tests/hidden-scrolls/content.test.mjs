@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { load, validate, parseQuestions, CATEGORIES } from '../../scripts/hidden-scrolls/content.mjs';
+import { load, validate, parseQuestions, refInfo, CATEGORIES } from '../../scripts/hidden-scrolls/content.mjs';
 import { extend, behind, PER_DAY } from '../../scripts/hidden-scrolls/schedule.mjs';
 import { render, readSchedule, OUT } from '../../scripts/hidden-scrolls/build.mjs';
 import { readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
@@ -29,6 +29,23 @@ test('the validator catches broken content', () => {
   copy.entities.push({ ...copy.entities[0] });
   const errors = validate(copy).errors.join('\n');
   for (const part of ['nobody', copy.questions[1].id, 'Genesis 99:1', copy.entities[0].id]) assert.ok(errors.includes(part), part);
+});
+
+test('English verses follow the English numbering, and must show the answer', () => {
+  const info = ref => refInfo(ref, content.bible, content.books, content.english);
+  assert.equal(info('Jonah 2:1').en, 'Jonah 1:17');
+  assert.equal(info('Isaiah 9:5').en, 'Isaiah 9:6');
+  assert.ok(info('Isaiah 9:5').textEn.includes('Prince of Peace'));
+  assert.ok(info('Galatians 5:22').textEn.includes('self-control'));
+  const wrong = { ...content, english: { ...content.english, map: new Map([...content.english.map].filter(([ref]) => ref !== 'Jonah 2:1')) } };
+  assert.ok(validate(wrong).errors.some(e => e.includes('en-verses.txt')));
+});
+
+test('no verse reaches the player with markup in it', () => {
+  for (const q of content.questions) {
+    const { entities } = JSON.parse(readFileSync(join(OUT, 'q', `${q.id}.json`), 'utf8'));
+    for (const e of entities) assert.doesNotMatch(e.verse + e.verseEn, /<[a-z/]/i, `${q.id}: ${e.id}`);
+  }
 });
 
 test('the same bank gives the same days', () => {

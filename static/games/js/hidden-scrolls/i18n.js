@@ -80,7 +80,8 @@ export const STRINGS = {
     unopened: 'Chủ đề chưa mở',
     emptyCollection: 'Kho Tàng còn trống. Mỗi đáp án đúng sẽ mở một cuộn sách ở đây.',
     foundOn: d => `Tìm được ngày ${d}`,
-    verseNote: '',
+    translation: '',
+    differs: '',
   },
   en: {
     name: 'Hidden Scrolls',
@@ -134,7 +135,7 @@ export const STRINGS = {
     rarer: 'The rarest treasure of this question:',
     shared: t => `More than one answer is called “${t}”. The more familiar one was counted; be more specific next time.`,
     contact: 'Address:',
-    read: 'Read the passage',
+    read: 'Read the chapter in Vietnamese',
     others: n => `Accepted answers (${n})`,
     mine: 'Your answer',
     appeal: 'My answer is also correct',
@@ -161,7 +162,8 @@ export const STRINGS = {
     unopened: 'Not yet opened',
     emptyCollection: 'Your Treasury is empty. Every correct answer opens a scroll here.',
     foundOn: d => `Found ${d}`,
-    verseNote: 'Verses are quoted from the 1934 Vietnamese Bible.',
+    translation: 'World English Bible British Edition',
+    differs: 'This translation words the verse differently; the 1934 Vietnamese Bible names the answer here.',
   },
 };
 

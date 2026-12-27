@@ -6,7 +6,8 @@ import { load, bibleNames } from '../../scripts/hidden-scrolls/content.mjs';
 
 const { entities } = load();
 const byId = new Map(entities.map(e => [e.id, e]));
-const words = vocabulary([...entities.flatMap(namesOf), ...bibleNames(load().bible)]);
+const texts = load();
+const words = vocabulary([...entities.flatMap(namesOf), ...bibleNames(texts.bible, texts.english)]);
 const index = (...ids) => buildIndex(ids.map(id => { assert.ok(byId.has(id), `no entity ${id}`); return byId.get(id); }));
 const ask = (input, ix) => match(input, ix, words);
 const found = (input, ix, id) => {
@@ -147,4 +148,11 @@ test('namesakes are told apart from words that only look alike', () => {
   const r = match('bo', cattle);
   assert.equal(r.status, 'ambiguous');
   assert.equal(r.namesakes, false);
+});
+
+test('a real name from the English Bible is not corrected into another', () => {
+  const index = buildIndex([{ id: 'jezebel', type: 'women', vi: 'Giê-sa-bên', en: 'Jezebel' }]);
+  assert.equal(match('Jezebel', index, words).status, 'match');
+  assert.ok(words.folded.size > 0);
+  for (const other of ['Jesse', 'Jubal']) assert.notEqual(match(other, buildIndex([{ id: 'x', type: 'people', vi: 'X', en: 'Jessa' }, { id: 'y', type: 'people', vi: 'Y', en: 'Jabal' }]), words).status, 'match', other);
 });

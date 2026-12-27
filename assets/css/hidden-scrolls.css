@@ -121,6 +121,7 @@
 .hs-art i{display:none;position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--hs-gold-bright)}
 .hs blockquote{font-family:var(--font-display);font-size:calc(20px*var(--scale));line-height:1.55;padding:var(--space-3) var(--space-4);border-block:1px solid var(--hs-line);text-align:left;width:100%}
 .hs-ref{font-weight:700;font-size:var(--f-sm);color:var(--hs-gold)}
+.hs-ref small{font-weight:400;font-size:inherit}
 .hs-found>.hs-read{width:100%}
 .hs blockquote mark{background:none;color:inherit;font-weight:700;text-decoration:underline;text-decoration-color:var(--hs-gold-bright);text-decoration-thickness:3px}
 .hs-go{position:sticky;bottom:0;z-index:5;padding:var(--space-2) 0 calc(var(--space-2) + env(safe-area-inset-bottom));background:var(--hs-paper)}

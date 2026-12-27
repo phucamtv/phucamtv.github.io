@@ -280,6 +280,12 @@ await check('English: interface, prompts, names and Vietnamese answers', async (
   const a = day[0].answers.at(-1);
   await answer(page, a.vi);
   assert.equal(await page.textContent('.hs-found h1 .hs-name'), a.en);
+  /* the verse, its numbering and the highlight are English too */
+  assert.equal(await page.getAttribute('.hs-found blockquote', 'lang'), 'en');
+  assert.ok(await page.locator('.hs-found blockquote mark').count() > 0);
+  assert.ok((await page.textContent('.hs-found .hs-ref')).includes('World English Bible'));
+  const viLetters = /[ăâđêôơư]/i;
+  assert.ok(!viLetters.test(await page.textContent('.hs-found blockquote')), 'no Vietnamese verse');
   await page.reload();
   await screen(page, 'revealed');
   assert.equal(await page.getAttribute('#hs', 'lang'), 'en');

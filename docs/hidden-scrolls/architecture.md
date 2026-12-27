@@ -26,11 +26,16 @@ site already had (Hugo). The generated data is committed.
   the URL asked for serves it without breaking the other pages.
 - **No framework.** The site is Hugo with plain CSS and JavaScript, and the game
   follows it. `app.js` re-renders a screen from the stored state.
-- **Scripture source:** `data/bible/vi1934.json`, already in the repository (the
-  1934 Vietnamese translation). The build copies only the verses the game shows;
-  the browser never loads a whole Bible. No other data set was brought in.
-  English mode translates the interface, prompts, names and descriptions; verses
-  stay in Vietnamese because the repository holds no English text.
+- **Scripture sources:** `data/bible/vi1934.json`, already in the repository (the
+  1934 Vietnamese translation), and for English mode the World English Bible
+  British Edition, public domain, from ebible.org (`data/hidden-scrolls/webbe.txt.gz`,
+  made by `import-webbe.py`; Hugo does not read it). The build copies only the
+  verses the game shows; the browser never loads a whole Bible.
+- **The two number some verses differently.** `en-verses.txt` says which English
+  verse answers each reference in such a chapter, and the build fails if one is
+  missing. It also fails if the English verse does not show the answer (`een=`
+  gives the words), unless the entry says the translations differ (`endiff=`),
+  in which case English mode says so under the verse.
 - **Artwork** is original, drawn in code (`art.py`, `art.js`). Fonts are the
   site's (Alegreya and Be Vietnam Pro, SIL OFL, from Google Fonts).
 - **Its own colour tokens** (`--hs-*`), as the art direction calls for parchment,
@@ -112,14 +117,17 @@ is no server to receive it.
 - Answers are in public JSON files; a determined player can read ahead. Scores
   are local and not comparable proof of anything.
 - The clock is the device's.
-- Verses are quoted only from the 1934 Vietnamese translation, so some names are
-  spelled in its old way; familiar spellings are accepted as alternatives.
+- Vietnamese verses are from the 1934 translation, so some names are spelled in
+  its old way; familiar spellings are accepted as alternatives.
+- In a few places the two translations name different things (a bird, a gem,
+  "mulberry" or "sycamore"). Vietnamese wins; English mode shows a note.
+- "Read the chapter" opens the site's Vietnamese page, also in English mode.
 - Matching is not a Vietnamese language model: unusual phrasings of events and
   parables may be refused.
 - Scores and streaks live in one browser and are not synced.
 
 ## Later
 
-Human editorial pass and `status=approved`; anonymous statistics for rarity; an
-English Bible text for English mode; more questions and a longer schedule;
+Human editorial pass and `status=approved`; anonymous statistics for rarity;
+English chapter pages to link to; more questions and a longer schedule;
 installable offline play; export and import of one's record.

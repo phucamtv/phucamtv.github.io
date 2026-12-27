@@ -13,7 +13,7 @@ caesarea | Sê-sa-rê | Caesarea | Acts 10:1 | Thành hải cảng, nơi Cọt-n
 caesarea-philippi | Sê-sa-rê Phi-líp | Caesarea Philippi | Matthew 16:13 | Nơi Phi-e-rơ xưng Đức Chúa Giê-su là Đấng Christ. | Where Peter confessed Jesus as the Christ.
 sychar | Si-kha | Sychar | John 4:5 | Thành Sa-ma-ri gần giếng Gia-cốp. | Samaritan town near Jacob's well.
 tiberias | Ti-bê-ri-át | Tiberias | John 6:23 | Thành bên bờ biển Ga-li-lê. | A city on the Sea of Galilee.
-arimathea | A-ri-ma-thê | Arimathea | John 19:38 | Quê của Giô-sép, người chôn xác Chúa. | Home of Joseph who buried Jesus.
+arimathea | A-ri-ma-thê | Arimathea | John 19:38 | Quê của Giô-sép, người chôn xác Chúa. | Home of Joseph who buried Jesus. | een=Arimathaea | alt=Arimathaea
 tyre | Ty-rơ | Tyre | 1 Kings 5:1 | Thành cảng giàu có của người Phê-ni-xi. | A wealthy Phoenician port.
 sidon | Si-đôn | Sidon | Acts 27:3 | Thành cảng cổ xưa phía bắc Ty-rơ. | An ancient port north of Tyre.
 sodom | Sô-đôm | Sodom | Genesis 19:24 | Thành bị lửa và diêm sinh hủy diệt. | Destroyed by fire and brimstone.
@@ -37,7 +37,7 @@ gibeah | Ghi-bê-a | Gibeah | 1 Samuel 10:26 | Quê của vua Sau-lơ. | Saul's 
 kirjath-jearim | Ki-ri-át-Giê-a-rim | Kiriath-jearim | 1 Samuel 7:1 | Nơi hòm giao ước được giữ nhiều năm. | Where the ark rested many years.
 nob | Nóp | Nob | 1 Samuel 21:1 | Thành thầy tế lễ nơi Đa-vít nhận bánh thánh. | Priestly town where David received holy bread.
 ziklag | Xiếc-lác | Ziklag | 1 Samuel 27:6 | Thành A-kích ban cho Đa-vít. | The town Achish gave David.
-endor | Ên-đô-rơ | En-dor | 1 Samuel 28:7 | Nơi Sau-lơ tìm đến bà đồng bóng. | Where Saul sought a medium.
+endor | Ên-đô-rơ | En-dor | 1 Samuel 28:7 | Nơi Sau-lơ tìm đến bà đồng bóng. | Where Saul sought a medium. | een=Endor | alt=Endor
 gath | Gát | Gath | 1 Samuel 17:4 | Thành Phi-li-tin, quê của Gô-li-át. | Philistine city, home of Goliath.
 gaza | Ga-xa | Gaza | Judges 16:21 | Nơi Sam-sôn bị giam và xay cối. | Where Samson was bound to grind.
 ashdod | Ách-đốt | Ashdod | 1 Samuel 5:3 | Nơi tượng Đa-gôn ngã trước hòm giao ước. | Where Dagon fell before the ark.
@@ -63,7 +63,7 @@ antioch | An-ti-ốt | Antioch | Acts 11:26 | Nơi môn đồ được xưng là
 tarsus | Tạt-sơ | Tarsus | Acts 22:3 | Quê quán của Phao-lô. | Paul's birthplace.
 philippi | Phi-líp | Philippi | Acts 16:12 | Nơi Phao-lô và Si-la bị giam rồi ngục rung chuyển. | Where an earthquake shook Paul's prison.
 thessalonica | Tê-sa-lô-ni-ca | Thessalonica | Acts 17:1 | Thành Ma-xê-đoan nhận hai thư của Phao-lô. | Macedonian city that received two letters.
-berea | Bê-rê | Berea | Acts 17:10 | Nơi người ta tra xem Kinh Thánh hằng ngày. | Where they searched the Scriptures daily.
+berea | Bê-rê | Berea | Acts 17:10 | Nơi người ta tra xem Kinh Thánh hằng ngày. | Where they searched the Scriptures daily. | een=Beroea | alt=Beroea
 athens | A-thên | Athens | Acts 17:22 | Nơi Phao-lô giảng về Đức Chúa Trời không biết. | Where Paul preached the "unknown God".
 corinth | Cô-rinh-tô | Corinth | Acts 18:1 | Thành thương mại nơi Phao-lô ở một năm rưỡi. | Trading city where Paul stayed eighteen months.
 ephesus | Ê-phê-sô | Ephesus | Acts 19:35 | Thành lớn thờ nữ thần Đi-anh. | Great city devoted to Artemis.
@@ -108,7 +108,7 @@ persia | Phe-rơ-sơ | Persia | Ezra 1:1 | Đế quốc của vua Si-ru. | The e
 media | Mê-đi | Media | Esther 1:3 | Vương quốc liên minh với Phe-rơ-sơ. | Kingdom joined with Persia.
 ethiopia | Ê-thi-ô-bi | Ethiopia | Acts 8:27 | Xứ phía nam Ê-díp-tô, còn gọi là Cúc. | Land south of Egypt, also called Cush.
 syria | Sy-ri | Syria | 2 Kings 5:1 | Nước láng giềng phía bắc, kinh đô Đa-mách. | Northern neighbour with its capital at Damascus. | alt=A-ram; Aram
-philistia | Phi-li-tin | Philistia | Exodus 13:17 | Đồng bằng ven biển của người Phi-li-tin. | The coastal plain of the Philistines.
+philistia | Phi-li-tin | Philistia | Exodus 13:17 | Đồng bằng ven biển của người Phi-li-tin. | The coastal plain of the Philistines. | een=land of the Philistines
 galilee | Ga-li-lê | Galilee | Matthew 4:23 | Miền bắc, nơi Đức Chúa Giê-su giảng dạy nhiều nhất. | The north, where Jesus mostly taught.
 judea | Giu-đê | Judea | John 4:3 | Miền nam quanh Giê-ru-sa-lem. | The southern region around Jerusalem.
 samaria-region | Xứ Sa-ma-ri | Samaria (region) | John 4:4 | Miền nằm giữa Giu-đê và Ga-li-lê. | The region between Judea and Galilee. | alt=Sa-ma-ri; Samaria | ev=Sa-ma-ri
@@ -121,7 +121,7 @@ tarshish | Ta-rê-si | Tarshish | Jonah 1:3 | Nơi xa xăm Giô-na định trố
 ramses | Ram-se | Rameses | Exodus 12:37 | Nơi dân Y-sơ-ra-ên khởi hành rời Ê-díp-tô. | Where the exodus began. | alt=Ra-am-se; Raamses
 succoth | Su-cốt | Succoth | Exodus 12:37 | Trạm dừng đầu tiên sau khi rời Ram-se. | The first stop after Rameses.
 etham | Ê-tam | Etham | Exodus 13:20 | Trại quân nơi mé đồng vắng. | Camp on the edge of the wilderness.
-pi-hahiroth | Phi-Ha-hi-rốt | Pi-hahiroth | Exodus 14:2 | Nơi đóng trại trước khi qua Biển Đỏ. | Camp before the Red Sea crossing.
+pi-hahiroth | Phi-Ha-hi-rốt | Pi-hahiroth | Exodus 14:2 | Nơi đóng trại trước khi qua Biển Đỏ. | Camp before the Red Sea crossing. | een=Pihahiroth | alt=Pihahiroth
 marah | Ma-ra | Marah | Exodus 15:23 | Nơi nước đắng được hóa ngọt. | Where bitter water was made sweet.
 elim | Ê-lim | Elim | Exodus 15:27 | Nơi có mười hai suối nước và bảy mươi cây chà là. | Twelve springs and seventy palms.
 rephidim | Rê-phi-đim | Rephidim | Exodus 17:1 | Nơi nước chảy ra từ hòn đá. | Where water came from the rock.
@@ -135,8 +135,8 @@ greece | Hy Lạp | Greece | Acts 20:2 | Phao-lô ở đó ba tháng. | Paul spe
 italy | Y-ta-li | Italy | Acts 27:1 | Phao-lô xuống tàu đi đến đó. | Paul set sail for it. | alt=Ý; Italia; Italy
 india | Ấn Độ | India | Esther 1:1 | Giới hạn phía đông của đế quốc A-suê-ru. | Eastern limit of Ahasuerus' empire. | alt=Xứ Ấn Độ; India
 eden-land | Ê-đen | Eden | Genesis 2:8 | Xứ có vườn đầu tiên. | Where the first garden was planted. | alt=Vườn Ê-đen; Eden
-chaldea | Canh-đê | Chaldea | Genesis 11:31 | Quê của Áp-ra-ham. | Abraham's homeland. | alt=Xứ Canh-đê; Chaldea
-asia-province | A-si | Asia | Romans 16:5 | Tỉnh La Mã có bảy Hội Thánh. | Roman province of the seven churches. | alt=Xứ A-si; Asia
+chaldea | Canh-đê | Chaldea | Genesis 11:31 | Quê của Áp-ra-ham. | Abraham's homeland. | alt=Xứ Canh-đê; Chaldea; Chaldees | een=Ur of the Chaldees
+asia-province | A-si | Asia | Acts 19:10 | Tỉnh La Mã có bảy Hội Thánh. | Roman province of the seven churches. | alt=Xứ A-si; Asia
 galatia | Ga-la-ti | Galatia | Galatians 1:2 | Xứ có các Hội Thánh nhận thư Phao-lô. | Churches there received Paul's letter. | alt=Xứ Ga-la-ti; Galatia
 gilead-land | Ga-la-át | Gilead | 2 Samuel 17:26 | Xứ phía đông sông Giô-đanh. | Land east of the Jordan. | alt=Xứ Ga-la-át; Gilead
 uz | Út-xơ | Uz | Job 1:1 | Quê của Gióp. | Job's homeland. | alt=Xứ Út-xơ; Uz
@@ -151,16 +151,16 @@ phrygia | Phi-ri-gi | Phrygia | Acts 16:6 | Phao-lô đi qua trên đường tru
 cappadocia | Cáp-ba-đốc | Cappadocia | 1 Peter 1:1 | Nơi có tín đồ nhận thư Phi-e-rơ. | Peter wrote to believers there. | alt=Cáp-ba-đốc; Cappadocia
 elam | Ê-lam | Elam | Daniel 8:2 | Tỉnh có kinh đô Su-sơ. | Province of Susa. | alt=Xứ Ê-lam; Elam
 nod | Nốt | Nod | Genesis 4:16 | Nơi Ca-in đến ở. | Where Cain settled. | alt=Xứ Nốt; Nod
-idumea | Y-đu-mê | Idumea | Mark 3:8 | Dân xứ này cũng đến theo Đức Chúa Giê-su. | People from there followed Jesus. | alt=Xứ Y-đu-mê; Idumea
-sicily | Si-si-lơ | Sicily | Acts 28:13 | Phao-lô đi dọc mé biển đảo này trên đường đến Rô-ma. | Paul sailed along its coast on the way to Rome. | alt=Xi-xin; Sicily
+idumea | Y-đu-mê | Idumea | Mark 3:8 | Dân xứ này cũng đến theo Đức Chúa Giê-su. | People from there followed Jesus. | alt=Xứ Y-đu-mê; Idumea; Idumaea | een=Idumaea
+sicily | Si-si-lơ | Sicily | Acts 28:13 | Phao-lô đi dọc mé biển đảo này trên đường đến Rô-ma. | Paul sailed along its coast on the way to Rome. | alt=Xi-xin; Sicily | endiff=Acts 28:13
 samothrace | Sa-mô-tra-xơ | Samothrace | Acts 16:11 | Đảo Phao-lô đi qua trên đường sang Ma-xê-đoan. | Paul passed it on the way to Macedonia. | alt=Samothrace
 rabbah | Ráp-ba | Rabbah | 2 Samuel 12:26 | Kinh thành của dân Am-môn. | The royal city of Ammon.
 gerar | Ghê-ra | Gerar | 2 Chronicles 14:14 | Thành nơi Y-sác từng kiều ngụ. | Where Isaac once sojourned.
 gezer | Ghê-xe | Gezer | Joshua 21:21 | Thành ban cho người Lê-vi. | A town given to the Levites.
-beautiful-gate | Cửa Đẹp | The Beautiful Gate | Acts 3:2 | Nơi người què ngồi ăn xin. | Where the lame man begged.
+beautiful-gate | Cửa Đẹp | The Beautiful Gate | Acts 3:2 | Nơi người què ngồi ăn xin. | Where the lame man begged. | een=door of the temple; called Beautiful
 sheep-gate | Cửa Chiên | The Sheep Gate | John 5:2 | Cửa gần ao Bê-tết-đa. | The gate near Bethesda. | ev=cửa Chiên
 praetorium | Trường án | The Praetorium | John 18:28 | Dinh quan tổng đốc, nơi Chúa bị giải đến. | The governor's headquarters. | alt=Công đường | ev=trường án
-bethphage | Bê-pha-giê | Bethphage | Matthew 21:1 | Làng trên núi Ô-li-ve. | A village on the Mount of Olives.
+bethphage | Bê-pha-giê | Bethphage | Matthew 21:1 | Làng trên núi Ô-li-ve. | A village on the Mount of Olives. | een=Bethsphage | alt=Bethsphage
 gabbatha | Ga-ba-tha | Gabbatha | John 19:13 | Nơi Phi-lát ngồi tòa xét xử. | Where Pilate sat in judgement. | alt=Ba-vê
 akeldama | Hác-en-đa-ma | Akeldama | Acts 1:19 | Nghĩa là ruộng huyết. | It means the field of blood. | alt=Ruộng huyết
 plains-moab | Đồng bằng Mô-áp | Plains of Moab | Numbers 22:1 | Trại cuối trước khi qua sông Giô-đanh. | The last camp before crossing the Jordan. | ev=đồng bằng Mô-áp
@@ -181,5 +181,5 @@ mitylene | Mi-ti-len | Mitylene | Acts 20:14 | Trạm dừng trên đường v�
 hierapolis | Hi-ê-ra-bô-li | Hierapolis | Colossians 4:13 | Thành gần Cô-lô-se, nơi Ê-pháp-ra khó nhọc. | A city near Colossae where Epaphras laboured. | alt=Hierapolis
 nicopolis | Ni-cô-bô-li | Nicopolis | Titus 3:12 | Nơi Phao-lô định qua mùa đông. | Where Paul planned to spend the winter. | alt=Nicopolis
 temptation-wilderness | Đồng vắng | The wilderness | Matthew 4:1 | Nơi Đức Chúa Giê-su chịu ma quỷ cám dỗ. | Where Jesus was tempted. | alt=Đồng vắng Giu-đê; Đồng vắng nơi chịu cám dỗ | ev=nơi đồng vắng
-gerasa | Xứ Giê-ra-sê | Region of the Gerasenes | Mark 5:1 | Nơi đạo binh quỷ bị đuổi ra. | Where Legion was cast out. | alt=Giê-ra-sê; Ga-đa-ra | ev=Giê-ra-sê
-magadan | Ma-ga-đan | Magadan | Matthew 15:39 | Miền Đức Chúa Giê-su đến sau khi cho bốn ngàn người ăn. | Where Jesus went after feeding the four thousand. | alt=Magadan
+gerasa | Xứ Giê-ra-sê | Region of the Gerasenes | Mark 5:1 | Nơi đạo binh quỷ bị đuổi ra. | Where Legion was cast out. | alt=Giê-ra-sê; Ga-đa-ra; Region of the Gadarenes; Gadarenes | ev=Giê-ra-sê | een=country of the Gadarenes
+magadan | Ma-ga-đan | Magadan | Matthew 15:39 | Miền Đức Chúa Giê-su đến sau khi cho bốn ngàn người ăn. | Where Jesus went after feeding the four thousand. | alt=Magadan; Magdala | een=borders of Magdala

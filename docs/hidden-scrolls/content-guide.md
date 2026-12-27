@@ -17,6 +17,12 @@ id | Tên | Name | Book 1:2 | Mô tả ngắn. | Short description. | alt=a; b |
 - Reference: English book name, `chapter:verse`. The verse must contain `Tên`, an
   `alt`, or one of the `ev=` words. Use `ev=` when a verse you cite refers to the
   subject some other way; it adds to the names, it does not replace them.
+- The English verse (World English Bible British Edition) must show it too: the
+  English name, an `alt`, or one of the `een=` words. Where that translation
+  words the verse differently and no other verse serves both languages, add
+  `endiff=Book 1:2`.
+- The build tells you when a reference is in a chapter the English Bible numbers
+  differently: add `vi reference = English reference` to `en-verses.txt`.
 - `amb=`: a name this entity shares with another ("Gia-cơ"). Typing it alone asks
   the player to be more specific when both are answers.
 - `kw=`: for events and parables, words that identify it however it is phrased

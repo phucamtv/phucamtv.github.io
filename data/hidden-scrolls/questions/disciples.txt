@@ -14,6 +14,6 @@ en: Name a disciple or follower of Jesus who was not one of the first twelve apo
 1: mary-magdalene@Luke 8:2, lazarus@John 11:11, martha@John 11:5
 2: nicodemus@John 19:39, zacchaeus@Luke 19:8, mary-bethany@Luke 10:39, joseph-arimathea@John 19:38, paul@Romans 1:1, mary@Acts 1:14
 3: bartimaeus@Mark 10:53, stephen@Acts 6:5, barnabas@Acts 11:24, timothy@Philippians 1:1, luke@Philemon 1:24, mark@2 Timothy 4:11
-4: joanna, susanna, salome@Mark 15:41, silas, dorcas@Acts 9:36, lydia, priscilla@Romans 16:3, aquila@Romans 16:3, titus@2 Corinthians 8:23, samaritan-woman@John 4:39
+4: joanna, susanna, salome@Mark 15:40, silas, dorcas@Acts 9:36, lydia, priscilla@Romans 16:3, aquila@Romans 16:3, titus@2 Corinthians 8:23, samaritan-woman@John 4:39
 5: cleopas, apollos, philip-evangelist@Acts 8:5
 6: ananias-damascus@Acts 9:10

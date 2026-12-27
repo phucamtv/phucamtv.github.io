@@ -167,11 +167,16 @@ function question(run) {
 /* the words in the verse that are the answer, picked out so a long verse is
    quick to read */
 function marked(e) {
-  const verse = e.verse.normalize('NFC');
+  const en = lang() === 'en';
+  const verse = (en ? e.verseEn : e.verse).normalize('NFC');
   /* only the first of its names the verse uses: a second spelling may belong to
      someone else in the same sentence */
-  for (const name_ of [e.vi, ...(e.alt || []), ...(e.ev || [])]) {
-    const pattern = name_.normalize('NFC').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  for (const name_ of en ? [e.en, ...(e.een || []), ...(e.alt || [])] : [e.vi, ...(e.alt || []), ...(e.ev || [])]) {
+    const bare = en ? name_.replace(/^(the|a|an) /i, '') : name_.normalize('NFC');
+    let pattern = bare.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    /* English spellings differ in their joins: "Beth-shemesh" is "Beth Shemesh",
+       "Lot's" has a curly apostrophe, and a list may add a comma */
+    if (en) pattern = pattern.replace(/['’]/g, "['’]").replace(/[-\s]+/g, ',?[-\\s]+') + '(?:es|s)?';
     const parts = verse.split(new RegExp(`(^|[^\\p{L}\\p{M}])(${pattern})(?![\\p{L}\\p{M}-])`, 'giu'));
     /* split with two groups gives: text, before, name, text, … */
     if (parts.length > 1) return parts.map((p, i) => i % 3 === 2 ? `<mark>${esc(p)}</mark>` : esc(p || '')).join('');
@@ -179,13 +184,11 @@ function marked(e) {
   return esc(verse);
 }
 
-const passage = e => {
-  const verse = `<blockquote lang="vi"><p>${marked(e)}</p></blockquote><p class="hs-ref">${esc(refName(e))}</p>`;
-  const about = `<p>${esc(lang() === 'en' ? e.den : e.dvi)}</p>`;
-  /* an English reader gets the English first, and is told why the verse is not */
-  return `${lang() === 'en' ? `${about}<p class="hs-small">${t().verseNote}</p>${verse}` : `${verse}${about}`}
+const passage = e => `<blockquote lang="${lang()}"><p>${marked(e)}</p></blockquote>
+    <p class="hs-ref">${esc(refName(e))}${t().translation ? `<small> · ${t().translation}</small>` : ''}</p>
+    ${e.differs && t().differs ? `<p class="hs-small">${t().differs}</p>` : ''}
+    <p>${esc(lang() === 'en' ? e.den : e.dvi)}</p>
     <a class="hs-btn hs-read" href="${esc(e.url)}">${t().read}</a>`;
-};
 
 function answerList(i, mine) {
   const tiers = tiersFor(i);

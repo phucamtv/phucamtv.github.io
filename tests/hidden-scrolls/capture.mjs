@@ -73,6 +73,18 @@ for (const [width, height] of [[375, 812], [390, 844], [768, 1024], [1440, 900]]
   await context.close();
 }
 
+/* English: the screens whose text comes from the other Bible */
+{
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
+  const page = await context.newPage();
+  await page.clock.install({ time: NOON });
+  await page.goto(`${url}/games/`);
+  await page.click('[data-hs="lang"][data-val="en"]');
+  await page.evaluate(() => scrollTo(0, 0));
+  await round(page, { take: name => ['welcome', 'discovery', 'miss'].includes(name) && snap(page, `390x844-en-${name}`) });
+  await context.close();
+}
+
 const context = await browser.newContext({ viewport: { width: 390, height: 844 }, recordVideo: { dir: out, size: { width: 390, height: 844 } } });
 const page = await context.newPage();
 await page.clock.install({ time: NOON });

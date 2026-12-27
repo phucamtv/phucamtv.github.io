@@ -23,8 +23,8 @@ vi: Hãy kể tên một con vật không sạch theo luật ăn uống (Lê-vi 
 en: Name an animal that was unclean under the food laws (Leviticus 11, Deuteronomy 14).
 1: pig@Leviticus 11:7, camel@Leviticus 11:4
 2: hare@Leviticus 11:6, rock-badger, eagle@Leviticus 11:13, raven@Leviticus 11:15
-3: bat, owl, hawk@Leviticus 11:14, dog@Leviticus 11:27
-4: mouse@Leviticus 11:29, ostrich@Leviticus 11:16, stork@Leviticus 11:19, vulture@Deuteronomy 14:12, serpent@Leviticus 11:42
+3: bat, owl, hawk@Leviticus 11:16, dog@Leviticus 11:27
+4: mouse@Leviticus 11:29, ostrich@Deuteronomy 14:15, stork@Leviticus 11:19, vulture@Deuteronomy 14:12, serpent@Leviticus 11:42
 5: lizard@Leviticus 11:29, heron, crane@Leviticus 11:18, donkey@Leviticus 11:26, horse@Leviticus 11:26, lion@Leviticus 11:27, bear@Leviticus 11:27
 6: pelican
 
@@ -42,7 +42,7 @@ vi: Hãy kể tên một loài côn trùng hoặc sinh vật bò sát nhỏ tron
 en: Name an insect or small creeping creature in the Bible.
 1: locust, ant, serpent
 2: frog, bee, fly
-3: scorpion, worm, gnat@Exodus 8:17
+3: scorpion, worm, gnat
 4: spider, moth
 5: flea, lizard
 6: leech, cricket, cicada, mouse@Leviticus 11:29

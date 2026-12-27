@@ -17,7 +17,7 @@ mt-olives | Núi Ô-li-ve | Mount of Olives | Matthew 24:3 | Nơi Đức Chúa G
 mt-seir | Núi Sê-i-rơ | Mount Seir | Genesis 36:8 | Vùng núi nơi Ê-sau định cư. | Esau's hill country. | alt=Sê-i-rơ; Seir
 mt-gilead | Núi Ga-la-át | Mount Gilead | Genesis 31:25 | Vùng núi nơi La-ban đuổi kịp Gia-cốp. | Where Laban overtook Jacob. | alt=Ga-la-át; Gilead
 jordan | Sông Giô-đanh | Jordan River | Matthew 3:13 | Dòng sông nơi Đức Chúa Giê-su chịu phép báp-têm. | Where Jesus was baptised. | alt=Giô-đanh; Jordan | ev=sông Giô-đanh
-nile | Sông Nin | Nile | Exodus 7:20 | Sông lớn của Ê-díp-tô. | Egypt's great river. | alt=Nin; Ni-lơ; Sông Ni-lơ | ev=sông; Ni-lơ
+nile | Sông Nin | Nile | Exodus 7:20 | Sông lớn của Ê-díp-tô. | Egypt's great river. | alt=Nin; Ni-lơ; Sông Ni-lơ | ev=sông; Ni-lơ | een=the river
 euphrates | Sông Ơ-phơ-rát | Euphrates | Genesis 15:18 | Sông lớn làm giới hạn đất hứa phía đông. | The great river bounding the promise. | alt=Ơ-phơ-rát; Phơ-rát; Euphrates | ev=Ơ-phơ-rát
 tigris | Sông Hi-đê-ke | Tigris | Daniel 10:4 | Sông nơi Đa-ni-ên thấy dị tượng. | Where Daniel saw a vision. | alt=Hi-đê-ke; Tigris; Hiddekel
 pishon | Sông Bi-sôn | Pishon | Genesis 2:11 | Một trong bốn nhánh sông từ vườn Ê-đen. | One of Eden's four rivers. | alt=Bi-sôn; Phi-sôn; Pishon
@@ -27,10 +27,10 @@ arnon | Sông Ạt-nôn | Arnon | Numbers 21:13 | Ranh giới giữa Mô-áp và
 kishon | Khe Ki-sôn | Kishon | Judges 5:21 | Dòng nước cuốn trôi quân Si-sê-ra. | The torrent that swept Sisera's army away. | alt=Sông Ki-sôn; Ki-sôn; Kishon | ev=khe Ki-sôn
 chebar | Sông Kê-ba | Chebar | Ezekiel 1:1 | Nơi Ê-xê-chi-ên thấy các tầng trời mở ra. | Where Ezekiel saw heaven opened. | alt=Kê-ba; Chebar
 ahava | Sông A-ha-va | Ahava | Ezra 8:21 | Nơi E-xơ-ra công bố kiêng ăn trước khi lên đường. | Where Ezra proclaimed a fast. | alt=A-ha-va; Ahava
-abana | Sông A-ba-na | Abana | 2 Kings 5:12 | Một dòng sông Đa-mách mà Na-a-man tự hào. | A Damascus river Naaman boasted of. | alt=A-ba-na; Abana
+abana | Sông A-ba-na | Abana | 2 Kings 5:12 | Một dòng sông Đa-mách mà Na-a-man tự hào. | A Damascus river Naaman boasted of. | alt=A-ba-na; Abana; Abanah | een=Abanah
 pharpar | Sông Bạt-ba | Pharpar | 2 Kings 5:12 | Sông Đa-mách được Na-a-man nhắc đến. | The other Damascus river Naaman named. | alt=Bạt-ba; Pharpar
 ulai | Sông U-lai | Ulai | Daniel 8:2 | Bờ sông trong dị tượng chiên đực và dê đực. | Setting of the vision of ram and goat. | alt=U-lai; Ulai
-river-of-life | Sông nước sự sống | River of the water of life | Revelation 22:1 | Sông trong như lưu ly chảy từ ngôi Đức Chúa Trời. | Crystal river flowing from God's throne. | alt=Sông sự sống; River of life | ev=sông nước sự sống
+river-of-life | Sông nước sự sống | River of the water of life | Revelation 22:1 | Sông trong như lưu ly chảy từ ngôi Đức Chúa Trời. | Crystal river flowing from God's throne. | alt=Sông sự sống; River of life | ev=sông nước sự sống | een=river of water of life
 red-sea | Biển Đỏ | Red Sea | Exodus 13:18 | Biển rẽ ra để dân Y-sơ-ra-ên đi qua đất khô. | Parted so Israel crossed on dry ground.
 sea-galilee | Biển Ga-li-lê | Sea of Galilee | Matthew 4:18 | Hồ lớn nơi Chúa gọi các người đánh cá. | The lake where Jesus called fishermen. | alt=Hồ Ghê-nê-xa-rết; Biển Ti-bê-ri-át; Biển Ki-nê-rết; Lake of Gennesaret
 dead-sea | Biển Chết | Dead Sea | Genesis 14:3 | Còn gọi là Biển Muối trong Kinh Thánh. | Called the Salt Sea in Scripture. | alt=Biển Muối; Salt Sea | ev=biển muối
@@ -45,7 +45,7 @@ siddim | Trũng Si-điêm | Valley of Siddim | Genesis 14:3 | Nơi các vua giao
 eshcol | Khe Ếch-côn | Valley of Eshcol | Numbers 13:23 | Nơi các thám tử cắt chùm nho lớn. | Where the spies cut a great cluster of grapes. | alt=Ếch-côn; Eshcol | ev=Ếch-côn
 rephaim | Trũng Rê-pha-im | Valley of Rephaim | 2 Samuel 5:18 | Nơi Đa-vít đánh quân Phi-li-tin. | Where David fought the Philistines. | alt=Rê-pha-im; Rephaim
 aijalon | Trũng A-gia-lôn | Valley of Aijalon | Joshua 10:12 | Nơi mặt trăng dừng lại. | Where the moon stood still. | alt=A-gia-lôn; Aijalon
-beracah | Trũng Bê-ra-ca | Valley of Berachah | 2 Chronicles 20:26 | “Trũng Ngợi Khen” sau khi Giô-sa-phát thắng trận. | "Valley of Blessing" after Jehoshaphat's victory. | alt=Bê-ra-ca; Berachah
+beracah | Trũng Bê-ra-ca | Valley of Berachah | 2 Chronicles 20:26 | “Trũng Ngợi Khen” sau khi Giô-sa-phát thắng trận. | "Valley of Blessing" after Jehoshaphat's victory. | alt=Bê-ra-ca; Berachah; Beracah Valley | een=Beracah Valley
 wild-shur | Đồng vắng Su-rơ | Wilderness of Shur | Exodus 15:22 | Đi ba ngày tại đây không tìm được nước. | Three days here without water. | alt=Su-rơ; Shur
 wild-sin | Đồng vắng Sin | Wilderness of Sin | Exodus 16:1 | Nơi Chúa bắt đầu ban ma-na. | Where manna was first given. | alt=Sin
 wild-paran | Đồng vắng Pha-ran | Wilderness of Paran | Numbers 13:3 | Từ đây Môi-se sai các thám tử. | From here Moses sent the spies. | alt=Pha-ran; Paran
@@ -59,7 +59,7 @@ jacob-well | Giếng Gia-cốp | Jacob's well | John 4:6 | Nơi Chúa nói về 
 gihon-spring | Suối Ghi-hôn | Gihon Spring | 1 Kings 1:33 | Nơi Sa-lô-môn được xức dầu làm vua. | Where Solomon was anointed king. | alt=Ghi-hôn; Gihon
 en-rogel | Giếng Ên-Rô-ghên | En-rogel | 1 Kings 1:9 | Nơi A-đô-ni-gia dâng tế lễ xưng vua. | Where Adonijah held his feast. | alt=Ên-Rô-ghên; En-rogel
 beer-lahai-roi | Giếng La-chai-Roi | Beer-lahai-roi | Genesis 16:14 | Giếng nơi thiên sứ gặp A-ga. | The well where the angel met Hagar. | alt=La-chai-Roi; Bê-e-La-chai-Roi; Lahai-roi
-beersheba-well | Giếng Bê-e-Sê-ba | Well of Beersheba | Genesis 21:30 | Giếng Áp-ra-ham đào, có lời thề bảy con chiên cái. | Abraham's well, sworn with seven ewe lambs. | alt=Bê-e-Sê-ba; Beersheba | ev=giếng
+beersheba-well | Giếng Bê-e-Sê-ba | Well of Beersheba | Genesis 21:30 | Giếng Áp-ra-ham đào, có lời thề bảy con chiên cái. | Abraham's well, sworn with seven ewe lambs. | alt=Bê-e-Sê-ba; Beersheba | ev=giếng | een=this well
 esek-well | Giếng Ê-sết | Esek | Genesis 26:20 | Giếng Y-sác phải tranh giành. | A well Isaac's men had to contest. | alt=Ê-sết; Ê-séc; Esek
 sitnah-well | Giếng Sít-na | Sitnah | Genesis 26:21 | Giếng thứ hai Y-sác bị tranh giành. | Isaac's second disputed well. | alt=Sít-na; Sitnah
 rehoboth-well | Giếng Rê-hô-bốt | Rehoboth | Genesis 26:22 | Giếng không ai tranh, nghĩa là “rộng rãi”. | The uncontested well, "room enough". | alt=Rê-hô-bốt; Rehoboth
@@ -86,10 +86,10 @@ wild-gibeon | Đồng vắng Ga-ba-ôn | Wilderness of Gibeon | 2 Samuel 2:24 | 
 wild-jeruel | Đồng vắng Giê-ru-ên | Wilderness of Jeruel | 2 Chronicles 20:16 | Nơi quân thù của Giô-sa-phát bị đánh bại. | Where Jehoshaphat would meet the enemy. | alt=Giê-ru-ên; Jeruel
 wild-kedemoth | Đồng vắng Kê-đê-mốt | Wilderness of Kedemoth | Deuteronomy 2:26 | Từ đây Môi-se sai sứ đến Si-hôn. | Moses sent messengers to Sihon from here. | alt=Kê-đê-mốt; Kedemoth
 wild-bethaven | Đồng vắng Bết-A-ven | Wilderness of Beth Aven | Joshua 18:12 | Giới hạn của chi phái Bên-gia-min. | On Benjamin's boundary. | alt=Bết-A-ven; Beth Aven
-mt-ephraim | Núi Ép-ra-im | Mount Ephraim | Joshua 17:15 | Vùng núi ở trung phần đất hứa. | The hill country in the heart of the land.
+mt-ephraim | Núi Ép-ra-im | Mount Ephraim | Joshua 17:15 | Vùng núi ở trung phần đất hứa. | The hill country in the heart of the land. | een=hill country of Ephraim | alt=Hill country of Ephraim
 mt-paran | Núi Pha-ran | Mount Paran | Deuteronomy 33:2 | Đức Giê-hô-va sáng lòa từ núi này. | The Lord shone forth from it.
-mt-bashan | Núi Ba-san | Mount Bashan | Psalms 68:15 | Núi có nhiều đỉnh cao. | A mountain of many peaks.
-mt-peor | Núi Phê-ô | Mount Peor | Numbers 23:28 | Ba-lác đưa Ba-la-am lên đỉnh núi này. | Balak took Balaam to its top. | alt=Phê-ô | ev=núi Phê-ô
+mt-bashan | Núi Ba-san | Mount Bashan | Psalms 68:15 | Núi có nhiều đỉnh cao. | A mountain of many peaks. | een=mountains of Bashan
+mt-peor | Núi Phê-ô | Mount Peor | Numbers 23:28 | Ba-lác đưa Ba-la-am lên đỉnh núi này. | Balak took Balaam to its top. | alt=Phê-ô | ev=núi Phê-ô | een=the top of Peor
 mt-zalmon | Núi Sanh-môn | Mount Zalmon | Judges 9:48 | A-bi-mê-léc lên đây chặt nhánh cây. | Abimelech climbed it to cut branches. | alt=Sanh-môn | ev=núi Sanh-môn
 lake-of-fire | Hồ lửa | Lake of fire | Revelation 20:14 | Nơi Sự Chết và Âm phủ bị quăng xuống. | Where Death and Hades are thrown. | ev=hồ lửa
 adriatic-sea | Biển A-đờ-ria-tích | Adriatic Sea | Acts 27:27 | Tàu chở Phao-lô trôi dạt trên biển này. | Paul's ship drifted on it. | alt=A-đờ-ri-a-tích; Adriatic | ev=A-đờ-ria-tích
@@ -97,7 +97,7 @@ sea-jazer | Biển Gia-ê-xe | Sea of Jazer | Jeremiah 48:32 | Được nhắc t
 waters-merom | Hồ Mê-rôm | Waters of Merom | Joshua 11:5 | Nơi các vua phương bắc đóng trại đánh Y-sơ-ra-ên. | Where the northern kings camped against Israel. | alt=Nước Mê-rôm | ev=Mê-rôm
 pool-gibeon | Hồ Ga-ba-ôn | Pool of Gibeon | 2 Samuel 2:13 | Quân của Giô-áp và Áp-ne gặp nhau bên hồ. | Joab's and Abner's men met beside it. | alt=Ao Ga-ba-ôn | ev=hồ Ga-ba-ôn
 pool-samaria | Ao Sa-ma-ri | Pool of Samaria | 1 Kings 22:38 | Nơi người ta rửa xe của vua A-háp. | Where Ahab's chariot was washed. | ev=ao Sa-ma-ri
-pool-hebron | Ao Hếp-rôn | Pool of Hebron | 2 Samuel 4:12 | Nơi xác kẻ giết Ích-bô-sết bị treo. | Where the killers of Ish-bosheth were hung. | ev=ao Hếp-rôn
+pool-hebron | Ao Hếp-rôn | Pool of Hebron | 2 Samuel 4:12 | Nơi xác kẻ giết Ích-bô-sết bị treo. | Where the killers of Ish-bosheth were hung. | ev=ao Hếp-rôn | een=the pool in Hebron
 spring-harod | Suối Ha-rốt | Spring of Harod | Judges 7:1 | Ghê-đê-ôn đóng trại bên suối này. | Gideon camped beside it. | ev=Ha-rốt
 waters-meribah | Nước Mê-ri-ba | Waters of Meribah | Numbers 20:13 | Nước ra từ hòn đá khi dân tranh cạnh. | Water from the rock where Israel quarrelled. | ev=Mê-ri-ba
 kings-pool | Ao của vua | The King's Pool | Nehemiah 2:14 | Nê-hê-mi đi ngang qua khi xem xét tường thành. | Nehemiah passed it while inspecting the walls. | ev=ao của vua

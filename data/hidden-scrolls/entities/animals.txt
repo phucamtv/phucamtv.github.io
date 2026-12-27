@@ -1,40 +1,40 @@
-serpent | Rắn | Serpent | Genesis 3:1 | Con vật đã cám dỗ Ê-va trong vườn Ê-đen. | It tempted Eve in Eden. | alt=Con rắn; Snake; Rắn lục; Rắn hổ mang | ev=bò bằng bụng
-dove | Bồ câu | Dove | Genesis 8:11 | Mang lá ô-li-ve về cho Nô-ê. | Brought Noah an olive leaf. | alt=Chim bồ câu; Pigeon | ev=con chim sạch
+serpent | Rắn | Serpent | Genesis 3:1 | Con vật đã cám dỗ Ê-va trong vườn Ê-đen. | It tempted Eve in Eden. | alt=Con rắn; Snake; Rắn lục; Rắn hổ mang | ev=bò bằng bụng | een=goes on its belly
+dove | Bồ câu | Dove | Genesis 8:11 | Mang lá ô-li-ve về cho Nô-ê. | Brought Noah an olive leaf. | alt=Chim bồ câu; Pigeon | ev=con chim sạch | een=all clean birds
 raven | Quạ | Raven | 1 Kings 17:6 | Đem bánh và thịt đến nuôi Ê-li. | Fed Elijah bread and meat. | alt=Chim quạ; Crow | ev=con quạ
 sheep | Chiên | Sheep | John 10:11 | Hình ảnh dân Chúa được Người Chăn Hiền Lành chăm sóc. | The flock of the Good Shepherd. | alt=Cừu; Trừu; Chiên con; Lamb; Con chiên
 goat | Dê | Goat | Leviticus 16:8 | Dùng trong lễ chuộc tội hằng năm. | Used on the Day of Atonement.
 ox | Bò | Ox | Deuteronomy 25:4 | Luật cấm khớp miệng bò đang đạp lúa. | The law forbade muzzling it while threshing. | alt=Bò đực; Bò cái; Bê; Cow; Cattle; Bò rừng; Bò tót
-donkey | Lừa | Donkey | Numbers 22:28 | Lừa của Ba-la-am được mở miệng nói. | Balaam's donkey was made to speak. | alt=Con lừa; Ass | ev=không có chân chia hai
+donkey | Lừa | Donkey | Numbers 22:28 | Lừa của Ba-la-am được mở miệng nói. | Balaam's donkey was made to speak. | alt=Con lừa; Ass | ev=không có chân chia hai | een=doesn’t chew the cud
 camel | Lạc đà | Camel | Matthew 19:24 | Chúa nói lạc đà chui qua lỗ kim còn dễ hơn người giàu vào nước trời. | Easier through a needle's eye than a rich man into the kingdom.
-horse | Ngựa | Horse | Job 39:21 | Được mô tả với sức mạnh và chiếc bờm trong sách Gióp. | Its strength and mane are praised in Job. | alt=Chiến mã | ev=ngựa; không có chân chia hai
+horse | Ngựa | Horse | Job 39:21 | Được mô tả với sức mạnh và chiếc bờm trong sách Gióp. | Its strength and mane are praised in Job. | alt=Chiến mã | ev=ngựa; không có chân chia hai | een=doesn’t chew the cud
 mule | La | Mule | 2 Samuel 18:9 | Áp-sa-lôm cưỡi la khi tóc vướng vào cây. | Absalom rode one when caught in a tree. | alt=Con la | ev=con la
-dog | Chó | Dog | Luke 16:21 | Liếm ghẻ cho La-xa-rơ nghèo khó. | Licked poor Lazarus's sores. | ev=đi trên bàn cẳng
+dog | Chó | Dog | Luke 16:21 | Liếm ghẻ cho La-xa-rơ nghèo khó. | Licked poor Lazarus's sores. | ev=đi trên bàn cẳng | een=goes on its paws
 pig | Heo | Pig | Luke 15:15 | Người con hoang đàng phải đi chăn heo. | The prodigal was sent to feed them. | alt=Lợn; Swine
-lion | Sư tử | Lion | Daniel 6:22 | Đức Chúa Trời bịt miệng sư tử để cứu Đa-ni-ên. | God shut their mouths to save Daniel. | ev=đi trên bàn cẳng
-bear | Gấu | Bear | 1 Samuel 17:36 | Đa-vít từng đánh gấu để giữ bầy chiên. | David killed one to guard his flock. | ev=đi trên bàn cẳng
+lion | Sư tử | Lion | Daniel 6:22 | Đức Chúa Trời bịt miệng sư tử để cứu Đa-ni-ên. | God shut their mouths to save Daniel. | ev=đi trên bàn cẳng | een=goes on its paws
+bear | Gấu | Bear | 1 Samuel 17:36 | Đa-vít từng đánh gấu để giữ bầy chiên. | David killed one to guard his flock. | ev=đi trên bàn cẳng | een=goes on its paws
 leopard | Beo | Leopard | Jeremiah 13:23 | “Người Ê-thi-ô-bi có đổi được da mình chăng, hay là con beo đổi được vằn nó?” | Can the leopard change its spots? | alt=Báo; Con báo
-wolf | Muông sói | Wolf | Matthew 7:15 | Hình ảnh tiên tri giả đội lốt chiên. | False prophets in sheep's clothing. | alt=Sói; Chó sói
+wolf | Muông sói | Wolf | Matthew 7:15 | Hình ảnh tiên tri giả đội lốt chiên. | False prophets in sheep's clothing. | alt=Sói; Chó sói | een=ravening wolves; wolves
 fox | Chồn | Fox | Luke 9:58 | “Con cáo có hang, chim trời có ổ.” | Foxes have holes. | alt=Cáo; Con cáo | ev=cáo; chồn
 deer | Nai | Deer | Psalms 42:1 | Thèm khát khe nước như linh hồn tìm Đức Chúa Trời. | Pants for water as the soul for God. | alt=Hươu; Con nai | ev=nai; hươu
-gazelle | Linh dương | Antelope | Deuteronomy 14:5 | Thuộc loài thú sạch được phép ăn. | A clean animal that might be eaten. | ev=hoàng dương | alt=Hoàng dương
+gazelle | Linh dương | Gazelle | Deuteronomy 14:5 | Thuộc loài thú sạch được phép ăn. | A clean animal that might be eaten. | ev=hoàng dương | alt=Hoàng dương; Antelope | een=a gazelle
 rock-badger | Chuột đồng | Hyrax | Leviticus 11:5 | Loài nhơi lại nhưng không có móng rẽ. | Chews the cud but has no divided hoof. | alt=Chuột núi; Rock badger; Coney
-hare | Thỏ rừng | Hare | Leviticus 11:6 | Con vật không sạch theo luật ăn uống. | Unclean under the food laws. | alt=Thỏ; Rabbit; Thỏ rừng
-mouse | Chuột | Mouse | 1 Samuel 6:4 | Người Phi-li-tin gửi chuột bằng vàng làm của lễ. | The Philistines sent golden mice. | alt=Chuột lắt; Chuột nhủi; Rat | ev=con chuột
-fish | Cá | Fish | John 21:11 | Mẻ lưới 153 con cá sau khi Chúa sống lại. | 153 of them filled the net after the resurrection. | alt=Con cá | ev=có mang và có vảy
-great-fish | Cá lớn | Great fish | Jonah 2:1 | Nuốt Giô-na ba ngày ba đêm. | Swallowed Jonah for three days. | alt=Cá voi; Whale | ev=cá lớn
-eagle | Chim ưng | Eagle | Isaiah 40:31 | Người trông đợi Chúa cất cánh bay cao như nó. | Those who wait on the Lord mount up like it. | alt=Đại bàng; Phụng hoàng | ev=chim ó
+hare | Thỏ rừng | Hare | Leviticus 11:6 | Con vật không sạch theo luật ăn uống. | Unclean under the food laws. | alt=Thỏ; Rabbit; Thỏ rừng | endiff=Proverbs 30:26
+mouse | Chuột | Mouse | 1 Samuel 6:4 | Người Phi-li-tin gửi chuột bằng vàng làm của lễ. | The Philistines sent golden mice. | alt=Chuột lắt; Chuột nhủi; Rat | ev=con chuột | een=golden mice
+fish | Cá | Fish | John 21:11 | Mẻ lưới 153 con cá sau khi Chúa sống lại. | 153 of them filled the net after the resurrection. | alt=Con cá | ev=có mang và có vảy | een=in the waters; fins and scales
+great-fish | Cá lớn | Great fish | Jonah 2:1 | Nuốt Giô-na ba ngày ba đêm. | Swallowed Jonah for three days. | alt=Cá voi; Whale | ev=cá lớn | een=a huge fish; the huge fish
+eagle | Chim ưng | Eagle | Isaiah 40:31 | Người trông đợi Chúa cất cánh bay cao như nó. | Those who wait on the Lord mount up like it. | alt=Đại bàng; Phụng hoàng | ev=chim ó | endiff=Matthew 24:28
 vulture | Chim kên kên | Vulture | Matthew 24:28 | “Xác chết ở đâu, chim ó nhóm tại đó.” | Where the carcass is, they gather. | alt=Kên kên; Chim ó | ev=ó; kên kên
 sparrow | Chim sẻ | Sparrow | Matthew 10:29 | Không con nào rơi mà Cha không biết. | Not one falls apart from the Father. | alt=Chim sẻ sẻ; Se sẻ | ev=chim sẻ
 swallow | Chim én | Swallow | Psalms 84:3 | Làm ổ gần bàn thờ Chúa. | Nests near the altars of God. | alt=Én; Chim nhạn; Nhạn; Chim yến | ev=chim én; chim nhạn; con én
-rooster | Gà trống | Rooster | Matthew 26:74 | Gáy sau khi Phi-e-rơ chối Chúa ba lần. | Crowed after Peter's third denial. | ev=gà; con chim sạch | alt=Gà; Con gà; Chicken
+rooster | Gà trống | Rooster | Matthew 26:74 | Gáy sau khi Phi-e-rơ chối Chúa ba lần. | Crowed after Peter's third denial. | ev=gà; con chim sạch | alt=Gà; Con gà; Chicken | een=all clean birds
 hen | Gà mái | Hen | Matthew 23:37 | Hình ảnh Chúa muốn túc dân Ngài dưới cánh. | Jesus longed to gather his people as a hen gathers chicks. | alt=Gà mẹ | ev=gà mái
 ostrich | Đà điểu | Ostrich | Job 30:29 | Chim vỗ cánh vui mừng mà thiếu khôn ngoan. | Flaps joyfully yet lacks wisdom.
 quail | Chim cút | Quail | Exodus 16:13 | Bay đến phủ trại quân trong đồng vắng. | Covered the camp in the wilderness. | alt=Cút
-pelican | Chim thằng bè | Pelican | Leviticus 11:18 | Loài chim không sạch trong luật Môi-se. | An unclean bird in the law. | alt=Bồ nông; Chim bồ nông
+pelican | Chim thằng bè | Pelican | Deuteronomy 14:17 | Loài chim không sạch trong luật Môi-se. | An unclean bird in the law. | alt=Bồ nông; Chim bồ nông
 stork | Cò | Stork | Psalms 104:17 | Làm tổ trên cây tùng. | Makes its home in the fir trees. | alt=Con cò | ev=cò
 heron | Diệc | Heron | Leviticus 11:19 | Loài chim nước không được ăn. | A water bird not to be eaten. | alt=Con diệc
-turtledove | Chim cu | Turtledove | Luke 2:24 | Của lễ của người nghèo, được cha mẹ Chúa dâng. | The poor family's offering, brought by Jesus' parents. | alt=Cu đất; Cu | ev=con chim sạch
-crane | Chim hạc | Crane | Jeremiah 8:7 | Biết kỳ di chuyển của mình. | Knows the time of its migration. | alt=Hạc | ev=hạc; con hạc
+turtledove | Chim cu | Turtledove | Luke 2:24 | Của lễ của người nghèo, được cha mẹ Chúa dâng. | The poor family's offering, brought by Jesus' parents. | alt=Cu đất; Cu | ev=con chim sạch | een=all clean birds
+crane | Chim hạc | Crane | Jeremiah 8:7 | Biết kỳ di chuyển của mình. | Knows the time of its migration. | alt=Hạc | ev=hạc; con hạc | endiff=Leviticus 11:18
 owl | Chim mèo | Owl | Leviticus 11:17 | Loài chim sống nơi hoang vắng. | A bird of desolate places. | alt=Cú; Cú mèo; Chim cú; Chim ụt | ev=chim mèo
 bat | Dơi | Bat | Leviticus 11:19 | Được xếp chung với loài chim không được ăn. | Listed among the birds not to be eaten. | alt=Con dơi
 hawk | Diều hâu | Hawk | Job 39:29 | Nhờ sự khôn ngoan của Chúa mà bay về phương nam. | Soars south by God's wisdom. | alt=Bò cắc; Chim ó biển | ev=diều; bò cắc; con diều
@@ -42,8 +42,8 @@ peacock | Con công | Peacock | 1 Kings 10:22 | Được tàu của Sa-lô-môn 
 ape | Khỉ | Ape | 1 Kings 10:22 | Hàng quý được tàu của Sa-lô-môn chở về. | Brought by Solomon's fleet. | alt=Con khỉ; Monkey
 locust | Châu chấu | Locust | Matthew 3:4 | Thức ăn của Giăng Báp-tít cùng mật ong rừng. | John the Baptist's food with wild honey. | alt=Cào cào; Grasshopper
 ant | Kiến | Ant | Proverbs 6:6 | Tấm gương siêng năng cho kẻ biếng nhác. | A lesson in diligence for the sluggard. | alt=Con kiến
-bee | Ong | Bee | Judges 14:8 | Sam-sôn thấy đàn ong và mật trong xác sư tử. | Samson found bees and honey in a lion's carcass. | alt=Con ong | ev=tàng ong
-fly | Ruồi mòng | Fly | Exodus 8:21 | Tai vạ thứ tư giáng trên Ê-díp-tô. | The fourth plague on Egypt. | alt=Ruồi; Ruồi nhặng | ev=con ruồi nhỏ
+bee | Ong | Bee | Judges 14:8 | Sam-sôn thấy đàn ong và mật trong xác sư tử. | Samson found bees and honey in a lion's carcass. | alt=Con ong | ev=tàng ong | een=a honeycomb
+fly | Ruồi mòng | Fly | Exodus 8:21 | Tai vạ thứ tư giáng trên Ê-díp-tô. | The fourth plague on Egypt. | alt=Ruồi; Ruồi nhặng | ev=con ruồi nhỏ | endiff=Matthew 23:24 | een=swarms of flies
 gnat | Con muỗi | Gnat | Matthew 23:24 | “Lọc con ruồi nhỏ mà nuốt con lạc đà.” | Straining out a gnat and swallowing a camel. | alt=Muỗi; Mosquito | ev=ruồi nhỏ; muỗi
 flea | Bọ chét | Flea | 1 Samuel 24:15 | Đa-vít tự ví mình với một con bọ chét. | David likened himself to one. | alt=Bọ chó
 moth | Sâu (mọt) | Moth | Matthew 6:19 | Làm hư của cải tích trữ dưới đất. | It spoils treasures stored on earth. | alt=Mối mọt; Con mọt; Mối; Sâu mọt; Ngài | ev=sâu mối; mối mọt
@@ -59,6 +59,6 @@ dragon | Con rồng | Dragon | Revelation 12:9 | Con rồng lớn, con rắn xư
 partridge | Chim đa đa | Partridge | Jeremiah 17:11 | Ấp trứng mình không đẻ. | It sits on eggs it did not lay. | alt=Đa đa; Gà gô | ev=chim đa đa
 porcupine | Con nhím | Porcupine | Isaiah 14:23 | Chiếm nơi hoang phế của Ba-by-lôn. | It takes over the ruins of Babylon. | alt=Nhím; Hedgehog
 cricket | Con dế | Cricket | Leviticus 11:22 | Loài côn trùng được phép ăn theo luật pháp. | An insect the law allowed Israel to eat. | alt=Dế
-duck | Vịt | Duck | 1 Kings 4:23 | Có trong thực phẩm hằng ngày của cung điện Sa-lô-môn. | Part of the daily provisions of Solomon's court. | ev=vịt
-cormorant | Chim cồng cộc | Cormorant | Leviticus 11:18 | Loài chim không được ăn trong luật Môi-se. | An unclean bird in the law of Moses. | alt=Cồng cộc | ev=cồng cộc
-cicada | Con ve | Cicada | Leviticus 11:22 | Loài côn trùng được phép ăn theo luật Môi-se. | An insect permitted as food in the law. | alt=Ve; Ve sầu | ev=con ve
+duck | Vịt | Duck | 1 Kings 4:23 | Có trong thực phẩm hằng ngày của cung điện Sa-lô-môn. | Part of the daily provisions of Solomon's court. | ev=vịt | endiff=1 Kings 4:23
+cormorant | Chim cồng cộc | Cormorant | Deuteronomy 14:17 | Loài chim không được ăn trong luật Môi-se. | An unclean bird in the law of Moses. | alt=Cồng cộc | ev=cồng cộc
+cicada | Con ve | Cicada | Leviticus 11:22 | Loài côn trùng được phép ăn theo luật Môi-se. | An insect permitted as food in the law. | alt=Ve; Ve sầu; Katydid | ev=con ve | endiff=Leviticus 11:22

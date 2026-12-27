@@ -42,10 +42,11 @@ export function render(content, published, end, refreshFrom = null) {
   for (const [month, list] of Object.entries(months)) files[`schedule/${month}.json`] = `{\n${list.join(',\n')}\n}\n`;
 
   const card = (e, ref) => {
-    const info = refInfo(ref, content.bible, content.books);
-    return { refVi: info.vi, refEn: info.en, url: info.url, verse: info.text };
+    const info = refInfo(ref, content.bible, content.books, content.english);
+    /* `differs`: the English translation words this verse another way */
+    return { refVi: info.vi, refEn: info.en, url: info.url, verse: info.text, verseEn: info.textEn, ...(e.endiff.includes(ref) && { differs: true }) };
   };
-  const short = e => Object.fromEntries(Object.entries({ id: e.id, type: e.type, vi: e.vi, en: e.en, alt: e.alt, amb: e.amb, kw: e.kw, dvi: e.dvi, den: e.den, ev: e.ev }).filter(([, v]) => !Array.isArray(v) || v.length));
+  const short = e => Object.fromEntries(Object.entries({ id: e.id, type: e.type, vi: e.vi, en: e.en, alt: e.alt, amb: e.amb, kw: e.kw, dvi: e.dvi, den: e.den, ev: e.ev, een: e.een }).filter(([, v]) => !Array.isArray(v) || v.length));
 
   /* every answer a published day still needs, even if since removed from its question */
   const needed = new Map(live.map(q => [q.id, new Map(q.answers.map(a => [a.id, a.ref]))]));
@@ -72,11 +73,11 @@ export function render(content, published, end, refreshFrom = null) {
 
   const answers = new Set(live.flatMap(q => q.answers.map(a => a.id)));
   const collection = content.entities.filter(e => answers.has(e.id)).map(e => {
-    const { verse, ...c } = card(e, e.ref);
+    const { verse, verseEn, differs, ...c } = card(e, e.ref);
     return line(e.id, { type: e.type, vi: e.vi, en: e.en, dvi: e.dvi, den: e.den, ...c });
   });
   files['entities.json'] = `{\n${collection.join(',\n')}\n}\n`;
-  files['vocabulary.json'] = `${JSON.stringify([...new Set([...content.entities.flatMap(namesOf), ...bibleNames(content.bible)])].sort())}\n`;
+  files['vocabulary.json'] = `${JSON.stringify([...new Set([...content.entities.flatMap(namesOf), ...bibleNames(content.bible, content.english)])].sort())}\n`;
   const dates = Object.keys(days);
   files['index.json'] = `${JSON.stringify({ first: dates[0], last: dates.at(-1), questions: live.filter(q => q.status !== 'retired').length, answers: collection.length })}\n`;
   return { files, days };

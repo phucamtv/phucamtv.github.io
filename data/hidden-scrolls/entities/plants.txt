@@ -13,10 +13,10 @@ almond | Cây hạnh | Almond | Jeremiah 1:11 | Giê-rê-mi thấy một gậy b
 apple | Cây bình bát | Apple tree | Song of Solomon 2:3 | Người yêu được ví như cây này giữa rừng. | The beloved is likened to it. | alt=Cây táo; Táo; Trái bình bát; Apple | ev=bình bát; táo
 fir | Cây tùng | Fir | 1 Kings 5:8 | Gỗ Hi-ram cung cấp để xây đền thờ. | Timber Hiram supplied for the temple. | alt=Tùng; Cây thông; Cypress; Cây bách; Cây trắc bá; Cây tòng; Tòng | ev=tòng; tùng
 tamarisk | Cây liễu bách | Tamarisk | Genesis 21:33 | Áp-ra-ham trồng tại Bê-e-Sê-ba. | Abraham planted one at Beersheba. | alt=Cây me; Cây thùy liễu; Cây sớm-đán | ev=cây me
-broom | Cây giếng giêng | Broom tree | 1 Kings 19:4 | Ê-li kiệt sức ngồi dưới bóng cây này. | An exhausted Elijah sat beneath one. | alt=Giêng giếng; Giếng giêng; Cây giêng giếng | ev=giếng giêng
-gourd | Dây dưa (của Giô-na) | Jonah's vine | Jonah 4:6 | Cây mọc che bóng cho Giô-na. | It grew to shade Jonah. | alt=Dây bí; Dây dưa; Thầu dầu; Gourd | ev=dây dưa
+broom | Cây giếng giêng | Broom tree | 1 Kings 19:4 | Ê-li kiệt sức ngồi dưới bóng cây này. | An exhausted Elijah sat beneath one. | alt=Giêng giếng; Giếng giêng; Cây giêng giếng; Juniper tree | ev=giếng giêng | een=a juniper tree
+gourd | Dây dưa (của Giô-na) | Jonah's vine | Jonah 4:6 | Cây mọc che bóng cho Giô-na. | It grew to shade Jonah. | alt=Dây bí; Dây dưa; Thầu dầu; Gourd | ev=dây dưa | een=a vine
 bramble | Bụi gai | Bush | Exodus 3:2 | Bụi gai cháy mà không tàn nơi Môi-se được gọi. | It burned without being consumed. | alt=Gai; Bụi gai cháy; Thorn bush; Gai gốc
-lily | Hoa huệ | Lily | Matthew 6:28 | Sa-lô-môn vinh hiển cũng không mặc đẹp bằng. | Not even Solomon was arrayed like one. | alt=Huệ; Hoa huệ ngoài đồng
+lily | Hoa huệ | Lily | Matthew 6:28 | Sa-lô-môn vinh hiển cũng không mặc đẹp bằng. | Not even Solomon was arrayed like one. | alt=Huệ; Hoa huệ ngoài đồng | een=the lilies of the field
 rose | Hoa tường vi | Rose of Sharon | Song of Solomon 2:1 | “Ta là hoa tường vi của Sa-rôn.” | "I am the rose of Sharon." | alt=Tường vi; Hoa hồng; Rose
 hyssop | Chùm kinh giới | Hyssop | Psalms 51:7 | “Xin hãy lấy chùm kinh giới tẩy sạch tội lỗi tôi.” | "Purge me with hyssop." | alt=Kinh giới; Ngưu tất | ev=kinh giới
 reed | Cây sậy | Reed | Matthew 12:20 | Đầy tớ Chúa chẳng bẻ cây sậy đã gãy. | The Servant will not break a bruised one. | alt=Sậy
@@ -25,7 +25,7 @@ wheat | Lúa mì | Wheat | John 12:24 | Hạt giống chết đi để kết qu�
 barley | Lúa mạch | Barley | Ruth 1:22 | Na-ô-mi và Ru-tơ về Bết-lê-hem đầu mùa gặt này. | Ruth arrived as its harvest began.
 spelt | Đại mạch (lúa miến) | Spelt | Ezekiel 4:9 | Một trong các thứ hạt Ê-xê-chi-ên làm bánh. | One of the grains in Ezekiel's bread. | alt=Lúa miến; Lúa mì đen; Mì vàng | ev=đại mạch; mạch nha; tiểu mễ
 millet | Tiểu mễ | Millet | Ezekiel 4:9 | Hạt nhỏ trộn vào bánh của Ê-xê-chi-ên. | A small grain in Ezekiel's bread. | alt=Kê; Hạt kê
-lentils | Phạn đậu | Lentils | Genesis 25:34 | Ê-sau đổi quyền trưởng nam lấy bát canh này. | Esau traded his birthright for its stew. | alt=Đậu lăng; Đậu phạn
+lentils | Phạn đậu | Lentils | Genesis 25:34 | Ê-sau đổi quyền trưởng nam lấy bát canh này. | Esau traded his birthright for its stew. | alt=Đậu lăng; Đậu phạn | een=lentil stew
 beans | Đậu | Beans | 2 Samuel 17:28 | Lương thực đem đến cho Đa-vít khi chạy trốn. | Food brought to David in flight. | alt=Đậu nành; Đỗ
 cucumber | Dưa chuột | Cucumber | Numbers 11:5 | Món dân Y-sơ-ra-ên tiếc nhớ ở Ê-díp-tô. | Israel missed them from Egypt. | alt=Dưa leo
 melon | Dưa gang | Melon | Numbers 11:5 | Một trong những món dân nhớ tiếc. | Another food they longed for. | alt=Dưa hấu; Dưa
@@ -44,20 +44,20 @@ frankincense | Nhũ hương | Frankincense | Matthew 2:11 | Hương liệu quý 
 cinnamon | Nhục quế | Cinnamon | Exodus 30:23 | Thành phần của dầu xức thánh. | An ingredient of holy anointing oil. | alt=Quế
 aloes | Lư hội | Aloes | John 19:39 | Ni-cô-đem đem đến để ướp xác Chúa. | Brought by Nicodemus for burial. | alt=Lô hội; Trầm hương; Nha đam | ev=lư hội
 spikenard | Cam tòng | Spikenard | Mark 14:3 | Dầu quý xức trên đầu Đức Chúa Giê-su. | The costly oil poured on Jesus. | alt=Cam tùng; Nard
-calamus | Xương bồ | Calamus | Exodus 30:23 | Một hương liệu trong dầu xức. | A fragrant cane in the anointing oil. | alt=Thạch xương bồ
+calamus | Xương bồ | Calamus | Exodus 30:23 | Một hương liệu trong dầu xức. | A fragrant cane in the anointing oil. | alt=Thạch xương bồ; Fragrant cane | een=fragrant cane
 saffron | Hồng hoa | Saffron | Song of Solomon 4:14 | Hương thơm trong khu vườn của Nhã Ca. | A scent in the Song's garden. | alt=Nghệ tây; Nghệ
 mandrake | Trái phong già | Mandrake | Genesis 30:14 | Ru-bên tìm được và đem cho mẹ. | Reuben found some for his mother. | alt=Phong già; Rau phong già | ev=trái phong già; phong già
-tree-knowledge | Cây biết điều thiện và điều ác | Tree of knowledge of good and evil | Genesis 2:9 | Cây Đức Chúa Trời cấm ăn trái. | The tree whose fruit God forbade. | alt=Cây biết điều thiện ác; Cây trái cấm; Cây cấm
-mulberry | Cây dâu | Mulberry | Luke 17:6 | Đức tin bằng hột cải có thể bảo nó bứng đi. | Faith like a mustard seed could uproot it. | alt=Dâu; Cây dâu tằm; Mulberry
+tree-knowledge | Cây biết điều thiện và điều ác | Tree of knowledge of good and evil | Genesis 2:9 | Cây Đức Chúa Trời cấm ăn trái. | The tree whose fruit God forbade. | alt=Cây biết điều thiện ác; Cây trái cấm; Cây cấm | een=the knowledge of good and evil
+mulberry | Cây dâu | Mulberry | 2 Samuel 5:23 | Đức tin bằng hột cải có thể bảo nó bứng đi. | Faith like a mustard seed could uproot it. | alt=Dâu; Cây dâu tằm; Mulberry
 gopher | Cây gô-phe | Gopher wood | Genesis 6:14 | Gỗ đóng tàu Nô-ê. | The wood of Noah's ark. | alt=Gô-phe; Gopher
 grass | Cỏ | Grass | Genesis 1:11 | Đất sanh ra theo lệnh Đức Chúa Trời. | Sprang from the earth at God's command. | alt=Cây cỏ; Ngọn cỏ; Grass
 thistle | Cây tật lê | Thistle | Genesis 3:18 | Đất sanh ra sau khi loài người phạm tội. | The ground produced it after the fall. | alt=Tật lê; Gai góc; Thistle
 wormwood | Ngải cứu | Wormwood | Revelation 8:11 | Tên ngôi sao làm nước hóa đắng. | Name of the star that made waters bitter. | alt=Cây ngải cứu; Wormwood
-sandalwood | Cây bạch đàn | Almug wood | 1 Kings 10:11 | Gỗ quý chở từ Ô-phia về. | Precious wood brought from Ophir. | alt=Bạch đàn; Gỗ bạch đàn
+sandalwood | Cây bạch đàn | Almug wood | 1 Kings 10:11 | Gỗ quý chở từ Ô-phia về. | Precious wood brought from Ophir. | alt=Bạch đàn; Gỗ bạch đàn; Algum wood; Sandalwood | een=almug trees
 coriander | Ngò | Coriander | Exodus 16:31 | Ma-na giống hột của cây này. | Manna resembled its seed. | alt=Cây ngò; Hột ngò; Coriander
 boxwood | Cây hoàng dương | Box tree | Isaiah 41:19 | Được trồng nơi sa mạc trong lời hứa. | Planted in the desert in God's promise. | alt=Hoàng dương | ev=cây hoàng dương
 cassia | Quế bì | Cassia | Exodus 30:24 | Thành phần của dầu xức thánh. | An ingredient of the anointing oil.
-stacte | Tô hiệp hương | Stacte | Exodus 30:34 | Thành phần của hương thánh. | An ingredient of the holy incense.
+stacte | Tô hiệp hương | Stacte | Exodus 30:34 | Thành phần của hương thánh. | An ingredient of the holy incense. | een=gum resin | alt=Gum resin
 galbanum | Phong chi hương | Galbanum | Exodus 30:34 | Thành phần của hương thánh. | An ingredient of the holy incense.
 onycha | Loa yểm hương | Onycha | Exodus 30:34 | Thành phần của hương thánh. | An ingredient of the holy incense.
-pistachio | Phi tử | Pistachio | Genesis 43:11 | Một trong các thổ sản Gia-cốp gửi sang Ê-díp-tô. | Among the produce Jacob sent to Egypt. | alt=Hạt phi tử; Hồ trăn; Hạt dẻ cười
+pistachio | Phi tử | Pistachio | Genesis 43:11 | Một trong các thổ sản Gia-cốp gửi sang Ê-díp-tô. | Among the produce Jacob sent to Egypt. | alt=Hạt phi tử; Hồ trăn; Hạt dẻ cười | een=nuts
