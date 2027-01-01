@@ -19,3 +19,6 @@ data/lde-translated/
 data/da-source/
 data/da-translated/
 data/yt/transcripts/
+
+# written by Hugo js.Build
+assets/jsconfig.json

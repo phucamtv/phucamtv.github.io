@@ -8,5 +8,5 @@
 
 {{ define "scripts" }}
 <script>window.GAME_DATA = {{ hugo.Data.games.books | jsonify | safeJS }};</script>
-<script type="module" src="/games/js/books-builder/main.js"></script>
+<script type="module" src="{{ partialCached "ui/game-js.html" (dict "name" "books-builder" "src" "books-builder/main.js") "books-builder" }}"></script>
 {{ end }}

@@ -1,0 +1,26 @@
+{{- /* Context = dict "name" (bundle name) and, unless it is a single.html game, "src"
+       (its module under static/games/js). Returns the URL of the minified,
+       fingerprinted bundle, so a new page never runs old JS.
+       `hugo server` loads the sources themselves: the bundle reads them through the
+       assets mount, and a change under static/ never rebuilds it.
+       Call with partialCached, variant = the name. */ -}}
+{{- $root := cond hugo.IsServer ("games/js" | relURL) "games-js" -}}
+{{- $entry := "" -}}
+{{- with .src -}}
+  {{- $entry = resources.Get (printf "games-js/%s" .) -}}
+{{- else -}}
+  {{- $code := printf "import { init } from '%s/games/%s.js';\nimport { boot } from '%s/shared/shell.js';\nboot(init);\n" $root .name $root -}}
+  {{- $entry = resources.FromString (printf "games-entry/%s.js" .name) $code -}}
+{{- end -}}
+{{- $url := "" -}}
+{{- if not $entry -}}
+  {{- errorf "ui/game-js.html: no such file: static/games/js/%s" .src -}}
+{{- else if not hugo.IsServer -}}
+  {{- $opts := dict "format" "esm" "minify" true "target" "es2020" "targetPath" (printf "games/build/%s.js" .name) -}}
+  {{- $url = ($entry | js.Build $opts | fingerprint).RelPermalink -}}
+{{- else if .src -}}
+  {{- $url = printf "%s/%s" $root .src -}}
+{{- else -}}
+  {{- $url = $entry.RelPermalink -}}
+{{- end -}}
+{{- return $url -}}

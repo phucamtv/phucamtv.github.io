@@ -24,5 +24,5 @@
 </div>
 {{ end }}
 {{ define "scripts" }}
-<script type="module" src="{{ "games/js/hidden-scrolls/app.js" | relURL }}"></script>
+<script type="module" src="{{ partialCached "ui/game-js.html" (dict "name" "hidden-scrolls" "src" "hidden-scrolls/app.js") "hidden-scrolls" }}"></script>
 {{ end }}

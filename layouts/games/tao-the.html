@@ -62,5 +62,5 @@
 {{ end }}
 
 {{ define "scripts" }}
-<script type="module" src="/games/js/tao-the/main.js"></script>
+<script type="module" src="{{ partialCached "ui/game-js.html" (dict "name" "tao-the" "src" "tao-the/main.js") "tao-the" }}"></script>
 {{ end }}
