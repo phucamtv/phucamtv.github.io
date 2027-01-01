@@ -1,0 +1,98 @@
+/// The rules of Ghép Ý Nghĩa: which items a round takes, the order of their meanings, which
+/// card goes with which, and the score. The words on the cards, the screen and the saved record
+/// stay in JavaScript (static/games/js/games/parable-pairs.js); here an item is its place in the
+/// list the page sends.
+namespace parable_pairs
+
+/// The most pairs in one round (the hard level).
+pub const MOST: u64 = 7
+
+/// What a tap did. JavaScript has the same numbers.
+pub const IGNORED: u32 = 0
+pub const PICKED: u32 = 1
+pub const DROPPED: u32 = 2
+pub const NO_ITEM: u32 = 3
+pub const WRONG: u32 = 4
+pub const RIGHT: u32 = 5
+pub const FINISHED: u32 = 6
+
+/// One round. The caller owns the memory and reads it as 32-bit numbers, in this order.
+@repr(C) @derive(Eq, Show, Default)
+pub struct Round {
+    /// pairs on the board
+    pub total: u32
+    pub wrong: u32
+    pub matched: u32
+    /// the chosen item card + 1; 0 for none
+    pub chosen: u32
+    /// card -> place in the page's list
+    pub items: [u32; 7]
+    /// meaning card -> the item card it belongs to
+    pub meanings: [u32; 7]
+    /// item card -> 1 once matched
+    pub done: [u32; 7]
+}
+
+/// Draws up to `want` items, never two of one group: their meanings could both fit. `groups` has
+/// one number per item, 0 for no group.
+pub fn start(groups: [u32], want: u32, seed: u64) -> Round {
+    let random = std.rand.seeded(seed)
+    let round = Round.default()
+    let order: Vec<u32> = []
+    for i in 0..groups.len { order.push(i.to_u32()) }
+    random.shuffle(mut order)
+    let most = std.num.min(want.to_u64(), MOST)
+    let count: u64 = 0
+    for item in order {
+        if count == most { break }
+        let group = groups[item.to_u64()]
+        if group != 0 && taken(groups, round.items, count, group) { continue }
+        round.items[count] = item
+        count += 1
+    }
+    for i in 0..count { round.meanings[i] = i.to_u32() }
+    random.shuffle(mut round.meanings[0..count])
+    round.total = count.to_u32()
+    round
+}
+
+/// Whether one of the first `count` items drawn is of this group.
+fn taken(groups: [u32], items: [u32; 7], count: u64, group: u32) -> bool {
+    for i in 0..count {
+        if groups[items[i].to_u64()] == group { return true }
+    }
+    false
+}
+
+/// A tap on an item card: chooses it, or lets go of it if it was chosen.
+pub fn tap_item(mut round: Round, card: u32) -> u32 {
+    if card >= round.total || round.done[card.to_u64()] != 0 { return IGNORED }
+    if round.chosen == card + 1 {
+        round.chosen = 0
+        return DROPPED
+    }
+    round.chosen = card + 1
+    PICKED
+}
+
+/// A tap on a meaning card: right or wrong for the chosen item, which is let go either way.
+pub fn tap_meaning(mut round: Round, card: u32) -> u32 {
+    if card >= round.total { return IGNORED }
+    let item = round.meanings[card.to_u64()]
+    if round.done[item.to_u64()] != 0 { return IGNORED }
+    if round.chosen == 0 { return NO_ITEM }
+    let right = round.chosen == item + 1
+    round.chosen = 0
+    if !right {
+        round.wrong += 1
+        return WRONG
+    }
+    round.done[item.to_u64()] = 1
+    round.matched += 1
+    if round.matched == round.total { FINISHED } else { RIGHT }
+}
+
+/// One point a pair, less one for each wrong try, never below zero.
+pub fn score(round: Round) -> u32 {
+    if round.wrong >= round.total { 0 } else { round.total - round.wrong }
+}

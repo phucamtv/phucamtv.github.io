@@ -1,8 +1,16 @@
 {{ define "main" }}
+{{- /* rendered by scripts/hidden-scrolls/intro/; fingerprinted, so a new film gets a new address */}}
+{{- $film := resources.Get "games/intro/lamb.mp4" | fingerprint }}
+{{- $still := resources.Get "games/intro/lamb.webp" | fingerprint }}
 <div class="narrow mid">
-  <section class="hs" id="hs" data-base="{{ "games/hidden-scrolls/data/" | relURL }}" data-art="{{ "games/hidden-scrolls/art/" | relURL }}" aria-label="Kho Báu Kinh Thánh">
+  <section class="hs" id="hs" data-base="{{ "games/hidden-scrolls/data/" | relURL }}" aria-label="Kho Báu Kinh Thánh">
     <div class="hs-screen hs-welcome">
-      <img class="hs-land" src="{{ "games/hidden-scrolls/art/landscape.svg" | relURL }}" alt="" width="640" height="360">
+      <div class="hs-intro" data-film="{{ $film.RelPermalink }}">
+        <img src="{{ $still.RelPermalink }}" alt="" width="960" height="540">
+        <button type="button" class="hs-replay" data-hs="replay" aria-label="Xem lại đoạn phim mở đầu" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.5-5.4M7.2 2.8v4.4h4.4"/></svg>
+        </button>
+      </div>
       <p class="hs-eyebrow">Trò chơi mỗi ngày</p>
       <h1 class="hs-title">Kho Báu Kinh Thánh</h1>
       <p class="hs-sub" lang="en">Hidden Scrolls</p>

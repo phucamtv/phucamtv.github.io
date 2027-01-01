@@ -11,7 +11,7 @@ export const ROOT = join(fileURLToPath(import.meta.url), '..', '..', '..');
 /* Playwright is not a dependency of the site; a global install is found too */
 export const { chromium } = createRequire(import.meta.url)('playwright');
 
-const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.mp4': 'video/mp4' };
 
 /* SITE=dir reuses a build */
 export function build() {

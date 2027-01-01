@@ -148,6 +148,26 @@ node --test tests/hidden-scrolls/*.test.mjs tests/games/*.test.mjs
 node tests/games/smoke.mjs      # needs Playwright; SITE=public reuses a build
 ```
 
+## Rules in WebAssembly
+
+Ghép Ý Nghĩa keeps its rules in [Blood](https://github.com/anomalyco/blood), compiled to
+WebAssembly. JavaScript is enough for a word game; this is the pattern for a game
+that needs more (physics, a chess player), or that already exists in such a language.
+
+- `tools/blood/<game>/`: the rules and their tests (`*_tests.blood`). Numbers only:
+  words, the screen, sounds and records stay in `games/<game>.js`.
+- `node tools/blood/build.mjs <game>` tests and compiles them into
+  `static/games/js/wasm/<game>.js`. Commit that file too: the site builds without
+  Blood. A unit test fails if it is older than its source.
+- `loadWasm` (`kit/wasm.js`) starts a new instance. Make one per round: its memory
+  goes with the round, and an instance that has trapped must not be used again.
+
+Blood is pre-alpha and changes without notice: this was made with 0.0.30
+(`install.sh --version 0.0.30`). The bytes sit inside the game's bundle as text,
+which suits a few dozen KB. A module of several MB, such as a Godot or Unity game,
+wants its own file, its own page and a button that starts the download. Threads
+need COOP/COEP headers, which the site does not send.
+
 ## `hugo server` and builds
 
 A build bundles the module and the kit into `/games/build/<game>.<hash>.js`, so a

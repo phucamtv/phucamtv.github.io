@@ -1,0 +1,555 @@
+/// Lamb and scroll. The intro of the games home page on phucam.tv: by lamp light a
+/// scroll rolls open, a little lamb peeks over it, treasures hop out. Silent.
+namespace bloodshot.phucam_lamb
+
+priv fn v(x: f32, y: f32, z: f32) -> bloodshot.V3 { bloodshot.v3(x, y, z) }
+priv fn p(radius: f32, height: f32) -> bloodshot.Profile3D { bloodshot.profile3d(radius, height) }
+priv fn rgb(r: u8, g: u8, b: u8) -> bloodshot.V3 { bloodshot.V3.srgb(r, g, b) }
+priv fn k(c: bloodshot.V3, s: f32) -> bloodshot.V3 { c.mul(s) }
+
+// ---------- time ----------
+priv const LENGTH_MS: u64 = 4200
+
+priv fn unit(t: f32, from: f32, to: f32) -> f32 { ui.clamp01((t - from) / (to - from)) }
+priv fn smooth(u: f32) -> f32 { u * u * (3.0 - 2.0 * u) }
+priv fn out3(u: f32) -> f32 { let q = 1.0 - u; 1.0 - q * q * q }
+/// Ease out with a small overshoot.
+priv fn pop(u: f32) -> f32 { let q = u - 1.0; 1.0 + 2.9 * q * q * q + 1.9 * q * q }
+priv fn mix(a: f32, b: f32, u: f32) -> f32 { a + (b - a) * u }
+/// A shake that dies away.
+priv fn wobble(t: f32, at: f32, hz: f32, fade: f32) -> f32 {
+    if t < at { return 0.0 }
+    let s = t - at
+    std.f32.sin(s * hz * 6.2831853) * std.f32.exp(-s * fade)
+}
+
+// ---------- poses ----------
+priv fn at(c: bloodshot.V3) -> bloodshot.Transform3D { bloodshot.Transform3D.at(c) }
+priv fn ball(c: bloodshot.V3, rx: f32, ry: f32, rz: f32) -> bloodshot.Transform3D { at(c).scaled(rx, ry, rz) }
+priv fn turn_z(m: bloodshot.Transform3D, a: f32) -> bloodshot.Transform3D { m.rotated_about(v(0.0, 0.0, 1.0), a) }
+priv fn turn_y(m: bloodshot.Transform3D, a: f32) -> bloodshot.Transform3D { m.rotated_about(v(0.0, 1.0, 0.0), a) }
+priv fn turn_x(m: bloodshot.Transform3D, a: f32) -> bloodshot.Transform3D { m.rotated_about(v(1.0, 0.0, 0.0), a) }
+
+// ---------- materials ----------
+priv fn matte(c: bloodshot.V3, rough: f32) -> bloodshot.Material3D { bloodshot.Material3D { albedo: c, roughness: rough } }
+priv fn gloss(c: bloodshot.V3) -> bloodshot.Material3D {
+    bloodshot.Material3D { albedo: c, roughness: 0.28, clearcoat: 0.5, coat_roughness: 0.08 }
+}
+priv fn glow(c: bloodshot.V3, e: bloodshot.V3) -> bloodshot.Material3D {
+    bloodshot.Material3D { albedo: c, roughness: 0.6, emission: e }
+}
+
+// ---------- meshes ----------
+/// A parchment sheet one unit wide and tall, bowed a little away from the camera.
+priv fn sheet() -> bloodshot.Mesh3D {
+    let m = bloodshot.Mesh3D {}
+    let cols: u64 = 48
+    for i in 0..cols + 1 {
+        let u = i.to_f32() / cols.to_f32()
+        let x = u - 0.5
+        let z = -0.16 * (1.0 - 4.0 * x * x)
+        let n = v(-1.28 * x * 0.4, 0.0, 1.0).unit()
+        m.vertex(v(x, 0.5, z), n, u, 1.0)
+        m.vertex(v(x, -0.5, z), n, u, 0.0)
+        if i > 0 {
+            let a = (i - 1) * 2
+            m.triangle(a, a + 1, a + 3)
+            m.triangle(a, a + 3, a + 2)
+        }
+    }
+    m
+}
+
+priv fn roller() -> bloodshot.Mesh3D {
+    // Wooden rod with a turned knob at each end, 1 unit tall around the origin.
+    bloodshot.Mesh3D.lathe([
+        p(0.0, -0.80), p(0.07, -0.79), p(0.105, -0.745), p(0.085, -0.70), p(0.05, -0.68)
+        p(0.095, -0.66), p(0.095, -0.63), p(0.055, -0.61), p(0.055, 0.61), p(0.095, 0.63)
+        p(0.095, 0.66), p(0.05, 0.68), p(0.085, 0.70), p(0.105, 0.745), p(0.07, 0.79), p(0.0, 0.80)
+    ], 40)
+}
+
+priv fn wound() -> bloodshot.Mesh3D {
+    // The parchment still rolled around a rod: a cylinder of radius 1.
+    bloodshot.Mesh3D.lathe([
+        p(0.0, -0.575), p(0.93, -0.575), p(1.0, -0.555), p(1.0, 0.555), p(0.93, 0.575), p(0.0, 0.575)
+    ], 48)
+}
+
+priv fn lamp_body() -> bloodshot.Mesh3D {
+    bloodshot.Mesh3D.lathe([
+        p(0.0, 0.0), p(0.22, 0.0), p(0.25, 0.04), p(0.36, 0.09), p(0.43, 0.18), p(0.41, 0.27)
+        p(0.31, 0.34), p(0.17, 0.36), p(0.15, 0.39), p(0.11, 0.39), p(0.09, 0.36), p(0.0, 0.34)
+    ], 56)
+}
+
+priv fn flame() -> bloodshot.Mesh3D {
+    bloodshot.Mesh3D.lathe([
+        p(0.0, 0.0), p(0.055, 0.015), p(0.09, 0.065), p(0.092, 0.115), p(0.07, 0.18)
+        p(0.04, 0.25), p(0.014, 0.31), p(0.0, 0.35)
+    ], 32)
+}
+
+priv fn spout() -> bloodshot.Mesh3D {
+    let m = bloodshot.Mesh3D {}
+    m.sweep([
+        bloodshot.section3d(v(0.2, 0.19, 0.0), 0.16, 0.13)
+        bloodshot.section3d(v(0.46, 0.22, 0.0), 0.12, 0.095)
+        bloodshot.section3d(v(0.68, 0.30, 0.0), 0.085, 0.065)
+    ], v(0.0, 0.0, 1.0), 24, 12)
+    m
+}
+
+/// A smile-shaped tube: ends at (±1, 0), middle dipping to (0, -0.5).
+priv fn arc(thick: f32) -> bloodshot.Mesh3D {
+    let m = bloodshot.Mesh3D {}
+    m.sweep([
+        bloodshot.section3d(v(-1.0, 0.0, 0.0), thick * 0.7, thick * 0.7)
+        bloodshot.section3d(v(-0.55, -0.38, 0.0), thick, thick)
+        bloodshot.section3d(v(0.0, -0.5, 0.0), thick, thick)
+        bloodshot.section3d(v(0.55, -0.38, 0.0), thick, thick)
+        bloodshot.section3d(v(1.0, 0.0, 0.0), thick * 0.7, thick * 0.7)
+    ], v(0.0, 0.0, 1.0), 12, 8)
+    m
+}
+
+priv fn vine() -> bloodshot.Mesh3D {
+    let m = bloodshot.Mesh3D {}
+    m.sweep([
+        bloodshot.section3d(v(-0.62, -0.05, 0.0), 0.008, 0.008)
+        bloodshot.section3d(v(-0.36, 0.05, 0.0), 0.017, 0.012)
+        bloodshot.section3d(v(-0.08, -0.03, 0.0), 0.019, 0.013)
+        bloodshot.section3d(v(0.22, 0.05, 0.0), 0.019, 0.013)
+        bloodshot.section3d(v(0.46, -0.02, 0.0), 0.016, 0.012)
+        bloodshot.section3d(v(0.64, 0.09, 0.0), 0.008, 0.008)
+    ], v(0.0, 0.0, 1.0), 10, 10)
+    m
+}
+
+priv fn facet(mut m: bloodshot.Mesh3D, a: bloodshot.V3, b: bloodshot.V3, c: bloodshot.V3) {
+    let n = b.sub(a).cross(c.sub(a)).unit()
+    let base = m.positions.len()
+    m.vertex(a, n, 0.0, 0.0)
+    m.vertex(b, n, 1.0, 0.0)
+    m.vertex(c, n, 0.5, 1.0)
+    m.triangle(base, base + 1, base + 2)
+}
+
+/// A cut stone one unit in radius: flat table, sloping crown, pointed base.
+priv fn jewel() -> bloodshot.Mesh3D {
+    let m = bloodshot.Mesh3D {}
+    let top = v(0.0, 0.52, 0.0)
+    let tip = v(0.0, -0.88, 0.0)
+    for i in 0..8u64 {
+        let a = i.to_f32() * 0.7853982 + 0.3926991
+        let b = a + 0.7853982
+        let ta = v(0.56 * std.f32.sin(a), 0.52, 0.56 * std.f32.cos(a))
+        let tb = v(0.56 * std.f32.sin(b), 0.52, 0.56 * std.f32.cos(b))
+        let ga = v(std.f32.sin(a), 0.14, std.f32.cos(a))
+        let gb = v(std.f32.sin(b), 0.14, std.f32.cos(b))
+        facet(mut m, top, ta, tb)
+        facet(mut m, ta, ga, gb)
+        facet(mut m, ta, gb, tb)
+        facet(mut m, ga, tip, gb)
+    }
+    m
+}
+
+/// An almond leaf, one unit from stalk to tip.
+priv fn leaflet() -> bloodshot.Mesh3D {
+    let pts: Vec<bloodshot.Point2> = []
+    for i in 0..9u64 {
+        let u = i.to_f32() / 8.0
+        pts.push(bloodshot.pt2(u - 0.5, -0.30 * std.f32.sin(u * 3.1415927) * (1.15 - 0.6 * u)))
+    }
+    for i in 1..8u64 {
+        let u = 1.0 - i.to_f32() / 8.0
+        pts.push(bloodshot.pt2(u - 0.5, 0.30 * std.f32.sin(u * 3.1415927) * (1.15 - 0.6 * u)))
+    }
+    let holes: Vec<Vec<bloodshot.Point2>> = []
+    bloodshot.Mesh3D.extrude_polygon(pts.view_of(), holes.view_of(), bloodshot.ExtrudeOptions {
+        depth: 0.10, bevel: 0.035, bevel_segments: 2u32
+    })
+}
+
+priv fn star() -> bloodshot.Mesh3D {
+    let pts: Vec<bloodshot.Point2> = []
+    for i in 0..10u64 {
+        let a = i.to_f32() * 0.62831853 + 1.5707963
+        let r: f32 = if i % 2 == 0 { 1.0 } else { 0.52 }
+        pts.push(bloodshot.pt2(r * std.f32.cos(a), r * std.f32.sin(a)))
+    }
+    let holes: Vec<Vec<bloodshot.Point2>> = []
+    bloodshot.Mesh3D.extrude_polygon(pts.view_of(), holes.view_of(), bloodshot.ExtrudeOptions {
+        depth: 0.46, bevel: 0.16, bevel_segments: 4u32
+    })
+}
+
+@derive(Copy)
+pub struct Stage3 {
+    priv orb: bloodshot.MeshId
+    priv sheet: bloodshot.MeshId
+    priv roller: bloodshot.MeshId
+    priv wound: bloodshot.MeshId
+    priv lamp: bloodshot.MeshId
+    priv spout: bloodshot.MeshId
+    priv flame: bloodshot.MeshId
+    priv handle: bloodshot.MeshId
+    priv thin: bloodshot.MeshId
+    priv lid: bloodshot.MeshId
+    priv vine: bloodshot.MeshId
+    priv leaf: bloodshot.MeshId
+    priv star: bloodshot.MeshId
+    priv gem: bloodshot.MeshId
+    priv table: bloodshot.MeshId
+    priv wall: bloodshot.MeshId
+    priv card: bloodshot.MeshId
+}
+
+// ---------- the set ----------
+priv fn set_the_table(m: Stage3, mut s: bloodshot.Scene3D) {
+    s.instance(m.table, at(v(0.0, -0.2, -0.1)), bloodshot.Material3D {
+        albedo: rgb(160u8, 101u8, 58u8), roughness: 0.42
+    })
+    s.instance(m.wall, at(v(0.0, 2.6, -2.75)), matte(rgb(40u8, 98u8, 92u8), 0.9))
+}
+
+priv fn lamp(m: Stage3, mut s: bloodshot.Scene3D, t: f32, lit: f32) {
+    let base = v(-2.26, 0.0, 0.12)
+    let clay = bloodshot.Material3D { albedo: rgb(186u8, 104u8, 66u8), roughness: 0.48, clearcoat: 0.25, coat_roughness: 0.2 }
+    s.instance(m.lamp, at(base), clay)
+    s.instance(m.spout, at(base), clay)
+    s.instance(m.handle, turn_x(at(base.add(v(-0.47, 0.22, 0.0))), 1.5707963), clay)
+    // The flame breathes slowly: no flashing.
+    let breathe = 1.0 + 0.05 * std.f32.sin(t * 9.0) + 0.03 * std.f32.sin(t * 15.0)
+    let size = mix(0.45, 1.0, lit) * breathe
+    let tip = base.add(v(0.69, 0.33, 0.0))
+    let flame = turn_z(at(tip).scaled(size, size * 1.05, size), 0.05 * std.f32.sin(t * 7.0))
+    s.instance(m.flame, flame, glow(v(0.02, 0.01, 0.0), k(v(4.2, 1.7, 0.34), mix(0.5, 1.0, lit))))
+}
+
+priv fn scroll(m: Stage3, mut s: bloodshot.Scene3D, t: f32) {
+    let u = unit(t, 0.35, 1.45)
+    // Slow start, quick middle, and a soft settle a hair past the end.
+    let open = smooth(u) + 0.035 * std.f32.sin(unit(t, 1.2, 1.75) * 3.1415927)
+    let half = mix(0.19, 1.27, open)
+    let thick = mix(0.19, 0.105, ui.clamp01(open))
+    let y: f32 = 0.80
+    let paper = bloodshot.Material3D { albedo: rgb(240u8, 218u8, 172u8), roughness: 0.75 }
+    let wood = bloodshot.Material3D { albedo: rgb(112u8, 62u8, 36u8), roughness: 0.34, clearcoat: 0.35, coat_roughness: 0.15 }
+    let wine = matte(rgb(134u8, 48u8, 63u8), 0.6)
+    let gold = bloodshot.Material3D { albedo: rgb(214u8, 166u8, 70u8), roughness: 0.35, metallic: 0.7 }
+    let width = 2.0 * half
+    s.instance(m.sheet, at(v(0.0, y, 0.0)).scaled(width, 1.12, 1.0), paper)
+    // Two painted stripes, just in front of the sheet.
+    s.instance(m.sheet, at(v(0.0, y + 0.43, 0.006)).scaled(width, 0.045, 1.0), wine)
+    s.instance(m.sheet, at(v(0.0, y - 0.43, 0.006)).scaled(width, 0.045, 1.0), wine)
+    for side in 0..2 {
+        let x: f32 = if side == 0 { -half } else { half }
+        s.instance(m.roller, at(v(x, y, 0.02)), wood)
+        s.instance(m.wound, at(v(x, y, 0.0)).scaled(thick, 1.0, thick), paper)
+    }
+    // A sprig of vine painted on the sheet appears as the sheet opens.
+    let sprig = ui.clamp01((half - 0.62) / 0.6)
+    if sprig > 0.0 {
+        let z = -0.125
+        let c = v(0.0, y - 0.06, z + 0.012)
+        s.instance(m.vine, at(c).scaled(sprig, sprig, 1.0), gold)
+        let leaf = matte(rgb(92u8, 122u8, 56u8), 0.55)
+        let leaves = [(-0.40f32, 0.13f32, 0.7f32), (-0.20, -0.11, -0.8), (0.10, 0.13, 0.9), (0.38, -0.11, -0.6), (0.54, 0.12, 0.3)]
+        for i in 0..5u64 {
+            let (x, dy, a) = leaves[i]
+            s.instance(m.leaf, turn_z(at(c.add(v(x * sprig, dy * sprig, 0.0))), a).scaled(0.24 * sprig, 0.24 * sprig, 0.2), leaf)
+        }
+        let grape = gloss(rgb(128u8, 66u8, 120u8))
+        let bunch = [(-0.03f32, -0.10f32), (0.05, -0.10), (0.01, -0.165), (-0.07, -0.155), (0.09, -0.155), (-0.03, -0.215), (0.05, -0.215), (0.01, -0.27)]
+        for i in 0..8u64 {
+            let (x, dy) = bunch[i]
+            s.instance(m.orb, ball(c.add(v(x * sprig, dy * sprig, 0.01)), 0.043 * sprig, 0.043 * sprig, 0.03), grape)
+        }
+    }
+}
+
+// ---------- the lamb ----------
+@derive(Copy)
+priv struct Head { pose: bloodshot.Transform3D }
+
+/// A part given in head space.
+priv fn part(h: Head, local: bloodshot.Transform3D) -> bloodshot.Transform3D { h.pose.compose(local) }
+
+/// Depth of the face surface above the point (x, y) of head space.
+priv fn face_z(x: f32, y: f32) -> f32 {
+    let q = 1.0 - (x * x) / (0.50 * 0.50) - (y * y) / (0.47 * 0.47)
+    0.44 * std.f32.sqrt(std.num.max<f32>(q, 0.0))
+}
+
+priv fn lamb(m: Stage3, mut s: bloodshot.Scene3D, t: f32) {
+    let rise = unit(t, 1.28, 2.05)
+    if rise <= 0.0 { return }
+    let up = pop(rise)
+    let tilt = -0.13 * smooth(unit(t, 2.72, 3.2)) + 0.05 * wobble(t, 2.0, 2.4, 4.0)
+    let nod = 0.018 * std.f32.sin(unit(t, 3.25, 3.85) * 6.2831853)
+    let centre = v(0.0, mix(0.55, 1.74, up) + nod, -0.40)
+    let h = Head { pose: turn_z(at(centre), tilt).scaled(1.08, 1.08, 1.08) }
+
+    let wool = bloodshot.Material3D { albedo: rgb(250u8, 244u8, 231u8), roughness: 0.92 }
+    let face = bloodshot.Material3D { albedo: rgb(245u8, 214u8, 184u8), roughness: 0.7 }
+    let skin = matte(rgb(233u8, 182u8, 150u8), 0.7)
+    let pink = matte(rgb(232u8, 128u8, 132u8), 0.65)
+    let dark = bloodshot.Material3D { albedo: rgb(38u8, 22u8, 20u8), roughness: 0.12, clearcoat: 0.8, coat_roughness: 0.04 }
+    let line = matte(rgb(82u8, 44u8, 36u8), 0.6)
+
+    // Fleece behind the head: a soft cloud outline, then the back.
+    let cloud = [
+        (-0.47f32, 0.17f32, -0.14f32, 0.21f32), (-0.36, 0.38, -0.12, 0.22), (-0.16, 0.50, -0.10, 0.23), (0.07, 0.53, -0.10, 0.22)
+        (0.29, 0.45, -0.12, 0.22), (0.45, 0.28, -0.14, 0.21), (-0.46, -0.20, -0.22, 0.22), (0.46, -0.18, -0.22, 0.22)
+        (-0.30, -0.44, -0.24, 0.27), (0.30, -0.44, -0.24, 0.27), (0.0, 0.12, -0.28, 0.46), (0.0, -0.52, -0.30, 0.42)
+        (-0.50, -0.55, -0.34, 0.30), (0.50, -0.55, -0.34, 0.30)
+    ]
+    for i in 0..14u64 {
+        let (x, y, z, r) = cloud[i]
+        s.instance(m.orb, part(h, ball(v(x, y, z), r, r, r * 0.9)), wool)
+    }
+    // Face, then a curly fringe over the forehead.
+    s.instance(m.orb, part(h, ball(v(0.0, 0.0, 0.0), 0.50, 0.47, 0.44)), face)
+    let fringe = [(-0.22f32, 0.38f32, 0.24f32, 0.125f32), (-0.06, 0.44, 0.27, 0.15), (0.13, 0.42, 0.26, 0.135), (0.27, 0.35, 0.20, 0.10), (0.0, 0.52, 0.14, 0.15)]
+    for i in 0..5u64 {
+        let (x, y, z, r) = fringe[i]
+        s.instance(m.orb, part(h, ball(v(x, y, z), r, r, r)), wool)
+    }
+
+    // Ears droop to the sides and flick once the lamb is up.
+    let flick = 0.34 * wobble(t, 2.05, 3.2, 4.5)
+    for side in 0..2 {
+        let g: f32 = if side == 0 { -1.0 } else { 1.0 }
+        let droop = -g * (0.42 - flick * (if side == 0 { 0.6 } else { 1.0 }))
+        let root = v(g * 0.44, 0.13, -0.02)
+        let along = v(g * std.f32.cos(droop * g), std.f32.sin(droop * g), 0.0)
+        let c = root.add(along.mul(0.23))
+        s.instance(m.orb, part(h, turn_z(ball(c, 0.28, 0.135, 0.085), droop)), face)
+        let inner = c.add(along.mul(0.02)).add(v(0.0, 0.0, 0.062))
+        s.instance(m.orb, part(h, turn_z(ball(inner, 0.19, 0.075, 0.035), droop)), pink)
+    }
+
+    // Eyes: two blinks, then wide and bright.
+    let shut = (t > 2.38 && t < 2.50) || (t > 3.28 && t < 3.62)
+    for side in 0..2 {
+        let g: f32 = if side == 0 { -1.0 } else { 1.0 }
+        let ex = g * 0.19
+        let ey: f32 = 0.035
+        if shut {
+            // Happy closed eyes: the smile tube turned over.
+            let lid = turn_z(at(v(ex, ey - 0.015, face_z(ex, ey) + 0.012)), 3.1415927).scaled(0.082, 0.082, 0.082)
+            s.instance(m.lid, part(h, lid), line)
+        } else {
+            let z = face_z(ex, ey)
+            s.instance(m.orb, part(h, ball(v(ex, ey, z - 0.022), 0.078, 0.092, 0.06)), dark)
+            s.instance(m.orb, part(h, ball(v(ex + 0.028, ey + 0.035, z + 0.040), 0.025, 0.025, 0.012)), glow(v(0.8, 0.8, 0.8), v(1.3, 1.3, 1.25)))
+            s.instance(m.orb, part(h, ball(v(ex - 0.026, ey - 0.032, z + 0.037), 0.011, 0.011, 0.008)), glow(v(0.8, 0.8, 0.8), v(0.8, 0.8, 0.8)))
+        }
+        let bx = g * 0.31
+        let by: f32 = -0.12
+        s.instance(m.orb, part(h, turn_y(ball(v(bx, by, face_z(bx, by) - 0.012), 0.082, 0.052, 0.03), g * 0.7)), pink)
+    }
+
+    // Muzzle, nose and a little smile.
+    let nz = face_z(0.0, -0.13)
+    s.instance(m.orb, part(h, ball(v(0.0, -0.205, nz - 0.07), 0.19, 0.135, 0.11)), skin)
+    let front = nz - 0.07 + 0.11
+    s.instance(m.orb, part(h, ball(v(0.0, -0.15, front - 0.008), 0.062, 0.042, 0.032)), pink)
+    for side in 0..2 {
+        let g: f32 = if side == 0 { -1.0 } else { 1.0 }
+        s.instance(m.thin, part(h, at(v(g * 0.038, -0.215, front - 0.002)).scaled(0.040, 0.040, 0.040)), line)
+    }
+
+    // Hooves come up and hook over the top edge of the scroll.
+    let grab = unit(t, 1.62, 2.12)
+    if grab > 0.0 {
+        let lift = pop(grab)
+        let hoof = gloss(rgb(112u8, 72u8, 56u8))
+        for side in 0..2 {
+            let g: f32 = if side == 0 { -1.0 } else { 1.0 }
+            let y = mix(0.75, 1.385, lift)
+            let x = g * 0.47
+            let zed = -0.16 * (1.0 - 4.0 * (x / 2.54) * (x / 2.54))
+            s.instance(m.orb, turn_z(ball(v(x, y, zed + 0.065), 0.135, 0.105, 0.095), g * 0.12), face)
+            s.instance(m.orb, ball(v(x - 0.055, y - 0.07, zed + 0.075), 0.068, 0.085, 0.08), hoof)
+            s.instance(m.orb, ball(v(x + 0.055, y - 0.07, zed + 0.075), 0.068, 0.085, 0.08), hoof)
+            s.instance(m.orb, ball(v(x * 1.02, y + 0.055, zed - 0.08), 0.12, 0.10, 0.17), wool)
+        }
+    }
+}
+
+// ---------- treasures ----------
+@derive(Copy)
+priv struct Hop {
+    start: f32
+    land: bloodshot.V3
+    size: f32
+    arc: f32
+    turn: f32
+    tint: bloodshot.V3
+    is_star: bool
+}
+
+priv fn hop_pose(q: Hop, t: f32) -> bloodshot.Transform3D {
+    let flight: f32 = 0.62
+    let u = unit(t, q.start, q.start + flight)
+    let side: f32 = if q.land.x < 0.0 { -1.0 } else { 1.0 }
+    let from = v(side * 1.02, 1.08, -0.34)
+    let x = mix(from.x, q.land.x, u) + side * 0.22 * std.f32.sin(u * 3.1415927)
+    let z = mix(from.z, q.land.z, smooth(u))
+    let base = mix(from.y, q.land.y, u) + q.arc * 4.0 * u * (1.0 - u)
+    // One small bounce on landing.
+    let after = unit(t, q.start + flight, q.start + flight + 0.28)
+    let y = base + 0.15 * 4.0 * after * (1.0 - after)
+    let squash = 1.0 - 0.22 * std.f32.sin(unit(t, q.start + flight - 0.02, q.start + flight + 0.1) * 3.1415927)
+    let grow = q.size * mix(0.4, 1.0, unit(t, q.start, q.start + 0.18))
+    let spin = (1.0 - out3(unit(t, q.start, q.start + flight + 0.35))) * 7.0
+    let lean: f32 = if q.is_star { 0.08 } else { 0.06 * q.turn }
+    let m = turn_y(at(v(x, y, z)), q.turn + spin)
+    let face: f32 = if q.is_star { -0.22 } else { 0.16 }
+    let m2 = turn_x(turn_z(m, spin * 0.35 + lean), face)
+    m2.scaled(grow / std.f32.sqrt(squash), grow * squash, grow / std.f32.sqrt(squash))
+}
+
+priv fn treasures(m: Stage3, mut s: bloodshot.Scene3D, t: f32, shutter: f32) {
+    let gold = rgb(250u8, 196u8, 62u8)
+    let hops = [
+        Hop { start: 1.90, land: v(2.02, 0.31, 0.55), size: 0.33, arc: 1.25, turn: -0.22, tint: gold, is_star: true }
+        Hop { start: 2.08, land: v(-1.16, 0.22, 0.98), size: 0.24, arc: 1.45, turn: 0.2, tint: rgb(72u8, 156u8, 232u8), is_star: false }
+        Hop { start: 2.24, land: v(1.38, 0.19, 1.18), size: 0.21, arc: 1.15, turn: -0.1, tint: rgb(96u8, 190u8, 104u8), is_star: false }
+        Hop { start: 2.40, land: v(-1.66, 0.17, 1.22), size: 0.19, arc: 1.55, turn: 0.28, tint: gold, is_star: true }
+        Hop { start: 2.56, land: v(2.40, 0.18, 1.02), size: 0.20, arc: 1.5, turn: 0.35, tint: rgb(180u8, 112u8, 224u8), is_star: false }
+        Hop { start: 2.70, land: v(-0.62, 0.14, 1.22), size: 0.16, arc: 1.2, turn: 0.4, tint: rgb(244u8, 126u8, 48u8), is_star: false }
+    ]
+    for i in 0..6u64 {
+        let q = hops[i]
+        if t < q.start { continue }
+        let mat = if q.is_star {
+            bloodshot.Material3D { albedo: q.tint, roughness: 0.34, metallic: 0.15, clearcoat: 0.5, coat_roughness: 0.1 }
+        } else {
+            bloodshot.Material3D { albedo: q.tint, roughness: 0.16, metallic: 0.25, clearcoat: 0.9, coat_roughness: 0.03 }
+        }
+        let mesh = if q.is_star { m.star } else { m.gem }
+        s.moving_instance(mesh, hop_pose(q, t), hop_pose(q, t + shutter), mat)
+    }
+    // Small stars that pop up in the air and stay, turning gently.
+    let sparks = [(2.90f32, -1.72f32, 2.12f32, -0.5f32, 0.15f32), (3.05, 1.70, 2.30, -0.5, 0.19), (3.20, 2.38, 1.68, -0.2, 0.10), (3.32, -1.15, 2.52, -0.6, 0.085)]
+    for i in 0..4u64 {
+        let (start, x, y, z, size) = sparks[i]
+        let u = unit(t, start, start + 0.45)
+        if u <= 0.0 { continue }
+        let r = size * pop(u)
+        let bob = 0.025 * std.f32.sin((t - start) * 3.0)
+        let pose = turn_z(turn_y(at(v(x, y + bob, z)), 0.5 * (1.0 - out3(u)) * 5.0), 0.2 - 0.6 * (1.0 - u)).scaled(r, r, r)
+        s.instance(m.star, pose, bloodshot.Material3D { albedo: gold, roughness: 0.3, metallic: 0.25, clearcoat: 0.6, coat_roughness: 0.08 })
+    }
+}
+
+// ---------- light and camera ----------
+priv fn camera(t: f32) -> bloodshot.Camera3D {
+    let u = smooth(unit(t, 0.0, 3.6))
+    let eye = v(0.0, mix(2.62, 2.48, u), mix(8.35, 7.75, u))
+    let aim = v(0.0, mix(1.10, 1.17, u), 0.0)
+    let focus = v(0.0, 1.5, 0.05).sub(eye).length()
+    bloodshot.Camera3D.photograph(eye, aim, focus, 0.24, 0.575, 4.5)
+}
+
+priv fn lights(m: Stage3, mut s: bloodshot.Scene3D, lit: f32) {
+    let up = v(0.0, 1.0, 0.0)
+    let room = mix(0.07, 1.0, lit)
+    // Warm key from the lamp side, soft fill from the right, a rim behind the lamb.
+    s.area_light(m.card, v(-3.1, 4.3, 3.9), v(0.0, 0.9, 0.0), up, 2.6, 2.6, k(v(255.0, 205.0, 150.0), room))
+    s.area_light(m.card, v(4.3, 2.4, 3.6), v(0.0, 1.0, 0.0), up, 3.0, 2.6, k(v(75.0, 96.0, 120.0), room))
+    s.area_light_onesided(m.card, v(1.7, 3.5, -1.5), v(0.0, 1.9, -0.4), up, 0.8, 0.8, k(v(40.0, 32.0, 22.0), room))
+    // The flame itself.
+    s.area_light(m.card, v(-1.62, 0.92, 0.42), v(-0.3, 0.45, 0.2), up, 0.34, 0.34, k(v(7.5, 4.0, 1.4), mix(0.55, 1.0, lit)))
+    s.area_light(m.card, v(-1.75, 0.78, -0.45), v(-2.2, 1.35, -2.7), up, 0.3, 0.3, k(v(15.0, 7.6, 2.6), mix(0.55, 1.0, lit)))
+}
+
+priv fn expose(r: Stage3, mut s: bloodshot.Scene3D, t: f32, shutter: f32, lit: f32) {
+    s.begin_shutter(camera(t), camera(t + shutter), bloodshot.Trace3D {
+        spp: 40u32, bounces: 4u32, sample_key: .Some(2027u64)
+        denoise_passes: 2u32, coverage_filter: 0.6
+        environment: bloodshot.v3(0.055, 0.075, 0.085), exposure: 1.08
+    })
+    set_the_table(r, mut s)
+    lamp(r, mut s, t, lit)
+    scroll(r, mut s, t)
+    lamb(r, mut s, t)
+    treasures(r, mut s, t, shutter)
+    lights(r, mut s, lit)
+}
+
+impl bloodshot.Painter for Stage3 {
+    fn draw(r: Stage3, sample: bloodshot.Sample, mut stage: bloodshot.Stage, mut v: ui.View<bloodshot.PreviewMsg>) {
+        v.stack("lamb and scroll", ui.Box { w: ui.Sizing.Fill, h: ui.Sizing.Fill }) { mut _v =>
+            let t = bloodshot.secs(sample.t_ns)
+            let lit = smooth(unit(t, 0.0, 0.85))
+            expose(r, mut stage.scene3d, t, stage.shutter_s, lit)
+            stage.set_cinema_grade(bloodshot.gpu.CinemaGrade {
+                log_contrast: 1.04, bloom_threshold: 1.25, bloom_intensity: 0.12
+                bloom_radius_px: 16.0, vignette: 0.2
+            })
+        }
+    }
+}
+
+priv fn film() -> bloodshot.Scene<Stage3> fails { bloodshot.Error } {
+    let g = bloodshot.Geometry3D {}
+    let rig = Stage3 {
+        orb: g.add(bloodshot.Mesh3D.sphere(1.0, 3))
+        sheet: g.add(sheet())
+        roller: g.add(roller())
+        wound: g.add(wound())
+        lamp: g.add(lamp_body())
+        spout: g.add(spout())
+        flame: g.add(flame())
+        handle: g.add(bloodshot.Mesh3D.ring(0.10, 0.17, 0.08, 0.035, 48))
+        thin: g.add(arc(0.20))
+        lid: g.add(arc(0.24))
+        vine: g.add(vine())
+        leaf: g.add(leaflet())
+        star: g.add(star())
+        gem: g.add(jewel())
+        table: g.add(bloodshot.Mesh3D.slab(v(14.0, 0.4, 5.6), 0.08))
+        wall: g.add(bloodshot.Mesh3D.slab(v(18.0, 9.0, 0.2), 0.02))
+        card: g.add(bloodshot.Mesh3D.panel())
+    }
+    let seq = bloodshot.Seq.new()
+    let _ = seq.beat("Lamp")
+    seq.seek(bloodshot.ms(350))
+    let _ = seq.beat("Scroll")
+    seq.seek(bloodshot.ms(1280))
+    let _ = seq.beat("Lamb")
+    seq.seek(bloodshot.ms(1900))
+    let _ = seq.beat("Treasures")
+    seq.seek(bloodshot.ms(3250))
+    let _ = seq.beat("Smile")
+    seq.seek(bloodshot.ms(LENGTH_MS))
+    bloodshot.Scene<Stage3> {
+        title: "Lamb and scroll", duration_ns: bloodshot.ms(LENGTH_MS), rig: move rig, geometry: move g
+        spec: bloodshot.CanvasSpec.hd1080p60(), tl: seq.compile_timeline()?, audio: []
+    }
+}
+
+priv fn run(args: Vec<str>) -> u8 needs {
+    std.sys.Fs, std.sys.Process, std.sys.Env, std.sys.Stdio, std.sys.Clock,
+    ui.WindowHost, bloodshot.Host, bloodshot.TextHost
+} {
+    let params = try { bloodshot.FilmParams.parse(args)? } catch { u => return cli.report(u) }
+    try {
+        params.apply_cli_overrides()?
+        let .Some(opts) = params.finish()? else { return 0u8 }
+        bloodshot.run_scene_cli(film()?, opts)
+    } catch {
+        e => { std.sys.Stdio.eprintln("phucam_lamb: ${e.detail}"); 1u8 }
+    }
+}
+
+pub fn main() -> u8 {
+    provide { bloodshot.FilmHost } {
+        run(std.os.args())
+    }
+}

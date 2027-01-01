@@ -1,0 +1,75 @@
+namespace parable_pairs
+
+test "a draw never takes two of one group" (seed: u64) {
+    let round = start([1, 1, 0, 0, 2], 4, seed)
+    assert round.total == 4
+    let ones: u64 = 0
+    for i in 0..4 {
+        if round.items[i] < 2 { ones += 1 }
+    }
+    assert ones == 1
+    assert start([1, 1, 0, 0, 2], 5, seed).total == 4
+}
+
+test "each item and each meaning is on the board once" (seed: u64) {
+    let groups: Vec<u32> = Vec.filled(20, 0)
+    let round = start(groups, 7, seed)
+    assert round.total == 7
+    for i in 0..7 {
+        for j in 0..i {
+            assert round.items[i] != round.items[j]
+            assert round.meanings[i] != round.meanings[j]
+        }
+        assert round.meanings[i] < 7
+    }
+}
+
+test "a round asked for more than fits is cut to the most" {
+    let groups: Vec<u32> = Vec.filled(20, 0)
+    assert start(groups, 99, 1).total == 7
+    assert start([], 5, 1).total == 0
+}
+
+/// The meaning card that belongs to this item card.
+fn meaning_of(round: Round, item: u32) -> u32 {
+    for i in 0..7 {
+        if round.meanings[i] == item { return i.to_u32() }
+    }
+    99
+}
+
+test "a whole round with one wrong try" (seed: u64) {
+    let round = start([0, 0, 0, 0, 0], 3, seed)
+    assert tap_meaning(mut round, 0) == NO_ITEM
+    assert tap_item(mut round, 0) == PICKED
+    assert tap_item(mut round, 0) == DROPPED
+    assert tap_item(mut round, 1) == PICKED
+    assert tap_item(mut round, 0) == PICKED
+    let other = meaning_of(round, 1)
+    assert tap_meaning(mut round, other) == WRONG
+    let own = meaning_of(round, 0)
+    assert tap_meaning(mut round, own) == NO_ITEM
+    for i: u32 in 0..3 {
+        assert tap_item(mut round, i) == PICKED
+        let m = meaning_of(round, i)
+        assert tap_meaning(mut round, m) == (if i == 2 { FINISHED } else { RIGHT })
+        assert tap_item(mut round, i) == IGNORED
+        assert tap_meaning(mut round, m) == IGNORED
+    }
+    assert score(round) == 2
+}
+
+test "cards that are not on the board do nothing" {
+    let round = start([0, 0, 0], 3, 1)
+    assert tap_item(mut round, 3) == IGNORED
+    assert tap_meaning(mut round, 7) == IGNORED
+}
+
+test "the score never goes below zero" {
+    let round = Round.default()
+    round.total = 3
+    round.wrong = 9
+    assert score(round) == 0
+    round.wrong = 2
+    assert score(round) == 1
+}

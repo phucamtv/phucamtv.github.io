@@ -7,6 +7,7 @@
 .hs,.hs-dialog{
   --hs-paper:#F4E9CD; --hs-card:#FBF4E1; --hs-ink:#2B2314; --hs-ink-2:#55482E; --hs-line:#C2A870; --hs-edge:#7C6736;
   --hs-forest:#1F4D34; --hs-on-forest:#FBF4E1; --hs-gold:#7A5510; --hs-gold-bright:#D3A343; --hs-teal:#14424D; --hs-bad:#8F2F12;
+  --hs-film:#081D12; --hs-on-film:#FBF4E1;   /* the welcome film looks the same in both themes */
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hs,:root:not([data-theme="light"]) .hs-dialog{
   --hs-paper:#16211B; --hs-card:#1F2D25; --hs-ink:#F3EAD2; --hs-ink-2:#D0C5A6; --hs-line:#4C604F; --hs-edge:#8FA08A;
@@ -43,7 +44,17 @@
 
 /* welcome */
 .hs-welcome{text-align:center}
-.hs-land{display:block;width:100%;height:auto;border-radius:var(--radius-sm)}
+/* The welcome film (intro.js), in a box of its own size from the start. Its first
+   frame is --hs-film; the still waits, 4 s at the most, for the script to choose. */
+.hs-intro{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:var(--radius-sm);background:var(--hs-film)}
+.hs-intro img,.hs-intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.js .hs-intro:not([data-state]) img{animation:hs-wait 4s step-end}
+.hs-intro[data-state$=playing] img{visibility:hidden}
+@keyframes hs-wait{from{visibility:hidden}}
+.hs-replay{position:absolute;top:0;right:0;width:var(--hit);height:var(--hit);display:grid;place-items:center;border-radius:var(--radius-full);cursor:pointer}
+.hs-replay[hidden],.hs-intro[data-state=playing] .hs-replay{display:none}
+.hs .hs-replay:focus-visible{outline:2px solid var(--hs-on-film);outline-offset:-3px}
+.hs-replay svg{width:32px;height:32px;padding:6px;border-radius:var(--radius-full);background:color-mix(in srgb,var(--hs-film) 70%,transparent);fill:none;stroke:var(--hs-on-film);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .hs-title{font-size:var(--f-3xl);color:var(--hs-forest);line-height:1.15}
 .hs-sub{font-family:var(--font-display);font-style:italic;font-size:var(--f-lg);color:var(--hs-gold);margin-top:calc(-1 * var(--space-2))}
 .hs-pitch{color:var(--hs-ink-2)}
@@ -203,7 +214,7 @@ body.hs-kbd .hs-question .hs-emblem,body.hs-kbd .hs-question .hs-pips,body.hs-kb
 body.hs-kbd .top{position:static}
 body.hs-kbd .hs-question .hs-card{padding:var(--space-3)}
 @media (max-height:600px){.hs-question .hs-emblem{display:none}}
-@media (max-height:700px){.hs-land{height:26vh;object-fit:cover}}
+@media (max-height:700px){.hs-intro{aspect-ratio:auto;height:26vh}}
 @media (max-width:380px){
   #hs{margin-inline:-6px}
   .hs-screen{padding:var(--space-2)}

@@ -14,6 +14,8 @@ site already had (Hugo). The generated data is committed.
 | `scripts/hidden-scrolls/content.mjs` | parser and validator |
 | `scripts/hidden-scrolls/schedule.mjs` | picks each day's seven questions |
 | `scripts/hidden-scrolls/art.py`, `og.mjs` | draw the landscape and the link preview |
+| `scripts/hidden-scrolls/intro/` | the welcome film: Blood source for [Bloodshot](https://github.com/anomalyco/bloodshot); `render.sh <bloodshot checkout>` renders it again |
+| `assets/games/intro/` | the rendered film and its still, published under fingerprinted names |
 | `static/games/hidden-scrolls/data/` | generated: `index.json`, `schedule/`, `q/`, `entities.json`, `vocabulary.json` |
 | `static/games/js/hidden-scrolls/` | ES modules; `app.js` draws, the rest is DOM-free and tested. Built pages load a fingerprinted bundle of them (`layouts/partials/ui/game-js.html`); `hugo server` loads the files themselves |
 | `assets/css/hidden-scrolls.css` | game styles, loaded on `/games/` only |
@@ -37,8 +39,14 @@ site already had (Hugo). The generated data is committed.
   missing. It also fails if the English verse does not show the answer (`een=`
   gives the words), unless the entry says the translations differ (`endiff=`),
   in which case English mode says so under the verse.
-- **Artwork** is original, drawn in code (`art.py`, `art.js`). Fonts are the
-  site's (Alegreya and Be Vietnam Pro, SIL OFL, from Google Fonts).
+- **Artwork** is original, drawn in code (`art.py`, `art.js`, `intro/lamb.blood`).
+  Fonts are the site's (Alegreya and Be Vietnam Pro, SIL OFL, from Google Fonts).
+- **The welcome film** (a scroll rolls open by lamp light, a lamb peeks over it)
+  sits in the welcome card's picture slot, so it pushes nothing down and is gone
+  once a round starts. It plays muted, once a UTC day (`localStorage` key
+  `hs-intro`), and rests on its last frame; `intro.js` does not fetch it for
+  reduced motion, data saving or a second visit. No figure of God, no words and
+  no sound in it.
 - **Its own colour tokens** (`--hs-*`), as the art direction calls for parchment,
   forest, gold and teal. Type, sizes, targets and page frame are the site's.
 

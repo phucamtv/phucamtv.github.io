@@ -12,10 +12,10 @@ import {
 import { shareText, formatNumber } from './share.js';
 import { STRINGS, CATEGORY_NAMES } from './i18n.js';
 import { emblem, gem } from './art.js';
+import { createIntro } from './intro.js';
 
 const root = document.getElementById('hs');
 const BASE = root.dataset.base;
-const ART = root.dataset.art;
 const CONTACT = 'contact@phucamtv.com';
 
 const params = new URLSearchParams(location.search);
@@ -24,6 +24,7 @@ const preview = isDate(params.get('preview')) && params.get('preview') !== utcDa
 const storage = (() => { try { return window.localStorage; } catch { return null; } })();
 const KEY = preview ? 'hs-preview-v1' : 'hs-v1';
 const store = createStore(KEY, storage);
+const intro = createIntro(root.querySelector('.hs-intro'), storage);
 /* parsing a year of history for every label is slow: read once per screen */
 let cached = null;
 const state = () => cached || (cached = store.read());
@@ -118,7 +119,6 @@ function welcome() {
   const run = data.runs[date];
   const found = Object.keys(data.found).length;
   return `<div class="hs-screen hs-welcome">
-    <img class="hs-land" src="${ART}landscape.svg" alt="" width="640" height="360">
     <p class="hs-eyebrow">${t().daily} · ${esc(t().challenge(challengeNumber(date)))} · ${prettyDate(date)}</p>
     <h1 class="hs-title" tabindex="-1">${t().name}</h1>
     <p class="hs-sub" lang="${lang() === 'vi' ? 'en' : 'vi'}">${t().otherName}</p>
@@ -325,6 +325,11 @@ function draw({ focus = false } = {}) {
   document.body.classList.toggle('hs-playing', screen === 'asking' || screen === 'revealed');
   document.body.classList.toggle('hs-busy', screen !== 'ready' && screen !== 'results');
   if (screen !== 'asking') document.body.classList.remove('hs-kbd');
+  if (screen === 'ready') {
+    intro.label(t().replay);
+    root.querySelector('.hs-welcome').prepend(intro.el);
+    intro.play();
+  } else intro.stop();
 
   if (screen === 'asking') {
     drawn = run.i;
@@ -537,6 +542,7 @@ addEventListener('popstate', () => { if (view) { view = null; show({ focus: true
 
 const actions = {
   start: begin,
+  replay: () => intro.play(true),
   retry: () => boot(),
   how: howToPlay,
   lang: el => { update(d => { d.lang = el.dataset.val; }); draw(); root.querySelector(`[data-hs="lang"][data-val="${el.dataset.val}"]`)?.focus(); },
