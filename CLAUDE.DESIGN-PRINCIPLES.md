@@ -54,6 +54,11 @@ label for the phone back link.
 `.btn` (`.fill`, `.quiet`), `.chips`/`.chip`, `.seg`, `.panel`, `.resume`,
 `.memory`, `.quote`, `h3.stalk`, `.nums`.
 
+Trường Sa-bát alone dresses as a classroom in the vineyard: `.board` (on
+`.panel.deep`), `.sheet` (ruled lesson list, `ss/lessons.html`), `.flash` (memory
+verse card) and `.vo` (quarter cover, `ss/cover.html`). Board and cover colours
+are tokens: `--color-board*`, `--color-q1 … q4`.
+
 ## Behaviour
 
 - **Server-render everything.** Links are real links and pages read without

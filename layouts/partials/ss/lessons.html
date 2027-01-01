@@ -1,7 +1,25 @@
-{{- /* Lesson rows of one quarter. Context (dict "quarter" page "cur" url). */ -}}
-{{- $cur := .cur -}}
-<ul class="rows">
-  {{- range .quarter.Sections.ByWeight }}
-  <li>{{ partial "ui/row.html" (dict "href" .RelPermalink "title" (cond (ne .Params.lesson nil) (printf "%v. %s" .Params.lesson .Title) .Title) "sub" (replace (.Params.dateRange | default "") "Tháng" "tháng") "cur" (eq .RelPermalink $cur) "lesson" true) }}</li>
+{{- /* The lessons of one quarter as notebook sheets. Context (dict "quarter" page "cur" url "months" bool):
+       months gives each month its own sheet and names the memory verse of each lesson. */ -}}
+{{- $cur := .cur -}}{{- $months := .months -}}
+{{- $dates := dict -}}
+{{- if $months -}}
+  {{- range where (partialCached "data/quarters.html" "all") "url" .quarter.RelPermalink -}}
+    {{- range .lessons }}{{ $dates = merge $dates (dict .url .date) }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- $groups := slice -}}{{- $name := "" -}}{{- $rows := slice -}}
+{{- range .quarter.Sections.ByWeight -}}
+  {{- $m := "" -}}
+  {{- with index $dates .RelPermalink }}{{ $m = printf "Tháng %d" (int (time.AsTime .).Month) }}{{ end -}}
+  {{- if and $rows (ne $m $name) }}{{ $groups = $groups | append (dict "name" $name "rows" $rows) }}{{ $rows = slice }}{{ end -}}
+  {{- $name = $m -}}{{- $rows = $rows | append . -}}
+{{- end -}}
+{{- if $rows }}{{ $groups = $groups | append (dict "name" $name "rows" $rows) }}{{ end -}}
+{{- range $groups }}
+{{ with .name }}<h3 class="tab">{{ . }}</h3>{{ end }}
+<ol class="sheet">
+  {{- range .rows }}
+  {{ partial "ss/lesson-row.html" (dict "page" . "cur" $cur "verse" $months) }}
   {{- end }}
-</ul>
+</ol>
+{{- end }}

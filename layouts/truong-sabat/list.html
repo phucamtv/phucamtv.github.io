@@ -1,28 +1,24 @@
 {{ define "main" }}
-<div class="narrow mid">
-  <div class="phead"><h1>{{ .Title }}</h1></div>
-  {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+{{- $quarters := partialCached "data/quarters.html" "all" }}
+<div class="term">
   {{- if eq .Path "/truong-sabat" }}
+    <div class="phead"><h1>{{ .Title }}</h1></div>
+    {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
     {{ partial "ss/panel.html" (index (partialCached "data/quarter-windows.html" "all") 0).q }}
     {{- range sort .Sections "Title" "desc" }}
-    <section class="sec"><h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-      <ul class="rows">
-        {{- range sort .Sections "Params.weight" "desc" }}
-        {{- $u := .RelPermalink }}
-        {{- $sub := printf "%d bài học" (len .Sections) }}
-        {{- range where (partialCached "data/quarters.html" "all") "url" $u }}
-          {{- $a := time.AsTime .start }}{{ $b := time.AsTime .end }}
-          {{- $sub = printf "%s · %d tháng %d – %d tháng %d" $sub $a.Day (int $a.Month) $b.Day (int $b.Month) }}
-        {{- end }}
-        <li>{{ partial "ui/row.html" (dict "href" $u "title" .Title "sub" $sub "t" true) }}</li>
-        {{- end }}
-      </ul>
+    {{- $y := int .File.ContentBaseName }}
+    <section class="sec year"><h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      <ul class="shelf">{{ range sort (where $quarters "y" $y) "q" }}<li data-q="{{ .q }}">{{ partial "ss/cover.html" . }}</li>{{ end }}</ul>
     </section>
     {{- end }}
   {{- else }}
+    <div class="phead"><p class="eyebrow">Trường Sa-bát</p><h1>Năm {{ .Title }}</h1></div>
+    {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
     {{- range sort .Sections "Params.weight" "desc" }}
-    <section class="sec"><h2 class="quarter-h"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-      {{ partial "ss/lessons.html" (dict "quarter" . "cur" "") }}
+    {{- $quarter := . }}
+    <section class="sec termbook"><h2 class="sr">{{ .Title }}</h2>
+      {{- range where $quarters "url" .RelPermalink }}<div>{{ partial "ss/cover.html" . }}</div>{{ end }}
+      <div>{{ partial "ss/lessons.html" (dict "quarter" $quarter "cur" "") }}</div>
     </section>
     {{- end }}
   {{- end }}

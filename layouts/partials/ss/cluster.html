@@ -1,0 +1,14 @@
+{{- /* A bunch of grapes in chalk, one for each week; ss.js colours the weeks gone by.
+       Decoration: the same thing is said in words beside it. Context = a quarter of data/quarters.html. */ -}}
+{{- $left := .weeks -}}{{- $n := 0 -}}
+<svg class="cluster" data-start="{{ .start }}" viewBox="0 0 200 222" aria-hidden="true">
+  <g class="chalk"><path d="M100 60C101 42 98 26 104 8M103 30C124 34 138 22 150 26S160 48 146 46S138 32 148 34"/><path d="M98 34C84 36 80 28 66 30C68 24 60 20 50 20C58 14 56 6 62 2C68 8 76 4 82 8C90 12 90 24 98 34ZM96 32C86 24 76 18 64 14"/></g>
+  {{- range $row, $size := slice 5 4 3 2 1 }}
+  {{- $c := cond (lt $left $size) $left $size }}
+  {{- range $j := seq 0 (sub $c 1) }}{{ if gt $c 0 }}
+  {{- $n = add $n 1 }}{{ $x := add (sub 100 (mul (sub $c 1) 18)) (mul $j 36) }}{{ $y := add 78 (mul $row 32) }}
+  <g class="grape"><circle cx="{{ $x }}" cy="{{ $y }}" r="16.5"/><text x="{{ $x }}" y="{{ add $y 5 }}">{{ $n }}</text></g>
+  {{- end }}{{ end }}
+  {{- $left = sub $left $c }}
+  {{- end }}
+</svg>

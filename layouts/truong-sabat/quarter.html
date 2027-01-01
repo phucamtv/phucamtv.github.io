@@ -1,8 +1,53 @@
 {{ define "main" }}
-<div class="narrow mid">
-  <div class="phead"><p class="eyebrow">Quý học</p><h1>{{ .Title }}</h1></div>
-  {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
-  <section class="sec" style="margin-top:0"><h2>Các bài học</h2>{{ partial "ss/lessons.html" (dict "quarter" . "cur" "") }}</section>
+{{- $url := .RelPermalink }}
+{{- $q := false }}{{ $newer := false }}{{ $older := false }}
+{{- $all := partialCached "data/quarters.html" "all" }}{{- /* newest first */ -}}
+{{- range $i, $x := $all }}
+  {{- if eq $x.url $url }}
+    {{- $q = $x }}
+    {{- if gt $i 0 }}{{ $newer = index $all (sub $i 1) }}{{ end }}
+    {{- if lt (add $i 1) (len $all) }}{{ $older = index $all (add $i 1) }}{{ end }}
+  {{- end }}
+{{- end }}
+{{- $lessons := .Sections.ByWeight }}
+<div class="term">
+  {{- with $q }}
+  {{- $a := time.AsTime .start }}{{ $b := time.AsTime .end }}
+  <header class="panel deep board" id="quarter" data-start="{{ .start }}" data-weeks="{{ .weeks }}">
+    <div class="bhead"><p class="eyebrow">{{ .short }}</p><h1>{{ .theme | default .title }}</h1>
+      <p>{{ .weeks }} bài học, từ {{ $a.Day }} tháng {{ int $a.Month }} đến {{ $b.Day }} tháng {{ int $b.Month }}</p></div>
+    <div class="bfoot">
+      <p id="q-state" hidden></p>
+      {{- with index $lessons 0 }}
+      <a class="btn fill" id="q-go" href="{{ .RelPermalink }}">Mở bài {{ .Params.lesson }}</a>
+      {{- end }}
+    </div>
+    {{ partial "ss/cluster.html" . }}
+  </header>
+  {{- else }}
+  <div class="phead"><h1>{{ .Title }}</h1></div>
+  {{- end }}
+  {{ with .Content }}<div class="prose sec">{{ . }}</div>{{ end }}
+  <div class="reader sec">
+    <section aria-labelledby="h-bai"><h2 id="h-bai">Các bài học</h2>{{ partial "ss/lessons.html" (dict "quarter" . "cur" "" "months" true) }}</section>
+    {{- if where $lessons "Params.memoryVerse" "ne" nil }}
+    <section aria-labelledby="h-the"><h2 id="h-the">Thẻ câu gốc</h2>
+      <p class="note">Nhìn địa chỉ, thử đọc thuộc câu Kinh Thánh, rồi mở thẻ để xem lại.</p>
+      <ol class="flashes">
+        {{- range $lessons }}{{ $n := .Params.lesson }}{{ $ref := .Params.memoryVerseRef }}{{ with .Params.memoryVerse }}
+        <li><details class="flash"><summary><span class="n">{{ $n }}</span><span>{{ with $ref }}{{ replaceRE `,(\S)` ", $1" . }}{{ else }}Câu gốc bài {{ $n }}{{ end }}</span></summary>
+          <p class="quote">“{{ trim . `"“” ` }}”</p>{{ with $ref }}<p>{{ range partial "data/refs.html" . }}{{ if .url }}<a class="ref" href="{{ .url }}" data-act="ref" data-ref="{{ .label }}">Mở {{ .label }}</a> {{ end }}{{ end }}</p>{{ end }}
+        </details></li>
+        {{- end }}{{ end }}
+      </ol>
+    </section>
+    {{- end }}
+  </div>
+  {{- if or $older $newer }}
+  <nav class="sec" aria-labelledby="h-khac"><h2 id="h-khac">{{ if not $newer }}Quý trước{{ else if not $older }}Quý sau{{ else }}Quý trước và quý sau{{ end }}</h2>
+    <ul class="shelf">{{ range slice $older $newer }}{{ with . }}<li>{{ partial "ss/cover.html" . }}</li>{{ end }}{{ end }}</ul>
+  </nav>
+  {{- end }}
   {{- with .Params.source }}
   <p class="note sec">Nguồn: {{ with $.Params.sourceUrl }}<a href="{{ . }}" rel="noopener" target="_blank">{{ $.Params.source }}</a>{{ else }}{{ . }}{{ end }}</p>
   {{- end }}

@@ -1,0 +1,3 @@
+{{- /* One lesson on a notebook sheet. Context (dict "page" lesson "cur" url "verse" bool). */ -}}
+{{- $p := .page -}}
+<li><a class="les" href="{{ $p.RelPermalink }}"{{ if eq $p.RelPermalink .cur }} aria-current="page"{{ end }} data-lesson><span class="n">{{ $p.Params.lesson }}<span class="sr">.</span></span><span class="what"><b>{{ $p.Title }}</b><small>{{ replace ($p.Params.dateRange | default "") "Tháng" "tháng" }}</small>{{ if .verse }}{{ with $p.Params.memoryVerseRef }}<small>Câu gốc: {{ replaceRE `,(\S)` ", $1" . }}</small>{{ end }}{{ end }}</span><i class="go" aria-hidden="true"></i></a></li>
