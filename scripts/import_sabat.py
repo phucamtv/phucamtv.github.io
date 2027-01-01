@@ -23,6 +23,9 @@ DAY_FILES = [
 
 VIET_MONTHS = {i: f"Tháng {i}" for i in range(1, 13)}
 
+# English words inside cited book titles that the broken-caps rule must leave alone.
+ENGLISH_HYPHENATED = {"Re-Establishing", "End-Time", "Seventh-Day"}
+
 # Quarters whose day titles should be re-title-cased (fix lowercase đ/ơ/ă at word starts).
 FIX_DAY_TITLE_CASE = {"2024-01", "2020-03", "2021-01", "2021-02", "2022-02", "2023-03"}
 
@@ -304,6 +307,21 @@ LESSON_TITLE_OVERRIDES = {
         12: "Mặc khải tiên tri về thời kỳ cuối cùng",
         13: "Phước lành từ lời tiên tri",
     },
+    "2027-01": {
+        1:  "Giải nghĩa những lời tiên tri về ngày sau rốt",
+        2:  "Đa-ni-ên 2 & 7 - Những điều căn bản trong các lời tiên tri về kỳ sau rốt",
+        3:  "Con Người và sự phán xét sau cùng",
+        4:  "Đa-ni-ên 8: Tướng cơ binh trên trời",
+        5:  "Đa-ni-ên 9: Sự đến của Đấng Mê-si",
+        6:  "Ngày Đại Lễ Chuộc Tội trong kỳ sau rốt",
+        7:  "Ma-thi-ơ 24: Bài giảng về lời tiên tri trong Khải Huyền",
+        8:  "Con Trẻ, Hội Thánh, và con rồng: Khải Huyền 12",
+        9:  "Con rồng tranh chiến cùng dân còn sót lại: phần 1",
+        10: "Con rồng tranh chiến cùng dân còn sót lại: phần 2",
+        11: "Sứ điệp ba thiên sứ: Khải Huyền 14:1-12",
+        12: "Đỉnh điểm của sự trông đợi: niềm hy vọng phước hạnh",
+        13: "Chuẩn bị cho sự kết thúc của kỳ sau rốt",
+    },
 }
 
 # Manual memory-verse overrides: (verse, reference). Source occasionally has a wrong
@@ -551,6 +569,86 @@ DAY_TITLE_OVERRIDES = {
         (13, 6): "Lời kêu gọi hiệp nhất trong Đấng Cơ-đốc",
         (13, 7): "Thử lại lần nữa",
     },
+    "2027-01": {
+        (1, 2): "Lịch sử tổng quan",
+        (1, 3): "Phương pháp giải nghĩa của Đức Chúa Giê-su",
+        (1, 4): "Giải nghĩa các biểu tượng (Đa-ni-ên 2:38; Đa-ni-ên 8:21; Khải Huyền 12:9; Khải Huyền 17:15)",
+        (1, 5): "Quan điểm của Phao-lô về lời tiên tri",
+        (1, 6): "Đấng Cơ-đốc là trung tâm của sự giải nghĩa (Lu-ca 24:27; Giăng 5:39)",
+        (1, 7): "Nghiên cứu bổ túc",
+        (2, 2): "Hai sự hiện thấy song song",
+        (2, 3): "Con thú thứ tư",
+        (2, 4): "Chiếc sừng nhỏ: phần 1",
+        (2, 5): "Chiếc sừng nhỏ: phần 2",
+        (2, 6): "Lời tiên tri về thời kỳ đầu của kỳ sau rốt",
+        (2, 7): "Nghiên cứu bổ túc",
+        (3, 2): "Đức Chúa Trời là Đấng phán xét",
+        (3, 3): "Tiến trình xét xử",
+        (3, 4): "Giờ phán xét đã đến",
+        (3, 5): "Phán xét kẻ ác",
+        (3, 6): "Mục đích của sự phán xét",
+        (3, 7): "Nghiên cứu bổ túc",
+        (4, 2): "Xét lại lịch sử thế giới (Đa-ni-ên 8:1-14)",
+        (4, 3): "Chiếc sừng nhỏ: phần 1 (Đa-ni-ên 8:9,10,23-25)",
+        (4, 4): "Chiếc sừng nhỏ: phần 2 (Đa-ni-ên 8:10-12)",
+        (4, 5): "Chức vụ thầy tế lễ giả (Đa-ni-ên 8:11-13)",
+        (4, 6): "Cho đến 2.300 buổi chiều và buổi mai (Đa-ni-ên 8:14)",
+        (4, 7): "Nghiên cứu bổ túc",
+        (5, 2): "Lời cầu nguyện của Đa-ni-ên (Đa-ni-ên 9:1-19)",
+        (5, 3): "Đa-ni-ên 8 và 9: Những mắt xích kết nối (Đa-ni-ên 8:26,27; Đa-ni-ên 9:23-27)",
+        (5, 4): "Bảy mươi tuần lễ",
+        (5, 5): "Sự đến của Đấng Mê-si (Đa-ni-ên 9:25-27)",
+        (5, 6): "Niên đại của 70 tuần lễ (E-xơ-ra 7, Đa-ni-ên 9:25)",
+        (5, 7): "Nghiên cứu bổ túc",
+        (6, 2): "Đền thánh dưới đất và đền thánh trên trời",
+        (6, 3): "Các nghi lễ hằng ngày (Đa-ni-ên 8:11,12; Rô-ma 8:34; Hê-bơ-rơ 5:1; Hê-bơ-rơ 7:25)",
+        (6, 4): "Ngày Đại Lễ Chuộc Tội: phần 1",
+        (6, 5): "Ngày Đại Lễ Chuộc Tội: phần 2",
+        (6, 6): "Ý nghĩa của Ngày Đại Lễ Chuộc Tội trong ngày sau rốt",
+        (6, 7): "Nghiên cứu bổ túc",
+        (7, 2): "Đức Chúa Giê-su và tương lai của dân sự Ngài (Ma-thi-ơ 24:1–3)",
+        (7, 3): "Dấu hiệu của thời kỳ cuối cùng (Ma-thi-ơ 24:4–14)",
+        (7, 4): "Sự sụp đổ của Giê-ru-sa-lem (Ma-thi-ơ 24:1–20)",
+        (7, 5): "Dấu hiệu Đức Chúa Giê-su tái lâm: phần 1 (Ma-thi-ơ 24:21–31)",
+        (7, 6): "Một dấu hiệu khác về sự tái lâm: phần 2 (Ma-thi-ơ 24:29-31)",
+        (7, 7): "Nghiên cứu bổ túc",
+        (8, 2): "Người đàn bà và Con Trẻ (Khải Huyền 12:1,2)",
+        (8, 3): "Con Trẻ và con rồng (Khải Huyền 12:3-5)",
+        (8, 4): "Trận chiến trên trời (Khải Huyền 12:7–12)",
+        (8, 5): "Người đàn bà và con rồng (Khải Huyền 12:6, 13-16)",
+        (8, 6): "Con rồng và Hội Thánh còn sót lại (Khải Huyền 12:17)",
+        (8, 7): "Nghiên cứu bổ túc",
+        (9, 2): "Sự mô tả con thú từ biển",
+        (9, 3): "Những điều về con thú (Khải Huyền 13:2,4)",
+        (9, 4): "Sự phạm thượng của con thú (Khải Huyền 13:5-7)",
+        (9, 5): "Quyển sách của con thú",
+        (9, 6): "Lời khích lệ",
+        (9, 7): "Nghiên cứu bổ túc",
+        (10, 2): "Sự mô tả con thú từ đất",
+        (10, 3): "Sự liên minh của hai con thú (Khải Huyền 13:12)",
+        (10, 4): "Chủ nghĩa duy linh và các con thú: các phép lạ (Khải Huyền 13:13,14)",
+        (10, 5): "Tượng con thú (Khải Huyền 13:14,15)",
+        (10, 6): "Dấu và số của con thú (Khải Huyền 13:16–18, Khải Huyền 14:1)",
+        (10, 7): "Nghiên cứu bổ túc",
+        (11, 2): "Sứ mạng toàn cầu: Si-ôn và Ha-ma-ghê-đôn (Khải Huyền 14:1-5, Khải Huyền 16:12-16)",
+        (11, 3): "Ấn của Đức Chúa Trời và dân còn sót lại (Khải Huyền 7:2–4; Khải Huyền 14:1–5)",
+        (11, 4): "Sứ điệp thiên sứ thứ nhất (Khải Huyền 14:6,7)",
+        (11, 5): "Sứ điệp thiên sứ thứ hai (Khải Huyền 14:8)",
+        (11, 6): "Sứ điệp thiên sứ thứ ba (Khải Huyền 14:9-12)",
+        (11, 7): "Nghiên cứu bổ túc",
+        (12, 2): "Đấng sẽ đến",
+        (12, 3): "Sự hiện ra vinh hiển và toàn cầu",
+        (12, 4): "Sự hiện diện đầy quyền năng vì dân sự Ngài",
+        (12, 5): "Sự hiện diện quyền năng chống nghịch lại kẻ thù của Ngài",
+        (12, 6): "Trở lại Ê-đen",
+        (12, 7): "Nghiên cứu bổ túc",
+        (13, 2): "Lời mời gọi",
+        (13, 3): "Đáp lại lời mời gọi",
+        (13, 4): "Hòa hợp với Đức Chúa Trời",
+        (13, 5): "Tăng trưởng trong Đấng Cơ-đốc",
+        (13, 6): "Đồng đi cùng Đức Chúa Trời (Sáng-thế Ký 5:18–24)",
+        (13, 7): "Nghiên cứu bổ túc",
+    },
 }
 
 
@@ -627,9 +725,12 @@ def apply_terminology(text):
         ("Ê Xê Chia", "Ê-xê-chia"),
         ("San Chê Ríp", "San-chê-ríp"),
         ("Gia Cốp", "Gia-cốp"),
+        ("Ba-Tư", "Ba Tư"),
     ]
     for pat, repl in proper_nouns:
         text = re.sub(re.escape(pat), repl, text)
+    # English titles keep their possessive: “Christ’s Ministry in the Heavenly Sanctuary”
+    text = re.sub(r"Cơ-đốc(['’]s)\b", r"Christ\1", text)
     # Words with 2+ uppercase letters AND (non-ASCII char OR a hyphen): lowercase
     # everything after the first letter. Catches 'ĐOạn'→'Đoạn', 'ĐỨC'→'Đức',
     # 'Phi-E-Rơ'→'Phi-e-rơ', 'Si-Na-I'→'Si-na-i' (transliterated names with no
@@ -637,6 +738,8 @@ def apply_terminology(text):
     # a non-ASCII character nor a hyphen.
     def _fix_broken_caps(m):
         w = m.group(0)
+        if w in ENGLISH_HYPHENATED:
+            return w
         upper = sum(1 for c in w if c.isupper())
         if upper >= 2 and (any(ord(c) > 127 for c in w) or '-' in w):
             return w[0] + w[1:].lower()
@@ -665,8 +768,9 @@ def apply_terminology(text):
     text = re.sub(r"Đấng [Cc]ơ[ -][đĐ]ốc", "Đấng Cơ-đốc", text)
     text = re.sub(r"đấng [Cc]ơ[ -][đĐ]ốc", "Đấng Cơ-đốc", text)
     text = re.sub(r"\bcơ đốc\b", "cơ-đốc", text)
-    # Đấng — divine epithet, always capitalized
-    text = re.sub(r"\bđấng\b", "Đấng", text)
+    # Đấng — divine epithet, always capitalized. "các đấng" (Khải Huyền 12:12) and
+    # "những đấng" are plural: the inhabitants of heaven, not God.
+    text = re.sub(r"(?<!\bcác )(?<!\bnhững )\bđấng\b", "Đấng", text)
     replacements = [
         (r"Sabát", "Sa-bát"),
         (r"Giu-đa-izt", "Do Thái Giáo"),
@@ -681,6 +785,12 @@ def apply_terminology(text):
         text = re.sub(pat, repl, text)
     # Insert missing space before "(" after a word character (e.g. "ta(Đa-ni-ên" → "ta (Đa-ni-ên")
     text = re.sub(r"([A-Za-zÀ-ỹ])\(", r"\1 (", text)
+    # Insert missing space before a verse number ("Khải Huyền12:12" → "Khải Huyền 12:12")
+    text = re.sub(r"([a-zà-ỹ])(\d+:\d)", r"\1 \2", text)
+    # Three dots → ellipsis
+    text = re.sub(r"\.{3}", "…", text)
+    # Emphasis the source left as literal underscores: \[\_chazon\_\] → \[*chazon*\]
+    text = re.sub(r"\\_([^_\n]+?)\\_", r"*\1*", text)
     return text
 
 
