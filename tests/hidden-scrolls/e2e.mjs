@@ -24,6 +24,8 @@ async function open({ viewport = { width: 390, height: 844 }, path = '/games/', 
   if (init) await context.addInitScript(init);
   const page = await context.newPage();
   page.errors = [];
+  page.films = [];               // film requests
+  page.on('request', r => r.url().endsWith('.mp4') && page.films.push(r.url()));
   page.on('pageerror', e => page.errors.push(e.message));
   await page.clock.install({ time });
   await page.goto(url + path);
@@ -382,6 +384,69 @@ for (const [width, height] of [[320, 640], [375, 812], [390, 844], [768, 1024], 
     await page.context().close();
   });
 }
+
+const resting = page => page.waitForSelector('.hs-intro[data-state="still"]', { timeout: 15000 });
+const films = page => page.locator('.hs-intro video').count();
+
+await check('the intro plays once, then rests on its still; the next visit does not replay it', async () => {
+  const page = await open();
+  await screen(page, 'ready');
+  const where = () => Promise.all(['.hs-intro', '#hs h1', '[data-hs="start"]'].map(s => page.locator(s).boundingBox()));
+  const before = await where();
+  await page.waitForFunction(() => document.querySelector('.hs-intro video')?.currentTime > 0.3);
+  assert.ok(await page.evaluate(() => {
+    const v = document.querySelector('.hs-intro video');
+    return v.muted && v.playsInline && !v.loop && document.activeElement !== v;
+  }), 'muted, inline, once, without the focus');
+  await resting(page);
+  assert.equal(await films(page), 0);
+  assert.deepEqual(await where(), before, 'nothing moved');
+  assert.match(page.films[0], /\/lamb\.[0-9a-f]{64}\.mp4$/);
+
+  page.films.length = 0;
+  await page.reload();
+  await screen(page, 'ready');
+  await resting(page);
+  assert.equal(page.films.length, 0, 'the film is not even fetched');
+  assert.ok(await page.locator('.hs-intro img').isVisible());
+
+  const replay = page.locator('[data-hs="replay"]');
+  assert.equal(await replay.getAttribute('aria-label'), 'Xem lại đoạn phim mở đầu');
+  assert.ok((await replay.boundingBox()).height >= 48);
+  await replay.click();
+  await page.waitForFunction(() => document.querySelector('.hs-intro video')?.currentTime > 0.3);
+  /* a redraw keeps the same film going, and a round drops it */
+  await page.click('[data-hs="lang"][data-val="en"]');
+  assert.equal(await films(page), 1);
+  await start(page);
+  assert.equal(await page.locator('video').count(), 0);
+  assert.deepEqual(page.errors, []);
+  await page.context().close();
+});
+
+await check('reduced motion, a failed film or no JavaScript: the still picture', async () => {
+  const calm = await open({ context: { reducedMotion: 'reduce' } });
+  await screen(calm, 'ready');
+  await resting(calm);
+  assert.equal(calm.films.length, 0);
+  assert.equal(await calm.locator('[data-hs="replay"]').isVisible(), false);
+  assert.ok(await calm.locator('.hs-intro img').isVisible());
+  await calm.context().close();
+
+  const broken = await open({ init: () => { HTMLMediaElement.prototype.play = () => Promise.reject(new Error('blocked')); } });
+  await screen(broken, 'ready');
+  await resting(broken);
+  assert.equal(await films(broken), 0);
+  assert.ok(await broken.locator('.hs-intro img').isVisible());
+  assert.deepEqual(broken.errors, []);
+  await broken.context().close();
+
+  const plain = await open({ context: { javaScriptEnabled: false } });
+  assert.ok(await plain.locator('.hs-intro img').isVisible());
+  assert.equal(await plain.locator('video, [data-hs="replay"]:visible').count(), 0);
+  assert.equal(plain.films.length, 0);
+  await plain.context().close();
+});
 
 await check('the game is reachable from the navigation and the home page', async () => {
   for (const viewport of [{ width: 390, height: 844 }, { width: 1280, height: 860 }]) {
