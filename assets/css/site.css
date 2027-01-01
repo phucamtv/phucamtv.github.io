@@ -24,6 +24,10 @@
   --color-inverse-active: #5E2934;
   --color-gold: #D2A24C;   /* decorative only, never small text */
   --color-leaf: #5C7A38;   /* vine leaves and their borders */
+  /* the wine banner of Trường Sa-bát, the same in both themes */
+  --hero-from: #491622; --hero-to: #86323F; --hero-text: #FFF9EE; --hero-eyebrow: #FFDA9C; --hero-button: #FFEDCA; --hero-button-hover: #FFF8EA;
+  --grape-1: #97568A; --grape-2: #6E325A; --grape-3: #4C1B3B; --grape-text: #FFFFFF;   /* numbered grapes of a lesson list */
+  --hero-peak: #AD5252; --hero-hill: #752437; --hero-cover: #611B29; --hero-page: #FFF1D2; --hero-edge: #FFDC9B; --hero-line: #C08548; --hero-ribbon: #BD4949;
   --font-display: "Alegreya", Georgia, serif;      /* use font-variant-numeric: lining-nums */
   --font-ui: "Be Vietnam Pro", system-ui, sans-serif;
   --text-xs: 12px; --text-sm: 14px; --text-md: 16px; --text-read: 18px; --text-lg: 20px; --text-xl: 24px; --text-2xl: 28px; --text-3xl: 36px;
@@ -93,6 +97,7 @@
   --hit:48px;
   --edge:color-mix(in srgb,var(--color-text-3) 82%,var(--color-bg));
   --stem:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='144' viewBox='0 0 24 144'%3E%3Cpath d='M12 0C19 26 19 46 12 72S5 118 12 144' fill='none' stroke='black' stroke-width='4.500'/%3E%3C/svg%3E");
+  --shine:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M7 11.400Q9.500 6.800 15 4.900' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
   --leaf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-24 0 48 38'%3E%3Cpath d='M0 2C4 6 8 1 12 5C12 9 17 8 20 12C16 15 18 19 16 23C12 22 11 25 11 28C7 26 4 30 0 36C-4 30-7 26-11 28C-11 25-12 22-16 23C-18 19-16 15-20 12C-17 8-12 9-12 5C-8 1-4 6 0 2Z'/%3E%3C/svg%3E");
   --twig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='28' viewBox='0 0 32 28'%3E%3Cpath d='M0 12C10 12 14 20 32 20' fill='none' stroke='black' stroke-width='3'/%3E%3Cpath d='M9 13C12 5 18 2 22 4S24 11 20 11S17 7 20 7' fill='none' stroke='black' stroke-width='1.600' stroke-linecap='round'/%3E%3C/svg%3E");
 }
@@ -203,7 +208,6 @@ body:not([data-page="home"]) .brand.mark{display:block}
 .row[aria-current]{background:var(--color-accent-soft);border-color:var(--color-accent)}
 .row[aria-current] small{color:var(--color-text-2)}
 .row .go{width:9px;height:9px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);flex:none;opacity:.6}
-.first{border-color:var(--color-accent);border-width:2px}
 
 /* ---------- dây nho (CSS thuần) ---------- */
 .vine{position:relative;display:grid;gap:var(--space-3)}
@@ -545,7 +549,6 @@ body:has(.player:not([hidden]) .has-sel){padding-bottom:calc(250px + 24px*var(--
 .days-on .day{display:none;margin-top:0}
 .days-on .day.on{display:block}
 .days-on .day .dtitle{scroll-margin-top:110px}
-.quarter-h{margin:var(--space-5) 0 var(--space-3)}
 
 /* ---------- chủ đề ---------- */
 .topics section{margin-top:var(--space-6);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-3)}
@@ -680,3 +683,66 @@ body:has(.player:not([hidden]) .has-sel){padding-bottom:calc(250px + 24px*var(--
 .picklist a{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 10px;border-radius:var(--radius-sm);text-decoration:none;color:var(--color-text);line-height:1.4}
 .picklist a[aria-current]{background:var(--color-accent-soft);font-weight:700}
 .toc a{gap:6px}
+
+/* ---------- Trường Sa-bát: bìa quý và lịch học ---------- */
+.term{max-width:960px;margin-inline:auto}
+.hero{position:relative;isolation:isolate;overflow:hidden;display:grid;gap:var(--space-4);justify-items:start;align-content:center;margin-top:var(--space-4);padding:var(--space-5) 18px var(--space-6);border-radius:20px;background:linear-gradient(125deg,var(--hero-from),var(--hero-to));color:var(--hero-text)}
+.hero :focus-visible{outline-color:var(--hero-eyebrow)}
+.hero .eyebrow{color:var(--hero-eyebrow);font-size:var(--f-xs);letter-spacing:.09em;text-transform:uppercase}
+.hero .eyebrow span{margin-inline:1em}
+.hero h1{font-size:calc(34px*var(--ui));line-height:1.12;overflow-wrap:break-word;min-width:0;max-width:100%}
+.hero .btn.fill{background:var(--hero-button);border-color:var(--hero-button);color:var(--hero-from);gap:12px}
+.hero .btn.fill:hover{background:var(--hero-button-hover);color:var(--hero-from)}
+.hero .btn.quiet{color:var(--hero-text);border-color:var(--hero-eyebrow)}
+.hero .btn.quiet:hover{background:var(--hero-hill)}
+.book-art{position:absolute;z-index:-1;right:0;bottom:0;width:52%;max-width:210px;height:auto;display:block}
+.hero h1+.btn{margin-top:var(--space-2)}
+html[data-size="3"] .book-art{width:42%}
+@media (max-width:359px){.book-art{display:none}}
+.week-hero{margin-top:0;justify-items:stretch}
+.week-hero #ss-panel{display:grid;gap:var(--space-3);min-width:0}
+.week-hero .week a:not(.today){background:color-mix(in srgb,var(--hero-from) 70%,transparent);color:var(--hero-text)}
+.week-hero .book-art{display:none}
+
+.schedule{margin-top:var(--space-6)}
+.schedule>h2{font-size:var(--f-3xl)}
+.mtabs{display:flex;flex-wrap:wrap;margin-top:var(--space-2)}
+.mtabs a{display:inline-flex;align-items:center;min-height:var(--hit);padding:0 11px;border-radius:var(--radius-full);font-size:var(--f-sm);font-weight:500;color:var(--color-text-2);text-decoration:none;white-space:nowrap}
+.mtabs a:hover{background:var(--color-surface)}
+.mtabs a[aria-current]{background:var(--color-accent-soft);color:var(--color-accent);font-weight:600}
+.month{margin-top:var(--space-5);scroll-margin-top:50px}
+.month h3{font:700 var(--f-xs)/1.4 var(--font-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--color-accent);margin-bottom:var(--space-2)}
+.term .sec>.eyebrow+h2{margin-bottom:var(--space-3)}
+
+.plan{border:1px solid var(--color-line);border-radius:18px;background:var(--color-selected);overflow:hidden}
+.plan li+li{border-top:1px solid var(--color-line)}
+.item{display:flex;align-items:center;gap:10px;min-height:72px;padding:14px 12px 14px 10px;text-decoration:none;color:var(--color-text);line-height:1.45}
+.item:hover{background:var(--color-surface)}
+.item:focus-visible{outline-offset:-3px}
+.grape{position:relative;flex:none;display:grid;place-items:center;width:calc(42px*var(--ui));height:calc(42px*var(--ui));border-radius:50%;background:radial-gradient(circle at 30% 25%,var(--grape-1),var(--grape-2) 58%,var(--grape-3));color:var(--grape-text);font:700 calc(18px*var(--ui))/1 var(--font-ui);font-variant-numeric:tabular-nums}
+.grape::before{content:"";position:absolute;inset:0;background:var(--grape-text);opacity:.45;-webkit-mask:var(--shine) 0 0/100% 100% no-repeat;mask:var(--shine) 0 0/100% 100% no-repeat}
+.item .what{flex:1;min-width:0;overflow-wrap:break-word}
+.item b{display:block;font-weight:700}
+.item small{display:block;font-size:var(--f-sm);color:var(--color-text-3);margin-top:2px}
+.item .go{flex:none;width:8px;height:8px;border-top:2px solid var(--color-accent);border-right:2px solid var(--color-accent);transform:rotate(45deg);margin-right:4px}
+.item[aria-current]{background:var(--color-accent-soft)}
+.item[aria-current] small{color:var(--color-text-2)}
+.item.now .grape{box-shadow:0 0 0 2px var(--color-selected),0 0 0 4px var(--color-gold)}
+.item.now small{color:var(--color-accent);font-weight:600}
+@media (min-width:600px){
+  .hero{padding:var(--space-6) var(--space-7)}
+  .hero h1{max-width:min(100%,56%);font-size:calc(46px*var(--ui))}
+  .hero .book-art{display:block;width:46%;max-width:442px}
+  .week-hero #ss-panel{justify-items:start}
+  .week-hero .week{width:min(100%,460px)}
+  #quarter{min-height:285px}
+  .schedule{display:grid;grid-template-columns:1fr auto;align-items:center}
+  .schedule>.month,.schedule>.plan{grid-column:1/-1}
+  .mtabs{margin-top:0}
+  .item{gap:14px;padding:16px 20px}
+}
+@media (min-width:600px) and (max-width:899px){
+  .week-hero .book-art{display:none}
+  .hero h1{font-size:calc(38px*var(--ui))}
+}
+@media (min-width:900px){.week-hero #ss-panel>:is(h2,p,.btns){max-width:52%}.hero{margin-top:28px}.week-hero{margin-top:0}.schedule{margin-top:44px}}
