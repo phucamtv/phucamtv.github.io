@@ -1,0 +1,21 @@
+{{- /* Ghép Ý Nghĩa: data/games/parables.json. Titles and meanings must each be
+       unique, or a round could have two right answers. Two items of one "group"
+       are never drawn together.
+       Returns a list of title, meaning and group ("" if none).
+       Call with partialCached. */ -}}
+{{- $s := newScratch -}}
+{{- $list := slice -}}
+{{- range hugo.Data.games.parables -}}
+  {{- $title := printf "title:%s" (lower .title) -}}
+  {{- $meaning := printf "meaning:%s" (lower .meaning) -}}
+  {{- if or (not .title) (not .meaning) -}}
+    {{- errorf "parables.json: %s: needs a title and a meaning" .id -}}
+  {{- else if or ($s.Get $title) ($s.Get $meaning) -}}
+    {{- errorf "parables.json: %s: title or meaning used twice" .id -}}
+  {{- else -}}
+    {{- $s.Set $title true -}}
+    {{- $s.Set $meaning true -}}
+    {{- $list = $list | append (dict "title" .title "meaning" .meaning "group" (.group | default "")) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $list -}}

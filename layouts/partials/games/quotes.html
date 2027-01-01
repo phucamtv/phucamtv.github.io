@@ -1,0 +1,21 @@
+{{- /* Ai Đã Nói?: data/games/quotes.json. The build fails unless each excerpt is
+       word for word in its verse of data/bible/vi1934.json and the four options
+       are distinct and hold the answer.
+       Returns a list of quote, reference (Vietnamese), answer and options.
+       Call with partialCached. */ -}}
+{{- $list := slice -}}
+{{- range hugo.Data.games.quotes -}}
+  {{- $verse := partialCached "games/bible-verse.html" .ref .ref -}}
+  {{- if or (not $verse.text) (not $verse.ref) -}}
+    {{- errorf "quotes.json: %s: no verse %s in data/bible/vi1934.json" .id .ref -}}
+  {{- else if or (not .quote) (not (strings.Contains $verse.text .quote)) -}}
+    {{- errorf "quotes.json: %s: not word for word %s: %q" .id .ref .quote -}}
+  {{- else if or (ne (len .options) 4) (ne (len (uniq .options)) 4) (not (in .options .answer)) -}}
+    {{- errorf "quotes.json: %s: needs four different options, one of them the answer" .id -}}
+  {{- else if strings.Contains .quote .answer -}}
+    {{- errorf "quotes.json: %s: the excerpt names its speaker" .id -}}
+  {{- else -}}
+    {{- $list = $list | append (dict "quote" .quote "reference" $verse.ref "answer" .answer "options" .options) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $list -}}

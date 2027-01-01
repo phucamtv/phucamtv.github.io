@@ -1,0 +1,16 @@
+{{- /* One verse of data/bible/vi1934.json for a game. Context = "Book 3:16", the
+       book by its English name. Returns "text", without the tags and the
+       "--- … ---" around one verse (the words stay as they are), and "ref", the
+       reference with the Vietnamese book name. Either is "" if unknown.
+       Call with partialCached, variant = the context. */ -}}
+{{- $name := replaceRE ` \d+:\d+$` "" . -}}
+{{- $text := index hugo.Data.bible.vi1934 . | default "" -}}
+{{- $text = replaceRE `<[^>]*>` "" $text -}}
+{{- $text = replaceRE `^\s*---|---\s*$` "" $text -}}
+{{- $text = trim (replaceRE `\s+` " " $text) " " -}}
+{{- if eq $text "-" }}{{ $text = "" }}{{ end -}}
+{{- $ref := "" -}}
+{{- range where hugo.Data.games.books "name" $name -}}
+  {{- $ref = printf "%s%s" .vi (strings.TrimPrefix $name $) -}}
+{{- end -}}
+{{- return dict "text" $text "ref" $ref -}}

@@ -3,26 +3,18 @@
        Returns a list of ref, text (Vietnamese), enRef and en (English words). Which
        lengths suit which level is each game's own business.
        Call with partialCached. */ -}}
-{{- $bible := hugo.Data.bible.vi1934 -}}
 {{- $s := newScratch -}}
-{{- range hugo.Data.games.books -}}{{- $s.SetInMap "book" .name .vi -}}{{- end -}}
 {{- range hugo.Data.games.verses -}}{{- $s.SetInMap "en" .reference (delimit .words " ") -}}{{- end -}}
-{{- $books := $s.Get "book" -}}
 {{- $english := $s.Get "en" -}}
 {{- $list := slice -}}
 {{- range index hugo.Data.games "verse-list" -}}
   {{- $ref := .ref -}}
   {{- $enRef := .en | default $ref -}}
-  {{- /* tags and the "--- … ---" around one verse go; the words stay as they are */ -}}
-  {{- $text := index $bible $ref | default "" -}}
-  {{- $text = replaceRE `<[^>]*>` "" $text -}}
-  {{- $text = replaceRE `^\s*---|---\s*$` "" $text -}}
-  {{- $text = trim (replaceRE `\s+` " " $text) " " -}}
-  {{- $book := index $books (replaceRE ` \d+:\d+$` "" $ref) -}}
+  {{- $verse := partialCached "games/bible-verse.html" $ref $ref -}}
   {{- $words := .words | default (index $english $enRef) -}}
-  {{- if or (eq $text "") (eq $text "-") -}}
+  {{- if not $verse.text -}}
     {{- errorf "verse-list.yaml: %s is missing or empty in data/bible/vi1934.json" $ref -}}
-  {{- else if not $book -}}
+  {{- else if not $verse.ref -}}
     {{- errorf "verse-list.yaml: %s: unknown book" $ref -}}
   {{- else if not $words -}}
     {{- errorf "verse-list.yaml: %s: no English words for %s" $ref $enRef -}}
@@ -30,8 +22,7 @@
     {{- errorf "verse-list.yaml: %s is listed twice" $ref -}}
   {{- else -}}
     {{- $s.Set $ref true -}}
-    {{- $vi := printf "%s%s" $book (strings.TrimPrefix (replaceRE ` \d+:\d+$` "" $ref) $ref) -}}
-    {{- $list = $list | append (dict "ref" $vi "text" $text "enRef" $enRef "en" $words) -}}
+    {{- $list = $list | append (dict "ref" $verse.ref "text" $verse.text "enRef" $enRef "en" $words) -}}
   {{- end -}}
 {{- end -}}
 {{- return $list -}}

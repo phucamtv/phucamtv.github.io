@@ -1,219 +1,161 @@
-import { getHighScore, saveScore, signalFinished } from '../shared/scoring.js';
-import { playSound } from '../shared/sound.js';
-import { setDrawn, setBest } from '../shared/bankinfo.js';
-const parablesData = window.GAME_DATA;
+/* Ghép Ý Nghĩa: tap an item, then its meaning.
+   pa.data is built by layouts/partials/games/parables.html. */
+import { shuffle } from '../kit/random.js';
+import { recordLine } from '../kit/record.js';
+import { h } from '../kit/dom.js';
+import { setDrawn } from '../shared/bankinfo.js';
 
-export function pickParables(parables, difficulty) {
-  const target = difficulty === 'easy' ? 3 : difficulty === 'normal' ? 5 : 7;
-  const n = Math.min(target, parables.length);
-  const shuffled = parables.slice();
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-  }
-  return shuffled.slice(0, n);
-}
+export const PAIRS = { easy: 3, normal: 5, hard: 7 };
 
-export function pairsMatch(parable, meaning) {
-  return parable.meaning === meaning;
-}
-
-export function countCorrect(parables, attempts) {
-  const byId = new Map(parables.map((p) => [p.id, p]));
-  const counted = new Set();
-  let correct = 0;
-  for (const a of attempts) {
-    if (counted.has(a.parableId)) continue;
-    const p = byId.get(a.parableId);
-    if (p && p.meaning === a.meaning) {
-      correct++;
-      counted.add(a.parableId);
+/* `count` items at random, never two of one group: their meanings could both fit. */
+export function drawPairs(items, count, random = Math.random) {
+  const taken = new Set();
+  const out = [];
+  for (const item of shuffle(items, random)) {
+    if (out.length === count) break;
+    if (item.group) {
+      if (taken.has(item.group)) continue;
+      taken.add(item.group);
     }
+    out.push(item);
   }
-  return correct;
+  return out;
 }
 
-const SVG_NS = 'http://www.w3.org/2000/svg';
+export const pairScore = (total, wrong) => Math.max(0, total - wrong);
 
-export function init(container, difficulty) {
-  const parables = pickParables(parablesData, difficulty);
-  const total = parables.length;
+const svg = name => document.createElementNS('http://www.w3.org/2000/svg', name);
+
+export async function mount(el, pa) {
+  const items = drawPairs(pa.data, PAIRS[pa.level]);
+  const total = items.length;
+  const record = recordLine(pa, { mode: 'pairs', unit: 'điểm' });
   setDrawn(total);
-  setBest(getHighScore('parable-pairs'));
-  let selectedParable = null; // the parable card element currently selected
-  let matchedCount = 0;
-  let wrongAttempts = 0;
-  let finished = false;
+  const links = []; // [item card, meaning card] of each right pair
+  let selected = null;
+  let wrong = 0;
 
-  const shuffledMeanings = parables.slice();
-  for (let i = shuffledMeanings.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [shuffledMeanings[i], shuffledMeanings[j]] = [shuffledMeanings[j], shuffledMeanings[i]];
-  }
+  const pips = items.map(() => h('span', { class: 'pp-pip' }));
+  const count = h('span', { class: 'pp-count' }, `0 / ${total}`);
+  const status = h('p', { class: 'pp-status', role: 'status' }, 'Chạm một mục, rồi chạm ý nghĩa của nó.');
+  const result = h('div', { role: 'status' });
 
-  container.innerHTML = `
-    <div class="pp-head">
-      <div class="pp-progress">
-        <span class="pp-pips">${parables.map(() => '<span class="pp-pip"></span>').join('')}</span>
-        <span class="pp-count">0 / ${total}</span>
-      </div>
-    </div>
-    <p class="pp-status" role="status">Chạm một mục, rồi chạm ý nghĩa của nó.</p>
-    <div class="pp-stage">
-      <svg class="pp-links" aria-hidden="true"></svg>
-      <div class="pp-board">
-        <div>
-          <h2 class="pp-col-label">Mục</h2>
-          <div class="pp-parables pp-list" lang="en"></div>
-        </div>
-        <div>
-          <h2 class="pp-col-label">Ý nghĩa</h2>
-          <div class="pp-meanings pp-list" lang="en"></div>
-        </div>
-      </div>
-    </div>
-    <div class="pp-finish">
-      <span class="pp-seal" aria-hidden="true">✦</span>
-      <div class="pp-finish-text">
-        <h3 class="pp-finish-title"></h3>
-        <p class="pp-finish-sub"></p>
-      </div>
-    </div>
-  `;
-
-  const board = container.querySelector('.pp-board');
-  const linksSvg = container.querySelector('.pp-links');
-  const statusEl = container.querySelector('.pp-status');
-  const countEl = container.querySelector('.pp-count');
-  const pips = [...container.querySelectorAll('.pp-pip')];
-
-  const parablesEl = container.querySelector('.pp-parables');
-  parables.forEach((p) => {
-    const card = document.createElement('button');
-    card.type = 'button';
-    card.className = 'pp-card pp-parable';
-    card.dataset.id = p.id;
-    card.dataset.meaning = p.meaning; // used by the test/verifier to locate the match
-    card.innerHTML = `<span class="pp-text"></span><span class="pp-badge" aria-hidden="true"></span>`;
-    card.querySelector('.pp-text').textContent = p.title;
-    card.addEventListener('click', () => selectParable(card));
-    parablesEl.appendChild(card);
+  const card = (kind, text, onclick) => h('button', { type: 'button', class: `pp-card ${kind}`, onclick },
+    h('span', { class: 'pp-text' }, text), h('span', { class: 'pp-badge' }));
+  const left = items.map(item => {
+    const button = card('pp-parable', item.title, () => select(button));
+    button.setAttribute('aria-pressed', 'false');
+    button.dataset.autofocus = '';
+    return button;
+  });
+  const meaningOf = new Map(left.map((button, i) => [button, items[i].meaning]));
+  const right = shuffle(items).map(item => {
+    const button = card('pp-meaning', item.meaning, e => match(button, item.meaning, e.detail === 0));
+    return button;
   });
 
-  const meaningsEl = container.querySelector('.pp-meanings');
-  shuffledMeanings.forEach((p) => {
-    const card = document.createElement('button');
-    card.type = 'button';
-    card.className = 'pp-card pp-meaning';
-    card.dataset.meaning = p.meaning;
-    card.innerHTML = `<span class="pp-badge" aria-hidden="true"></span><span class="pp-text"></span>`;
-    card.querySelector('.pp-text').textContent = p.meaning;
-    card.addEventListener('click', () => selectMeaning(card));
-    meaningsEl.appendChild(card);
-  });
+  const lines = svg('svg');
+  lines.setAttribute('class', 'pp-links');
+  lines.setAttribute('aria-hidden', 'true');
+  const column = (title, cards) => h('div', {},
+    h('h2', {}, title), h('div', { class: 'pp-list' }, ...cards));
+  const board = h('div', { class: 'pp-board' }, column('Mục', left), column('Ý nghĩa', right));
+  const body = h('div', { class: 'game-round' },
+    h('div', { class: 'pp-head' },
+      h('div', { class: 'pp-progress' }, h('span', { class: 'pp-pips' }, ...pips), count)),
+    status,
+    h('div', { class: 'pp-stage' }, lines, board),
+    result);
+  el.append(body, record.node);
 
-  function selectParable(card) {
-    if (card.classList.contains('matched')) return;
-    if (selectedParable === card) {
-      card.classList.remove('selected');
-      selectedParable = null;
-      board.classList.remove('armed');
-      return;
-    }
-    if (selectedParable) selectedParable.classList.remove('selected');
-    selectedParable = card;
-    card.classList.add('selected');
-    board.classList.add('armed');
-    statusEl.innerHTML = 'Giờ chạm vào <b>ý nghĩa</b> tương ứng.';
-  }
-
-  function selectMeaning(card) {
-    if (card.classList.contains('matched')) return;
-    if (!selectedParable) {
-      statusEl.innerHTML = 'Chạm một <b>mục</b> trước đã.';
-      return;
-    }
-    if (pairsMatch(parableOf(selectedParable), card.dataset.meaning)) {
-      matchedCount++;
-      const num = matchedCount;
-      [selectedParable, card].forEach((el) => {
-        el.classList.remove('selected');
-        el.classList.add('matched', 'just-matched');
-        el.querySelector('.pp-badge').textContent = num;
-        setTimeout(() => el.classList.remove('just-matched'), 400);
-      });
-      drawLink(selectedParable, card);
-      playSound('correct');
-      pips[matchedCount - 1].classList.add('filled');
-      countEl.textContent = `${matchedCount} / ${total}`;
-      selectedParable = null;
-      board.classList.remove('armed');
-      statusEl.textContent = matchedCount === total ? '' : 'Đúng! Tiếp tục.';
-      if (matchedCount === total) finish();
-    } else {
-      wrongAttempts++;
-      card.classList.add('shake', 'wrong');
-      playSound('wrong');
-      selectedParable.classList.remove('selected');
-      selectedParable = null;
-      board.classList.remove('armed');
-      statusEl.textContent = 'Chưa đúng, thử lại.';
-      setTimeout(() => card.classList.remove('shake', 'wrong'), 350);
-    }
-  }
-
-  function parableOf(card) {
-    return parables.find((p) => p.id === card.dataset.id);
-  }
-
-  // Curved ribbon from the parable card's right edge to the meaning card's left edge.
-  function drawLink(a, b) {
-    const s = linksSvg.getBoundingClientRect();
-    if (s.width === 0) return; // single-column / hidden: connectors don't apply
+  /* a curve from the item's right edge to the meaning's left edge */
+  function drawLink([a, b]) {
+    const s = lines.getBoundingClientRect();
+    if (!s.width) return; // one column: no connectors
     const ra = a.getBoundingClientRect();
     const rb = b.getBoundingClientRect();
-    const x1 = ra.right - s.left, y1 = ra.top - s.top + ra.height / 2;
-    const x2 = rb.left - s.left, y2 = rb.top - s.top + rb.height / 2;
+    const x1 = ra.right - s.left;
+    const y1 = ra.top - s.top + ra.height / 2;
+    const x2 = rb.left - s.left;
+    const y2 = rb.top - s.top + rb.height / 2;
     const mx = (x1 + x2) / 2;
-    const path = document.createElementNS(SVG_NS, 'path');
+    const path = svg('path');
     path.setAttribute('d', `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`);
-    const len = Math.hypot(x2 - x1, y2 - y1) + Math.abs(y2 - y1);
-    path.style.setProperty('--len', len);
-    linksSvg.appendChild(path);
+    lines.append(path);
+  }
+  /* the cards move with the window and with the reader's text size */
+  const watcher = new ResizeObserver(() => {
+    lines.replaceChildren();
+    links.forEach(drawLink);
+  });
+  watcher.observe(board);
+
+  function arm(button) {
+    selected?.classList.remove('selected');
+    selected?.setAttribute('aria-pressed', 'false');
+    selected = button;
+    selected?.classList.add('selected');
+    selected?.setAttribute('aria-pressed', 'true');
+    board.classList.toggle('armed', !!selected);
   }
 
-  // Redraw all connectors on resize (matched badges carry the pair number).
-  function redrawLinks() {
-    linksSvg.innerHTML = '';
-    [...parablesEl.querySelectorAll('.pp-parable.matched')].forEach((pa) => {
-      const n = pa.querySelector('.pp-badge').textContent;
-      const me = [...meaningsEl.querySelectorAll('.pp-meaning.matched')]
-        .find((m) => m.querySelector('.pp-badge').textContent === n);
-      if (me) drawLink(pa, me);
-    });
+  function select(button) {
+    if (button.classList.contains('matched')) return;
+    if (button === selected) return arm(null);
+    arm(button);
+    status.textContent = 'Giờ chạm vào ý nghĩa tương ứng.';
   }
-  window.addEventListener('resize', redrawLinks);
+
+  function match(button, meaning, byKeyboard) {
+    if (button.classList.contains('matched')) return;
+    if (!selected) {
+      status.textContent = 'Chạm một mục trước đã.';
+      return;
+    }
+    if (meaningOf.get(selected) !== meaning) {
+      wrong++;
+      pa.sound.play('wrong');
+      arm(null);
+      status.textContent = 'Chưa đúng, thử lại.';
+      button.classList.add('shake', 'wrong');
+      setTimeout(() => button.classList.remove('shake', 'wrong'), 600);
+      return;
+    }
+    const pair = [selected, button];
+    links.push(pair);
+    arm(null);
+    for (const node of pair) {
+      node.classList.add('matched');
+      node.setAttribute('aria-disabled', 'true');
+      node.querySelector('.pp-badge').textContent = links.length;
+    }
+    drawLink(pair);
+    pa.sound.play('correct');
+    pips[links.length - 1].classList.add('filled');
+    count.textContent = `${links.length} / ${total}`;
+    if (links.length === total) return finish();
+    status.textContent = 'Đúng! Tiếp tục.';
+    if (byKeyboard) left.find(b => !b.classList.contains('matched')).focus();
+  }
 
   function finish() {
-    if (finished) return;
-    finished = true;
-    const score = Math.max(0, total - wrongAttempts);
-    saveScore('parable-pairs', score);
-    const best = getHighScore('parable-pairs');
-    const perfect = wrongAttempts === 0;
-    container.querySelector('.pp-finish-title').textContent = perfect
-      ? 'Tuyệt, ghép đúng hết!'
-      : 'Đã ghép xong!';
-    container.querySelector('.pp-finish-sub').textContent = perfect
-      ? `${total} cặp, không sai lần nào. Kỷ lục: ${best}.`
-      : `Sai ${wrongAttempts} lần. Điểm: ${score}. Kỷ lục: ${best}.`;
-    container.querySelector('.pp-finish').classList.add('show');
-    setBest(best);
-    signalFinished(container);
+    const score = pairScore(total, wrong);
+    const isNew = record.submit(score);
+    status.textContent = '';
+    result.className = 'pp-finish';
+    result.append(
+      h('span', { class: 'pp-seal', 'aria-hidden': 'true' }, '✦'),
+      h('div', {},
+        h('h3', {}, wrong ? 'Đã ghép xong!' : 'Tuyệt, ghép đúng hết!'),
+        h('p', {}, `${wrong ? `Sai ${wrong} lần. Điểm: ${score} / ${total}.` : `${total} cặp, không sai lần nào.`}${isNew ? ' Kỷ lục mới!' : ''}`)));
+    pa.ui.end(body, { again: 'Chơi lại' })?.focus();
   }
 
-  return function cleanup() {
-    window.removeEventListener('resize', redrawLinks);
-    container.innerHTML = '';
+  return {
+    pause() {},
+    destroy() {
+      watcher.disconnect();
+      el.replaceChildren();
+    },
   };
 }

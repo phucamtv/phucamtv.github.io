@@ -13,6 +13,7 @@ import { join } from 'node:path';
 import { ROOT, build, serve, launch } from '../hidden-scrolls/browser.mjs';
 import * as ttv from '../../static/games/js/games/type-the-verse.js';
 import * as ss from '../../static/games/js/games/scripture-scramble.js';
+import { SECONDS } from '../../static/games/js/games/who-said-it.js';
 import { wordCount, playable } from '../../static/games/js/kit/verses.js';
 
 const count = (page, selector) => page.locator(selector).count();
@@ -232,6 +233,163 @@ async function scramble(page) {
   assert.equal(await page.evaluate(() => localStorage.getItem('bq:scripture-scramble:highscore')), '1');
 }
 
+const gameData = page => page.evaluate(() => JSON.parse(document.getElementById('game-data').textContent));
+
+/* Ai Đã Nói?: right and wrong, a whole round and its record, the clock of the hard level. */
+async function whoSaidIt(page) {
+  await page.evaluate(() => localStorage.setItem('bq:who-said-it:highscore', '6'));
+  await page.clock.install();
+  await page.reload();
+  const quotes = await gameData(page);
+  const level = id => page.locator(`#level button[data-level="${id}"]`).tap();
+  const focused = () => page.evaluate(() => document.activeElement.className || document.activeElement.tagName);
+  const onScreen = async () => {
+    const line = await page.textContent('blockquote');
+    const found = quotes.find(q => line === `“${q.quote}”`);
+    assert.ok(found, `unknown quote ${line}`);
+    return found;
+  };
+  /* picks an option, right or not; returns the quote */
+  const pick = async (rightly = true) => {
+    const q = await onScreen();
+    const names = await page.locator('.wsi-options button').allTextContents();
+    assert.deepEqual([...names].sort(), [...q.options].sort());
+    await page.locator('.wsi-options button').nth(names.findIndex(n => (n === q.answer) === rightly)).tap();
+    return q;
+  };
+  assert.equal(await page.textContent('[data-gb-old]'), ' · Kỷ lục cũ: 6');
+  assert.equal(await page.textContent('.game-record'), 'Mức này chưa có kỷ lục.');
+  assert.equal(await page.isVisible('.wsi-timer'), false);
+  assert.equal(await page.isVisible('.wsi-next'), false);
+
+  let q = await pick();
+  assert.equal(await page.textContent('.wsi-verdict'), 'Đúng rồi!');
+  assert.equal(await page.textContent('.wsi-reference'), q.reference);
+  assert.equal(await count(page, '.wsi-options .correct'), 1);
+  assert.equal(await focused(), 'btn fill wsi-next');
+  await page.keyboard.press('Enter'); // the next one, by keyboard
+  assert.equal(await page.evaluate(() => document.activeElement.tagName), 'BLOCKQUOTE');
+
+  q = await pick(false);
+  assert.equal(await page.textContent('.wsi-verdict'), `Chưa đúng. Người nói: ${q.answer}.`);
+  assert.equal(await count(page, '.wsi-options .wrong'), 1);
+  assert.equal(await count(page, '.wsi-options .correct'), 1);
+  for (let n = 3; n <= 8; n++) {
+    await page.locator('.wsi-next').tap();
+    assert.equal(await page.textContent('.game-round .note'), `Câu ${n} / 8`);
+    await pick();
+  }
+  assert.equal(await page.textContent('.wsi-next'), 'Xem kết quả');
+  await page.locator('.wsi-next').tap();
+  assert.equal(await page.textContent('.wsi-feedback'), 'Bạn đúng 7 / 8 câu. Kỷ lục mới!');
+  assert.equal(await page.textContent('.game-record'), 'Kỷ lục mức này: 7 câu đúng');
+  assert.equal(await focused(), 'btn fill replay');
+  const saved = () => page.evaluate(() => [localStorage.getItem('bq:who-said-it:highscore'), localStorage.getItem('bq:who-said-it:records')]);
+  const [old, records] = await saved();
+  assert.equal(old, '6');
+  assert.equal(JSON.parse(records)['quiz|normal|vi|1'].value, 7);
+  await page.locator('.replay').tap();
+  assert.equal(await page.evaluate(() => document.activeElement.tagName), 'BLOCKQUOTE');
+  assert.equal(await page.textContent('.game-record'), 'Kỷ lục mức này: 7 câu đúng');
+
+  await level('easy');
+  assert.equal(await page.textContent('.game-round .note'), 'Câu 1 / 5');
+  assert.equal(await page.textContent('.game-record'), 'Mức này chưa có kỷ lục.');
+
+  /* hard: the clock stops and covers the question while the page is hidden */
+  await level('hard');
+  const seconds = async () => Number(await page.textContent('.wsi-timer span'));
+  assert.ok(await seconds() >= SECONDS - 2);
+  await page.clock.fastForward(10000);
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  const stopped = await seconds();
+  assert.ok(stopped <= SECONDS - 10);
+  await page.clock.fastForward(600000);
+  assert.equal(await seconds(), stopped);
+  assert.equal(await page.isVisible('blockquote'), false);
+  assert.equal(await page.isVisible('.wsi-options'), false);
+  await page.evaluate(() => { delete document.hidden; });
+  await page.locator('.wsi-resume').tap();
+  assert.equal(await page.isVisible('.wsi-options'), true);
+  await page.clock.fastForward(SECONDS * 1000);
+  await page.locator('.wsi-verdict').waitFor();
+  assert.match(await page.textContent('.wsi-verdict'), /^Hết giờ! Người nói: /);
+  assert.equal(await count(page, '.wsi-options button:disabled'), 4);
+}
+
+/* Ghép Ý Nghĩa: a wrong pair, a whole round, the record, and by keyboard. */
+async function parablePairs(page) {
+  await page.evaluate(() => localStorage.setItem('bq:parable-pairs:highscore', '5'));
+  await page.reload();
+  const items = await gameData(page);
+  assert.equal(items.length, 240);
+  const level = id => page.locator(`#level button[data-level="${id}"]`).tap();
+  /* the meaning cards in the order of the item cards */
+  const meanings = async () => {
+    const titles = await page.locator('.pp-parable .pp-text').allTextContents();
+    const shown = await page.locator('.pp-meaning .pp-text').allTextContents();
+    return titles.map(title => {
+      const item = items.find(i => i.title === title);
+      const at = shown.indexOf(item.meaning);
+      assert.ok(at >= 0, `no meaning for ${title}`);
+      return page.locator('.pp-meaning').nth(at);
+    });
+  };
+  const item = n => page.locator('.pp-parable').nth(n);
+  const status = () => page.textContent('.pp-status');
+
+  assert.equal(await page.textContent('[data-gb-old]'), ' · Kỷ lục cũ: 5');
+  assert.equal(await page.textContent('[data-gb-drawn-n]'), '5');
+  /* nothing in the markup says which goes with which */
+  assert.equal(await count(page, '.pp-card[data-meaning], .pp-card[data-id], .pp-card[title]'), 0);
+
+  let answers = await meanings();
+  await answers[0].tap();
+  assert.equal(await status(), 'Chạm một mục trước đã.');
+  await item(0).tap();
+  assert.equal(await item(0).getAttribute('aria-pressed'), 'true');
+  await answers[1].tap();
+  assert.equal(await status(), 'Chưa đúng, thử lại.');
+  assert.equal(await count(page, '.pp-card.matched'), 0);
+  for (const [n, meaning] of answers.entries()) {
+    await item(n).tap();
+    await meaning.tap();
+    assert.equal(await count(page, '.pp-card.matched'), 2 * (n + 1));
+  }
+  assert.equal(await page.textContent('.pp-count'), '5 / 5');
+  assert.equal(await count(page, '.pp-pip.filled'), 5);
+  assert.match(await page.textContent('.pp-finish'), /Sai 1 lần\. Điểm: 4 \/ 5\. Kỷ lục mới!/);
+  assert.equal(await page.textContent('.game-record'), 'Kỷ lục mức này: 4 điểm');
+  assert.equal(await page.evaluate(() => document.activeElement.className), 'btn fill replay');
+  assert.equal(await page.evaluate(() => localStorage.getItem('bq:parable-pairs:highscore')), '5');
+
+  await page.locator('.replay').tap();
+  assert.equal(await page.evaluate(() => document.activeElement.className), 'pp-card pp-parable');
+
+  await level('easy');
+  assert.equal(await count(page, '.pp-parable'), 3);
+  answers = await meanings();
+  for (const [n, meaning] of answers.entries()) {
+    await item(n).press('Enter');
+    await meaning.press('Enter');
+    if (n < 2) assert.equal(await page.evaluate(() => document.activeElement.className), 'pp-card pp-parable');
+  }
+  assert.match(await page.textContent('.pp-finish'), /3 cặp, không sai lần nào/);
+  assert.equal(await page.textContent('.game-record'), 'Kỷ lục mức này: 3 điểm');
+
+  /* side by side, the right pairs are joined by lines */
+  await level('hard');
+  await page.setViewportSize({ width: 1000, height: 900 });
+  answers = await meanings();
+  assert.equal(answers.length, 7);
+  await item(0).tap();
+  await answers[0].tap();
+  await page.locator('.pp-links path').waitFor({ state: 'attached' });
+}
+
 /* One entry per game: its bundle name, and a move that must change something.
    A new game in content/games/ needs one here. */
 const CHECKS = {
@@ -261,17 +419,8 @@ const CHECKS = {
     await page.keyboard.press('a');
     assert.equal(await count(page, '.sp-char.correct, .sp-char.wrong'), 1);
   }],
-  'who-said-it': ['who-said-it', async page => {
-    await page.locator('#wsi-options button').first().tap();
-    assert.notEqual(await page.textContent('#wsi-feedback'), '');
-  }],
-  'parable-pairs': ['parable-pairs', async page => {
-    const first = page.locator('.pp-parable').first();
-    const meaning = await first.getAttribute('data-meaning');
-    await first.tap();
-    await page.locator(`.pp-meaning[data-meaning=${JSON.stringify(meaning)}]`).first().tap();
-    assert.equal(await count(page, '.pp-card.matched'), 2);
-  }],
+  'who-said-it': ['who-said-it', whoSaidIt],
+  'parable-pairs': ['parable-pairs', parablePairs],
 };
 
 /* Kho Báu is the section page itself; the rest are the pages under it */

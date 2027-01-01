@@ -1,1442 +1,1560 @@
 [
   {
     "id": "p1",
-    "title": "The Sower",
-    "meaning": "The same seed yields differently based on the soil's heart",
+    "title": "Người gieo giống",
+    "meaning": "Đất tốt hay xấu, kết quả tùy lòng người nghe đạo",
     "category": "parable"
   },
   {
     "id": "p2",
-    "title": "The Prodigal Son",
-    "meaning": "The father runs to embrace the returning, repentant younger son",
+    "title": "Người con hoang đàng",
+    "meaning": "Cha chạy ra ôm đứa con út ăn năn trở về",
     "category": "parable"
   },
   {
     "id": "p3",
-    "title": "The Good Samaritan",
-    "meaning": "True neighbor-love crosses ethnic and religious boundaries",
+    "title": "Người Sa-ma-ri nhân lành",
+    "meaning": "Yêu người lân cận thì không phân biệt dân tộc, tôn giáo",
     "category": "parable"
   },
   {
     "id": "p4",
-    "title": "The Lost Sheep",
-    "meaning": "The shepherd leaves ninety-nine to recover one stray",
+    "title": "Con chiên lạc mất",
+    "meaning": "Người chăn để chín mươi chín con, đi tìm một con",
     "category": "parable"
   },
   {
     "id": "p5",
-    "title": "The Lost Coin",
-    "meaning": "A woman sweeps the house to find one missing coin",
+    "title": "Đồng bạc bị mất",
+    "meaning": "Người đàn bà thắp đèn, quét nhà, tìm kỳ được mới thôi",
     "category": "parable"
   },
   {
     "id": "p6",
-    "title": "The Mustard Seed",
-    "meaning": "The smallest seed becomes a tree sheltering birds",
+    "title": "Hột cải",
+    "meaning": "Nhỏ hơn mọi thứ, mọc thành cây to, chim đến làm ổ",
     "category": "parable"
   },
   {
     "id": "p7",
-    "title": "The Talents",
-    "meaning": "Faithful stewards multiply gifts; the fearful one buries his",
-    "category": "parable"
+    "title": "Các ta-lâng",
+    "meaning": "Đầy tớ trung tín làm lợi thêm, kẻ sợ hãi đem chôn",
+    "category": "parable",
+    "group": "tinh-thuc"
   },
   {
     "id": "p8",
-    "title": "The Wise and Foolish Builders",
-    "meaning": "Houses on rock or sand reveal who obeys Jesus",
+    "title": "Nhà cất trên đá và trên cát",
+    "meaning": "Ai làm theo lời Đức Chúa Giê-su thì đứng vững trước bão",
     "category": "parable"
   },
   {
     "id": "p9",
-    "title": "The Ten Virgins",
-    "meaning": "Keep oil ready; the bridegroom's hour is unknown",
-    "category": "parable"
+    "title": "Mười người nữ đồng trinh",
+    "meaning": "Phải sẵn đủ dầu, vì không biết chàng rể đến giờ nào",
+    "category": "parable",
+    "group": "tinh-thuc"
   },
   {
     "id": "p10",
-    "title": "The Unforgiving Servant",
-    "meaning": "Forgiven a huge debt, he jailed a fellow servant",
+    "title": "Người đầy tớ không thương xót",
+    "meaning": "Được tha món nợ lớn, lại bỏ tù bạn vì món nợ nhỏ",
     "category": "parable"
   },
   {
     "id": "p11",
-    "title": "The Pharisee and the Tax Collector",
-    "meaning": "The humble who beg mercy go home justified",
-    "category": "parable"
+    "title": "Người Pha-ri-si và người thâu thuế",
+    "meaning": "Kẻ hạ mình xin thương xót thì ra về được tha tội",
+    "category": "parable",
+    "group": "cong-binh"
   },
   {
     "id": "p12",
-    "title": "The Rich Fool",
-    "meaning": "Hoarding barns is folly when your soul is required tonight",
+    "title": "Người giàu dại dột",
+    "meaning": "Lo tích trữ đầy kho, nào hay đêm nay phải lìa đời",
     "category": "parable"
   },
   {
     "id": "p13",
-    "title": "The Great Banquet",
-    "meaning": "Those who decline the invitation lose their seat to outsiders",
+    "title": "Tiệc lớn",
+    "meaning": "Khách được mời đều kiếm cớ, người ngoài đường được vào dự",
     "category": "parable"
   },
   {
     "id": "p14",
-    "title": "The Hidden Treasure",
-    "meaning": "A man sells everything to buy the field with treasure",
-    "category": "parable"
+    "title": "Của báu chôn trong ruộng",
+    "meaning": "Vui mừng bán hết gia tài để mua đám đất ấy",
+    "category": "parable",
+    "group": "ban-het"
   },
   {
     "id": "p15",
-    "title": "The Pearl of Great Price",
-    "meaning": "The merchant trades all his pearls for one supreme prize",
-    "category": "parable"
+    "title": "Hột châu quí giá",
+    "meaning": "Nhà buôn bán cả gia tài để được một viên ngọc",
+    "category": "parable",
+    "group": "ban-het"
   },
   {
     "id": "p16",
-    "title": "The Net",
-    "meaning": "Angels will sort good fish from bad at the age's end",
-    "category": "parable"
+    "title": "Mẻ lưới",
+    "meaning": "Đến tận thế, cá tốt để riêng, cá xấu bị ném đi",
+    "category": "parable",
+    "group": "mua-gat"
   },
   {
     "id": "p17",
-    "title": "The Workers in the Vineyard",
-    "meaning": "The owner pays last-hired the same, by sovereign generosity",
+    "title": "Người làm công trong vườn nho",
+    "meaning": "Kẻ vào giờ chót cũng được trả lương như nhau",
     "category": "parable"
   },
   {
     "id": "p18",
-    "title": "The Two Sons",
-    "meaning": "Doing the father's will matters more than promising to",
+    "title": "Hai người con trai",
+    "meaning": "Làm theo ý cha quý hơn lời hứa suông",
     "category": "parable"
   },
   {
     "id": "p19",
-    "title": "The Wicked Tenants",
-    "meaning": "Killing the heir, the tenants lose the vineyard entirely",
+    "title": "Những người trồng nho gian ác",
+    "meaning": "Giết con của chủ, rốt cuộc mất luôn vườn thuê",
     "category": "parable"
   },
   {
     "id": "p20",
-    "title": "The Friend at Midnight",
-    "meaning": "Persistent, shameless asking secures what friendship alone would not",
-    "category": "parable"
+    "title": "Người bạn gõ cửa lúc nửa đêm",
+    "meaning": "Cứ nài xin mãi, chủ nhà phải dậy cho bánh",
+    "category": "parable",
+    "group": "kien-tri"
   },
   {
     "id": "p21",
-    "title": "The Rich Man and Lazarus",
-    "meaning": "Earthly wealth cannot reverse the eternal fate set after death",
+    "title": "Người giàu và La-xa-rơ",
+    "meaning": "Hãy nghe lời Kinh Thánh ngay đời này, kẻo hối không kịp",
     "category": "parable"
   },
   {
     "id": "p22",
-    "title": "The Persistent Widow",
-    "meaning": "A widow's relentless pleading wears down an unjust judge",
-    "category": "parable"
+    "title": "Bà góa và quan án bất nghĩa",
+    "meaning": "Kêu nài không nản, cuối cùng cũng được xét xử công minh",
+    "category": "parable",
+    "group": "kien-tri"
   },
   {
     "id": "p23",
-    "title": "The Wheat and the Tares",
-    "meaning": "God lets good and evil grow together until final judgment",
-    "category": "parable"
+    "title": "Lúa mì và cỏ lùng",
+    "meaning": "Để cả hai cùng lớn, đến mùa mới phân ra",
+    "category": "parable",
+    "group": "mua-gat"
   },
   {
     "id": "p24",
-    "title": "The Growing Seed",
-    "meaning": "The kingdom grows mysteriously while the sower sleeps and rises",
-    "category": "parable"
+    "title": "Hột giống tự mọc",
+    "meaning": "Người gieo ngủ hay thức, mầm vẫn lớn cách lạ lùng",
+    "category": "parable",
+    "group": "am-tham"
   },
   {
     "id": "p25",
-    "title": "The Leaven",
-    "meaning": "Hidden yeast quietly works through the whole batch of dough",
-    "category": "parable"
+    "title": "Men trong bột",
+    "meaning": "Một chút âm thầm làm dậy cả ba đấu",
+    "category": "parable",
+    "group": "am-tham"
   },
   {
     "id": "p26",
-    "title": "The Lamp under a Basket",
-    "meaning": "A lamp belongs on a stand, not hidden under a bowl",
-    "category": "parable"
+    "title": "Đèn để trên chân đèn",
+    "meaning": "Chẳng ai thắp sáng rồi lấy thùng úp lại",
+    "category": "parable",
+    "group": "den"
   },
   {
     "id": "p27",
-    "title": "The Faithful and Wise Servant",
-    "meaning": "Serve diligently because the master returns at an unexpected hour",
-    "category": "parable"
+    "title": "Đầy tớ trung tín và khôn ngoan",
+    "meaning": "Siêng năng làm việc, vì chủ về vào giờ không ngờ",
+    "category": "parable",
+    "group": "tinh-thuc"
   },
   {
     "id": "p28",
-    "title": "The Elder Brother",
-    "meaning": "Resentment at grace exposes a heart far from the Father",
+    "title": "Người anh cả",
+    "meaning": "Giận vì em được đón, lòng xa cách cha mình",
     "category": "parable"
   },
   {
     "id": "p29",
-    "title": "The Sheep and the Goats",
-    "meaning": "Final judgment rests on how we treated the needy",
+    "title": "Chiên và dê",
+    "meaning": "Vua xét cách ta đối đãi người đói khát, đau yếu",
     "category": "parable"
   },
   {
     "id": "p30",
-    "title": "New Cloth and New Wineskins",
-    "meaning": "The gospel's newness cannot be patched onto old religious forms",
+    "title": "Vải mới và rượu mới",
+    "meaning": "Tin lành không thể chắp vá vào nếp đạo cũ",
     "category": "parable"
   },
   {
     "id": "p31",
-    "title": "The Barren Fig Tree",
-    "meaning": "God grants extra time to bear fruit before cutting down",
+    "title": "Cây vả không trái",
+    "meaning": "Được thêm một năm chăm bón trước khi bị đốn",
     "category": "parable"
   },
   {
     "id": "p32",
-    "title": "The Two Debtors",
-    "meaning": "The one forgiven much loves much in return",
+    "title": "Hai người mắc nợ",
+    "meaning": "Ai được tha nhiều thì yêu mến nhiều",
     "category": "parable"
   },
   {
     "id": "p33",
-    "title": "The Good Shepherd",
-    "meaning": "Jesus knows His sheep and lays down His life for them",
+    "title": "Người chăn hiền lành",
+    "meaning": "Đức Chúa Giê-su biết chiên mình và phó mạng sống vì chiên",
     "category": "parable"
   },
   {
     "id": "p34",
-    "title": "The Vine and the Branches",
-    "meaning": "Abide in Jesus, for apart from Him you bear no fruit",
+    "title": "Gốc nho và các nhánh",
+    "meaning": "Cứ ở trong Đức Chúa Giê-su, lìa Ngài chẳng làm chi được",
     "category": "parable"
   },
   {
     "id": "p35",
-    "title": "Salt and Light",
-    "meaning": "Believers preserve and illuminate a decaying, darkened world",
-    "category": "parable"
+    "title": "Muối và ánh sáng",
+    "meaning": "Môn đồ gìn giữ và soi tỏ cho thế gian",
+    "category": "parable",
+    "group": "den"
   },
   {
     "id": "p36",
-    "title": "The Narrow Door",
-    "meaning": "Strive to enter; many will find the gate shut too late",
+    "title": "Cửa hẹp",
+    "meaning": "Hãy gắng sức vào, kẻo nhiều người đến trễ",
     "category": "parable"
   },
   {
     "id": "p37",
-    "title": "The Fall",
-    "meaning": "Adam and Eve ate the forbidden fruit, bringing sin",
-    "category": "ot"
+    "title": "Sự sa ngã",
+    "meaning": "Ăn trái cấm, đem tội lỗi vào thế gian",
+    "category": "ot",
+    "group": "sang-the-dau"
   },
   {
     "id": "p38",
-    "title": "Cain and Abel",
-    "meaning": "Jealousy over offerings led to the first murder",
+    "title": "Ca-in và A-bên",
+    "meaning": "Ganh ghét vì của lễ, dẫn đến vụ giết người đầu tiên",
     "category": "ot"
   },
   {
     "id": "p39",
-    "title": "Noah's Flood",
-    "meaning": "God saved Noah's family in the ark from worldwide judgment",
+    "title": "Nước lụt thời Nô-ê",
+    "meaning": "Gia đình được cứu trong chiếc tàu giữa cơn phán xét",
     "category": "ot"
   },
   {
     "id": "p40",
-    "title": "The Tower of Babel",
-    "meaning": "God confused languages to scatter the proud builders",
+    "title": "Tháp Ba-bên",
+    "meaning": "Chúa làm lộn xộn tiếng nói, loài người tản ra khắp đất",
     "category": "ot"
   },
   {
     "id": "p41",
-    "title": "Abraham's Call",
-    "meaning": "God called him to leave Ur for a promised land",
+    "title": "Chúa kêu gọi Áp-ra-ham",
+    "meaning": "Rời quê cha đất tổ, đi đến xứ Chúa hứa ban",
     "category": "ot"
   },
   {
     "id": "p42",
-    "title": "The Sacrifice of Isaac",
-    "meaning": "Abraham's obedience tested; God provided a ram instead",
-    "category": "ot"
+    "title": "Dâng Y-sác",
+    "meaning": "Đức tin người cha được thử, Chúa sắm con chiên thế vào",
+    "category": "ot",
+    "group": "gia-toc"
   },
   {
     "id": "p43",
-    "title": "Jacob's Ladder",
-    "meaning": "He dreamed of a stairway with angels reaching heaven",
-    "category": "ot"
+    "title": "Chiêm bao ở Bê-tên",
+    "meaning": "Thấy thang bắc tới trời, thiên sứ lên xuống",
+    "category": "ot",
+    "group": "gia-toc"
   },
   {
     "id": "p44",
-    "title": "Joseph in Egypt",
-    "meaning": "Sold by brothers, he rose to govern Egypt",
-    "category": "ot"
+    "title": "Giô-sép ở Ê-díp-tô",
+    "meaning": "Bị các anh bán đi, về sau làm quan cai trị xứ",
+    "category": "ot",
+    "group": "giosep"
   },
   {
     "id": "p45",
-    "title": "The Burning Bush",
-    "meaning": "God spoke to Moses from a flame that never consumed",
-    "category": "ot"
+    "title": "Bụi gai cháy",
+    "meaning": "Chúa phán từ ngọn lửa cháy mãi mà cây không tàn",
+    "category": "ot",
+    "group": "moi-se"
   },
   {
     "id": "p46",
-    "title": "The Ten Plagues",
-    "meaning": "Judgments on Egypt forced Pharaoh to free Israel",
-    "category": "ot"
+    "title": "Mười tai vạ",
+    "meaning": "Những đòn phạt khiến Pha-ra-ôn phải thả dân Chúa",
+    "category": "ot",
+    "group": "moi-se"
   },
   {
     "id": "p47",
-    "title": "The Passover",
-    "meaning": "Lamb's blood on doorposts spared Israel's firstborn",
-    "category": "ot"
+    "title": "Lễ Vượt qua",
+    "meaning": "Bôi huyết chiên con trên cửa, con đầu lòng được sống",
+    "category": "ot",
+    "group": "moi-se"
   },
   {
     "id": "p48",
-    "title": "Crossing the Red Sea",
-    "meaning": "God parted waters so Israel escaped Pharaoh's army",
-    "category": "ot"
+    "title": "Qua Biển Đỏ",
+    "meaning": "Nước rẽ ra, dân sự thoát khỏi đạo binh Pha-ra-ôn",
+    "category": "ot",
+    "group": "moi-se"
   },
   {
     "id": "p49",
-    "title": "The Manna",
-    "meaning": "Bread from heaven fed Israel daily in the wilderness",
+    "title": "Bánh ma-na",
+    "meaning": "Lương thực từ trời nuôi dân mỗi ngày trong đồng vắng",
     "category": "ot"
   },
   {
     "id": "p50",
-    "title": "The Ten Commandments",
-    "meaning": "God gave His moral law on stone at Sinai",
-    "category": "ot"
+    "title": "Mười Điều Răn",
+    "meaning": "Luật đạo đức Chúa viết trên bảng đá tại núi Si-na-i",
+    "category": "ot",
+    "group": "moi-se"
   },
   {
     "id": "p51",
-    "title": "The Golden Calf",
-    "meaning": "Israel made an idol while Moses was on the mountain",
-    "category": "ot"
+    "title": "Con bò vàng",
+    "meaning": "Dân đúc tượng thờ khi người lãnh đạo còn trên núi",
+    "category": "ot",
+    "group": "moi-se"
   },
   {
     "id": "p52",
-    "title": "The Tabernacle",
-    "meaning": "A portable sanctuary where God dwelt among Israel",
-    "category": "ot"
+    "title": "Đền tạm",
+    "meaning": "Nơi thánh dời đi được, Chúa ngự giữa dân sự",
+    "category": "ot",
+    "group": "den-tam"
   },
   {
     "id": "p53",
-    "title": "The Twelve Spies",
-    "meaning": "Ten brought fear; only Caleb and Joshua trusted God",
-    "category": "ot"
+    "title": "Mười hai người do thám",
+    "meaning": "Đa số gieo sợ hãi, chỉ số ít tin cậy Chúa",
+    "category": "ot",
+    "group": "tham-tu"
   },
   {
     "id": "p54",
-    "title": "Jericho's Walls",
-    "meaning": "The city walls fell after Israel marched and shouted",
+    "title": "Tường thành Giê-ri-cô",
+    "meaning": "Dân đi vòng, thổi kèn, la lên thì vách sập",
     "category": "ot"
   },
   {
     "id": "p55",
-    "title": "Gideon",
-    "meaning": "With three hundred men he routed the Midianites",
+    "title": "Ghê-đê-ôn",
+    "meaning": "Chỉ ba trăm người mà đánh thắng quân Ma-đi-an",
     "category": "ot"
   },
   {
     "id": "p56",
-    "title": "Samson",
-    "meaning": "His strength lay in uncut hair vowed to God",
+    "title": "Sam-sôn",
+    "meaning": "Sức mạnh gắn với mái tóc không cạo, biệt riêng cho Chúa",
     "category": "ot"
   },
   {
     "id": "p57",
-    "title": "Ruth's Loyalty",
-    "meaning": "A Moabitess clung to Naomi and Israel's God",
-    "category": "ot"
+    "title": "Lòng trung thành của Ru-tơ",
+    "meaning": "Người đàn bà Mô-áp theo mẹ chồng và Đức Chúa Trời của bà",
+    "category": "ot",
+    "group": "bo-o"
   },
   {
     "id": "p58",
-    "title": "Samuel Called",
-    "meaning": "The boy answered God's nighttime voice in the temple",
+    "title": "Sa-mu-ên được kêu gọi",
+    "meaning": "Nửa đêm nghe tiếng, cậu bé ba lần chạy đến thầy tế lễ",
     "category": "ot"
   },
   {
     "id": "p59",
-    "title": "David and Goliath",
-    "meaning": "A shepherd felled the giant with a sling stone",
+    "title": "Đa-vít và Gô-li-át",
+    "meaning": "Chàng chăn chiên hạ người khổng lồ bằng hòn đá",
     "category": "ot"
   },
   {
     "id": "p60",
-    "title": "David and Bathsheba",
-    "meaning": "His adultery and cover-up murder brought Nathan's rebuke",
-    "category": "ot"
+    "title": "Đa-vít và Bát-Sê-ba",
+    "meaning": "Ngoại tình rồi giết người, bị tiên tri Na-than quở trách",
+    "category": "ot",
+    "group": "david-toi"
   },
   {
     "id": "p61",
-    "title": "Solomon's Wisdom",
-    "meaning": "He asked for discernment to judge God's people rightly",
-    "category": "ot"
+    "title": "Sự khôn ngoan của Sa-lô-môn",
+    "meaning": "Vua xin lòng hiểu biết để xét đoán dân cho đúng",
+    "category": "ot",
+    "group": "sa-lo-mon"
   },
   {
     "id": "p62",
-    "title": "The Divided Kingdom",
-    "meaning": "Israel split into northern and southern realms after Solomon",
+    "title": "Nước chia làm hai",
+    "meaning": "Y-sơ-ra-ên tách thành vương quốc miền bắc và miền nam",
     "category": "ot"
   },
   {
     "id": "p63",
-    "title": "Elijah on Carmel",
-    "meaning": "Fire from heaven proved the Lord against Baal's prophets",
+    "title": "Ê-li trên núi Cạt-mên",
+    "meaning": "Lửa từ trời đáp lời, thắng các tiên tri của Ba-anh",
     "category": "ot"
   },
   {
     "id": "p64",
-    "title": "Elisha",
-    "meaning": "Elijah's successor who received a double portion of spirit",
-    "category": "ot"
+    "title": "Ê-li-sê",
+    "meaning": "Nối chức thầy mình, xin được gấp bội ơn thần",
+    "category": "ot",
+    "group": "elisha"
   },
   {
     "id": "p65",
-    "title": "Naaman Healed",
-    "meaning": "The Syrian's leprosy cleansed by dipping in the Jordan",
-    "category": "ot"
+    "title": "Na-a-man được lành",
+    "meaning": "Quan tướng Sy-ri tắm sông Giô-đanh, sạch bệnh phung",
+    "category": "ot",
+    "group": "elisha"
   },
   {
     "id": "p66",
-    "title": "The Fiery Furnace",
-    "meaning": "Three Hebrews unburned for refusing to bow to the idol",
+    "title": "Lò lửa hực",
+    "meaning": "Ba người Hê-bơ-rơ không chịu lạy tượng mà vẫn vô sự",
     "category": "ot"
   },
   {
     "id": "p67",
-    "title": "Daniel in the Lions' Den",
-    "meaning": "He prayed despite the decree; God shut the lions' mouths",
+    "title": "Đa-ni-ên trong hang sư tử",
+    "meaning": "Bị cấm vẫn cầu nguyện, được Chúa bịt miệng thú dữ",
     "category": "ot"
   },
   {
     "id": "p68",
-    "title": "Jonah and the Fish",
-    "meaning": "A great fish swallowed the prophet fleeing Nineveh",
+    "title": "Giô-na và con cá lớn",
+    "meaning": "Tiên tri trốn sứ mạng, bị nuốt vào bụng ba ngày",
     "category": "ot"
   },
   {
     "id": "p69",
-    "title": "The Fall of Jerusalem",
-    "meaning": "Babylon destroyed the city and burned Solomon's temple",
-    "category": "ot"
+    "title": "Giê-ru-sa-lem thất thủ",
+    "meaning": "Quân Ba-by-lôn phá thành, đốt đền thờ",
+    "category": "ot",
+    "group": "luu-day"
   },
   {
     "id": "p70",
-    "title": "The Exile",
-    "meaning": "Judah was carried captive to Babylon for seventy years",
-    "category": "ot"
+    "title": "Thời kỳ lưu đày",
+    "meaning": "Dân Giu-đa bị bắt sang Ba-by-lôn bảy mươi năm",
+    "category": "ot",
+    "group": "luu-day"
   },
   {
     "id": "p71",
-    "title": "Return under Zerubbabel",
-    "meaning": "Exiles came home to rebuild the temple's foundation",
-    "category": "ot"
+    "title": "Hồi hương với Xô-rô-ba-bên",
+    "meaning": "Người bị đày trở về, đặt lại nền đền thờ",
+    "category": "ot",
+    "group": "den-tho-lai"
   },
   {
     "id": "p72",
-    "title": "Nehemiah's Wall",
-    "meaning": "Jerusalem's broken walls rebuilt in fifty-two days",
+    "title": "Tường thành của Nê-hê-mi",
+    "meaning": "Vách đổ nát được xây lại trong năm mươi hai ngày",
     "category": "ot"
   },
   {
     "id": "p73",
-    "title": "Esther Saves Her People",
-    "meaning": "A Jewish queen risked death to stop Haman's genocide",
+    "title": "Ê-xơ-tê cứu dân mình",
+    "meaning": "Hoàng hậu liều mạng chặn âm mưu diệt chủng của Ha-man",
     "category": "ot"
   },
   {
     "id": "p74",
-    "title": "Job's Testing",
-    "meaning": "He kept faith through loss, sickness, and friends' accusations",
+    "title": "Gióp chịu thử thách",
+    "meaning": "Mất hết, đau bệnh, bạn trách, mà vẫn giữ đức tin",
     "category": "ot"
   },
   {
     "id": "p75",
-    "title": "Joshua Succeeds Moses",
-    "meaning": "He led Israel across the Jordan into Canaan",
-    "category": "ot"
+    "title": "Giô-suê kế vị Môi-se",
+    "meaning": "Lãnh đạo dân sự vào chiếm xứ Ca-na-an",
+    "category": "ot",
+    "group": "giosue"
   },
   {
     "id": "p76",
-    "title": "Adam",
-    "meaning": "First man, named the animals, formed from the dust",
-    "category": "ot"
+    "title": "A-đam",
+    "meaning": "Được nắn từ bụi đất, đặt tên cho muôn thú",
+    "category": "ot",
+    "group": "sang-the-dau"
   },
   {
     "id": "p77",
-    "title": "Eve",
-    "meaning": "Mother of all living, deceived by the serpent first",
-    "category": "ot"
+    "title": "Ê-va",
+    "meaning": "Mẹ của cả loài người, bị con rắn dỗ dành trước",
+    "category": "ot",
+    "group": "sang-the-dau"
   },
   {
     "id": "p78",
-    "title": "Enoch",
-    "meaning": "Walked with God and was translated without seeing death",
-    "category": "ot"
+    "title": "Hê-nóc",
+    "meaning": "Đồng đi với Chúa, được cất lên mà không hề chết",
+    "category": "ot",
+    "group": "cat-len"
   },
   {
     "id": "p79",
-    "title": "Melchizedek",
-    "meaning": "Priest-king of Salem who blessed Abram and received tithes",
+    "title": "Mên-chi-xê-đéc",
+    "meaning": "Vua Sa-lem, thầy tế lễ, nhận phần mười của Áp-ram",
     "category": "ot"
   },
   {
     "id": "p80",
-    "title": "Sarah",
-    "meaning": "Laughed, then bore Isaac in her old age",
+    "title": "Sa-ra",
+    "meaning": "Nghe tin thì cười, rồi sinh con lúc tuổi già",
     "category": "ot"
   },
   {
     "id": "p81",
-    "title": "Isaac",
-    "meaning": "Promised son who blessed Jacob over Esau",
-    "category": "ot"
+    "title": "Y-sác",
+    "meaning": "Con của lời hứa, chúc phước cho Gia-cốp thay vì Ê-sau",
+    "category": "ot",
+    "group": "gia-toc"
   },
   {
     "id": "p82",
-    "title": "Rebekah",
-    "meaning": "Watered camels at the well, became Isaac's chosen bride",
+    "title": "Rê-bê-ca",
+    "meaning": "Múc nước cho lạc đà bên giếng, được chọn làm cô dâu",
     "category": "ot"
   },
   {
     "id": "p83",
-    "title": "Jacob",
-    "meaning": "Wrestled the angel and was renamed Israel at Peniel",
-    "category": "ot"
+    "title": "Gia-cốp",
+    "meaning": "Vật lộn đến rạng đông, được đặt tên mới là Y-sơ-ra-ên",
+    "category": "ot",
+    "group": "gia-toc"
   },
   {
     "id": "p84",
-    "title": "Moses",
-    "meaning": "Led Israel from Egypt and received the law at Sinai",
-    "category": "ot"
+    "title": "Môi-se",
+    "meaning": "Dẫn dân ra khỏi Ê-díp-tô và nhận luật pháp",
+    "category": "ot",
+    "group": "moi-se"
   },
   {
     "id": "p85",
-    "title": "Aaron",
-    "meaning": "First high priest who also made the golden calf",
-    "category": "ot"
+    "title": "A-rôn",
+    "meaning": "Thầy tế lễ thượng phẩm đầu tiên, từng đúc tượng bò con",
+    "category": "ot",
+    "group": "moi-se"
   },
   {
     "id": "p86",
-    "title": "Miriam",
-    "meaning": "Sang at the Red Sea; struck with leprosy for murmuring",
-    "category": "ot"
+    "title": "Mi-ri-am",
+    "meaning": "Hát mừng bên biển, về sau bị phung vì nói hành em",
+    "category": "ot",
+    "group": "moi-se"
   },
   {
     "id": "p87",
-    "title": "Caleb",
-    "meaning": "Faithful spy who claimed Hebron at eighty-five years old",
-    "category": "ot"
+    "title": "Ca-lép",
+    "meaning": "Tám mươi lăm tuổi vẫn xin vùng núi Hếp-rôn",
+    "category": "ot",
+    "group": "tham-tu"
   },
   {
     "id": "p88",
-    "title": "Deborah",
-    "meaning": "Prophetess and judge who summoned Barak against Sisera",
+    "title": "Đê-bô-ra",
+    "meaning": "Nữ tiên tri làm quan xét, sai Ba-rác ra trận",
     "category": "ot"
   },
   {
     "id": "p89",
-    "title": "Hannah",
-    "meaning": "Prayed for a son and dedicated Samuel to God",
+    "title": "An-ne",
+    "meaning": "Khẩn thiết cầu con, rồi dâng con trai cho Chúa",
     "category": "ot"
   },
   {
     "id": "p90",
-    "title": "Saul",
-    "meaning": "Israel's first king, rejected for disobeying God's command",
+    "title": "Vua Sau-lơ",
+    "meaning": "Vị vua đầu tiên, bị từ bỏ vì không vâng lời",
     "category": "ot"
   },
   {
     "id": "p91",
-    "title": "Jonathan",
-    "meaning": "Saul's son whose covenant friendship spared David's life",
+    "title": "Giô-na-than",
+    "meaning": "Con vua, kết nghĩa và che chở cho bạn khỏi bị giết",
     "category": "ot"
   },
   {
     "id": "p92",
-    "title": "Solomon",
-    "meaning": "Wise king who built the first temple in Jerusalem",
-    "category": "ot"
+    "title": "Sa-lô-môn",
+    "meaning": "Vua khôn ngoan, cất đền thờ đầu tiên tại Giê-ru-sa-lem",
+    "category": "ot",
+    "group": "sa-lo-mon"
   },
   {
     "id": "p93",
-    "title": "The ark of the covenant",
-    "meaning": "Golden chest holding the tablets, where God met Israel",
-    "category": "ot"
+    "title": "Hòm giao ước",
+    "meaning": "Rương bọc vàng đựng hai bảng đá, dấu Chúa hiện diện",
+    "category": "ot",
+    "group": "den-tam"
   },
   {
     "id": "p94",
-    "title": "The bronze serpent",
-    "meaning": "Lifted on a pole; looking at it healed snakebites",
+    "title": "Con rắn bằng đồng",
+    "meaning": "Treo trên cây sào, ai nhìn lên thì được sống",
     "category": "ot"
   },
   {
     "id": "p95",
-    "title": "Aaron's rod",
-    "meaning": "Budded with almonds to confirm the chosen priesthood",
-    "category": "ot"
+    "title": "Cây gậy của A-rôn",
+    "meaning": "Trổ hoa, sinh trái hạnh nhân, xác nhận chức tế lễ",
+    "category": "ot",
+    "group": "moi-se"
   },
   {
     "id": "p96",
-    "title": "The mercy seat",
-    "meaning": "Ark's gold lid where blood was sprinkled for atonement",
-    "category": "ot"
+    "title": "Nắp thi ân",
+    "meaning": "Tấm vàng đậy trên hòm, nơi rảy huyết chuộc tội",
+    "category": "ot",
+    "group": "den-tam"
   },
   {
     "id": "p97",
-    "title": "The menorah",
-    "meaning": "Seven-branched lampstand giving continual light in the holy place",
+    "title": "Chân đèn bảy nhánh",
+    "meaning": "Soi sáng liên tục trong nơi thánh",
     "category": "ot"
   },
   {
     "id": "p98",
-    "title": "The scapegoat",
-    "meaning": "Sent into wilderness bearing Israel's confessed sins on Atonement",
+    "title": "Con dê A-xa-sên",
+    "meaning": "Mang tội lỗi dân sự, bị đuổi vào đồng vắng",
     "category": "ot"
   },
   {
     "id": "p99",
-    "title": "The Urim and Thummim",
-    "meaning": "High priest's tools for discerning God's yes-or-no answers",
+    "title": "U-rim và Thu-mim",
+    "meaning": "Vật thầy tế lễ thượng phẩm dùng để cầu hỏi ý Chúa",
     "category": "ot"
   },
   {
     "id": "p100",
-    "title": "Boaz",
-    "meaning": "Kinsman-redeemer who married Ruth and restored Naomi's line",
-    "category": "ot"
+    "title": "Bô-ô",
+    "meaning": "Người có quyền chuộc sản nghiệp, cưới người dâu ngoại",
+    "category": "ot",
+    "group": "bo-o"
   },
   {
     "id": "p101",
-    "title": "Rahab",
-    "meaning": "Jericho harlot who hid spies and hung the scarlet cord",
-    "category": "ot"
+    "title": "Ra-háp",
+    "meaning": "Giấu hai người dò xét và cột dây chỉ điều nơi cửa sổ",
+    "category": "ot",
+    "group": "tham-tu"
   },
   {
     "id": "p102",
-    "title": "The widow of Zarephath",
-    "meaning": "Fed Elijah from a jar of meal that never emptied",
+    "title": "Bà góa ở Sa-rép-ta",
+    "meaning": "Đãi tiên tri bằng nắm bột không bao giờ cạn",
     "category": "ot"
   },
   {
     "id": "p103",
-    "title": "Hezekiah",
-    "meaning": "Granted fifteen added years as the sundial's shadow reversed",
+    "title": "Vua Ê-xê-chia",
+    "meaning": "Được thêm mười lăm năm, bóng mặt trời lui lại",
     "category": "ot"
   },
   {
     "id": "p104",
-    "title": "Josiah",
-    "meaning": "Boy king who reformed Judah after finding the lost law",
+    "title": "Vua Giô-si-a",
+    "meaning": "Lên ngôi khi tám tuổi, cải cách sau khi tìm được sách luật",
     "category": "ot"
   },
   {
     "id": "p105",
-    "title": "Isaiah's Suffering Servant",
-    "meaning": "Wounded for our transgressions, he bore the sins of many",
-    "category": "ot"
+    "title": "Đầy tớ chịu khổ của Ê-sai",
+    "meaning": "Bị thương vì tội ta, gánh tội lỗi nhiều người",
+    "category": "ot",
+    "group": "su-chet-cua-chua"
   },
   {
     "id": "p106",
-    "title": "Jeremiah's New Covenant",
-    "meaning": "God writes his law on hearts, not stone tablets",
-    "category": "ot"
+    "title": "Giao ước mới qua Giê-rê-mi",
+    "meaning": "Chúa hứa ghi luật Ngài vào lòng dân",
+    "category": "ot",
+    "group": "moi-se"
   },
   {
     "id": "p107",
-    "title": "Ezekiel's Valley of Dry Bones",
-    "meaning": "God's Spirit revives lifeless Israel into a living army",
+    "title": "Đồng hài cốt khô",
+    "meaning": "Thần của Chúa làm xương tàn sống lại thành đạo quân",
     "category": "ot"
   },
   {
     "id": "p108",
-    "title": "Daniel's Statue Vision",
-    "meaning": "Four metals show empires; a stone smashes the image",
+    "title": "Pho tượng trong chiêm bao",
+    "meaning": "Bốn kim loại là các đế quốc, hòn đá đập tan hết",
     "category": "ot"
   },
   {
     "id": "p109",
-    "title": "Daniel's 2300 Days",
-    "meaning": "After 2300 evenings and mornings, the sanctuary is cleansed",
-    "category": "ot"
+    "title": "Hai ngàn ba trăm buổi chiều mai",
+    "meaning": "Đến kỳ ấy, nơi thánh sẽ được thanh sạch",
+    "category": "ot",
+    "group": "nam-1844"
   },
   {
     "id": "p110",
-    "title": "The Sanctuary Cleansed",
-    "meaning": "Heaven's investigative judgment begins in 1844, vindicating God's people",
-    "category": "ot"
+    "title": "Sự phán xét điều tra",
+    "meaning": "Bắt đầu trên trời từ năm 1844, minh oan cho dân Chúa",
+    "category": "ot",
+    "group": "nam-1844"
   },
   {
     "id": "p111",
-    "title": "Micah's Bethlehem Prophecy",
-    "meaning": "The ruler of Israel comes from little Bethlehem Ephrathah",
-    "category": "ot"
+    "title": "Lời tiên tri Mi-chê về Bết-lê-hem",
+    "meaning": "Đấng cai trị Y-sơ-ra-ên ra từ một thành nhỏ",
+    "category": "ot",
+    "group": "betlehem"
   },
   {
     "id": "p112",
-    "title": "Elijah to Come",
-    "meaning": "A forerunner turns hearts back before the great day",
-    "category": "ot"
+    "title": "Ê-li sẽ đến",
+    "meaning": "Người dọn đường làm cha con hòa lại trước ngày lớn",
+    "category": "ot",
+    "group": "malachi"
   },
   {
     "id": "p113",
-    "title": "Hosea and Gomer",
-    "meaning": "God's faithful love pursues his unfaithful, adulterous people",
-    "category": "ot"
+    "title": "Ô-sê và Gô-me",
+    "meaning": "Chúa vẫn yêu dân Ngài dù họ bội bạc như vợ ngoại tình",
+    "category": "ot",
+    "group": "ke-bat-trung"
   },
   {
     "id": "p114",
-    "title": "Joel's Outpoured Spirit",
-    "meaning": "Sons and daughters prophesy when the Spirit is poured out",
-    "category": "ot"
+    "title": "Lời hứa ban Thánh Linh trong Giô-ên",
+    "meaning": "Con trai con gái sẽ nói tiên tri, người già thấy chiêm bao",
+    "category": "ot",
+    "group": "thanh-linh"
   },
   {
     "id": "p115",
-    "title": "Amos the Shepherd Prophet",
-    "meaning": "Let justice roll like waters against Israel's empty worship",
+    "title": "A-mốt, tiên tri chăn chiên",
+    "meaning": "Công bình phải tuôn như sông, đừng thờ phượng hình thức",
     "category": "ot"
   },
   {
     "id": "p116",
-    "title": "Haggai's Rebuilt Temple",
-    "meaning": "Stop neglecting God's house; finish rebuilding before seeking comfort",
-    "category": "ot"
+    "title": "A-ghê và đền thờ",
+    "meaning": "Đừng lo nhà riêng mà bỏ nhà Chúa hoang tàn",
+    "category": "ot",
+    "group": "den-tho-lai"
   },
   {
     "id": "p117",
-    "title": "Zechariah's Branch and King",
-    "meaning": "Visions of the coming Branch riding humbly into Jerusalem",
-    "category": "ot"
+    "title": "Chồi mống và Vua trong Xa-cha-ri",
+    "meaning": "Đấng công bình, nhu mì cỡi lừa đến Giê-ru-sa-lem",
+    "category": "ot",
+    "group": "vao-thanh"
   },
   {
     "id": "p118",
-    "title": "Malachi's Coming Messenger",
-    "meaning": "A refiner's fire prepares for the Lord suddenly entering his temple",
-    "category": "ot"
+    "title": "Sứ giả trong Ma-la-chi",
+    "meaning": "Dọn đường cho Chúa, Đấng đến như lửa thợ luyện",
+    "category": "ot",
+    "group": "malachi"
   },
   {
     "id": "p119",
-    "title": "The Annunciation",
-    "meaning": "Gabriel tells Mary she will bear the Son of God",
+    "title": "Thiên sứ truyền tin",
+    "meaning": "Gáp-ri-ên báo Ma-ri sẽ sinh Con Đức Chúa Trời",
     "category": "nt"
   },
   {
     "id": "p120",
-    "title": "The Nativity",
-    "meaning": "Jesus is born in Bethlehem and laid in a manger",
-    "category": "nt"
+    "title": "Đức Chúa Giê-su giáng sinh",
+    "meaning": "Con trẻ nằm trong máng cỏ vì quán trọ hết chỗ",
+    "category": "nt",
+    "group": "betlehem"
   },
   {
     "id": "p121",
-    "title": "Visit of the Magi",
-    "meaning": "Wise men follow a star to worship the newborn King",
+    "title": "Các bác sĩ đông phương",
+    "meaning": "Theo ngôi sao đến thờ lạy Vua mới sinh",
     "category": "nt"
   },
   {
     "id": "p122",
-    "title": "Boy Jesus in the Temple",
-    "meaning": "At twelve he amazes teachers in his Father's house",
+    "title": "Đức Chúa Giê-su ở lại đền thờ",
+    "meaning": "Mới mười hai tuổi mà các thầy dạy phải lấy làm lạ",
     "category": "nt"
   },
   {
     "id": "p123",
-    "title": "Jesus' Baptism",
-    "meaning": "The Spirit descends as a dove; the Father declares him beloved",
-    "category": "nt"
+    "title": "Đức Chúa Giê-su chịu báp-têm",
+    "meaning": "Thánh Linh ngự như bồ câu, Cha phán: Con yêu dấu",
+    "category": "nt",
+    "group": "bap-tem"
   },
   {
     "id": "p124",
-    "title": "Temptation in the Wilderness",
-    "meaning": "Jesus defeats Satan's three temptations with Scripture",
+    "title": "Sự cám dỗ trong đồng vắng",
+    "meaning": "Ba lần thắng Sa-tan bằng lời Kinh Thánh",
     "category": "nt"
   },
   {
     "id": "p125",
-    "title": "Calling the Disciples",
-    "meaning": "Fishermen leave their nets to become fishers of men",
-    "category": "nt"
+    "title": "Kêu gọi các môn đồ",
+    "meaning": "Bỏ lưới theo Ngài, trở nên tay đánh lưới người",
+    "category": "nt",
+    "group": "goi-mon-do"
   },
   {
     "id": "p126",
-    "title": "Water into Wine",
-    "meaning": "His first sign at Cana reveals his glory",
+    "title": "Nước hóa thành rượu",
+    "meaning": "Phép lạ đầu tiên tại Ca-na, tỏ vinh hiển của Ngài",
     "category": "nt"
   },
   {
     "id": "p127",
-    "title": "Sermon on the Mount",
-    "meaning": "Jesus teaches the ethics of the kingdom of heaven",
-    "category": "nt"
+    "title": "Bài giảng trên núi",
+    "meaning": "Đức Chúa Giê-su dạy nếp sống của nước thiên đàng",
+    "category": "nt",
+    "group": "bai-giang"
   },
   {
     "id": "p128",
-    "title": "The Beatitudes",
-    "meaning": "Blessings promised to the poor, meek, and persecuted",
-    "category": "nt"
+    "title": "Các phước lành",
+    "meaning": "Lời hứa cho người khiêm nhu, đói khát sự công bình",
+    "category": "nt",
+    "group": "bai-giang"
   },
   {
     "id": "p129",
-    "title": "The Lord's Prayer",
-    "meaning": "The model prayer beginning 'Our Father in heaven'",
-    "category": "nt"
+    "title": "Bài cầu nguyện chung",
+    "meaning": "Mẫu mực bắt đầu bằng: Lạy Cha chúng tôi ở trên trời",
+    "category": "nt",
+    "group": "bai-giang"
   },
   {
     "id": "p130",
-    "title": "Stilling the Storm",
-    "meaning": "He rebukes wind and waves; even nature obeys him",
+    "title": "Dẹp yên bão tố",
+    "meaning": "Quở gió và biển, thiên nhiên cũng vâng lệnh Ngài",
     "category": "nt"
   },
   {
     "id": "p131",
-    "title": "Feeding the 5000",
-    "meaning": "Five loaves and two fish satisfy a vast crowd",
+    "title": "Hóa bánh cho năm ngàn người",
+    "meaning": "Phần ăn nhỏ của một đứa trẻ làm đoàn dân đông no nê",
     "category": "nt"
   },
   {
     "id": "p132",
-    "title": "Walking on Water",
-    "meaning": "Jesus crosses the sea on foot and lifts sinking Peter",
+    "title": "Đi bộ trên mặt nước",
+    "meaning": "Ngài bước trên biển và đưa tay đỡ Phi-e-rơ đang chìm",
     "category": "nt"
   },
   {
     "id": "p133",
-    "title": "The Transfiguration",
-    "meaning": "His face shines; Moses and Elijah appear beside him",
+    "title": "Sự hóa hình",
+    "meaning": "Mặt Ngài sáng lòa, hai tiên tri xưa hiện đến",
     "category": "nt"
   },
   {
     "id": "p134",
-    "title": "Raising Lazarus",
-    "meaning": "He calls a four-day-dead man alive from the tomb",
+    "title": "La-xa-rơ sống lại",
+    "meaning": "Người chết đã bốn ngày, nghe gọi liền ra khỏi mộ",
     "category": "nt"
   },
   {
     "id": "p135",
-    "title": "The Triumphal Entry",
-    "meaning": "Jesus rides into Jerusalem to crowds shouting Hosanna",
-    "category": "nt"
+    "title": "Vào thành khải hoàn",
+    "meaning": "Đoàn dân trải áo, reo Hô-sa-na đón Đức Chúa Giê-su",
+    "category": "nt",
+    "group": "vao-thanh"
   },
   {
     "id": "p136",
-    "title": "Cleansing the Temple",
-    "meaning": "He overturns the money changers' tables in zeal",
+    "title": "Dọn sạch đền thờ",
+    "meaning": "Lật bàn kẻ đổi bạc, đuổi người buôn bán",
     "category": "nt"
   },
   {
     "id": "p137",
-    "title": "The Last Supper",
-    "meaning": "Jesus institutes bread and cup as the new covenant",
-    "category": "nt"
+    "title": "Bữa tối cuối cùng",
+    "meaning": "Bẻ bánh, trao chén cho môn đồ đêm trước khi chịu chết",
+    "category": "nt",
+    "group": "tiec-thanh"
   },
   {
     "id": "p138",
-    "title": "Gethsemane",
-    "meaning": "He prays in agony, surrendering to the Father's will",
+    "title": "Vườn Ghết-sê-ma-nê",
+    "meaning": "Đau đớn cầu nguyện, xin vâng theo ý Cha",
     "category": "nt"
   },
   {
     "id": "p139",
-    "title": "Betrayal of Judas",
-    "meaning": "A disciple hands Jesus over with a kiss for silver",
+    "title": "Giu-đa phản Chúa",
+    "meaning": "Một môn đồ trao nộp Thầy bằng cái hôn, vì ba chục bạc",
     "category": "nt"
   },
   {
     "id": "p140",
-    "title": "Peter's Denial",
-    "meaning": "Three times he disowns Jesus before the rooster crows",
+    "title": "Phi-e-rơ chối Chúa",
+    "meaning": "Ba lần nói không biết Thầy trước khi gà gáy",
     "category": "nt"
   },
   {
     "id": "p141",
-    "title": "The Crucifixion",
-    "meaning": "Jesus dies on the cross to bear the world's sin",
-    "category": "nt"
+    "title": "Sự đóng đinh trên thập tự giá",
+    "meaning": "Đức Chúa Giê-su chịu chết, gánh tội cả thế gian",
+    "category": "nt",
+    "group": "su-chet-cua-chua"
   },
   {
     "id": "p142",
-    "title": "The Resurrection",
-    "meaning": "He rises from the grave, conquering death on the third day",
-    "category": "nt"
+    "title": "Chúa sống lại",
+    "meaning": "Mồ trống vào ngày thứ ba, sự chết đã bị thắng",
+    "category": "nt",
+    "group": "su-chet-cua-chua"
   },
   {
     "id": "p143",
-    "title": "The Road to Emmaus",
-    "meaning": "The risen Lord is known in the breaking of bread",
+    "title": "Trên đường Em-ma-út",
+    "meaning": "Hai môn đồ nhận ra Ngài khi Ngài bẻ bánh",
     "category": "nt"
   },
   {
     "id": "p144",
-    "title": "The Great Commission",
-    "meaning": "Go make disciples of all nations, baptizing them",
+    "title": "Đại mạng lệnh",
+    "meaning": "Hãy đi khiến muôn dân trở nên môn đồ",
     "category": "nt"
   },
   {
     "id": "p145",
-    "title": "The Ascension",
-    "meaning": "Jesus is taken up to heaven in a cloud",
+    "title": "Sự thăng thiên",
+    "meaning": "Được cất lên trời, đám mây che khuất trước mắt môn đồ",
     "category": "nt"
   },
   {
     "id": "p146",
-    "title": "Healing the Blind",
-    "meaning": "He gives sight, opening eyes that never saw",
-    "category": "nt"
+    "title": "Chữa người mù từ thuở sanh",
+    "meaning": "Rửa ở ao Si-lô-ê, lần đầu được thấy ánh sáng",
+    "category": "nt",
+    "group": "mu"
   },
   {
     "id": "p147",
-    "title": "Healing the Paralytic",
-    "meaning": "Forgiven and healed, the lame man takes up his mat",
-    "category": "nt"
+    "title": "Chữa người bại",
+    "meaning": "Được tha tội và lành bệnh, vác giường mà về",
+    "category": "nt",
+    "group": "liet"
   },
   {
     "id": "p148",
-    "title": "The Woman at the Well",
-    "meaning": "Jesus offers a Samaritan living water that never runs dry",
+    "title": "Người đàn bà bên giếng",
+    "meaning": "Phụ nữ Sa-ma-ri được mời uống nước sống",
     "category": "nt"
   },
   {
     "id": "p149",
-    "title": "Pentecost",
-    "meaning": "The Spirit fell as tongues of fire empowering the church",
-    "category": "nt"
+    "title": "Lễ Ngũ Tuần",
+    "meaning": "Những lưỡi như lửa đậu xuống, Hội Thánh được quyền năng",
+    "category": "nt",
+    "group": "thanh-linh"
   },
   {
     "id": "p150",
-    "title": "The Early Church Sharing",
-    "meaning": "Believers held all in common, none lacking anything",
+    "title": "Hội Thánh đầu tiên chia sẻ",
+    "meaning": "Kể mọi vật là của chung, không ai thiếu thốn",
     "category": "nt"
   },
   {
     "id": "p151",
-    "title": "Stephen's Martyrdom",
-    "meaning": "First martyr forgave his killers while seeing heaven opened",
+    "title": "Ê-tiên tử đạo",
+    "meaning": "Thấy trời mở ra, xin tha cho kẻ ném đá mình",
     "category": "nt"
   },
   {
     "id": "p152",
-    "title": "Saul's Conversion",
-    "meaning": "A blinding light on the Damascus road turned a persecutor into an apostle",
+    "title": "Sau-lơ trở lại đạo",
+    "meaning": "Ánh sáng trên đường Đa-mách biến kẻ bắt bớ thành sứ đồ",
     "category": "nt"
   },
   {
     "id": "p153",
-    "title": "Peter and Cornelius",
-    "meaning": "A vision of unclean animals opened the gospel to Gentiles",
+    "title": "Phi-e-rơ và Cọt-nây",
+    "meaning": "Khải tượng thú vật mở đường tin lành cho dân ngoại",
     "category": "nt"
   },
   {
     "id": "p154",
-    "title": "The Jerusalem Council",
-    "meaning": "Leaders ruled circumcision not required for Gentile salvation",
+    "title": "Hội nghị Giê-ru-sa-lem",
+    "meaning": "Người ngoại được cứu không cần chịu cắt bì",
     "category": "nt"
   },
   {
     "id": "p155",
-    "title": "Paul's Missionary Journeys",
-    "meaning": "Founding churches across Asia Minor and Greece",
+    "title": "Các hành trình truyền giáo của Phao-lô",
+    "meaning": "Lập nhiều Hội Thánh khắp Tiểu Á và Hy Lạp",
     "category": "nt"
   },
   {
     "id": "p156",
-    "title": "Paul's Shipwreck",
-    "meaning": "An angel promised every life spared on the voyage to Rome",
+    "title": "Phao-lô bị đắm tàu",
+    "meaning": "Trên đường đến Rô-ma, mọi người đều được bảo toàn",
     "category": "nt"
   },
   {
     "id": "p157",
-    "title": "The Fruit of the Spirit",
-    "meaning": "Love, joy, peace, and patience grow from walking in the Spirit",
-    "category": "nt"
+    "title": "Trái của Thánh Linh",
+    "meaning": "Yêu thương, vui mừng, bình an, nhịn nhục, tiết độ",
+    "category": "nt",
+    "group": "thanh-linh"
   },
   {
     "id": "p158",
-    "title": "The Armor of God",
-    "meaning": "Stand against evil with truth, righteousness, faith, and the Word",
+    "title": "Bộ áo giáp của Đức Chúa Trời",
+    "meaning": "Lẽ thật, công bình, đức tin, Lời Chúa giúp đứng vững",
     "category": "nt"
   },
   {
     "id": "p159",
-    "title": "The Love Chapter (1 Corinthians 13)",
-    "meaning": "Without love, eloquence and sacrifice amount to nothing",
+    "title": "Chương yêu thương (1 Cô-rinh-tô 13)",
+    "meaning": "Thiếu lòng yêu, tài giỏi và hy sinh cũng chẳng ích gì",
     "category": "nt"
   },
   {
     "id": "p160",
-    "title": "Justification by Faith",
-    "meaning": "Sinners are declared righteous through faith, not works of law",
-    "category": "nt"
+    "title": "Xưng công bình bởi đức tin",
+    "meaning": "Tội nhân được kể là vô tội, chẳng nhờ công đức riêng",
+    "category": "nt",
+    "group": "cong-binh"
   },
   {
     "id": "p161",
-    "title": "The Body of Christ",
-    "meaning": "Many members with different gifts form one interdependent church",
-    "category": "nt"
+    "title": "Thân thể của Đấng Christ",
+    "meaning": "Nhiều chi thể, ân tứ khác nhau, cần đến nhau",
+    "category": "nt",
+    "group": "hoi-thanh"
   },
   {
     "id": "p162",
-    "title": "The Gifts of the Spirit",
-    "meaning": "The Spirit distributes prophecy, healing, and tongues for common good",
-    "category": "nt"
+    "title": "Các ân tứ Thánh Linh",
+    "meaning": "Tiên tri, chữa bệnh, tiếng lạ được ban vì ích chung",
+    "category": "nt",
+    "group": "thanh-linh"
   },
   {
     "id": "p163",
-    "title": "The Faith Chapter (Hebrews 11)",
-    "meaning": "By faith the ancients pleased God and obeyed unseen promises",
+    "title": "Chương đức tin (Hê-bơ-rơ 11)",
+    "meaning": "Người xưa trông cậy lời hứa dù chưa nhìn thấy",
     "category": "nt"
   },
   {
     "id": "p164",
-    "title": "James on Faith and Works",
-    "meaning": "Faith without accompanying deeds is dead and useless",
+    "title": "Đức tin và việc làm (Gia-cơ)",
+    "meaning": "Không kết quả bằng hành động thì cũng như đã chết",
     "category": "nt"
   },
   {
     "id": "p165",
-    "title": "The New Birth (John 3)",
-    "meaning": "One must be born again of water and Spirit to enter the kingdom",
-    "category": "nt"
+    "title": "Sự sanh lại (Giăng 3)",
+    "meaning": "Phải nhờ nước và Thánh Linh mới vào được nước Trời",
+    "category": "nt",
+    "group": "bap-tem"
   },
   {
     "id": "p166",
-    "title": "The Bread of Life",
-    "meaning": "Jesus declared He is the bread that gives eternal life",
+    "title": "Bánh của sự sống",
+    "meaning": "Đức Chúa Giê-su phán: Ai đến cùng ta chẳng hề đói",
     "category": "nt"
   },
   {
     "id": "p167",
-    "title": "Revelation's Seven Churches",
-    "meaning": "Christ's messages of praise and rebuke to seven Asian congregations",
+    "title": "Bảy Hội Thánh trong Khải Huyền",
+    "meaning": "Lời khen và quở trách gửi đến bảy thành ở xứ A-si",
     "category": "nt"
   },
   {
     "id": "p168",
-    "title": "The New Heaven and New Earth",
-    "meaning": "God dwells with His people, wiping away every tear",
-    "category": "nt"
+    "title": "Trời mới đất mới",
+    "meaning": "Đức Chúa Trời ở với dân Ngài, lau ráo nước mắt",
+    "category": "nt",
+    "group": "the-gioi-moi"
   },
   {
     "id": "p169",
-    "title": "The Great Multitude",
-    "meaning": "Countless redeemed in white robes from every nation before the throne",
+    "title": "Đoàn người đông vô số",
+    "meaning": "Mọi dân tộc mặc áo trắng đứng trước ngôi",
     "category": "nt"
   },
   {
     "id": "p170",
-    "title": "The Marriage Supper of the Lamb",
-    "meaning": "The bride made ready feasts with Christ at His return",
-    "category": "nt"
+    "title": "Tiệc cưới Chiên Con",
+    "meaning": "Cô dâu đã sẵn sàng, cùng vui với Đấng Christ",
+    "category": "nt",
+    "group": "tinh-thuc"
   },
   {
     "id": "p171",
-    "title": "The Holy Scriptures",
-    "meaning": "God's written, infallible revelation, the authoritative standard for faith",
+    "title": "Thánh Kinh",
+    "meaning": "Lời Đức Chúa Trời soi dẫn, tiêu chuẩn tối cao cho đức tin",
     "category": "belief"
   },
   {
     "id": "p172",
-    "title": "The Trinity",
-    "meaning": "One God in three coeternal Persons: Father, Son, and Holy Spirit",
+    "title": "Thiên Chúa ba thân vị",
+    "meaning": "Một Đức Chúa Trời: Cha, Con và Thánh Linh đời đời",
     "category": "belief"
   },
   {
     "id": "p173",
-    "title": "God the Father",
-    "meaning": "The Creator, Source, and Sustainer who governs creation in love",
+    "title": "Đức Chúa Cha",
+    "meaning": "Đấng Tạo Hóa, Nguồn sự sống, Đấng duy trì muôn loài",
     "category": "belief"
   },
   {
     "id": "p174",
-    "title": "God the Son",
-    "meaning": "The eternal Word incarnate, truly God and truly human",
+    "title": "Đức Chúa Con",
+    "meaning": "Ngôi Lời đời đời trở nên người, thật Chúa thật người",
     "category": "belief"
   },
   {
     "id": "p175",
-    "title": "God the Holy Spirit",
-    "meaning": "The Comforter who convicts, regenerates, and empowers believers for service",
-    "category": "belief"
+    "title": "Đức Thánh Linh",
+    "meaning": "Đấng cáo trách, biến đổi và ban quyền năng cho tín hữu",
+    "category": "belief",
+    "group": "thanh-linh"
   },
   {
     "id": "p176",
-    "title": "Creation",
-    "meaning": "God made all things in six literal days, resting the seventh",
-    "category": "belief"
+    "title": "Công cuộc tạo thế",
+    "meaning": "Dựng muôn vật trong sáu ngày rồi nghỉ ngày thứ bảy",
+    "category": "belief",
+    "group": "tao-the"
   },
   {
     "id": "p177",
-    "title": "The Nature of Humanity",
-    "meaning": "Made in God's image, an indivisible unity of body and breath",
-    "category": "belief"
+    "title": "Bản chất con người",
+    "meaning": "Mang hình ảnh Chúa, gồm thể, trí, linh hợp làm một",
+    "category": "belief",
+    "group": "sang-the-dau"
   },
   {
     "id": "p178",
-    "title": "The Great Controversy",
-    "meaning": "Cosmic conflict between Christ and Satan over God's character and law",
+    "title": "Cuộc chiến vĩ đại",
+    "meaning": "Đấng Christ và Sa-tan tranh đấu về bản tính và luật Chúa",
     "category": "belief"
   },
   {
     "id": "p179",
-    "title": "Life, Death, and Resurrection of Christ",
-    "meaning": "Jesus' atoning death and bodily resurrection reconcile and justify repentant sinners",
-    "category": "belief"
+    "title": "Cuộc sống, sự chết và sự sống lại của Đấng Christ",
+    "meaning": "Đời vâng phục trọn vẹn và của lễ chuộc tội cho loài người",
+    "category": "belief",
+    "group": "su-chet-cua-chua"
   },
   {
     "id": "p180",
-    "title": "The Experience of Salvation",
-    "meaning": "By grace through faith we are justified, adopted, and born again",
-    "category": "belief"
+    "title": "Kinh nghiệm sự cứu rỗi",
+    "meaning": "Bởi ân điển qua đức tin: ăn năn, được tha và tái sinh",
+    "category": "belief",
+    "group": "cong-binh"
   },
   {
     "id": "p181",
-    "title": "Growing in Christ",
-    "meaning": "Christ's victory frees believers to mature daily through abiding sanctification",
-    "category": "belief"
+    "title": "Tăng trưởng trong Đấng Christ",
+    "meaning": "Nhờ chiến thắng của Ngài, ngày càng nên thánh hơn",
+    "category": "belief",
+    "group": "cong-binh"
   },
   {
     "id": "p182",
-    "title": "The Church",
-    "meaning": "The community of believers confessing Christ, the body He nourishes",
-    "category": "belief"
+    "title": "Hội Thánh",
+    "meaning": "Cộng đồng người tin, lấy Đấng Christ làm đầu",
+    "category": "belief",
+    "group": "hoi-thanh"
   },
   {
     "id": "p183",
-    "title": "The Remnant and Its Mission",
-    "meaning": "End-time people keeping God's commandments and proclaiming three angels' messages",
-    "category": "belief"
+    "title": "Dân sót",
+    "meaning": "Nhóm giữ điều răn, rao sứ điệp cuối cùng cho thế gian",
+    "category": "belief",
+    "group": "khai-huyen"
   },
   {
     "id": "p184",
-    "title": "Unity in the Body of Christ",
-    "meaning": "One faith transcending race, culture, and gender in Christ",
-    "category": "belief"
+    "title": "Hiệp nhất trong thân thể Đấng Christ",
+    "meaning": "Khác chủng tộc, văn hóa, giới tính mà nên một",
+    "category": "belief",
+    "group": "hoi-thanh"
   },
   {
     "id": "p185",
-    "title": "Baptism",
-    "meaning": "Immersion confessing faith in Jesus and rising to new life",
-    "category": "belief"
+    "title": "Thánh lễ Báp-têm",
+    "meaning": "Dìm mình dưới nước, công khai tin nhận, sống đời mới",
+    "category": "belief",
+    "group": "bap-tem"
   },
   {
     "id": "p186",
-    "title": "The Lord's Supper",
-    "meaning": "Bread and wine commemorate Jesus' death until He returns",
-    "category": "belief"
+    "title": "Thánh lễ Tiệc Thánh",
+    "meaning": "Bánh và nước nho nhắc sự chết Chúa cho đến khi Ngài đến",
+    "category": "belief",
+    "group": "tiec-thanh"
   },
   {
     "id": "p187",
-    "title": "Spiritual Gifts and Ministries",
-    "meaning": "The Spirit equips each believer for service in the church",
-    "category": "belief"
+    "title": "Ân tứ của Đức Thánh Linh",
+    "meaning": "Mỗi tín hữu được trang bị để phục vụ và làm chứng",
+    "category": "belief",
+    "group": "thanh-linh"
   },
   {
     "id": "p188",
-    "title": "The Gift of Prophecy",
-    "meaning": "A continuing sign of the remnant, seen in Ellen White",
-    "category": "belief"
+    "title": "Ân tứ nói tiên tri",
+    "meaning": "Một ơn của Đức Thánh Linh, thấy nơi Bà Ellen G. White",
+    "category": "belief",
+    "group": "thanh-linh"
   },
   {
     "id": "p189",
-    "title": "The Law of God",
-    "meaning": "The Ten Commandments reveal God's eternal moral standard",
-    "category": "belief"
+    "title": "Luật pháp của Thiên Chúa",
+    "meaning": "Tiêu chuẩn đạo đức đời đời, tóm trong mười điều",
+    "category": "belief",
+    "group": "moi-se"
   },
   {
     "id": "p190",
-    "title": "The Sabbath",
-    "meaning": "Resting the seventh day memorializes creation and redemption",
-    "category": "belief"
+    "title": "Ngày Sa-bát",
+    "meaning": "Nghỉ ngày thứ bảy, kỷ niệm sự dựng nên và cứu chuộc",
+    "category": "belief",
+    "group": "tao-the"
   },
   {
     "id": "p191",
-    "title": "Stewardship",
-    "meaning": "Returning tithes and offerings as managers of God's resources",
+    "title": "Chức vụ quản gia",
+    "meaning": "Hoàn trả phần mười, dâng hiến, khéo dùng của Chúa giao",
     "category": "belief"
   },
   {
     "id": "p192",
-    "title": "Christian Behavior",
-    "meaning": "Caring for the body as the temple of the Spirit",
+    "title": "Đức hạnh của Cơ-đốc nhân",
+    "meaning": "Giữ thân thể khỏe mạnh vì là đền thờ Thánh Linh",
     "category": "belief"
   },
   {
     "id": "p193",
-    "title": "Marriage and the Family",
-    "meaning": "Lifelong union of one man and one woman, instituted in Eden",
+    "title": "Gia đình và hạnh phúc hôn nhân",
+    "meaning": "Một nam một nữ kết hiệp trọn đời, lập từ Ê-đen",
     "category": "belief"
   },
   {
     "id": "p194",
-    "title": "Christ's Ministry in the Heavenly Sanctuary",
-    "meaning": "Jesus serves as our High Priest, begun the 1844 judgment",
-    "category": "belief"
+    "title": "Đền Thánh trên trời",
+    "meaning": "Đức Chúa Giê-su làm Thầy Tế Lễ Thượng Phẩm cầu thay",
+    "category": "belief",
+    "group": "nam-1844"
   },
   {
     "id": "p195",
-    "title": "The Second Coming of Christ",
-    "meaning": "Jesus returns visibly and audibly to gather His people",
-    "category": "belief"
+    "title": "Sự tái lâm của Đức Chúa Giê-su",
+    "meaning": "Ngài trở lại, mọi mắt trông thấy, đón dân mình",
+    "category": "belief",
+    "group": "tinh-thuc"
   },
   {
     "id": "p196",
-    "title": "Death and Resurrection",
-    "meaning": "Death is an unconscious sleep until the resurrection awakening",
-    "category": "belief"
+    "title": "Sự chết và sự phục sinh",
+    "meaning": "Người qua đời ngủ yên, vô thức, chờ Chúa gọi dậy",
+    "category": "belief",
+    "group": "su-chet-cua-chua"
   },
   {
     "id": "p197",
-    "title": "The Millennium and the End of Sin",
-    "meaning": "Thousand years the saints reign while earth lies desolate",
+    "title": "Thiên hy niên và sự kết thúc của tội lỗi",
+    "meaning": "Các thánh trị vì trên trời, đất hoang vu, Sa-tan bị giam",
     "category": "belief"
   },
   {
     "id": "p198",
-    "title": "The New Earth",
-    "meaning": "God recreates a sinless home where the redeemed dwell forever",
-    "category": "belief"
+    "title": "Thế giới mới",
+    "meaning": "Nhà đời đời không còn tội lỗi cho người được cứu",
+    "category": "belief",
+    "group": "the-gioi-moi"
   },
   {
     "id": "p199",
-    "title": "Sodom and Gomorrah",
-    "meaning": "Fire and brimstone destroyed the wicked cities of the plain",
-    "category": "ot"
+    "title": "Sô-đôm và Gô-mô-rơ",
+    "meaning": "Diêm sinh và lửa từ trời hủy diệt hai thành gian ác",
+    "category": "ot",
+    "group": "sodom"
   },
   {
     "id": "p200",
-    "title": "Lot's Wife",
-    "meaning": "Looking back at Sodom, she became a pillar of salt",
-    "category": "ot"
+    "title": "Vợ của Lót",
+    "meaning": "Ngoái nhìn lại nên hóa thành tượng muối",
+    "category": "ot",
+    "group": "sodom"
   },
   {
     "id": "p201",
-    "title": "Hagar and Ishmael",
-    "meaning": "God heard the cast-out slave and her thirsting boy",
+    "title": "A-ga và Ích-ma-ên",
+    "meaning": "Chúa nghe tiếng đứa trẻ khóc, cứu người mẹ bị đuổi",
     "category": "ot"
   },
   {
     "id": "p202",
-    "title": "Esau Sells His Birthright",
-    "meaning": "He traded his birthright for a bowl of stew",
-    "category": "ot"
+    "title": "Ê-sau đổi quyền trưởng nam",
+    "meaning": "Đói quá, khinh rẻ ơn phước để lấy bát canh đậu",
+    "category": "ot",
+    "group": "gia-toc"
   },
   {
     "id": "p203",
-    "title": "Joseph Interprets Pharaoh's Dreams",
-    "meaning": "Seven fat and lean cows foretold famine and plenty",
-    "category": "ot"
+    "title": "Giô-sép giải mộng cho Pha-ra-ôn",
+    "meaning": "Bảy bò mập, bảy bò gầy báo năm được mùa rồi đói kém",
+    "category": "ot",
+    "group": "giosep"
   },
   {
     "id": "p204",
-    "title": "Crossing the Jordan",
-    "meaning": "The river heaped up as priests carried the ark across",
-    "category": "ot"
+    "title": "Qua sông Giô-đanh",
+    "meaning": "Nước dồn thành đống khi thầy tế lễ khiêng hòm bước xuống",
+    "category": "ot",
+    "group": "giosue"
   },
   {
     "id": "p205",
-    "title": "Achan's Sin",
-    "meaning": "Hidden Jericho plunder brought defeat and his family's stoning",
+    "title": "Tội của A-can",
+    "meaning": "Giấu của cướp cấm lấy, khiến quân dân bại trận",
     "category": "ot"
   },
   {
     "id": "p206",
-    "title": "Ehud",
-    "meaning": "Left-handed judge slew fat King Eglon with a hidden dagger",
+    "title": "Ê-hút",
+    "meaning": "Quan xét thuận tay trái, đâm vua Éc-lôn mập béo",
     "category": "ot"
   },
   {
     "id": "p207",
-    "title": "Jephthah's Vow",
-    "meaning": "His rash vow cost the life of his only daughter",
+    "title": "Lời khấn nguyện của Giép-thê",
+    "meaning": "Hứa vội một lời, rồi đau đớn vì đứa con gái một",
     "category": "ot"
   },
   {
     "id": "p208",
-    "title": "Boaz at the Threshing Floor",
-    "meaning": "Ruth claimed redemption by lying at her kinsman's feet",
-    "category": "ot"
+    "title": "Ru-tơ tại sân đạp lúa",
+    "meaning": "Nằm dưới chân người bà con, xin ông chuộc sản nghiệp",
+    "category": "ot",
+    "group": "bo-o"
   },
   {
     "id": "p209",
-    "title": "Absalom's Rebellion",
-    "meaning": "David's son seized the throne and died caught by his hair",
+    "title": "Áp-sa-lôm nổi loạn",
+    "meaning": "Con cướp ngôi cha, chết khi đầu vướng trên cây",
     "category": "ot"
   },
   {
     "id": "p210",
-    "title": "Elijah Taken in a Whirlwind",
-    "meaning": "A chariot of fire carried him to heaven alive",
-    "category": "ot"
+    "title": "Ê-li được cất lên trong gió lốc",
+    "meaning": "Xe lửa ngựa lửa xuất hiện, người đi thẳng lên trời",
+    "category": "ot",
+    "group": "cat-len"
   },
   {
     "id": "p211",
-    "title": "The Floating Axe Head",
-    "meaning": "Elisha made the borrowed iron tool float to the surface",
-    "category": "ot"
+    "title": "Lưỡi rìu nổi",
+    "meaning": "Tiên tri ném khúc cây, lấy lại dụng cụ sắt đi mượn",
+    "category": "ot",
+    "group": "elisha"
   },
   {
     "id": "p212",
-    "title": "Belshazzar's Feast",
-    "meaning": "A hand wrote his doom while he drank from temple vessels",
+    "title": "Tiệc của vua Bên-xát-sa",
+    "meaning": "Bàn tay viết trên tường khi vua uống bằng chén đền thờ",
     "category": "ot"
   },
   {
     "id": "p213",
-    "title": "Zacchaeus the Tax Collector",
-    "meaning": "A short tax collector climbed a tree, then repaid fourfold",
+    "title": "Xa-chê, người thâu thuế",
+    "meaning": "Thấp bé trèo cây sung, rồi hứa đền gấp tư",
     "category": "nt"
   },
   {
     "id": "p214",
-    "title": "The Rich Young Ruler",
-    "meaning": "He kept the commandments but couldn't part with his wealth",
+    "title": "Người trai trẻ giàu có",
+    "meaning": "Giữ điều răn nhưng buồn rầu bỏ đi vì tiếc của",
     "category": "nt"
   },
   {
     "id": "p215",
-    "title": "The Widow's Two Mites",
-    "meaning": "She gave two small coins, all she had to live on",
+    "title": "Hai đồng tiền của bà góa",
+    "meaning": "Dâng hết những gì mình có để sống",
     "category": "nt"
   },
   {
     "id": "p216",
-    "title": "The Ten Lepers Healed",
-    "meaning": "Ten were cleansed, yet only one Samaritan returned thanking Jesus",
+    "title": "Mười người phung được sạch",
+    "meaning": "Chỉ một người Sa-ma-ri quay lại tạ ơn",
     "category": "nt"
   },
   {
     "id": "p217",
-    "title": "The Centurion's Faith",
-    "meaning": "He trusted Jesus' mere word to heal his servant remotely",
+    "title": "Đức tin của thầy đội",
+    "meaning": "Xin Ngài chỉ phán một lời, đầy tớ được lành từ xa",
     "category": "nt"
   },
   {
     "id": "p218",
-    "title": "The Syrophoenician Woman",
-    "meaning": "Her humble persistence won crumbs of mercy for her demon-tormented daughter",
+    "title": "Người đàn bà Sy-rô-phê-ni-xi",
+    "meaning": "Khiêm nhường xin miếng bánh vụn, con gái được giải thoát",
     "category": "nt"
   },
   {
     "id": "p219",
-    "title": "Blind Bartimaeus",
-    "meaning": "He cried louder when hushed, and Jesus restored his sight",
-    "category": "nt"
+    "title": "Người mù Ba-ti-mê",
+    "meaning": "Càng bị mắng càng kêu lớn, liền được sáng mắt",
+    "category": "nt",
+    "group": "mu"
   },
   {
     "id": "p220",
-    "title": "The Man at Bethesda Pool",
-    "meaning": "Lame thirty-eight years, he rose at Jesus' command and walked",
-    "category": "nt"
+    "title": "Người bệnh bên ao Bê-tết-đa",
+    "meaning": "Đau ba mươi tám năm, đứng dậy đi khi Ngài phán",
+    "category": "nt",
+    "group": "liet"
   },
   {
     "id": "p221",
-    "title": "Doubting Thomas",
-    "meaning": "He believed only after seeing the risen Jesus' wounds",
+    "title": "Thô-ma hoài nghi",
+    "meaning": "Đòi thấy dấu đinh rồi mới chịu tin",
     "category": "nt"
   },
   {
     "id": "p222",
-    "title": "The Great Catch of Fish",
-    "meaning": "Nets broke with fish after Peter obeyed and launched deeper",
-    "category": "nt"
+    "title": "Mẻ cá lạ lùng",
+    "meaning": "Vâng lời chèo ra sâu, lưới đầy đến đứt ra",
+    "category": "nt",
+    "group": "goi-mon-do"
   },
   {
     "id": "p223",
-    "title": "John the Baptist Beheaded",
-    "meaning": "He died for rebuking Herod, at a dancing girl's request",
+    "title": "Giăng Báp-tít bị chém",
+    "meaning": "Chết vì dám quở vua, theo lời xin của một cô gái",
     "category": "nt"
   },
   {
     "id": "p224",
-    "title": "Mary Anoints Jesus' Feet",
-    "meaning": "She poured costly perfume and wiped his feet with her hair",
+    "title": "Ma-ri xức chân Chúa",
+    "meaning": "Đổ dầu thơm quý giá rồi lấy tóc mà lau",
     "category": "nt"
   },
   {
     "id": "p225",
-    "title": "The Gadarene Demoniac",
-    "meaning": "Legion of demons left the man and entered a swine herd",
+    "title": "Người bị quỷ ám ở Giê-ra-sê",
+    "meaning": "Cả đạo binh tà ma ra khỏi, nhập vào bầy heo",
     "category": "nt"
   },
   {
     "id": "p226",
-    "title": "The Woman Caught in Adultery",
-    "meaning": "Sinless accusers may cast first; Jesus told her sin no more",
+    "title": "Người đàn bà phạm tội ngoại tình",
+    "meaning": "Ai vô tội hãy ném đá trước; hãy đi, đừng làm vậy nữa",
     "category": "nt"
   },
   {
     "id": "p227",
-    "title": "The Lord Is My Shepherd (Psalm 23)",
-    "meaning": "God leads me through green pastures and death's valley",
+    "title": "Thi-thiên 23: Đấng chăn giữ tôi",
+    "meaning": "Đồng cỏ xanh, mé nước bình tịnh, trũng bóng chết",
     "category": "ot"
   },
   {
     "id": "p228",
-    "title": "Create in Me a Clean Heart (Psalm 51)",
-    "meaning": "David begs God to wash and renew him after sin",
-    "category": "ot"
+    "title": "Thi-thiên 51: Lòng trong sạch",
+    "meaning": "Vua phạm tội, xin Chúa rửa và đổi mới mình",
+    "category": "ot",
+    "group": "david-toi"
   },
   {
     "id": "p229",
-    "title": "The Two Ways (Psalm 1)",
-    "meaning": "The righteous flourish like trees; the wicked blow away",
+    "title": "Thi-thiên 1: Hai con đường",
+    "meaning": "Người công bình như cây xanh tốt, kẻ ác như rơm rác",
     "category": "ot"
   },
   {
     "id": "p230",
-    "title": "The Fear of the Lord",
-    "meaning": "Reverence for God is the beginning of wisdom",
+    "title": "Sự kính sợ Đức Giê-hô-va",
+    "meaning": "Đầu mối của mọi sự khôn ngoan thật",
     "category": "ot"
   },
   {
     "id": "p231",
-    "title": "Vanity of Vanities (Ecclesiastes)",
-    "meaning": "Life under the sun is meaningless apart from God",
+    "title": "Hư không của sự hư không (Truyền-đạo)",
+    "meaning": "Đời dưới mặt trời vô nghĩa nếu thiếu Đức Chúa Trời",
     "category": "ot"
   },
   {
     "id": "p232",
-    "title": "The Song of Songs",
-    "meaning": "Married love pictures the bond between God and His people",
-    "category": "ot"
+    "title": "Nhã-ca",
+    "meaning": "Tình vợ chồng làm hình bóng tình Chúa với dân Ngài",
+    "category": "ot",
+    "group": "ke-bat-trung"
   },
   {
     "id": "p233",
-    "title": "The Four Horsemen",
-    "meaning": "White, red, black, and pale riders bring conquest, war, famine, death",
-    "category": "nt"
+    "title": "Bốn người cỡi ngựa",
+    "meaning": "Bạch, hồng, ô, vàng: chinh phục, gươm đao, đói, chết",
+    "category": "nt",
+    "group": "an"
   },
   {
     "id": "p234",
-    "title": "The Seven Seals",
-    "meaning": "The Lamb alone is worthy to open history's scroll",
-    "category": "nt"
+    "title": "Bảy cái ấn",
+    "meaning": "Chỉ Chiên Con xứng đáng mở quyển sách niêm kín",
+    "category": "nt",
+    "group": "an"
   },
   {
     "id": "p235",
-    "title": "The Seven Trumpets",
-    "meaning": "Successive judgments warn the earth before the end comes",
+    "title": "Bảy ống loa",
+    "meaning": "Những tai vạ liên tiếp cảnh tỉnh thế gian trước ngày sau rốt",
     "category": "nt"
   },
   {
     "id": "p236",
-    "title": "The Mark of the Beast",
-    "meaning": "End-time test of allegiance forced by those worshiping the beast",
-    "category": "nt"
+    "title": "Dấu của con thú",
+    "meaning": "Thử lòng trung thành thời sau rốt, ghi trên trán hay tay",
+    "category": "nt",
+    "group": "khai-huyen"
   },
   {
     "id": "p237",
-    "title": "The 144,000 Sealed",
-    "meaning": "God seals His faithful servants before the final winds blow",
+    "title": "Mười bốn vạn bốn ngàn người",
+    "meaning": "Tôi tớ Chúa được đóng ấn trước khi bốn phương gió thổi",
     "category": "nt"
   },
   {
     "id": "p238",
-    "title": "The Three Angels' Messages",
-    "meaning": "Fear God, Babylon is fallen, shun the beast's worship",
-    "category": "nt"
+    "title": "Ba sứ điệp thiên sứ",
+    "meaning": "Kính sợ Chúa, báo Ba-by-lôn đổ, đừng thờ con thú",
+    "category": "nt",
+    "group": "khai-huyen"
   },
   {
     "id": "p239",
-    "title": "Babylon Falls",
-    "meaning": "The corrupt world religious system collapses in one hour",
-    "category": "nt"
+    "title": "Ba-by-lôn sụp đổ",
+    "meaning": "Hệ thống tôn giáo bại hoại tan tành chỉ trong một giờ",
+    "category": "nt",
+    "group": "khai-huyen"
   },
   {
     "id": "p240",
-    "title": "The Lake of Fire",
-    "meaning": "Death, the devil, and the unsaved meet the second death",
+    "title": "Hồ lửa",
+    "meaning": "Ma quỷ, sự chết và kẻ chẳng tin chịu sự chết thứ hai",
     "category": "nt"
   }
 ]

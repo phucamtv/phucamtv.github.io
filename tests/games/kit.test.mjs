@@ -5,6 +5,7 @@ import { createScores, createStreak } from '../../static/games/js/kit/scores.js'
 import { createRunner } from '../../static/games/js/kit/runner.js';
 import { pickVerse, playable, inLanguage } from '../../static/games/js/kit/verses.js';
 import { createCountdown } from '../../static/games/js/kit/clock.js';
+import { shuffle } from '../../static/games/js/kit/random.js';
 
 function storage(initial = {}) {
   const map = new Map(Object.entries(initial));
@@ -213,4 +214,10 @@ test('countdown: real time, stopped while paused, never below zero', () => {
   assert.equal(clock.left(), 5000);
   t += 9000;
   assert.equal(clock.left(), 0);
+});
+
+test('shuffle returns a new order of the same items and leaves the list alone', () => {
+  const list = [1, 2, 3, 4];
+  assert.deepEqual(shuffle(list, () => 0), [2, 3, 4, 1]);
+  assert.deepEqual(list, [1, 2, 3, 4]);
 });

@@ -30,7 +30,7 @@
 .pp-board{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-4)}
 .pp-list{display:grid;gap:var(--space-2);align-content:start}
 .game button.pp-card:not(.btn){display:flex;align-items:center;gap:var(--space-2);width:100%;text-align:left}
-.pp-text{flex:1;min-width:0}
+.pp-text{flex:1;min-width:0;overflow-wrap:anywhere}
 .pp-parable .pp-text{font-family:var(--font-display);font-size:calc(19px*var(--scale));font-weight:700}
 .pp-badge{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:var(--f-xs);font-weight:700;border:1.500px solid var(--edge)}
 .pp-parable .pp-badge{order:2}
@@ -58,17 +58,20 @@
 .ss-slot.wrong::after{content:" ✕";color:var(--bad)}
 .ss-status{font-weight:600}
 .ss-status:empty{display:none}
-.ss-paused{display:grid;gap:var(--space-3);justify-items:start}
+.ss-paused,.wsi-paused{display:grid;gap:var(--space-3);justify-items:start}
 .ss-reveal{justify-self:start}
 
 /* ai đã nói */
 .game blockquote{font-family:var(--font-display);font-size:calc(22px*var(--scale));line-height:1.4;padding:var(--space-4);border-left:4px solid var(--wood);border-radius:var(--radius-md);background:var(--color-surface)}
-#wsi-options{display:grid;gap:var(--space-2)}
-.game #wsi-options button{text-align:left}
-#wsi-options .correct::after{content:" ✓";color:var(--ok)}
-#wsi-options .wrong::after{content:" ✕";color:var(--bad)}
-#wsi-feedback{min-height:1.6em;font-weight:700}
-#wsi-timer{font-weight:700}
+.wsi-options{display:grid;gap:var(--space-2)}
+.game .wsi-options button{text-align:left}
+.wsi-options .correct::after{content:" ✓";color:var(--ok)}
+.wsi-options .wrong::after{content:" ✕";color:var(--bad)}
+.wsi-feedback{display:grid;gap:4px}
+.wsi-verdict{font-weight:700}
+.wsi-reference{font-family:var(--font-display);font-size:var(--f-lg)}
+.wsi-next{justify-self:start}
+.wsi-timer{font-weight:700;font-variant-numeric:tabular-nums}
 
 /* gõ lại câu */
 .ttv-verse,.ss-verse{font-family:var(--font-display);font-size:calc(21px*var(--scale));line-height:1.9;overflow-wrap:anywhere}
@@ -111,7 +114,7 @@
 .sp-stats{display:flex;flex-wrap:wrap;gap:var(--space-6);justify-content:center}
 .sp-stat .n{font-family:var(--font-display);font-size:var(--f-2xl);font-weight:800}
 .sp-stat .k{font-size:var(--f-sm);color:var(--color-text-3)}
-/* ghép ngụ ngôn: khung hoàn thành */
-.pp-finish{display:none;align-items:center;gap:var(--space-3);padding:var(--space-4);border:2px solid var(--ok);border-radius:var(--radius-lg);background:var(--color-surface)}
-.pp-finish.show{display:flex}
+/* ghép ý nghĩa: khung hoàn thành */
+.pp-finish{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-4);border:2px solid var(--ok);border-radius:var(--radius-lg);background:var(--color-surface)}
 .pp-seal{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--color-gold);color:var(--color-inverse);font-weight:800}
+.game-record{font-weight:700}

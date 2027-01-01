@@ -63,7 +63,7 @@ export function start(game, name) {
       end(el, { again } = {}) {
         if (!isCurrent()) return null;
         el.querySelectorAll('button, input, textarea').forEach(c => { c.disabled = true; });
-        const button = again ? h('button', { type: 'button', class: 'btn fill replay', onclick: run }, again) : null;
+        const button = again ? h('button', { type: 'button', class: 'btn fill replay', onclick: replay }, again) : null;
         if (button) el.append(button);
         over = true;
         disarm();
@@ -86,6 +86,12 @@ export function start(game, name) {
       root.replaceChildren(el);
       return game.mount(el, { level, data, prefs, store, scores, sound: { play: playSound }, ui: ui(isCurrent) });
     });
+  }
+
+  /* The button pressed goes away with the round: a game can mark where the
+     focus belongs in the next one with data-autofocus. */
+  function replay() {
+    run().then(() => root.querySelector('[data-autofocus]')?.focus());
   }
 
   function languageSelector(langs) {
