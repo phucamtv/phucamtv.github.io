@@ -6,9 +6,13 @@
     {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
     {{ partial "ss/panel.html" (index (partialCached "data/quarter-windows.html" "all") 0).q }}
     {{- range sort .Sections "Title" "desc" }}
-    {{- $y := int .File.ContentBaseName }}
-    <section class="sec year"><h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-      <ul class="shelf">{{ range sort (where $quarters "y" $y) "q" }}<li data-q="{{ .q }}">{{ partial "ss/cover.html" . }}</li>{{ end }}</ul>
+    <section class="sec"><h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      <ul class="plan">
+        {{- range where $quarters "y" (int .File.ContentBaseName) }}
+        {{- $a := time.AsTime .start }}{{ $b := time.AsTime .end }}
+        {{ partial "ss/item.html" (dict "href" .url "num" .q "title" (.theme | default .title) "sub" (printf "Quý %d · %d bài học · %d tháng %d – %d tháng %d" .q .weeks $a.Day (int $a.Month) $b.Day (int $b.Month))) }}
+        {{- end }}
+      </ul>
     </section>
     {{- end }}
   {{- else }}
@@ -16,9 +20,11 @@
     {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
     {{- range sort .Sections "Params.weight" "desc" }}
     {{- $quarter := . }}
-    <section class="sec termbook"><h2 class="sr">{{ .Title }}</h2>
-      {{- range where $quarters "url" .RelPermalink }}<div>{{ partial "ss/cover.html" . }}</div>{{ end }}
-      <div>{{ partial "ss/lessons.html" (dict "quarter" $quarter "cur" "") }}</div>
+    <section class="sec">
+      {{- range where $quarters "url" .RelPermalink }}
+      <p class="eyebrow">Quý {{ .q }} · {{ .y }}</p><h2><a href="{{ .url }}">{{ .theme | default .title }}</a></h2>
+      {{- end }}
+      {{ partial "ss/lessons.html" (dict "quarter" $quarter "cur" "") }}
     </section>
     {{- end }}
   {{- end }}

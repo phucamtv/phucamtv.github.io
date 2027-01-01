@@ -1,0 +1,2 @@
+{{- /* One row of a .plan list, its number on a grape. Context (dict "href" "num" "title" "sub" "cur" bool "lesson" bool). */ -}}
+<li><a class="item" href="{{ .href }}"{{ if .cur }} aria-current="page"{{ end }}{{ if .lesson }} data-lesson{{ end }}><span class="grape">{{ .num }}</span><span class="what"><b>{{ .title }}</b><small>{{ .sub }}</small></span><i class="go" aria-hidden="true"></i></a></li>

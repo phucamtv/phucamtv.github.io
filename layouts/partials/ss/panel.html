@@ -1,10 +1,10 @@
-{{- /* This week's lesson on the board; ss.js rewrites #ss-panel for the reader's date. Context = a quarter. */ -}}
-<div class="panel deep board" id="ts-board">
+{{- /* This week's lesson; ss.js rewrites #ss-panel for the reader's date. Context = a quarter. */ -}}
+<div class="hero deep week-hero">
   <section id="ss-panel" aria-labelledby="h-ts">
     <p class="eyebrow">Trường Sa-bát</p>
     <h2 id="h-ts">{{ with .theme }}{{ . }}{{ else }}{{ .short }}{{ end }}</h2>
     <p>{{ .short }} · {{ .weeks }} bài học</p>
     <div class="btns"><a class="btn fill" href="{{ .url }}">Mở bài học</a></div>
   </section>
-  {{ partial "ss/cluster.html" . }}
+  {{ partial "ss/book.html" . }}
 </div>

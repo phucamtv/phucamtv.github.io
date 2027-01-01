@@ -1,3 +1,0 @@
-{{- /* A quarter as the cover of an exercise book, coloured by its season. Context = a quarter of data/quarters.html. */ -}}
-{{- $a := time.AsTime .start }}{{ $b := time.AsTime .end -}}
-<a class="vo" data-q="{{ .q }}" href="{{ .url }}"><span class="nhan"><small>Quý {{ .q }}, {{ .y }}</small><b>{{ .theme | default .title }}</b><small>{{ .weeks }} bài · {{ $a.Day }}/{{ int $a.Month }} – {{ $b.Day }}/{{ int $b.Month }}</small></span></a>

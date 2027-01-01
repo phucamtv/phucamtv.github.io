@@ -45,30 +45,21 @@ if (panel && st) {
 /* "this week" mark in lesson lists */
 if (st && st.kind === 'in') {
   const url = st.Q.l[st.lesson - 1][2];
-  [document, ...$$('template').map(t => t.content)].forEach(r => $$('[data-lesson]', r).forEach(a => { if (a.getAttribute('href') === url) { a.classList.add('now'); $('.what', a).insertAdjacentHTML('afterbegin', '<em>Tuần này</em>'); } }));
+  [document, ...$$('template').map(t => t.content)].forEach(r => $$('[data-lesson]', r).forEach(a => { if (a.getAttribute('href') === url) { a.classList.add('now'); const s = a.querySelector('small'); if (s) s.textContent += ' · tuần này'; } }));
 }
 
-/* grapes: one for each week, ripe once the week is over */
-$$('.cluster').forEach(svg => {
-  const start = svg.closest('#ts-board') && st ? st.Q.start : svg.dataset.start, week = Math.floor((today - utc(start)) / DAY / 7);
-  $$('.grape', svg).forEach((g, i) => { if (i < week) g.classList.add('past'); else if (i === week) g.classList.add('now'); });
-});
-
-/* quarter page: where the reader is in the quarter */
-const board = $('#quarter');
-if (board) {
-  const t0 = utc(board.dataset.start), week = Math.floor((today - t0) / DAY / 7), weeks = +board.dataset.weeks;
-  const say = $('#q-state'), go = $('#q-go');
-  if (week < 0) say.textContent = `Bắt đầu ngày ${dstr(t0)}.`;
-  else if (week >= weeks) say.textContent = 'Quý này đã kết thúc, mời ôn lại.';
-  else {
-    const d = Math.round((today - t0) / DAY) % 7, a = $$('[data-lesson]')[week], card = $$('.flash')[week];
-    say.textContent = `Đang học tuần ${week + 1} trong ${weeks} tuần.`;
-    if (a) { go.href = `${a.getAttribute('href')}#d${d}`; go.textContent = `Học bài ${DAYS[d]}`; }
-    if (card) card.open = true;
-  }
-  say.hidden = false;
+/* quarter page: the button opens this week's lesson, which opens on today */
+const quarter = $('#quarter'), goTo = $('#q-go');
+if (quarter && goTo) {
+  const week = Math.floor((today - utc(quarter.dataset.start)) / DAY / 7), a = week >= 0 && $$('[data-lesson]')[week];
+  if (a) { goTo.href = a.getAttribute('href'); goTo.firstElementChild.textContent = `Học bài ${week + 1}`; }
 }
+/* …and the schedule can show one month; without JavaScript the same links jump to it */
+act.month = (el, e) => {
+  e.preventDefault();
+  $$('.month').forEach(m => { m.hidden = !!el.dataset.m && m.dataset.month !== el.dataset.m; });
+  $$('.mtabs a').forEach(a => a === el ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+};
 
 /* lesson page: one day at a time */
 const art = $('#days'); if (!art) return;

@@ -54,10 +54,9 @@ label for the phone back link.
 `.btn` (`.fill`, `.quiet`), `.chips`/`.chip`, `.seg`, `.panel`, `.resume`,
 `.memory`, `.quote`, `h3.stalk`, `.nums`.
 
-Trường Sa-bát alone dresses as a classroom in the vineyard: `.board` (on
-`.panel.deep`), `.sheet` (ruled lesson list, `ss/lessons.html`), `.flash` (memory
-verse card) and `.vo` (quarter cover, `ss/cover.html`). Board and cover colours
-are tokens: `--color-board*`, `--color-q1 … q4`.
+Trường Sa-bát has a banner, `.hero` (wine gradient with `ss/book.html`, colours in
+`--hero-*`), and a schedule, `.plan` (rows in one card, each number on a `.grape`, `ss/item.html`;
+`ss/lessons.html` splits it by month).
 
 ## Behaviour
 

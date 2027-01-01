@@ -11,18 +11,16 @@ Bài Học Trường Sa-bát (Sabbath School lessons), organized by year and qua
 
 ## Front page (`/truong-sabat/`)
 
-The board shows this week's lesson by the reader's date (`ss.js`). Below it every quarter is an exercise-book cover linking to its page, one row per year. Covers take their colour from the quarter number (`--color-q1 … q4`).
+The wine banner shows this week's lesson by the reader's date (`ss.js`). Below it every quarter links to its own page, grouped by year, newest first.
 
 ## Quarter page (`/truong-sabat/2027/q1/`)
 
-Everything comes from the lessons' front matter, so a new quarter needs no extra files:
+Everything comes from front matter, so a new quarter needs no extra files:
 
-- **Board** — quarter and theme (split from `title` at "–"), dates, and a bunch of grapes with one grape per week. Weeks gone by are filled, this week is gold, and the button opens today's reading.
-- **Các bài học** — one notebook sheet per month (the month in which the lesson week starts), with `memoryVerseRef` under each title.
-- **Thẻ câu gốc** — one card per lesson: `memoryVerseRef` outside, `memoryVerse` inside.
-- The quarters before and after, as covers.
+- **Banner** — quarter, number of lessons and theme (split from `title` at "–"). The button opens this week's lesson, or lesson 1 outside the quarter.
+- **Lịch học** — the lessons by month, with a filter. A week belongs to the month in which it ends, so a first lesson of 26 December – 1 January is under "Tháng 1".
 
-The year page (`/truong-sabat/2026/`) puts each cover beside its lessons.
+The year page (`/truong-sabat/2026/`) lists the lessons of each of its quarters.
 
 ## Authoring
 

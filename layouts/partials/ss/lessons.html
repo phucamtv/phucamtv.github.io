@@ -1,25 +1,37 @@
-{{- /* The lessons of one quarter as notebook sheets. Context (dict "quarter" page "cur" url "months" bool):
-       months gives each month its own sheet and names the memory verse of each lesson. */ -}}
+{{- /* The lessons of one quarter. Context (dict "quarter" page "cur" url "months" bool):
+       months splits them by month, a week belonging to the month in which it ends. */ -}}
 {{- $cur := .cur -}}{{- $months := .months -}}
-{{- $dates := dict -}}
+{{- $ends := dict -}}
 {{- if $months -}}
   {{- range where (partialCached "data/quarters.html" "all") "url" .quarter.RelPermalink -}}
-    {{- range .lessons }}{{ $dates = merge $dates (dict .url .date) }}{{ end -}}
+    {{- range .lessons }}{{ $ends = merge $ends (dict .url (int ((time.AsTime .date).AddDate 0 0 6).Month)) }}{{ end -}}
   {{- end -}}
 {{- end -}}
-{{- $groups := slice -}}{{- $name := "" -}}{{- $rows := slice -}}
+{{- $groups := slice -}}{{- $month := 0 -}}{{- $rows := slice -}}
 {{- range .quarter.Sections.ByWeight -}}
-  {{- $m := "" -}}
-  {{- with index $dates .RelPermalink }}{{ $m = printf "Tháng %d" (int (time.AsTime .).Month) }}{{ end -}}
-  {{- if and $rows (ne $m $name) }}{{ $groups = $groups | append (dict "name" $name "rows" $rows) }}{{ $rows = slice }}{{ end -}}
-  {{- $name = $m -}}{{- $rows = $rows | append . -}}
+  {{- $m := index $ends .RelPermalink | default 0 -}}
+  {{- if and $rows (ne $m $month) }}{{ $groups = $groups | append (dict "month" $month "rows" $rows) }}{{ $rows = slice }}{{ end -}}
+  {{- $month = $m -}}{{- $rows = $rows | append . -}}
 {{- end -}}
-{{- if $rows }}{{ $groups = $groups | append (dict "name" $name "rows" $rows) }}{{ end -}}
+{{- if $rows }}{{ $groups = $groups | append (dict "month" $month "rows" $rows) }}{{ end -}}
+{{- if and $months (gt (len $groups) 1) }}
+<nav class="mtabs" aria-label="Chọn tháng">
+  <a href="#lich-hoc" data-act="month" data-m="" aria-current="true">Cả quý</a>
+  {{- range $groups }}
+  <a href="#thang-{{ .month }}" data-act="month" data-m="{{ .month }}">Tháng {{ .month }}</a>
+  {{- end }}
+</nav>
+{{- end }}
 {{- range $groups }}
-{{ with .name }}<h3 class="tab">{{ . }}</h3>{{ end }}
-<ol class="sheet">
+{{- if .month }}
+<section class="month" id="thang-{{ .month }}" data-month="{{ .month }}" aria-labelledby="h-thang-{{ .month }}"><h3 id="h-thang-{{ .month }}">Tháng {{ .month }}</h3>
+{{- end }}
+<ol class="plan">
   {{- range .rows }}
-  {{ partial "ss/lesson-row.html" (dict "page" . "cur" $cur "verse" $months) }}
+  {{ partial "ss/item.html" (dict "href" .RelPermalink "num" (printf "%02d" (int .Params.lesson)) "title" .Title "sub" (replace (.Params.dateRange | default "") "Tháng" "tháng") "cur" (eq .RelPermalink $cur) "lesson" true) }}
   {{- end }}
 </ol>
+{{- if .month }}
+</section>
+{{- end }}
 {{- end }}
