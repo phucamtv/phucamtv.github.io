@@ -270,7 +270,9 @@
 - ref: Psalms 127:1
 - ref: Psalms 139:14
 - ref: Psalms 143:8
-- ref: Psalms 147:3
+# thay Psalms 147:3: thiếu chủ ngữ (nằm ở 147:2), đọc như câu mệnh lệnh
+- ref: Psalms 145:18
+  words: yahweh is near to all those who call on him to all who call on him in truth
 - ref: Psalms 150:6
 - ref: Proverbs 3:5 # giữ: trọn ý
 - ref: Proverbs 3:6
@@ -290,9 +292,13 @@
 - ref: Proverbs 3:9 # giữ: trọn ý
 - ref: Proverbs 13:20
 - ref: Ecclesiastes 3:1
-- ref: Ecclesiastes 3:11
+# thay Ecclesiastes 3:11: bản văn ghi "không thế", người gõ "không thể" sẽ bị tính sai
+- ref: Ecclesiastes 12:13
+  words: this is the end of the matter all has been heard fear god and keep his commandments for this is the whole duty of man
 - ref: Ecclesiastes 4:9
-- ref: Ecclesiastes 4:12
+# thay Ecclesiastes 4:12: bản văn ghi "có thế chống cự", người gõ "có thể" sẽ bị tính sai
+- ref: Proverbs 9:10
+  words: the fear of yahweh is the beginning of wisdom the knowledge of the holy one is understanding
 - ref: Song of Solomon 8:7
 - ref: Isaiah 9:5 # bản Việt đánh số 9:5
   en: Isaiah 9:6

@@ -3,13 +3,15 @@
     "id": "p1",
     "title": "Người gieo giống",
     "meaning": "Đất tốt hay xấu, kết quả tùy lòng người nghe đạo",
-    "category": "parable"
+    "category": "parable",
+    "group": "am-tham"
   },
   {
     "id": "p2",
     "title": "Người con hoang đàng",
     "meaning": "Cha chạy ra ôm đứa con út ăn năn trở về",
-    "category": "parable"
+    "category": "parable",
+    "group": "con-trai"
   },
   {
     "id": "p3",
@@ -21,7 +23,8 @@
     "id": "p4",
     "title": "Con chiên lạc mất",
     "meaning": "Người chăn để chín mươi chín con, đi tìm một con",
-    "category": "parable"
+    "category": "parable",
+    "group": "chan-chien"
   },
   {
     "id": "p5",
@@ -32,7 +35,7 @@
   {
     "id": "p6",
     "title": "Hột cải",
-    "meaning": "Nhỏ hơn mọi thứ, mọc thành cây to, chim đến làm ổ",
+    "meaning": "Lúc gieo thì nhỏ nhất, mọc thành cây to, chim đến làm ổ",
     "category": "parable"
   },
   {
@@ -59,7 +62,8 @@
     "id": "p10",
     "title": "Người đầy tớ không thương xót",
     "meaning": "Được tha món nợ lớn, lại bỏ tù bạn vì món nợ nhỏ",
-    "category": "parable"
+    "category": "parable",
+    "group": "mon-no"
   },
   {
     "id": "p11",
@@ -99,7 +103,7 @@
     "title": "Mẻ lưới",
     "meaning": "Đến tận thế, cá tốt để riêng, cá xấu bị ném đi",
     "category": "parable",
-    "group": "mua-gat"
+    "group": "goi-mon-do"
   },
   {
     "id": "p17",
@@ -111,7 +115,8 @@
     "id": "p18",
     "title": "Hai người con trai",
     "meaning": "Làm theo ý cha quý hơn lời hứa suông",
-    "category": "parable"
+    "category": "parable",
+    "group": "con-trai"
   },
   {
     "id": "p19",
@@ -129,7 +134,7 @@
   {
     "id": "p21",
     "title": "Người giàu và La-xa-rơ",
-    "meaning": "Hãy nghe lời Kinh Thánh ngay đời này, kẻo hối không kịp",
+    "meaning": "Kẻ yến tiệc, người ghẻ lở nằm ngoài cửa, về sau số phận đảo ngược",
     "category": "parable"
   },
   {
@@ -144,7 +149,7 @@
     "title": "Lúa mì và cỏ lùng",
     "meaning": "Để cả hai cùng lớn, đến mùa mới phân ra",
     "category": "parable",
-    "group": "mua-gat"
+    "group": "goi-mon-do"
   },
   {
     "id": "p24",
@@ -178,7 +183,8 @@
     "id": "p28",
     "title": "Người anh cả",
     "meaning": "Giận vì em được đón, lòng xa cách cha mình",
-    "category": "parable"
+    "category": "parable",
+    "group": "con-trai"
   },
   {
     "id": "p29",
@@ -195,26 +201,29 @@
   {
     "id": "p31",
     "title": "Cây vả không trái",
-    "meaning": "Được thêm một năm chăm bón trước khi bị đốn",
+    "meaning": "Xin thêm một năm chăm bón, bằng không mới đốn",
     "category": "parable"
   },
   {
     "id": "p32",
     "title": "Hai người mắc nợ",
     "meaning": "Ai được tha nhiều thì yêu mến nhiều",
-    "category": "parable"
+    "category": "parable",
+    "group": "mon-no"
   },
   {
     "id": "p33",
     "title": "Người chăn hiền lành",
     "meaning": "Đức Chúa Giê-su biết chiên mình và phó mạng sống vì chiên",
-    "category": "parable"
+    "category": "parable",
+    "group": "chan-chien"
   },
   {
     "id": "p34",
     "title": "Gốc nho và các nhánh",
     "meaning": "Cứ ở trong Đức Chúa Giê-su, lìa Ngài chẳng làm chi được",
-    "category": "parable"
+    "category": "parable",
+    "group": "cong-binh"
   },
   {
     "id": "p35",
@@ -371,7 +380,7 @@
   {
     "id": "p58",
     "title": "Sa-mu-ên được kêu gọi",
-    "meaning": "Nửa đêm nghe tiếng, cậu bé ba lần chạy đến thầy tế lễ",
+    "meaning": "Trong đêm nghe tiếng, cậu bé ba lần chạy đến thầy tế lễ",
     "category": "ot"
   },
   {
@@ -396,7 +405,7 @@
   },
   {
     "id": "p62",
-    "title": "Nước chia làm hai",
+    "title": "Vương quốc chia đôi",
     "meaning": "Y-sơ-ra-ên tách thành vương quốc miền bắc và miền nam",
     "category": "ot"
   },
@@ -528,7 +537,8 @@
     "id": "p82",
     "title": "Rê-bê-ca",
     "meaning": "Múc nước cho lạc đà bên giếng, được chọn làm cô dâu",
-    "category": "ot"
+    "category": "ot",
+    "group": "gieng"
   },
   {
     "id": "p83",
@@ -627,7 +637,8 @@
     "id": "p97",
     "title": "Chân đèn bảy nhánh",
     "meaning": "Soi sáng liên tục trong nơi thánh",
-    "category": "ot"
+    "category": "ot",
+    "group": "den"
   },
   {
     "id": "p98",
@@ -658,8 +669,9 @@
   {
     "id": "p102",
     "title": "Bà góa ở Sa-rép-ta",
-    "meaning": "Đãi tiên tri bằng nắm bột không bao giờ cạn",
-    "category": "ot"
+    "meaning": "Chia nắm bột cuối cùng cho tiên tri, rồi bột không hết suốt cơn hạn",
+    "category": "ot",
+    "group": "ba-goa"
   },
   {
     "id": "p103",
@@ -932,13 +944,15 @@
     "id": "p144",
     "title": "Đại mạng lệnh",
     "meaning": "Hãy đi khiến muôn dân trở nên môn đồ",
-    "category": "nt"
+    "category": "nt",
+    "group": "goi-mon-do"
   },
   {
     "id": "p145",
     "title": "Sự thăng thiên",
     "meaning": "Được cất lên trời, đám mây che khuất trước mắt môn đồ",
-    "category": "nt"
+    "category": "nt",
+    "group": "cat-len"
   },
   {
     "id": "p146",
@@ -958,7 +972,8 @@
     "id": "p148",
     "title": "Người đàn bà bên giếng",
     "meaning": "Phụ nữ Sa-ma-ri được mời uống nước sống",
-    "category": "nt"
+    "category": "nt",
+    "group": "gieng"
   },
   {
     "id": "p149",
@@ -1031,7 +1046,7 @@
   {
     "id": "p160",
     "title": "Xưng công bình bởi đức tin",
-    "meaning": "Tội nhân được kể là vô tội, chẳng nhờ công đức riêng",
+    "meaning": "Tội nhân được kể là vô tội, chẳng nhờ việc làm của mình",
     "category": "nt",
     "group": "cong-binh"
   },
@@ -1058,7 +1073,7 @@
   {
     "id": "p164",
     "title": "Đức tin và việc làm (Gia-cơ)",
-    "meaning": "Không kết quả bằng hành động thì cũng như đã chết",
+    "meaning": "Tin mà không đem ra làm thì cũng như xác không hồn",
     "category": "nt"
   },
   {
@@ -1116,7 +1131,8 @@
     "id": "p173",
     "title": "Đức Chúa Cha",
     "meaning": "Đấng Tạo Hóa, Nguồn sự sống, Đấng duy trì muôn loài",
-    "category": "belief"
+    "category": "belief",
+    "group": "tao-the"
   },
   {
     "id": "p174",
@@ -1161,7 +1177,7 @@
   {
     "id": "p180",
     "title": "Kinh nghiệm sự cứu rỗi",
-    "meaning": "Bởi ân điển qua đức tin: ăn năn, được tha và tái sinh",
+    "meaning": "Bởi ân điển qua đức tin: ăn năn, xưng tội và được tha",
     "category": "belief",
     "group": "cong-binh"
   },
@@ -1251,7 +1267,8 @@
     "id": "p193",
     "title": "Gia đình và hạnh phúc hôn nhân",
     "meaning": "Một nam một nữ kết hiệp trọn đời, lập từ Ê-đen",
-    "category": "belief"
+    "category": "belief",
+    "group": "ke-bat-trung"
   },
   {
     "id": "p194",
@@ -1278,7 +1295,8 @@
     "id": "p197",
     "title": "Thiên hy niên và sự kết thúc của tội lỗi",
     "meaning": "Các thánh trị vì trên trời, đất hoang vu, Sa-tan bị giam",
-    "category": "belief"
+    "category": "belief",
+    "group": "the-gioi-moi"
   },
   {
     "id": "p198",
@@ -1317,7 +1335,7 @@
   {
     "id": "p203",
     "title": "Giô-sép giải mộng cho Pha-ra-ôn",
-    "meaning": "Bảy bò mập, bảy bò gầy báo năm được mùa rồi đói kém",
+    "meaning": "Bảy bò mập, bảy bò gầy báo trước bảy năm được mùa, bảy năm đói",
     "category": "ot",
     "group": "giosep"
   },
@@ -1395,7 +1413,8 @@
     "id": "p215",
     "title": "Hai đồng tiền của bà góa",
     "meaning": "Dâng hết những gì mình có để sống",
-    "category": "nt"
+    "category": "nt",
+    "group": "ba-goa"
   },
   {
     "id": "p216",
@@ -1444,7 +1463,7 @@
   },
   {
     "id": "p223",
-    "title": "Giăng Báp-tít bị chém",
+    "title": "Giăng Báp-tít bị chém đầu",
     "meaning": "Chết vì dám quở vua, theo lời xin của một cô gái",
     "category": "nt"
   },
@@ -1463,14 +1482,15 @@
   {
     "id": "p226",
     "title": "Người đàn bà phạm tội ngoại tình",
-    "meaning": "Ai vô tội hãy ném đá trước; hãy đi, đừng làm vậy nữa",
+    "meaning": "Ai vô tội hãy ném đá trước; hãy đi, đừng phạm tội nữa",
     "category": "nt"
   },
   {
     "id": "p227",
     "title": "Thi-thiên 23: Đấng chăn giữ tôi",
     "meaning": "Đồng cỏ xanh, mé nước bình tịnh, trũng bóng chết",
-    "category": "ot"
+    "category": "ot",
+    "group": "chan-chien"
   },
   {
     "id": "p228",
@@ -1488,8 +1508,9 @@
   {
     "id": "p230",
     "title": "Sự kính sợ Đức Giê-hô-va",
-    "meaning": "Đầu mối của mọi sự khôn ngoan thật",
-    "category": "ot"
+    "meaning": "Khởi đầu của mọi sự khôn ngoan thật",
+    "category": "ot",
+    "group": "sa-lo-mon"
   },
   {
     "id": "p231",
@@ -1521,7 +1542,7 @@
   {
     "id": "p235",
     "title": "Bảy ống loa",
-    "meaning": "Những tai vạ liên tiếp cảnh tỉnh thế gian trước ngày sau rốt",
+    "meaning": "Những tiếng báo động liên tiếp cảnh tỉnh thế gian trước ngày sau rốt",
     "category": "nt"
   },
   {
@@ -1535,7 +1556,8 @@
     "id": "p237",
     "title": "Mười bốn vạn bốn ngàn người",
     "meaning": "Tôi tớ Chúa được đóng ấn trước khi bốn phương gió thổi",
-    "category": "nt"
+    "category": "nt",
+    "group": "khai-huyen"
   },
   {
     "id": "p238",
@@ -1554,7 +1576,8 @@
   {
     "id": "p240",
     "title": "Hồ lửa",
-    "meaning": "Ma quỷ, sự chết và kẻ chẳng tin chịu sự chết thứ hai",
-    "category": "nt"
+    "meaning": "Nơi ma quỷ, sự chết và kẻ chẳng tin bị quăng vào: sự chết thứ hai",
+    "category": "nt",
+    "group": "the-gioi-moi"
   }
 ]

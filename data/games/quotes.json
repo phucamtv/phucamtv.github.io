@@ -64,8 +64,8 @@
   },
   {
     "id": "q10",
-    "ref": "Exodus 5:1",
-    "quote": "Hãy cho dân ta đi",
+    "ref": "Exodus 14:13",
+    "quote": "Chớ sợ chi, hãy ở đó, rồi ngày nay xem sự giải cứu Đức Giê-hô-va sẽ làm cho các ngươi",
     "answer": "Môi-se",
     "options": ["Môi-se", "Giô-suê", "Giô-sép", "Ghê-đê-ôn"]
   },
@@ -323,10 +323,10 @@
   },
   {
     "id": "q47",
-    "ref": "Numbers 6:24",
-    "quote": "Cầu xin Đức Giê-hô-va ban phước cho ngươi và phù hộ ngươi!",
-    "answer": "A-rôn",
-    "options": ["A-rôn", "Hê-li", "Sa-mu-ên", "Đa-vít"]
+    "ref": "1 Samuel 17:45",
+    "quote": "Ngươi cầm gươm, giáo, lao mà đến cùng ta; còn ta, ta nhân danh Đức Giê-hô-va vạn binh mà đến",
+    "answer": "Đa-vít",
+    "options": ["Đa-vít", "Sau-lơ", "Giô-na-than", "Sa-mu-ên"]
   },
   {
     "id": "q48",
