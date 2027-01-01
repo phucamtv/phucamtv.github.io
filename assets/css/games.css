@@ -1,10 +1,11 @@
 /* Trò Chơi. Loaded on the games pages only; colours come from site.css. */
 .game-bar{display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center;justify-content:space-between;margin:var(--space-2) 0 var(--space-4)}
-.seg.level{display:flex;margin-top:0;flex:1 1 240px;max-width:360px}
-#level{display:contents}
+.seg.level,.seg.lang{display:flex;margin-top:0;flex:1 1 240px;max-width:360px}
+#level,#bible-lang{display:contents}
 .game{--ok:#2F6B3A;--bad:#9A3B12;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-3)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .game{--ok:#93CF9F;--bad:#FFAB85}}
 :root[data-theme="dark"] .game{--ok:#93CF9F;--bad:#FFAB85}
+.game-round{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-3);align-content:start}
 .game h2{font-family:var(--font-ui);font-size:var(--f-sm);color:var(--color-text-3);margin-bottom:var(--space-2)}
 .game button:not(.btn){min-height:var(--hit);min-width:var(--hit);padding:8px 14px;border:1.500px solid var(--edge);border-radius:var(--radius-md);background:var(--color-bg);color:var(--color-text);font-weight:600;line-height:1.35}
 .game button:not(.btn):hover:not(:disabled){background:var(--color-surface)}
@@ -71,7 +72,7 @@
 /* gõ lại câu */
 .ttv-verse{font-family:var(--font-display);font-size:calc(21px*var(--scale));line-height:1.9;overflow-wrap:anywhere}
 .ttv-so-far{font-family:var(--font-display);font-size:calc(19px*var(--scale));color:var(--color-text-2)}
-.ttv-so-far:empty,.ttv-status:empty{display:none}
+.ttv-so-far:empty{display:none}
 .ttv-line{display:flex;gap:var(--space-2)}
 .ttv-line input{flex:1;min-width:0}
 .ttv-prompt strong{font-family:var(--font-display);font-size:var(--f-xl)}
@@ -79,8 +80,11 @@
 .ttv-blank{display:grid;gap:4px;align-content:start;font-size:var(--f-sm);font-weight:600}
 .ttv-hint{font-family:var(--font-display);color:var(--bad);font-weight:700}
 .ttv-hint:empty{display:none}
-.ttv-status,.ttv-result{font-weight:600}
+.ttv-status,.game-result{font-weight:600}
+.ttv-status:empty{display:none}
 .ttv-check{justify-self:start}
+.ttv-gap{font-weight:700;white-space:nowrap}
+.ttv-streak{font-weight:700}
 
 /* gõ nhanh */
 .sp-top{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-3)}

@@ -14,6 +14,76 @@ import { ROOT, build, serve, launch } from '../hidden-scrolls/browser.mjs';
 
 const count = (page, selector) => page.locator(selector).count();
 
+/* Gõ Lại Câu Gốc, all three levels. The answers come from the page's own data. */
+async function typeTheVerse(page) {
+  const status = () => page.textContent('.ttv-status');
+  const verses = await page.evaluate(() => JSON.parse(document.getElementById('game-data').textContent));
+  /* the verse on screen; in the hard level its reference is inside a sentence */
+  const shown = async key => {
+    const line = await page.textContent('.ttv-reference');
+    const verse = verses.find(v => line === v[key] || line.endsWith(`: ${v[key]}`));
+    assert.ok(verse, `unknown reference ${line}`);
+    return verse;
+  };
+  const level = id => page.locator(`#level button[data-level="${id}"]`).tap();
+  /* Telex and VNI: Enter while a word is being composed only ends the word */
+  const composingEnter = async selector => {
+    await page.locator(selector).dispatchEvent('keydown', { key: 'Enter', isComposing: true });
+    await page.locator(selector).dispatchEvent('keydown', { key: 'Enter', keyCode: 229 });
+  };
+
+  /* normal: one wrong check, then every blank right */
+  await page.locator('.ttv-blank-input').first().fill('a');
+  await composingEnter('.ttv-blank-input >> nth=-1');
+  assert.equal(await status(), '');
+  await page.locator('.ttv-check').tap();
+  assert.match(await status(), /Đúng \d+ \/ \d+ chỗ/);
+  const hints = await page.locator('.ttv-hint').allTextContents();
+  const inputs = page.locator('.ttv-blank-input');
+  for (const [n, hint] of hints.entries()) {
+    if (hint) await inputs.nth(n).fill(hint.replace('→ ', '').normalize('NFD').toUpperCase());
+  }
+  await inputs.last().press('Enter');
+  assert.match(await status(), /^Đúng cả/);
+  assert.equal(await count(page, '.replay'), 1);
+
+  /* easy: word by word */
+  await level('easy');
+  const easy = await shown('ref');
+  const word = await page.textContent('.ttv-prompt strong');
+  await page.locator('.ttv-input').fill(word);
+  await composingEnter('.ttv-input');
+  assert.match(await status(), /^Từ 1 /);
+  assert.equal(await page.inputValue('.ttv-input'), word);
+  await page.locator('.ttv-input').press('Enter');
+  assert.match(await status(), /^Từ 2 /);
+  assert.ok(easy.text.startsWith(await page.textContent('.ttv-so-far')));
+  while (!await count(page, '.replay')) {
+    await page.locator('.ttv-input').fill(await page.textContent('.ttv-prompt strong'));
+    await page.locator('.ttv-next').tap();
+  }
+  assert.equal(await page.textContent('.ttv-verse'), easy.text);
+  assert.match(await page.textContent('.ttv-streak'), /đang có: 1 câu · Dài nhất: 1 câu/);
+
+  /* hard: the whole verse from memory */
+  await level('hard');
+  const hard = await shown('ref');
+  await page.locator('.ttv-memory').fill(hard.text);
+  await composingEnter('.ttv-memory');
+  assert.equal(await status(), '');
+  await page.locator('.ttv-memory').press('Enter');
+  assert.equal(await status(), 'Đúng từng chữ!');
+  assert.equal(await page.evaluate(() => localStorage.getItem('bq:type-the-verse:streak:hard:vi')), '1');
+
+  /* English Bible: a new round, marked as English */
+  await page.locator('#bible-lang button[data-lang="en"]').tap();
+  const en = await shown('enRef');
+  assert.equal(await page.getAttribute('.ttv-memory', 'lang'), 'en');
+  await page.locator('.ttv-memory').fill(en.en);
+  await page.locator('.ttv-check').tap();
+  assert.equal(await status(), 'Đúng từng chữ!');
+}
+
 /* One entry per game: its bundle name, and a move that must change something.
    A new game in content/games/ needs one here. */
 const CHECKS = {
@@ -36,11 +106,7 @@ const CHECKS = {
     }
     assert.fail('no arrow key moved a tile');
   }],
-  'type-the-verse': ['type-the-verse', async page => {
-    await page.locator('.ttv-blank-input').first().fill('a');
-    await page.locator('.ttv-check').tap();
-    assert.notEqual(await page.textContent('.ttv-status'), '');
-  }],
+  'type-the-verse': ['type-the-verse', typeTheVerse],
   'scripture-scramble': ['scripture-scramble', async page => {
     await page.locator('.ss-word').first().tap();
     assert.equal(await count(page, '.ss-slot.filled'), 1);

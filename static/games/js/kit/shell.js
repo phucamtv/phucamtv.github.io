@@ -1,0 +1,124 @@
+/* The page around a kit game (layouts/games/single.html): difficulty, Bible
+   language, restart, sound and the leave-confirmation.
+
+   A game module exports `async mount(el, pa)` → { pause(), destroy() }, and
+   `bibleLangs` if its text comes in more than one language. A new level, language
+   or round is destroy, then mount into a fresh element.
+
+   pause() is called when the page is hidden. There is no resume(): a game with a
+   clock stays paused until the player acts. */
+import { createDifficultySelector } from '../shared/difficulty.js';
+import { isMuted, setMuted, playSound } from '../shared/sound.js';
+import { createStore, createPrefs } from './store.js';
+import { createScores } from './scores.js';
+import { createRunner } from './runner.js';
+import { h } from './dom.js';
+
+const LANGS = { vi: ['Tiếng Việt'], en: ['English', 'en'] };
+
+export function start(game, name) {
+  const root = document.getElementById('game');
+  /* looked up on each call: merely reading localStorage can throw */
+  const storage = {
+    getItem: key => localStorage.getItem(key),
+    setItem: (key, value) => localStorage.setItem(key, value),
+  };
+  const store = createStore(name, storage);
+  const prefs = createPrefs(storage, { isMuted, setMuted });
+  const scores = createScores(name, store);
+  let level = 'normal';
+  let started = false;
+  let over = false; // the round has ended: nothing left to lose
+  let data = null;
+
+  const warnOnExit = e => {
+    e.preventDefault();
+    e.returnValue = '';
+  };
+  const markStarted = () => {
+    if (started || over) return;
+    started = true;
+    window.addEventListener('beforeunload', warnOnExit);
+  };
+  const disarm = () => {
+    started = false;
+    window.removeEventListener('beforeunload', warnOnExit);
+  };
+  root.addEventListener('pointerdown', markStarted);
+  root.addEventListener('keydown', markStarted);
+
+  const error = (el, message) => el.replaceChildren(h('p', { class: 'panel', role: 'alert' }, message));
+
+  const runner = createRunner({
+    isHidden: () => document.hidden,
+    onError: () => {
+      disarm();
+      error(root, 'Không tải được trò chơi. Bạn hãy tải lại trang để thử lại.');
+    },
+  });
+
+  function ui(isCurrent) {
+    return {
+      /* The round is over: lock it, say so, offer another. */
+      end(el, { message, again } = {}) {
+        if (!isCurrent()) return;
+        el.querySelectorAll('button, input, textarea').forEach(c => { c.disabled = true; });
+        if (message) el.append(h('p', { class: 'game-result', role: 'status' }, message));
+        if (again) el.append(h('button', { type: 'button', class: 'btn fill replay', onclick: run }, again));
+        over = true;
+        disarm();
+      },
+      error,
+    };
+  }
+
+  function run() {
+    over = false;
+    disarm();
+    return runner.run(isCurrent => {
+      data ??= JSON.parse(document.getElementById('game-data').textContent);
+      const el = h('div', { class: 'game-round' });
+      root.replaceChildren(el);
+      return game.mount(el, { level, data, prefs, store, scores, sound: { play: playSound }, ui: ui(isCurrent) });
+    });
+  }
+
+  function languageSelector(langs) {
+    const buttons = langs.map(id => h('button', {
+      type: 'button',
+      lang: LANGS[id][1],
+      'data-lang': id,
+      'aria-pressed': String(id === prefs.bibleLang),
+      onclick: () => {
+        if (id === prefs.bibleLang) return;
+        prefs.bibleLang = id;
+        buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === id)));
+        run();
+      },
+    }, LANGS[id][0]));
+    document.getElementById('bible-lang').append(h('div', { class: 'seg lang', role: 'group', 'aria-label': 'Ngôn ngữ Kinh Thánh' }, ...buttons));
+  }
+  if (game.bibleLangs?.length > 1) languageSelector(game.bibleLangs);
+
+  const old = scores.legacy();
+  const oldLine = document.querySelector('[data-gb-old]');
+  if (old !== null && oldLine) {
+    oldLine.querySelector('b').textContent = old;
+    oldLine.hidden = false;
+  }
+
+  document.getElementById('gh-restart').addEventListener('click', run);
+
+  const soundBtn = document.getElementById('gh-sound');
+  const renderSound = () => {
+    soundBtn.textContent = prefs.sound ? 'Âm thanh: bật' : 'Âm thanh: tắt';
+    soundBtn.setAttribute('aria-pressed', String(prefs.sound));
+  };
+  soundBtn.addEventListener('click', () => { prefs.sound = !prefs.sound; renderSound(); });
+  renderSound();
+
+  document.addEventListener('visibilitychange', () => { if (document.hidden) runner.pause(); });
+
+  /* calls back at once with "normal", which starts the first round */
+  createDifficultySelector(document.getElementById('level'), id => { level = id; run(); });
+}
