@@ -86,7 +86,15 @@ Some Adventech day titles are corrupted, e.g. `Cuô N Sách Đươ C Đo Ng Â N
 | --- | --- |
 | `của chúng ta(Đa-ni-ên 2:44)` (missing space before paren) | `của chúng ta (Đa-ni-ên 2:44)` |
 
-The rule: insert a space when an alphabetic character is followed directly by `(`.
+| `Khải Huyền12:12` (missing space before verse number) | `Khải Huyền 12:12` |
+| `khắp đất...` (three dots) | `khắp đất…` |
+| `[_chazon_]` shown with its underscores | `[*chazon*]` |
+
+The rule: insert a space when an alphabetic character is followed directly by `(` or by a `chapter:verse` number.
+
+## English book titles
+
+Cited English titles stay as written: `Christ’s Ministry in the Heavenly Sanctuary`, `Re-Establishing Justice`, `End-Time`. Hyphenated English words that the import script would lowercase go in its `ENGLISH_HYPHENATED` set.
 
 ## Terminology aliases (from CLAUDE.md)
 

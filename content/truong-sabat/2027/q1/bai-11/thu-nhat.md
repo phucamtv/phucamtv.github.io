@@ -1,0 +1,24 @@
+---
+build: { render: never }
+title: "Sứ mạng toàn cầu: Si-ôn và Ha-ma-ghê-đôn (Khải Huyền 14:1-5, Khải Huyền 16:12-16)"
+dayLabel: "Thứ Nhất"
+weight: 2
+---
+`Núi Si-ôn và Ha-ma-ghê-đôn có ý nghĩa gì? (Thi Thiên 74:2; Khải Huyền 14:1; và Khải Huyền 16:14,16).`
+
+Có thể thấy một số điểm tương đồng thú vị giữa kế hoạch của Đức Chúa Trời và kế hoạch của con rồng.
+
+|                       | Kế hoạch của Đức Chúa Trời                                                                                           | Kế hoạch của con rồng                                                                              |
+|-----------------------|----------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------|
+| 1\. Công cụ           | Ba thiên sứ (Khải 14:6,8,9)                                                                                          | Ba tà linh ô uế (Khải 16:13)                                                                       |
+| 2\. Phương pháp       | Rao truyền phúc âm (Khải 14:6); Tiếp cận mọi nước, mọi chi phái, mọi tiếng và mọi dân tộc (Khải 14:6)                | Làm các phép lạ (Khải 16:14); Đi đến các vua trên đất (Khải 16:14)                                 |
+| 3\. Mục đích          | Rao truyền phúc âm và vạch trần các thế lực gian ác (Khải 14:8–10); Tập hợp dân sót lại trên núi Si-ôn (Khải 14:1–3) | Lừa dối thế gian (Khải 13:13, Khải 16:14); Tập hợp các vua trên đất tại Ha-ma-ghê-đôn (Khải 16:14) |
+| 4\. Kết quả cuối cùng | Chiến thắng (Khải 14:4)                                                                                               | Thất bại (Khải 16:19)                                                                              |
+
+Ha-ma-ghê-đôn không phải là một địa điểm theo nghĩa đen, mà đúng hơn là biểu tượng cho cuộc đối đầu cuối cùng giữa Đấng Cơ-đốc và Sa-tan trước khi Đấng Cơ-đốc trở lại trong sự vinh hiển.
+
+Trong vòng những người Cơ-đốc Phục Lâm, có hai cách giải thích chính về tên gọi Ha-ma-ghê-đôn (*Armageddon*). Cả hai đều đồng ý rằng “*Ar*” là một từ Hê-bơ-rơ có nghĩa là “núi” hoặc “ngọn núi”. Quan điểm thứ nhất cho rằng “*megiddo*” ám chỉ thành Mê-ghi-đô tại Y-sơ-ra-ên. Vì vậy, tên này có nghĩa là “Núi Mê-ghi-đô” và được hiểu là chỉ về Núi Cạt-mên, nơi Ê-li đã đối đầu với các tiên tri của Ba-anh, và Đức Chúa Trời đã bày tỏ chính Ngài qua lửa. Theo cách hiểu này, Ha-ma-ghê-đôn mô tả cuộc đối đầu cuối cùng giữa con rồng và Chúa, và Chúa sẽ một lần nữa bày tỏ chính Ngài là Đức Chúa Trời chân thật và duy nhất.
+
+Quan điểm thứ hai cho rằng thuật ngữ Ha-ma-ghê-đôn ám chỉ Ê-sai 14:14. Lu-xi-phe muốn đặt ngai của mình trên “núi hội” (Ê-sai 14:13) (từ tiếng Hê-bơ-rơ là *har mo’ed*), nơi ngai của Đức Chúa Trời được đặt. Theo cách hiểu này, Ha-ma-ghê-đôn nói đến nỗ lực cuối cùng của Sa-tan nhằm chiếm lấy vĩnh viễn vị trí của Đức Chúa Trời trong thế gian. Cả hai quan điểm này đều khá phù hợp với sứ điệp của sách Khải Huyền. Trận chiến Ha-ma-ghê-đôn không phải là một cuộc chiến theo nghĩa đen diễn ra tại Y-sơ-ra-ên.
+
+`Kể từ khi sa ngã, Sa-tan đã sử dụng những sự giả mạo để lừa dối những người thiếu cảnh giác. Hãy nhìn lại lịch sử Kinh Thánh: một số sự giả mạo đó là gì? Ngày nay nó dùng những sự giả mạo nào, và đâu là sự bảo vệ duy nhất của chúng ta trước chúng?`
