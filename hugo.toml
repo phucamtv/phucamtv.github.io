@@ -52,6 +52,12 @@ ignoreFiles = ['\.py$', 'output/']
   source = "static"
   target = "static"
 
+# the same game sources again, for js.Build (partials/ui/game-js.html); the static
+# copy stays, cached pages still load /games/js/
+[[module.mounts]]
+  source = "static/games/js"
+  target = "assets/games-js"
+
 [[module.mounts]]
   source = "layouts"
   target = "layouts"

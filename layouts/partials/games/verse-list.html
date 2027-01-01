@@ -1,0 +1,28 @@
+{{- /* The verses of the kit's verse games: data/games/verse-list.yaml with the text
+       of data/bible/vi1934.json. Only the listed verses reach the page.
+       Returns a list of ref, text (Vietnamese), enRef and en (English words). Which
+       lengths suit which level is each game's own business.
+       Call with partialCached. */ -}}
+{{- $s := newScratch -}}
+{{- range hugo.Data.games.verses -}}{{- $s.SetInMap "en" .reference (delimit .words " ") -}}{{- end -}}
+{{- $english := $s.Get "en" -}}
+{{- $list := slice -}}
+{{- range index hugo.Data.games "verse-list" -}}
+  {{- $ref := .ref -}}
+  {{- $enRef := .en | default $ref -}}
+  {{- $verse := partialCached "games/bible-verse.html" $ref $ref -}}
+  {{- $words := .words | default (index $english $enRef) -}}
+  {{- if not $verse.text -}}
+    {{- errorf "verse-list.yaml: %s is missing or empty in data/bible/vi1934.json" $ref -}}
+  {{- else if not $verse.ref -}}
+    {{- errorf "verse-list.yaml: %s: unknown book" $ref -}}
+  {{- else if not $words -}}
+    {{- errorf "verse-list.yaml: %s: no English words for %s" $ref $enRef -}}
+  {{- else if $s.Get $ref -}}
+    {{- errorf "verse-list.yaml: %s is listed twice" $ref -}}
+  {{- else -}}
+    {{- $s.Set $ref true -}}
+    {{- $list = $list | append (dict "ref" $verse.ref "text" $verse.text "enRef" $enRef "en" $words) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $list -}}

@@ -15,10 +15,11 @@ site already had (Hugo). The generated data is committed.
 | `scripts/hidden-scrolls/schedule.mjs` | picks each day's seven questions |
 | `scripts/hidden-scrolls/art.py`, `og.mjs` | draw the landscape and the link preview |
 | `static/games/hidden-scrolls/data/` | generated: `index.json`, `schedule/`, `q/`, `entities.json`, `vocabulary.json` |
-| `static/games/js/hidden-scrolls/` | ES modules; `app.js` draws, the rest is DOM-free and tested |
+| `static/games/js/hidden-scrolls/` | ES modules; `app.js` draws, the rest is DOM-free and tested. Built pages load a fingerprinted bundle of them (`layouts/partials/ui/game-js.html`); `hugo server` loads the files themselves |
 | `assets/css/hidden-scrolls.css` | game styles, loaded on `/games/` only |
 | `layouts/games/list.html` | the page |
 | `tests/hidden-scrolls/` | `node --test` unit tests and a Playwright run |
+| `tests/games/smoke.mjs` | opens every game on a phone-sized screen; CI runs it and the above before a deploy |
 
 ## Decisions (milestone 0)
 

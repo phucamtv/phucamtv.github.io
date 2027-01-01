@@ -1,204 +1,169 @@
-import { saveScore, signalFinished, replayButton } from '../shared/scoring.js';
-import { playSound } from '../shared/sound.js';
-const versesData = window.GAME_DATA;
+/* Gõ Lại Câu Gốc. Easy: word by word. Normal: fill the blanks. Hard: the whole
+   verse from memory. pa.data is built by layouts/partials/games/verse-list.html. */
+import { compare, sameWord, splitWord, pickBlanks } from '../kit/grade.js';
+import { pickVerse, inLanguage } from '../kit/verses.js';
+import { streakPanel } from '../kit/streak.js';
+import { h, onEnter } from '../kit/dom.js';
 
-export function normalize(text) {
-  // punctuation the reader types is not held against them
-  return String(text).toLowerCase().replace(/’/g, "'").replace(/[^\p{L}\p{N}'\s-]/gu, '').trim().replace(/\s+/g, ' ');
-}
+export const bibleLangs = ['vi', 'en'];
 
-export function blankOut(words) {
-  const display = words.map((w, i) => (i > 0 && i % 2 === 1 ? null : w));
-  const blanks = display.map((w, i) => (w === null ? i : -1)).filter((i) => i >= 0);
-  return { display, blanks };
-}
+/* Vietnamese words in a verse. Short: typed word by word (easy). Middling: from
+   memory (hard). Long: only a few words to fill in (normal). */
+export const ranges = { easy: [1, 18], normal: [29, Infinity], hard: [19, 28] };
 
-export function isCorrect(input, target) {
-  return normalize(input) === normalize(target);
-}
+export async function mount(el, pa) {
+  const lang = pa.prefs.bibleLang;
+  const verse = inLanguage(pickVerse(pa.data, ranges, pa.level), lang);
+  const en = lang === 'en' ? 'en' : undefined;
+  const streak = streakPanel(pa, { level: pa.level, lang, unit: 'câu' });
 
-export function pickVerse(verses, difficulty) {
-  const matching = verses.filter((v) => v.difficulty === difficulty);
-  if (matching.length === 0) {
-    throw new Error(`No verse for difficulty: ${difficulty}`);
-  }
-  return matching[Math.floor(Math.random() * matching.length)];
-}
+  const body = h('div', { class: 'game-round' });
+  el.append(body, ...streak.nodes);
 
-export function init(container, difficulty) {
-  const verse = pickVerse(versesData, difficulty);
-  const words = verse.words;
+  const status = h('p', { class: 'ttv-status', role: 'status' });
 
-  if (difficulty === 'easy') return runWordByWord(container, verse, words);
-  if (difficulty === 'normal') return runFillBlank(container, verse, words);
-  return runFromMemory(container, verse, words);
-}
-
-function makeFinish() {
-  let finished = false;
-  return function finish(container, label, solved) {
-    if (finished) return;
-    finished = true;
-    if (solved) saveScore('type-the-verse', 1);
-    if (label) container.insertAdjacentHTML('beforeend', `<p class="ttv-result" role="status">${label}</p>`);
-    container.querySelectorAll('button, input, textarea').forEach((el) => (el.disabled = true));
-    replayButton(container, 'Câu khác');
-    signalFinished(container);
+  const miss = () => {
+    streak.miss();
+    pa.sound.play('wrong');
   };
-}
+  const win = message => {
+    streak.solve();
+    pa.sound.play('correct');
+    status.textContent = message;
+    pa.ui.end(body, { again: 'Câu khác' })?.focus({ preventScroll: true });
+  };
 
-// ---- easy: word by word ----
-function runWordByWord(container, verse, words) {
-  const finish = makeFinish();
-  let index = 0;
+  const field = (tag, props) => h(tag, {
+    lang: en, autocomplete: 'off', autocorrect: 'off', autocapitalize: 'off', spellcheck: 'false', ...props,
+  });
 
-  function render() {
-    container.innerHTML = `
-      <p class="ttv-reference" lang="en">${verse.reference}</p>
-      <p class="ttv-prompt">Gõ từ này: <strong lang="en">${words[index]}</strong></p>
-      <p class="ttv-so-far" lang="en"></p>
-      <div class="ttv-line">
-        <input type="text" class="ttv-input" aria-label="Gõ từ" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
-        <button type="button" class="btn fill ttv-next">Tiếp</button>
-      </div>
-      <p class="ttv-status" role="status"></p>
-    `;
-    const input = container.querySelector('.ttv-input');
-    input.focus();
-    input.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') submit();
-    });
-    container.querySelector('.ttv-next').addEventListener('click', submit);
-    container.querySelector('.ttv-status').textContent = `Từ ${index + 1} / ${words.length}`;
-  }
+  /* A tap on a button may leave the input method mid-word: end it before reading. */
+  let composing = null;
+  body.addEventListener('compositionstart', e => { composing = e.target; });
+  body.addEventListener('compositionend', () => { composing = null; });
+  const commit = () => composing?.blur();
 
-  function submit() {
-    const input = container.querySelector('.ttv-input');
-    const status = container.querySelector('.ttv-status');
-    if (isCorrect(input.value, words[index])) {
-      playSound('correct');
-      index++;
-      if (index >= words.length) {
-        container.innerHTML = `
-          <p class="ttv-reference" lang="en">${verse.reference}</p>
-          <p class="ttv-verse" lang="en">${words.join(' ')}</p>
-        `;
-        finish(container, 'Bạn đã gõ trọn câu!', true);
-        return;
-      }
-      render();
-      container.querySelector('.ttv-so-far').textContent = words.slice(0, index).join(' ');
-    } else {
-      playSound('wrong');
-      const statusEl = container.querySelector('.ttv-status');
-      statusEl.textContent = `Chưa đúng, từ cần gõ là “${words[index]}”. Thử lại.`;
+  const reference = h('p', { class: 'ttv-reference', lang: en }, verse.reference);
+  const verseText = () => h('p', { class: 'ttv-verse', lang: en }, verse.text);
+  const tokens = verse.text.split(' ');
+
+  function wordByWord() {
+    const wanted = tokens.map((t, i) => ({ word: splitWord(t)[1], upTo: i + 1 })).filter(t => t.word);
+    let index = 0;
+    const word = h('strong', { lang: en });
+    const soFar = h('p', { class: 'ttv-so-far', lang: en });
+    const input = field('input', { type: 'text', class: 'ttv-input', 'aria-label': 'Gõ từ', enterkeyhint: 'next' });
+
+    const show = () => {
+      word.textContent = wanted[index].word;
+      status.textContent = `Từ ${index + 1} / ${wanted.length}`;
+    };
+    const submit = () => {
+      commit();
+      if (!input.value.trim()) return input.focus();
+      const target = wanted[index];
+      const ok = sameWord(input.value, target.word);
       input.value = '';
       input.focus();
-    }
+      if (!ok) {
+        miss();
+        status.textContent = `Chưa đúng, từ cần gõ là “${target.word}”. Thử lại.`;
+        return;
+      }
+      index++;
+      if (index === wanted.length) {
+        body.replaceChildren(reference, verseText(), status);
+        return win('Bạn đã gõ trọn câu!');
+      }
+      pa.sound.play('correct');
+      soFar.textContent = tokens.slice(0, target.upTo).join(' ');
+      show();
+    };
+
+    onEnter(input, submit);
+    body.append(reference, h('p', { class: 'ttv-prompt', role: 'status' }, 'Gõ từ này: ', word), soFar,
+      h('div', { class: 'ttv-line' }, input, h('button', { type: 'button', class: 'btn fill ttv-next', onclick: submit }, 'Tiếp')),
+      status);
+    show();
+    input.focus();
   }
 
-  render();
-  return function cleanup() { container.innerHTML = ''; };
-}
-
-// ---- normal: fill in the blank ----
-function runFillBlank(container, verse, words) {
-  const finish = makeFinish();
-  const { display, blanks } = blankOut(words);
-  const answers = blanks.map((i) => words[i]);
-
-  container.innerHTML = `
-    <p class="ttv-reference" lang="en">${verse.reference}</p>
-    <p class="ttv-verse" lang="en">${
-      display.map((w) => (w === null ? '_____' : w)).join(' ')
-    }</p>
-    <div class="ttv-blanks"></div>
-    <button type="button" class="btn fill ttv-check">Kiểm tra</button>
-    <p class="ttv-status" role="status"></p>
-  `;
-
-  const blanksEl = container.querySelector('.ttv-blanks');
-  blanks.forEach((i, n) => {
-    const label = document.createElement('label');
-    label.className = 'ttv-blank';
-    label.textContent = `Chỗ trống ${n + 1}: `;
-    const input = document.createElement('input');
-    input.type = 'text';
-    input.className = 'ttv-blank-input';
-    input.autocomplete = 'off';
-    input.autocapitalize = 'off';
-    input.spellcheck = false;
-    label.appendChild(input);
-    // correction hint shown next to the input (never mutates input.value)
-    const hint = document.createElement('span');
-    hint.className = 'ttv-hint';
-    label.appendChild(hint);
-    blanksEl.appendChild(label);
-  });
-
-  container.querySelector('.ttv-check').addEventListener('click', () => {
-    const inputs = [...container.querySelectorAll('.ttv-blank-input')];
-    const hints = [...container.querySelectorAll('.ttv-hint')];
-    let correctCount = 0;
-    inputs.forEach((input, n) => {
-      const ok = isCorrect(input.value, answers[n]);
-      input.classList.remove('correct', 'wrong');
-      input.classList.add(ok ? 'correct' : 'wrong');
-      if (ok) {
-        correctCount++;
-        hints[n].textContent = '';
-      } else {
-        hints[n].textContent = `→ ${answers[n]}`;
-      }
+  function fillBlanks() {
+    const blanks = pickBlanks(tokens);
+    const answers = blanks.map(i => splitWord(tokens[i])[1]);
+    const line = h('p', { class: 'ttv-verse', lang: en });
+    tokens.forEach((token, i) => {
+      const n = blanks.indexOf(i);
+      if (i) line.append(' ');
+      if (n < 0) return line.append(token);
+      const [lead, , trail] = splitWord(token);
+      line.append(lead, h('span', { class: 'ttv-gap' }, `(${n + 1}) ____`), trail);
     });
-    playSound(correctCount === inputs.length ? 'correct' : 'wrong');
-    const status = container.querySelector('.ttv-status');
-    const allCorrect = correctCount === inputs.length;
-    if (allCorrect) {
-      status.textContent = `Đúng cả ${inputs.length} chỗ trống!`;
-      finish(container, '', true);
-    } else {
-      status.textContent = `Đúng ${correctCount} / ${inputs.length} chỗ. Có gợi ý bên cạnh, sửa rồi bấm Kiểm tra.`;
-    }
-  });
 
-  return function cleanup() { container.innerHTML = ''; };
-}
+    const inputs = blanks.map((_, n) => field('input', {
+      type: 'text', class: 'ttv-blank-input', enterkeyhint: 'next', 'data-autofocus': n ? null : '',
+    }));
+    const hints = blanks.map(() => h('span', { class: 'ttv-hint', lang: en }));
 
-// ---- hard: from memory ----
-function runFromMemory(container, verse, words) {
-  const finish = makeFinish();
-  container.innerHTML = `
-    <p class="ttv-reference">Gõ theo trí nhớ: <span lang="en">${verse.reference}</span></p>
-    <textarea class="ttv-memory" rows="4" aria-label="Gõ cả câu" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" lang="en"></textarea>
-    <div class="btns">
-      <button type="button" class="btn fill ttv-check">Kiểm tra</button>
-      <button type="button" class="btn quiet ttv-reveal">Hiện đáp án</button>
-    </div>
-    <p class="ttv-status" role="status"></p>
-  `;
+    const check = () => {
+      commit();
+      if (inputs.every(i => !i.value.trim())) {
+        status.textContent = 'Bạn hãy điền vào chỗ trống trước.';
+        return;
+      }
+      let right = 0;
+      inputs.forEach((input, n) => {
+        const ok = sameWord(input.value, answers[n]);
+        if (ok) right++;
+        input.classList.toggle('correct', ok);
+        input.classList.toggle('wrong', !ok);
+        hints[n].textContent = ok ? '' : `→ ${answers[n]}`;
+      });
+      if (right === inputs.length) return win(`Đúng cả ${right} chỗ trống!`);
+      miss();
+      status.textContent = `Đúng ${right} / ${inputs.length} chỗ. Xem gợi ý dưới mỗi ô, sửa rồi bấm Kiểm tra.`;
+    };
 
-  const check = () => {
-    const text = container.querySelector('.ttv-memory').value;
-    const target = words.join(' ');
-    const status = container.querySelector('.ttv-status');
-    if (isCorrect(text, target)) {
-      playSound('correct');
-      status.textContent = 'Đúng từng chữ!';
-      finish(container, '', true);
-    } else {
-      playSound('wrong');
-      status.textContent = 'Chưa khớp. Sửa rồi bấm Kiểm tra, hoặc xem đáp án.';
-    }
+    inputs.forEach((input, n) => onEnter(input, () => (inputs[n + 1] ? inputs[n + 1].focus() : check())));
+    body.append(reference, line,
+      h('div', { class: 'ttv-blanks' }, ...inputs.map((input, n) =>
+        h('label', { class: 'ttv-blank' }, `Chỗ trống ${n + 1}`, input, hints[n]))),
+      h('button', { type: 'button', class: 'btn fill ttv-check', onclick: check }, 'Kiểm tra'),
+      status);
+  }
+
+  function fromMemory() {
+    const area = field('textarea', { class: 'ttv-memory', rows: '5', 'aria-label': 'Gõ cả câu', enterkeyhint: 'done', 'data-autofocus': '' });
+    const check = () => {
+      commit();
+      if (!area.value.trim()) {
+        status.textContent = 'Bạn hãy gõ câu Kinh Thánh trước.';
+        return;
+      }
+      const result = compare(area.value, verse.text);
+      if (result.correct) return win('Đúng từng chữ!');
+      miss();
+      status.textContent = `Chưa khớp: đúng ${result.matched} / ${result.total} từ tính từ đầu câu. Sửa rồi bấm Kiểm tra, hoặc xem đáp án.`;
+    };
+    const reveal = () => {
+      commit();
+      miss();
+      status.textContent = 'Đã hiện đáp án, lần này không tính điểm.';
+      status.before(verseText());
+      pa.ui.end(body, { again: 'Câu khác' })?.focus({ preventScroll: true });
+    };
+    onEnter(area, check);
+    body.append(h('p', { class: 'ttv-reference' }, 'Gõ theo trí nhớ: ', h('span', { lang: en }, verse.reference)), area,
+      h('div', { class: 'btns' },
+        h('button', { type: 'button', class: 'btn fill ttv-check', onclick: check }, 'Kiểm tra'),
+        h('button', { type: 'button', class: 'btn quiet ttv-reveal', onclick: reveal }, 'Hiện đáp án')),
+      status);
+  }
+
+  ({ easy: wordByWord, normal: fillBlanks, hard: fromMemory })[pa.level]();
+
+  return {
+    pause() {}, // no clock to stop
+    destroy() { el.replaceChildren(); },
   };
-
-  container.querySelector('.ttv-check').addEventListener('click', check);
-  container.querySelector('.ttv-reveal').addEventListener('click', () => {
-    container.querySelector('.ttv-memory').value = words.join(' ');
-    container.querySelector('.ttv-status').textContent = 'Đã hiện đáp án, lần này không tính điểm.';
-    playSound('wrong');
-    finish(container, '', false);
-  });
-
-  return function cleanup() { container.innerHTML = ''; };
 }

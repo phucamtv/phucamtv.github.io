@@ -1,6 +1,8 @@
 {{ define "main" }}
-{{- $data := index hugo.Data.games .Params.data }}
-{{- $unit := index (dict "parables" "mục" "verses" "câu" "quotes" "câu trích" "books" "sách") .Params.data | default "mục" }}
+{{- /* A game on static/games/js/kit. `data` names a partial in partials/games/
+       that builds its pa.data. */}}
+{{- $data := partialCached (printf "games/%s.html" .Params.data) . .Params.data }}
+{{- $unit := index (dict "verse-list" "câu" "quotes" "câu trích") .Params.data | default "mục" }}
 {{- $updated := "" }}
 {{- with index hugo.Data.games (printf "%s-meta" .Params.data) }}{{ with .updated }}{{ $updated = time.AsTime . }}{{ end }}{{ end }}
 <div class="narrow mid">
@@ -9,79 +11,19 @@
   <noscript><p class="panel">Trò chơi này cần bật JavaScript.</p></noscript>
   <div class="game-bar js-only">
     <div id="level"></div>
+    <div id="bible-lang"></div>
     <div class="btns">
       <button type="button" class="btn quiet" id="gh-restart">Chơi lại</button>
       <button type="button" class="btn quiet" id="gh-sound" aria-pressed="true">Âm thanh: bật</button>
     </div>
   </div>
   <div id="game" class="game"></div>
-  <p class="note sec game-info">Kho: {{ len $data }} {{ $unit }}<span data-gb-drawn hidden> · Lượt này: <b data-gb-drawn-n></b></span><span data-gb-best hidden> · Kỷ lục: <b data-gb-best-n></b></span>{{ with $updated }} · Cập nhật <time datetime="{{ .Format "2006-01-02" }}">{{ .Day }} tháng {{ int .Month }}, {{ .Year }}</time>{{ end }}</p>
+  <p class="note sec game-info">Kho: <span data-gb-bank>{{ len $data }}</span> {{ $unit }}<span data-gb-drawn hidden> · Lượt này: <b data-gb-drawn-n></b></span><span data-gb-old hidden> · Kỷ lục cũ: <b></b></span>{{ with $updated }} · Cập nhật <time datetime="{{ .Format "2006-01-02" }}">{{ .Day }} tháng {{ int .Month }}, {{ .Year }}</time>{{ end }}</p>
 </div>
 {{ end }}
 
 {{ define "scripts" }}
-<script>window.GAME_DATA = {{ index hugo.Data.games .Params.data | jsonify | safeJS }};</script>
-<script type="module">
-  import { init } from '/games/js/games/{{ .Params.game }}.js';
-  import { createDifficultySelector } from '/games/js/shared/difficulty.js';
-  import { isMuted, setMuted } from '/games/js/shared/sound.js';
-
-  const mount = document.getElementById('game');
-  let cleanup = null;
-  let currentLevel = 'normal';
-  let started = false;
-
-  function warnOnExit(e) {
-    e.preventDefault();
-    e.returnValue = '';
-  }
-
-  // Arm the leave-confirmation on the first real interaction with the game.
-  function markStarted() {
-    if (started) return;
-    started = true;
-    window.addEventListener('beforeunload', warnOnExit);
-  }
-  mount.addEventListener('pointerdown', markStarted);
-  mount.addEventListener('keydown', markStarted);
-
-  // Games emit this when the round ends; nothing to lose, so drop the guard.
-  function disarm() {
-    started = false;
-    window.removeEventListener('beforeunload', warnOnExit);
-  }
-  mount.addEventListener('game:finished', disarm);
-
-  function run(level) {
-    currentLevel = level;
-    if (cleanup) cleanup();
-    // A new round reboots the game, so reset the unsaved-progress guard.
-    disarm();
-    try {
-      cleanup = init(mount, level);
-    } catch (e) {
-      cleanup = null;
-      mount.textContent = 'Không tải được trò chơi.';
-      console.error(e);
-    }
-  }
-
-  // "Play again" inside a game comes back here, so the old round is cleaned up.
-  mount.addEventListener('game:replay', () => run(currentLevel));
-
-  // createDifficultySelector calls onChange('normal') immediately,
-  // so the game boots at Normal on load.
-  createDifficultySelector(document.getElementById('level'), run);
-
-  document.getElementById('gh-restart').addEventListener('click', () => run(currentLevel));
-
-  const soundBtn = document.getElementById('gh-sound');
-  function renderSound() {
-    const muted = isMuted();
-    soundBtn.textContent = muted ? 'Âm thanh: tắt' : 'Âm thanh: bật';
-    soundBtn.setAttribute('aria-pressed', String(!muted));
-  }
-  soundBtn.addEventListener('click', () => { setMuted(!isMuted()); renderSound(); });
-  renderSound();
-</script>
+{{- /* jsonify escapes <, > and &, so no text can close the element */}}
+<script type="application/json" id="game-data">{{ partialCached (printf "games/%s.html" .Params.data) . .Params.data | jsonify | safeJS }}</script>
+<script type="module" src="{{ partialCached "ui/game-js.html" (dict "name" .Params.game) .Params.game }}"></script>
 {{ end }}

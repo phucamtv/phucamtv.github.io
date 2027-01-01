@@ -22,8 +22,9 @@ games:
 	node scripts/hidden-scrolls/build.mjs
 
 test-games:
-	node --test tests/hidden-scrolls/*.test.mjs
+	node --test tests/hidden-scrolls/*.test.mjs tests/games/*.test.mjs
 	node tests/hidden-scrolls/e2e.mjs
+	node tests/games/smoke.mjs
 
 find-video-only:
 	bun scripts/find-video-only-articles.ts

@@ -17,8 +17,8 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': '
 export function build() {
   if (process.env.SITE) return process.env.SITE;
   const out = mkdtempSync(join(tmpdir(), 'hs-site-'));
-  const r = spawnSync(process.env.HUGO_BIN || 'hugo', ['--quiet', '--minify', '--destination', out], { cwd: ROOT, stdio: 'inherit' });
-  if (r.status !== 0) throw new Error('hugo build failed');
+  const r = spawnSync(process.env.HUGO_BIN || 'hugo', ['--minify', '--destination', out], { cwd: ROOT, encoding: 'utf8' });
+  if (r.status !== 0) throw new Error(`hugo build failed\n${r.error?.message ?? r.stdout + r.stderr}`);
   return out;
 }
 
@@ -35,7 +35,12 @@ export function serve(dir) {
   });
 }
 
-export function launch() {
+/* A page stuck in a loop hangs page.evaluate for good, so the whole run has a limit. */
+export function launch(limit = 180000) {
+  setTimeout(() => {
+    console.error(`Gave up after ${limit / 1000} s: a page is probably stuck.`);
+    process.exit(1);
+  }, limit).unref();
   const proxy = process.env.HTTPS_PROXY;
   return chromium.launch(proxy ? { proxy: { server: proxy, bypass: '127.0.0.1,localhost' } } : {});
 }
