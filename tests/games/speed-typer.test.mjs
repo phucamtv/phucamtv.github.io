@@ -95,6 +95,17 @@ test('while a word is composed the box is left alone and no word is graded twice
   assert.deepEqual(game.marks, [true, true, true, true]);
 });
 
+test('a word graded while composing, then deleted, does not swallow the next', () => {
+  const game = typing('một hai ba');
+  game.take('một '); // composing: the box is left alone
+  game.take('mộ'); // back into the word already sent
+  game.take('một ');
+  assert.deepEqual(game.marks, [true]);
+  game.take('');
+  game.take('hai ');
+  assert.deepEqual(game.marks, [true, true]);
+});
+
 test('UniKey and EVKey replace letters with Backspace', () => {
   const game = typing('đường');
   const field = box(game);

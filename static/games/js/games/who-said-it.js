@@ -127,7 +127,7 @@ export async function mount(el, pa) {
 
   return {
     pause() {
-      if (!hard || answered) return;
+      if (!hard || expired()) return;
       const hadFocus = body.contains(document.activeElement);
       countdown.pause();
       cover(true);

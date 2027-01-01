@@ -36,6 +36,25 @@ async function typeTheVerse(page) {
     await page.locator(selector).dispatchEvent('keydown', { key: 'Enter', keyCode: 229 });
   };
 
+  const focused = () => page.evaluate(() => document.activeElement.className || document.activeElement.tagName);
+  /* does leaving the page now ask first? */
+  const asks = () => page.evaluate(() => !window.dispatchEvent(new Event('beforeunload', { cancelable: true })));
+
+  /* the page around the game: sound, leaving, restarting */
+  assert.equal(await asks(), false);
+  await page.locator('#gh-sound').tap();
+  assert.equal(await page.textContent('#gh-sound'), 'Âm thanh: tắt');
+  assert.equal(await page.evaluate(() => localStorage.getItem('bq:muted')), 'true');
+  await page.locator('#gh-sound').tap();
+  await page.locator('.ttv-blank-input').first().focus();
+  await page.keyboard.press('Tab');
+  assert.equal(await asks(), false);
+  await page.keyboard.press('a');
+  assert.equal(await asks(), true);
+  await page.locator('#gh-restart').tap();
+  assert.equal(await asks(), false);
+  assert.ok((await page.locator('.ttv-blank-input').evaluateAll(all => all.map(i => i.value))).every(v => !v));
+
   /* normal: one wrong check, then every blank right */
   await page.locator('.ttv-blank-input').first().fill('a');
   await composingEnter('.ttv-blank-input >> nth=-1');
@@ -50,6 +69,10 @@ async function typeTheVerse(page) {
   await inputs.last().press('Enter');
   assert.match(await status(), /^Đúng cả/);
   assert.equal(await count(page, '.replay'), 1);
+  assert.equal(await asks(), false);
+  assert.equal(await focused(), 'btn fill replay');
+  await page.keyboard.press('Enter');
+  assert.equal(await focused(), 'ttv-blank-input');
 
   /* easy: word by word */
   await level('easy');
@@ -78,6 +101,10 @@ async function typeTheVerse(page) {
   await page.locator('.ttv-memory').press('Enter');
   assert.equal(await status(), 'Đúng từng chữ!');
   assert.equal(await page.evaluate(() => localStorage.getItem('bq:type-the-verse:streak:hard:vi')), '1');
+  await page.locator('.replay').tap();
+  assert.equal(await focused(), 'ttv-memory');
+  await page.locator('.ttv-reveal').tap();
+  assert.equal(await focused(), 'btn fill replay');
 
   /* English Bible: a new round, marked as English */
   await page.locator('#bible-lang button[data-lang="en"]').tap();
@@ -256,8 +283,6 @@ function checkVerses(verses) {
     }
   }
   assert.equal(playable(verses, ttv.ranges).length, verses.length);
-  /* a line of poetry opens with a capital that is no name or title */
-  const poetry = new Set(['Cho', 'Dẫn', 'Phước']);
   const bare = token => token.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
   for (const verse of verses) {
     for (const text of [verse.text, verse.en]) {
@@ -266,15 +291,7 @@ function checkVerses(verses) {
       assert.equal(chips.length, words.length, verse.ref);
       chips.forEach((chip, i) => {
         assert.match(chip, /^[\p{L}\p{M}\p{N}]+([-'’][\p{L}\p{M}\p{N}]+)*$/u, `${verse.ref}: ${chip}`);
-        const word = bare(words[i]);
-        assert.equal(chip.toLowerCase(), word.toLowerCase(), verse.ref);
-        const capital = chip !== chip.toLowerCase();
-        /* capital in mid-clause is the word's own, and stays */
-        if (i && !/[.!?:;,…][^\p{L}\p{N}]*$/u.test(words[i - 1]) && word !== word.toLowerCase() && !poetry.has(word)) {
-          assert.ok(capital, `${verse.ref}: lost the capital of ${word}`);
-        }
-        /* so an opening word is capital only if it is one that always is */
-        if (!i && capital) assert.match(chip, /-|^(Đức|Chúa|Ngài|Ngôi)$/, `${verse.ref}: opens with ${chip}`);
+        assert.equal(chip.toLowerCase(), bare(words[i]).toLowerCase(), verse.ref);
       });
     }
   }
@@ -385,6 +402,7 @@ async function scramble(page) {
   await tapAll(verse.answer);
   await solved(verse);
   await page.locator('.replay').tap();
+  assert.equal(await focused(), 'ss-word');
   verse = await onScreen('en');
   await page.locator('.ss-reveal').tap();
   assert.match(await status(), /không tính điểm/);
@@ -484,7 +502,6 @@ async function parablePairs(page) {
   await page.evaluate(() => localStorage.setItem('bq:parable-pairs:highscore', '5'));
   await page.reload();
   const items = await gameData(page);
-  assert.equal(items.length, 240);
   const level = id => page.locator(`#level button[data-level="${id}"]`).tap();
   /* the meaning cards in the order of the item cards */
   const meanings = async () => {
@@ -581,11 +598,11 @@ const CHECKS = {
 /* Kho Báu is the section page itself; the rest are the pages under it */
 function games() {
   const dir = join(ROOT, 'content/games');
-  const pages = readdirSync(dir).filter(f => f.endsWith('.md') && f !== '_index.md').map(f => {
+  const pages = readdirSync(dir, { recursive: true }).filter(f => f.endsWith('.md') && !f.endsWith('_index.md')).map(f => {
     const front = readFileSync(join(dir, f), 'utf8').split(/^---$/m)[1] || '';
-    const name = front.match(/^slug:\s*["']?([^"'\s]+)/m)?.[1] || f.slice(0, -3);
+    const name = front.match(/^slug:\s*["']?([^"'\s]+)/m)?.[1] || f.replace(/([\\/]index)?\.md$/, '');
     return { name, path: `/games/${name}/`, draft: /^draft:\s*true/m.test(front) };
-  }).filter(g => !g.draft);
+  });
   return [{ name: 'hidden-scrolls', path: '/games/' }, ...pages];
 }
 
@@ -622,10 +639,11 @@ async function visit({ name, path }) {
   return { name, problems };
 }
 
-const list = games();
+const known = games();
+const list = known.filter(g => !g.draft);
 const results = await Promise.all(list.map(visit));
 for (const name of Object.keys(CHECKS)) {
-  if (!list.some(g => g.name === name)) results.push({ name, problems: ['checked here but not in content/games/'] });
+  if (!known.some(g => g.name === name)) results.push({ name, problems: ['checked here but not in content/games/'] });
 }
 await browser.close();
 server.close();

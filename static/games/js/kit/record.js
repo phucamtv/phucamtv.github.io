@@ -13,9 +13,10 @@ export function recordLine(pa, { mode, unit }) {
   return {
     node,
     submit(value) {
+      if (!value) return false; // nothing right is no record
       const { best, isNew } = pa.scores.submit({ ...query, value, unit, better: 'high' });
       render(best);
-      return isNew && value > 0;
+      return isNew;
     },
   };
 }

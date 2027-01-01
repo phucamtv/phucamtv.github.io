@@ -16,6 +16,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 15 # a hung run would hold up every later deploy
     steps:
       - uses: actions/checkout@v7
 

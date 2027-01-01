@@ -9,6 +9,10 @@ const verse = 'Vì Đức Chúa Trời yêu thương thế gian, đến nỗi đ
 test('old and new tone placement are both right', () => {
   assert.ok(sameWord('hoà', 'hòa'));
   assert.ok(sameWord('hòa', 'hoà,'));
+  for (const typed of ['báp-têm', 'báp têm', 'báptêm']) {
+    assert.ok(sameWord(typed, 'báp-têm'), typed);
+    assert.ok(compare(`phép ${typed} cho họ`, 'phép báp-têm cho họ,').correct, typed);
+  }
   assert.ok(compare('Phước cho người hoà thuận', 'Phước cho người hòa thuận!').correct);
 });
 

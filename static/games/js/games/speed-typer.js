@@ -26,9 +26,6 @@ export const oldRecord = value => `${value} từ/phút (tiếng Anh)`;
 
 const isWord = token => exactKey(token) !== '';
 
-/* also right with a name's hyphens left out, wherever its tone marks sit */
-const same = (typed, target) => sameWord(typed, target) || sameWord(typed, words(target).join(''));
-
 /* "Giê" or "Giê hô" for "Giê-hô-va": the rest of the name is still coming */
 const opensName = (typed, target) => {
   const got = words(typed);
@@ -63,7 +60,7 @@ export function createTyping(stream) {
   /* words at the start of the box already graded, while it may not be rewritten */
   let used = 0;
   const target = () => stream.at(marks.length).word;
-  const grade = typed => marks.push(same(typed, target()));
+  const grade = typed => marks.push(sameWord(typed, target()));
 
   /* Grades the words of the box that a space has ended, or all of them on Enter.
      `rest` is what is left for the box to hold. */
@@ -72,10 +69,11 @@ export function createTyping(stream) {
     const tail = enter ? '' : parts.pop();
     const ended = parts.filter(isWord);
     const from = marks.length;
+    if (!ended.length && !tail) used = 0; // emptied: what was graded is gone
     let held = []; // the first parts of a hyphenated name, typed with spaces
     for (let i = used; i < ended.length; i++) {
       const joined = [...held, ended[i]].join(' ');
-      if (held.length && !same(joined, target()) && !opensName(joined, target())) {
+      if (held.length && !sameWord(joined, target()) && !opensName(joined, target())) {
         grade(held.join(' ')); // not that name after all
         held = [];
         used = i;
@@ -104,7 +102,7 @@ export function createTyping(stream) {
        unfinished, it is not held against the player. */
     finish(value) {
       const { rest } = take(value);
-      if (isWord(rest) && same(rest, target())) grade(rest);
+      if (isWord(rest) && sameWord(rest, target())) grade(rest);
     },
   };
 }
@@ -124,8 +122,6 @@ export function saveRecord(scores, { level, lang }, { right, wpm }) {
   const record = { mode: 'timed', level, lang, value: wpm, unit: 'từ/phút', better: 'high', rules: RULES };
   return right ? scores.submit(record) : { best: scores.best(record), isNew: false };
 }
-
-let mountedBefore = false;
 
 export async function mount(el, pa) {
   const lang = pa.prefs.bibleLang;
@@ -150,7 +146,7 @@ export async function mount(el, pa) {
   const text = h('div', { class: 'sp-text', lang: en });
   const box = h('div', { class: 'sp-box' }, text);
   const field = h('input', {
-    type: 'text', class: 'sp-field', lang: en, enterkeyhint: 'send',
+    type: 'text', class: 'sp-field', lang: en, enterkeyhint: 'send', 'data-autofocus': '',
     autocomplete: 'off', autocorrect: 'off', autocapitalize: 'off', spellcheck: 'false',
   });
   const entry = h('label', { class: 'sp-entry' }, 'Gõ từ đang tô sáng, rồi bấm dấu cách', field);
@@ -307,12 +303,11 @@ export async function mount(el, pa) {
   }
 
   show();
-  /* Ready to type on a computer, and after "Chơi lại"; never taking the focus from
-     a button, and not opening a phone's keyboard unasked. */
-  if (document.activeElement === document.body && (mountedBefore || matchMedia('(pointer: fine)').matches)) {
+  /* Ready to type on a computer; never taking the focus from a button, and not
+     opening a phone's keyboard unasked. */
+  if (document.activeElement === document.body && matchMedia('(pointer: fine)').matches) {
     field.focus({ preventScroll: true });
   }
-  mountedBefore = true;
 
   return {
     pause() {

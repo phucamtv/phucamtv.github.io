@@ -29,10 +29,10 @@ test('options are shuffled at play time', () => {
 });
 
 test('every quote is word for word in its verse, once, and names no speaker', () => {
-  assert.equal(quotes.length, 50);
-  assert.equal(new Set(quotes.map(q => q.id)).size, 50);
-  assert.equal(new Set(quotes.map(q => q.quote)).size, 50);
-  assert.equal(new Set(quotes.map(q => q.ref)).size, 50, 'two quotes from one verse give each other away');
+  assert.ok(quotes.length >= 20);
+  assert.equal(new Set(quotes.map(q => q.id)).size, quotes.length);
+  assert.equal(new Set(quotes.map(q => q.quote)).size, quotes.length);
+  assert.equal(new Set(quotes.map(q => q.ref)).size, quotes.length, 'two quotes from one verse give each other away');
   for (const q of quotes) {
     assert.ok(q.quote && clean(bible[q.ref] ?? '').includes(q.quote), `${q.id}: ${q.ref}`);
     assert.equal(new Set(q.options).size, 4, q.id);

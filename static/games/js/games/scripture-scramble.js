@@ -99,7 +99,7 @@ export async function mount(el, pa) {
 
   const pool = h('div', { class: 'ss-pool', role: 'group', 'aria-label': 'Các từ chưa đặt' },
     ...scramble(answer).map(word => h('button', {
-      type: 'button', class: 'ss-word', lang: en, onclick: e => place(e.currentTarget),
+      type: 'button', class: 'ss-word', lang: en, 'data-autofocus': '', onclick: e => place(e.currentTarget),
     }, word)));
 
   const board = h('div', { class: 'ss-slots', role: 'group', 'aria-label': 'Câu đang xếp' }, ...slots);
@@ -203,7 +203,7 @@ export async function mount(el, pa) {
 
   return {
     pause() {
-      if (done || !countdown) return;
+      if (!countdown || expired()) return;
       const hadFocus = body.contains(document.activeElement);
       countdown.pause();
       cover(true);

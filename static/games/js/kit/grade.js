@@ -5,9 +5,13 @@ import { words, exactKey } from '../hidden-scrolls/text.js';
 /* One chunk at a time: text.js reads a leading "I" of a whole line as a Roman numeral. */
 const chunks = text => String(text).split(/\s+/).map(words).filter(w => w.length);
 
+/* The keys a word may be typed as: part by part, or run together, where the tone
+   of an earlier part ends up elsewhere ("báp-têm" / "báptêm"). */
+const keys = parts => [parts.join(''), exactKey(parts.join(''))];
+
 export function sameWord(input, target) {
-  const key = exactKey(target);
-  return key !== '' && exactKey(input) === key;
+  const key = exactKey(input);
+  return key !== '' && keys(words(target)).includes(key);
 }
 
 /* Word by word from the start: how many of the target's words are right, and
@@ -18,11 +22,14 @@ export function compare(input, target) {
   let at = 0;
   let matched = 0;
   for (const parts of wanted) {
-    const key = parts.join('');
+    const [key, together] = keys(parts);
     let joined = '';
     let n = 0;
     while (joined !== key && n < parts.length && at + n < typed.length) joined += typed[at + n++];
-    if (joined !== key) break;
+    if (joined !== key) {
+      if (typed[at] !== together) break;
+      n = 1;
+    }
     at += n;
     matched++;
   }

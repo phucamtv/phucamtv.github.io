@@ -48,7 +48,9 @@ export function start(game, name) {
     window.removeEventListener('beforeunload', warnOnExit);
   };
   root.addEventListener('pointerdown', markStarted);
-  root.addEventListener('keydown', markStarted);
+  root.addEventListener('keydown', e => {
+    if (!['Tab', 'Shift', 'Control', 'Alt', 'Meta', 'Escape'].includes(e.key)) markStarted();
+  });
 
   const runner = createRunner({
     isHidden: () => document.hidden,
@@ -73,7 +75,11 @@ export function start(game, name) {
     };
   }
 
+  const langButtons = [];
+
   function run() {
+    /* the setting may have been changed in another tab */
+    langButtons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === prefs.bibleLang)));
     over = false;
     disarm();
     return runner.run(isCurrent => {
@@ -96,19 +102,17 @@ export function start(game, name) {
   }
 
   function languageSelector(langs) {
-    const buttons = langs.map(id => h('button', {
+    langButtons.push(...langs.map(id => h('button', {
       type: 'button',
       lang: LANGS[id][1],
       'data-lang': id,
-      'aria-pressed': String(id === prefs.bibleLang),
       onclick: () => {
         if (id === prefs.bibleLang) return;
         prefs.bibleLang = id;
-        buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === id)));
         run();
       },
-    }, LANGS[id][0]));
-    document.getElementById('bible-lang').append(h('div', { class: 'seg lang', role: 'group', 'aria-label': 'Ngôn ngữ Kinh Thánh' }, ...buttons));
+    }, LANGS[id][0])));
+    document.getElementById('bible-lang').append(h('div', { class: 'seg lang', role: 'group', 'aria-label': 'Ngôn ngữ Kinh Thánh' }, ...langButtons));
   }
   if (game.bibleLangs?.length > 1) languageSelector(game.bibleLangs);
 

@@ -30,7 +30,7 @@ export async function mount(el, pa) {
     streak.solve();
     pa.sound.play('correct');
     status.textContent = message;
-    pa.ui.end(body, { again: 'Câu khác' });
+    pa.ui.end(body, { again: 'Câu khác' })?.focus({ preventScroll: true });
   };
 
   const field = (tag, props) => h(tag, {
@@ -81,7 +81,7 @@ export async function mount(el, pa) {
     };
 
     onEnter(input, submit);
-    body.append(reference, h('p', { class: 'ttv-prompt' }, 'Gõ từ này: ', word), soFar,
+    body.append(reference, h('p', { class: 'ttv-prompt', role: 'status' }, 'Gõ từ này: ', word), soFar,
       h('div', { class: 'ttv-line' }, input, h('button', { type: 'button', class: 'btn fill ttv-next', onclick: submit }, 'Tiếp')),
       status);
     show();
@@ -100,7 +100,9 @@ export async function mount(el, pa) {
       line.append(lead, h('span', { class: 'ttv-gap' }, `(${n + 1}) ____`), trail);
     });
 
-    const inputs = blanks.map(() => field('input', { type: 'text', class: 'ttv-blank-input', enterkeyhint: 'next' }));
+    const inputs = blanks.map((_, n) => field('input', {
+      type: 'text', class: 'ttv-blank-input', enterkeyhint: 'next', 'data-autofocus': n ? null : '',
+    }));
     const hints = blanks.map(() => h('span', { class: 'ttv-hint', lang: en }));
 
     const check = () => {
@@ -131,7 +133,7 @@ export async function mount(el, pa) {
   }
 
   function fromMemory() {
-    const area = field('textarea', { class: 'ttv-memory', rows: '5', 'aria-label': 'Gõ cả câu', enterkeyhint: 'done' });
+    const area = field('textarea', { class: 'ttv-memory', rows: '5', 'aria-label': 'Gõ cả câu', enterkeyhint: 'done', 'data-autofocus': '' });
     const check = () => {
       commit();
       if (!area.value.trim()) {
@@ -148,7 +150,7 @@ export async function mount(el, pa) {
       miss();
       status.textContent = 'Đã hiện đáp án, lần này không tính điểm.';
       status.before(verseText());
-      pa.ui.end(body, { again: 'Câu khác' });
+      pa.ui.end(body, { again: 'Câu khác' })?.focus({ preventScroll: true });
     };
     onEnter(area, check);
     body.append(h('p', { class: 'ttv-reference' }, 'Gõ theo trí nhớ: ', h('span', { lang: en }, verse.reference)), area,

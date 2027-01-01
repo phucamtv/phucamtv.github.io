@@ -135,7 +135,13 @@ Both are required.
 - `tests/games/<game>.test.mjs`: the logic without a DOM (choosing, grading,
   scoring, records).
 - An entry in `CHECKS` of `tests/games/smoke.mjs`: a real move that must change
-  something. The run fails for a game in `content/games/` without one.
+  something. The run fails for a game in `content/games/` without one. A game
+  with `draft: true` is not tested, so a broken one can be taken down that way.
+
+Both run before every deploy, so a mistake in `data/games/` stops it too. In Xáo
+Trộn Câu Gốc a name with no hyphen ("Giăng") reads in lower case on its chip: look
+at a new verse there, and if it has one add the name to `DIVINE` in
+`scripture-scramble.js`.
 
 ```sh
 node --test tests/hidden-scrolls/*.test.mjs tests/games/*.test.mjs
