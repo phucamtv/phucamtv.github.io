@@ -1,9 +1,10 @@
 /* The page around a kit game (layouts/games/single.html): difficulty, Bible
    language, restart, sound and the leave-confirmation.
 
-   A game module exports `async mount(el, pa)` → { pause(), destroy() }, and
-   `bibleLangs` if its text comes in more than one language. A new level, language
-   or round is destroy, then mount into a fresh element.
+   A game module exports `async mount(el, pa)` → { pause(), destroy() },
+   `bibleLangs` if its text comes in more than one language, and `ranges` if it
+   picks verses by length (verses.js). A new level, language or round is destroy,
+   then mount into a fresh element.
 
    pause() is called when the page is hidden. There is no resume(): a game with a
    clock stays paused until the player acts. */
@@ -12,6 +13,7 @@ import { isMuted, setMuted, playSound } from '../shared/sound.js';
 import { createStore, createPrefs } from './store.js';
 import { createScores } from './scores.js';
 import { createRunner } from './runner.js';
+import { playable } from './verses.js';
 import { h } from './dom.js';
 
 const LANGS = { vi: ['Tiếng Việt'], en: ['English', 'en'] };
@@ -47,28 +49,26 @@ export function start(game, name) {
   root.addEventListener('pointerdown', markStarted);
   root.addEventListener('keydown', markStarted);
 
-  const error = (el, message) => el.replaceChildren(h('p', { class: 'panel', role: 'alert' }, message));
-
   const runner = createRunner({
     isHidden: () => document.hidden,
     onError: () => {
       disarm();
-      error(root, 'Không tải được trò chơi. Bạn hãy tải lại trang để thử lại.');
+      root.replaceChildren(h('p', { class: 'panel', role: 'alert' }, 'Không tải được trò chơi. Bạn hãy tải lại trang để thử lại.'));
     },
   });
 
   function ui(isCurrent) {
     return {
-      /* The round is over: lock it, say so, offer another. */
-      end(el, { message, again } = {}) {
-        if (!isCurrent()) return;
+      /* The round is over: lock it and offer another. Returns that button. */
+      end(el, { again } = {}) {
+        if (!isCurrent()) return null;
         el.querySelectorAll('button, input, textarea').forEach(c => { c.disabled = true; });
-        if (message) el.append(h('p', { class: 'game-result', role: 'status' }, message));
-        if (again) el.append(h('button', { type: 'button', class: 'btn fill replay', onclick: run }, again));
+        const button = again ? h('button', { type: 'button', class: 'btn fill replay', onclick: run }, again) : null;
+        if (button) el.append(button);
         over = true;
         disarm();
+        return button;
       },
-      error,
     };
   }
 
@@ -76,7 +76,12 @@ export function start(game, name) {
     over = false;
     disarm();
     return runner.run(isCurrent => {
-      data ??= JSON.parse(document.getElementById('game-data').textContent);
+      if (!data) {
+        data = JSON.parse(document.getElementById('game-data').textContent);
+        /* the footer counts only the verses this game can ask */
+        const bank = document.querySelector('[data-gb-bank]');
+        if (bank && game.ranges) bank.textContent = playable(data, game.ranges).length;
+      }
       const el = h('div', { class: 'game-round' });
       root.replaceChildren(el);
       return game.mount(el, { level, data, prefs, store, scores, sound: { play: playSound }, ui: ui(isCurrent) });

@@ -1,6 +1,6 @@
-# The verses of Gõ Lại Câu Gốc. The Vietnamese text is not here: the build takes it
-# verbatim from data/bible/vi1934.json (layouts/partials/games/verse-list.html)
-# and fails if a verse is missing or empty.
+# The verses of Gõ Lại Câu Gốc and Xáo Trộn Câu Gốc. The Vietnamese text is not
+# here: the build takes it verbatim from data/bible/vi1934.json
+# (layouts/partials/games/verse-list.html) and fails if a verse is missing or empty.
 #   ref    reference in the Vietnamese Bible
 #   en     the English reference, only where the two number the verse differently
 #   words  English words, only for a verse that data/games/verses.json does not have

@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { sameWord, compare, splitWord, pickBlanks, MAX_BLANKS } from '../../static/games/js/kit/grade.js';
-import { pickVerse, inLanguage } from '../../static/games/js/games/type-the-verse.js';
+import { ranges } from '../../static/games/js/games/type-the-verse.js';
+import { pickVerse, wordCount } from '../../static/games/js/kit/verses.js';
 
 const verse = 'Vì Đức Chúa Trời yêu thương thế gian, đến nỗi đã ban Con một của Ngài.';
 
@@ -67,9 +68,10 @@ test('blanks: a few real words, spread out and capped', () => {
   }
 });
 
-test('a verse of the chosen level, in the chosen language', () => {
-  const verses = [{ level: 'easy', ref: 'Giăng 11:35', text: 'Đức Chúa Giê-su khóc.', enRef: 'John 11:35', en: 'jesus wept' }];
-  assert.deepEqual(inLanguage(pickVerse(verses, 'easy'), 'vi'), { reference: 'Giăng 11:35', text: 'Đức Chúa Giê-su khóc.' });
-  assert.deepEqual(inLanguage(pickVerse(verses, 'easy'), 'en'), { reference: 'John 11:35', text: 'jesus wept' });
-  assert.throws(() => pickVerse(verses, 'hard'), /No verse/);
+test('levels by length: short word by word, middling from memory, long with blanks', () => {
+  const verses = [1, 18, 19, 28, 29, 59].map(n => ({ text: Array(n).fill('lời').join(' ') }));
+  const lengths = level => [0, 0.5, 0.999].map(r => wordCount(pickVerse(verses, ranges, level, () => r).text));
+  assert.deepEqual(lengths('easy'), [1, 18, 18]);
+  assert.deepEqual(lengths('hard'), [19, 28, 28]);
+  assert.deepEqual(lengths('normal'), [29, 59, 59]);
 });

@@ -21,7 +21,7 @@
     </div>
   </div>
   <div id="game" class="game"></div>
-  <p class="note sec game-info">Kho: {{ len $data }} {{ $unit }}<span data-gb-drawn hidden> · Lượt này: <b data-gb-drawn-n></b></span><span data-gb-best hidden> · Kỷ lục: <b data-gb-best-n></b></span>{{ if .Params.kit }}<span data-gb-old hidden> · Kỷ lục cũ: <b></b></span>{{ end }}{{ with $updated }} · Cập nhật <time datetime="{{ .Format "2006-01-02" }}">{{ .Day }} tháng {{ int .Month }}, {{ .Year }}</time>{{ end }}</p>
+  <p class="note sec game-info">Kho: <span data-gb-bank>{{ len $data }}</span> {{ $unit }}<span data-gb-drawn hidden> · Lượt này: <b data-gb-drawn-n></b></span><span data-gb-best hidden> · Kỷ lục: <b data-gb-best-n></b></span>{{ if .Params.kit }}<span data-gb-old hidden> · Kỷ lục cũ: <b></b></span>{{ end }}{{ with $updated }} · Cập nhật <time datetime="{{ .Format "2006-01-02" }}">{{ .Day }} tháng {{ int .Month }}, {{ .Year }}</time>{{ end }}</p>
 </div>
 {{ end }}
 

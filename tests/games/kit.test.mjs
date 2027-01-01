@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { createStore, createPrefs } from '../../static/games/js/kit/store.js';
 import { createScores, createStreak } from '../../static/games/js/kit/scores.js';
 import { createRunner } from '../../static/games/js/kit/runner.js';
+import { pickVerse, playable, inLanguage } from '../../static/games/js/kit/verses.js';
+import { createCountdown } from '../../static/games/js/kit/clock.js';
 
 function storage(initial = {}) {
   const map = new Map(Object.entries(initial));
@@ -40,16 +42,14 @@ test('storage that throws keeps working in memory', () => {
   assert.equal(store.get('n', 3), 4);
 });
 
-test('prefs: interface and Bible language are separate; Vietnamese by default', () => {
+test('prefs: Vietnamese Bible and sound by default; changes are kept', () => {
   const s = storage();
   const prefs = createPrefs(s, fakeSound());
-  assert.deepEqual([prefs.uiLang, prefs.bibleLang, prefs.sound, prefs.music], ['vi', 'vi', true, false]);
+  assert.deepEqual([prefs.bibleLang, prefs.sound], ['vi', true]);
   prefs.bibleLang = 'en';
-  assert.equal(prefs.uiLang, 'vi');
   assert.equal(createPrefs(s, fakeSound()).bibleLang, 'en');
   prefs.sound = false;
-  prefs.music = true;
-  assert.deepEqual([prefs.sound, prefs.music], [false, true]);
+  assert.equal(prefs.sound, false);
 });
 
 test('prefs: unknown, corrupt or unavailable values fall back', () => {
@@ -185,4 +185,32 @@ test('runner: a game mounted on a hidden page is paused; a throwing destroy is s
   await runner.run(() => ({ pause: () => log.push('paused'), destroy: () => { throw new Error('boom'); } }));
   await runner.run(() => fakeGame(log, 'next'));
   assert.deepEqual(log, ['paused', 'pause next']);
+});
+
+test('verses: a level is a range of Vietnamese words, the same in English', () => {
+  const short = { ref: 'Giăng 11:35', text: 'Đức Chúa Giê-su khóc.', enRef: 'John 11:35', en: 'jesus wept' };
+  const long = { ref: 'x', text: Array(9).fill('lời').join(' '), enRef: 'y', en: 'word' };
+  const ranges = { easy: [1, 4], normal: [5, 6], hard: [7, 8] };
+  assert.equal(pickVerse([short, long], ranges, 'easy'), short);
+  assert.throws(() => pickVerse([short, long], ranges, 'hard'), /No verse/);
+  assert.deepEqual(playable([short, long], ranges), [short]);
+  assert.deepEqual(inLanguage(short, 'vi'), { reference: 'Giăng 11:35', text: 'Đức Chúa Giê-su khóc.' });
+  assert.deepEqual(inLanguage(short, 'en'), { reference: 'John 11:35', text: 'jesus wept' });
+});
+
+test('countdown: real time, stopped while paused, never below zero', () => {
+  let t = 1000;
+  const clock = createCountdown(10000, () => t);
+  t += 3000;
+  assert.equal(clock.left(), 7000);
+  clock.pause();
+  t += 60000;
+  clock.pause(); // twice changes nothing
+  assert.equal(clock.left(), 7000);
+  clock.resume();
+  t += 2000;
+  clock.resume();
+  assert.equal(clock.left(), 5000);
+  t += 9000;
+  assert.equal(clock.left(), 0);
 });

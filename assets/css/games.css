@@ -51,13 +51,14 @@
 .ss-timer{font-weight:700;font-variant-numeric:tabular-nums}
 .ss-slots,.ss-pool{display:flex;flex-wrap:wrap;gap:6px}
 .ss-slots{padding:var(--space-3);border-radius:var(--radius-md);background:var(--color-surface)}
+.game button.ss-slot:not(.btn),.game button.ss-word:not(.btn){padding:8px 10px;font-family:var(--font-display);font-size:calc(18px*var(--scale));overflow-wrap:anywhere}
 .game button.ss-slot:not(.btn){min-width:52px;border-style:dashed}
-.game button.ss-slot.filled:not(.btn){border-style:solid;background:var(--color-bg)}
+.game button.ss-slot.filled:not(.btn){border-style:solid}
 .game button.ss-slot.wrong:not(.btn){border:2px solid var(--bad)}
 .ss-slot.wrong::after{content:" ✕";color:var(--bad)}
-.ss-slot,.ss-word{font-family:var(--font-display);font-size:calc(18px*var(--scale))}
 .ss-status{font-weight:600}
 .ss-status:empty{display:none}
+.ss-paused{display:grid;gap:var(--space-3);justify-items:start}
 .ss-reveal{justify-self:start}
 
 /* ai đã nói */
@@ -70,7 +71,7 @@
 #wsi-timer{font-weight:700}
 
 /* gõ lại câu */
-.ttv-verse{font-family:var(--font-display);font-size:calc(21px*var(--scale));line-height:1.9;overflow-wrap:anywhere}
+.ttv-verse,.ss-verse{font-family:var(--font-display);font-size:calc(21px*var(--scale));line-height:1.9;overflow-wrap:anywhere}
 .ttv-so-far{font-family:var(--font-display);font-size:calc(19px*var(--scale));color:var(--color-text-2)}
 .ttv-so-far:empty{display:none}
 .ttv-line{display:flex;gap:var(--space-2)}
@@ -80,11 +81,11 @@
 .ttv-blank{display:grid;gap:4px;align-content:start;font-size:var(--f-sm);font-weight:600}
 .ttv-hint{font-family:var(--font-display);color:var(--bad);font-weight:700}
 .ttv-hint:empty{display:none}
-.ttv-status,.game-result{font-weight:600}
+.ttv-status{font-weight:600}
 .ttv-status:empty{display:none}
 .ttv-check{justify-self:start}
 .ttv-gap{font-weight:700;white-space:nowrap}
-.ttv-streak{font-weight:700}
+.game-streak{font-weight:700}
 
 /* gõ nhanh */
 .sp-top{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-3)}

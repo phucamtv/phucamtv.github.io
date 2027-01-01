@@ -1,6 +1,7 @@
 {{- /* The verses of the kit's verse games: data/games/verse-list.yaml with the text
        of data/bible/vi1934.json. Only the listed verses reach the page.
-       Returns a list of ref, text (Vietnamese), enRef, en (English words) and level.
+       Returns a list of ref, text (Vietnamese), enRef and en (English words). Which
+       lengths suit which level is each game's own business.
        Call with partialCached. */ -}}
 {{- $bible := hugo.Data.bible.vi1934 -}}
 {{- $s := newScratch -}}
@@ -29,15 +30,8 @@
     {{- errorf "verse-list.yaml: %s is listed twice" $ref -}}
   {{- else -}}
     {{- $s.Set $ref true -}}
-    {{- /* By Vietnamese length. Short: typed word by word (easy). Middling: from
-           memory (hard). Long: only a few words to fill in (normal). */ -}}
-    {{- $n := len (split $text " ") -}}
-    {{- $level := cond (le $n 18) "easy" (cond (le $n 28) "hard" "normal") -}}
     {{- $vi := printf "%s%s" $book (strings.TrimPrefix (replaceRE ` \d+:\d+$` "" $ref) $ref) -}}
-    {{- $list = $list | append (dict "ref" $vi "text" $text "enRef" $enRef "en" $words "level" $level) -}}
+    {{- $list = $list | append (dict "ref" $vi "text" $text "enRef" $enRef "en" $words) -}}
   {{- end -}}
-{{- end -}}
-{{- range slice "easy" "normal" "hard" -}}
-  {{- if not (where $list "level" .) -}}{{- errorf "verse-list.yaml: no verse for level %s" . -}}{{- end -}}
 {{- end -}}
 {{- return $list -}}

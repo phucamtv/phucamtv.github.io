@@ -11,6 +11,9 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, build, serve, launch } from '../hidden-scrolls/browser.mjs';
+import * as ttv from '../../static/games/js/games/type-the-verse.js';
+import * as ss from '../../static/games/js/games/scripture-scramble.js';
+import { wordCount, playable } from '../../static/games/js/kit/verses.js';
 
 const count = (page, selector) => page.locator(selector).count();
 
@@ -63,7 +66,7 @@ async function typeTheVerse(page) {
     await page.locator('.ttv-next').tap();
   }
   assert.equal(await page.textContent('.ttv-verse'), easy.text);
-  assert.match(await page.textContent('.ttv-streak'), /đang có: 1 câu · Dài nhất: 1 câu/);
+  assert.match(await page.textContent('.game-streak'), /đang có: 1 câu · Dài nhất: 1 câu/);
 
   /* hard: the whole verse from memory */
   await level('hard');
@@ -82,6 +85,151 @@ async function typeTheVerse(page) {
   await page.locator('.ttv-memory').fill(en.en);
   await page.locator('.ttv-check').tap();
   assert.equal(await status(), 'Đúng từng chữ!');
+}
+
+/* every verse the build put in the page, in both languages */
+function checkVerses(verses) {
+  for (const [name, { ranges }] of Object.entries({ 'type-the-verse': ttv, 'scripture-scramble': ss })) {
+    for (const [level, [fewest, most]] of Object.entries(ranges)) {
+      const n = verses.filter(v => wordCount(v.text) >= fewest && wordCount(v.text) <= most).length;
+      assert.ok(n >= 20, `${name}: only ${n} verses for ${level}`);
+    }
+  }
+  assert.equal(playable(verses, ttv.ranges).length, verses.length);
+  /* a line of poetry opens with a capital that is no name or title */
+  const poetry = new Set(['Cho', 'Dẫn', 'Phước']);
+  const bare = token => token.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+  for (const verse of verses) {
+    for (const text of [verse.text, verse.en]) {
+      const chips = ss.chips(text);
+      const words = text.split(/\s+/).filter(bare);
+      assert.equal(chips.length, words.length, verse.ref);
+      chips.forEach((chip, i) => {
+        assert.match(chip, /^[\p{L}\p{M}\p{N}]+([-'’][\p{L}\p{M}\p{N}]+)*$/u, `${verse.ref}: ${chip}`);
+        const word = bare(words[i]);
+        assert.equal(chip.toLowerCase(), word.toLowerCase(), verse.ref);
+        const capital = chip !== chip.toLowerCase();
+        /* capital in mid-clause is the word's own, and stays */
+        if (i && !/[.!?:;,…][^\p{L}\p{N}]*$/u.test(words[i - 1]) && word !== word.toLowerCase() && !poetry.has(word)) {
+          assert.ok(capital, `${verse.ref}: lost the capital of ${word}`);
+        }
+        /* so an opening word is capital only if it is one that always is */
+        if (!i && capital) assert.match(chip, /-|^(Đức|Chúa|Ngài|Ngôi)$/, `${verse.ref}: opens with ${chip}`);
+      });
+    }
+  }
+}
+
+/* Xáo Trộn Câu Gốc: place, return, a wrong order, solving, revealing, the clock. */
+async function scramble(page) {
+  await page.evaluate(() => localStorage.setItem('bq:scripture-scramble:highscore', '1'));
+  await page.clock.install();
+  await page.reload();
+  const verses = await page.evaluate(() => JSON.parse(document.getElementById('game-data').textContent));
+  checkVerses(verses);
+  assert.equal(await page.textContent('[data-gb-bank]'), String(playable(verses, ss.ranges).length));
+  assert.equal(await page.isHidden('[data-gb-old]'), true);
+
+  const level = id => page.locator(`#level button[data-level="${id}"]`).tap();
+  const status = () => page.textContent('.ss-status');
+  const focused = () => page.evaluate(() => document.activeElement.className || document.activeElement.tagName);
+  const onScreen = async lang => {
+    const reference = await page.textContent('.ss-reference');
+    const verse = verses.find(v => reference === (lang === 'en' ? v.enRef : v.ref));
+    assert.ok(verse, `unknown reference ${reference}`);
+    const text = lang === 'en' ? verse.en : verse.text;
+    return { text, answer: ss.chips(text), words: wordCount(verse.text) };
+  };
+  const inRange = (words, id) => assert.ok(words >= ss.ranges[id][0] && words <= ss.ranges[id][1], `${id}: ${words} words`);
+  /* taps the chips in this order; the chips are found by what they read */
+  const tapAll = async words => {
+    for (const word of words) {
+      const chips = await page.locator('.ss-word:not([hidden])').allTextContents();
+      await page.locator('.ss-word:not([hidden])').nth(chips.indexOf(word)).tap();
+    }
+  };
+  const solved = async ({ text }) => {
+    assert.equal(await status(), 'Đúng rồi!');
+    assert.equal(await page.textContent('.ss-verse'), text);
+    assert.equal(await count(page, '.ss-word'), 0);
+    assert.equal(await focused(), 'btn fill replay');
+  };
+
+  /* normal: place and return one, then a wrong order, put right */
+  let verse = await onScreen();
+  inRange(verse.words, 'normal');
+  assert.equal(await count(page, '.ss-timer'), 0);
+  assert.notDeepEqual(await page.locator('.ss-word').allTextContents(), verse.answer);
+  await tapAll([verse.answer[0]]);
+  assert.equal(await count(page, '.ss-slot.filled'), 1);
+  assert.equal(await focused(), 'ss-word');
+  await page.locator('.ss-slot.filled').tap();
+  assert.equal(await count(page, '.ss-slot.filled'), 0);
+  assert.equal(await count(page, '.ss-word:not([hidden])'), verse.answer.length);
+  assert.equal(await focused(), 'ss-word');
+
+  const other = verse.answer.findIndex(w => w !== verse.answer[0]);
+  const wrong = verse.answer.slice();
+  [wrong[0], wrong[other]] = [wrong[other], wrong[0]];
+  await tapAll(wrong);
+  assert.match(await status(), /Chưa đúng: 2 từ/);
+  assert.equal(await count(page, '.ss-slot.wrong'), 2);
+  assert.equal(await focused(), 'ss-slot filled wrong');
+  await page.keyboard.press('Enter'); // by keyboard: return the first wrong word
+  await page.locator('.ss-slot.wrong').tap();
+  await tapAll([verse.answer[0], verse.answer[other]]);
+  await solved(verse);
+  assert.match(await page.textContent('.game-streak'), /đang có: 0 câu · Dài nhất: 0 câu/);
+
+  /* easy: a clean solve counts */
+  await level('easy');
+  verse = await onScreen();
+  inRange(verse.words, 'easy');
+  await tapAll(verse.answer);
+  await solved(verse);
+  assert.match(await page.textContent('.game-streak'), /đang có: 1 câu · Dài nhất: 1 câu/);
+
+  /* hard: the clock stops and covers the words while the page is hidden */
+  await level('hard');
+  verse = await onScreen();
+  inRange(verse.words, 'hard');
+  const clock = () => page.textContent('.ss-timer span');
+  const seconds = async () => (await clock()).split(':').reduce((m, s) => m * 60 + Number(s), 0);
+  const limit = verse.answer.length * ss.SECONDS_PER_CHIP;
+  assert.ok(await seconds() >= limit - 2);
+  await tapAll(verse.answer.slice(0, 1));
+  await page.clock.fastForward(10000);
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  const stopped = await seconds();
+  assert.ok(stopped <= limit - 10);
+  await page.clock.fastForward(600000);
+  assert.equal(await seconds(), stopped);
+  assert.equal(await page.isVisible('.ss-slots'), false);
+  assert.equal(await page.isVisible('.ss-pool'), false);
+  await page.evaluate(() => { delete document.hidden; });
+  await page.locator('.ss-resume').tap();
+  assert.equal(await page.isVisible('.ss-pool'), true);
+  assert.ok(await seconds() >= stopped - 2);
+  await page.clock.fastForward(limit * 1000);
+  await page.locator('.ss-verse').waitFor();
+  assert.equal(await status(), 'Hết giờ! Đây là đáp án.');
+  assert.match(await page.textContent('.game-streak'), /đang có: 0 câu/);
+
+  /* English Bible, and giving up */
+  await page.locator('#bible-lang button[data-lang="en"]').tap();
+  verse = await onScreen('en');
+  assert.equal(await page.getAttribute('.ss-word >> nth=0', 'lang'), 'en');
+  await tapAll(verse.answer);
+  await solved(verse);
+  await page.locator('.replay').tap();
+  verse = await onScreen('en');
+  await page.locator('.ss-reveal').tap();
+  assert.match(await status(), /không tính điểm/);
+  assert.equal(await page.textContent('.ss-verse'), verse.text);
+  assert.equal(await page.evaluate(() => localStorage.getItem('bq:scripture-scramble:highscore')), '1');
 }
 
 /* One entry per game: its bundle name, and a move that must change something.
@@ -107,10 +255,7 @@ const CHECKS = {
     assert.fail('no arrow key moved a tile');
   }],
   'type-the-verse': ['type-the-verse', typeTheVerse],
-  'scripture-scramble': ['scripture-scramble', async page => {
-    await page.locator('.ss-word').first().tap();
-    assert.equal(await count(page, '.ss-slot.filled'), 1);
-  }],
+  'scripture-scramble': ['scripture-scramble', scramble],
   'speed-typer': ['speed-typer', async page => {
     await page.locator('.sp-char.active').waitFor();
     await page.keyboard.press('a');

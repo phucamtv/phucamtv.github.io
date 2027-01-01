@@ -1,44 +1,33 @@
 /* Gõ Lại Câu Gốc. Easy: word by word. Normal: fill the blanks. Hard: the whole
    verse from memory. pa.data is built by layouts/partials/games/verse-list.html. */
 import { compare, sameWord, splitWord, pickBlanks } from '../kit/grade.js';
-import { createStreak } from '../kit/scores.js';
+import { pickVerse, inLanguage } from '../kit/verses.js';
+import { streakPanel } from '../kit/streak.js';
 import { h, onEnter } from '../kit/dom.js';
 
 export const bibleLangs = ['vi', 'en'];
 
-export function pickVerse(verses, level, random = Math.random) {
-  const pool = verses.filter(v => v.level === level);
-  if (!pool.length) throw new Error(`No verse for difficulty: ${level}`);
-  return pool[Math.floor(random() * pool.length)];
-}
-
-export const inLanguage = (verse, lang) => (lang === 'en'
-  ? { reference: verse.enRef, text: verse.en }
-  : { reference: verse.ref, text: verse.text });
+/* Vietnamese words in a verse. Short: typed word by word (easy). Middling: from
+   memory (hard). Long: only a few words to fill in (normal). */
+export const ranges = { easy: [1, 18], normal: [29, Infinity], hard: [19, 28] };
 
 export async function mount(el, pa) {
   const lang = pa.prefs.bibleLang;
-  const verse = inLanguage(pickVerse(pa.data, pa.level), lang);
+  const verse = inLanguage(pickVerse(pa.data, ranges, pa.level), lang);
   const en = lang === 'en' ? 'en' : undefined;
-  const streak = createStreak(pa, { level: pa.level, lang, unit: 'câu' });
+  const streak = streakPanel(pa, { level: pa.level, lang, unit: 'câu' });
 
   const body = h('div', { class: 'game-round' });
-  const tally = h('p', { class: 'ttv-streak' });
-  const renderTally = () => { tally.textContent = `Chuỗi đang có: ${streak.current()} câu · Dài nhất: ${streak.best()} câu`; };
-  renderTally();
-  el.append(body, tally, h('p', { class: 'note' },
-    'Chuỗi tăng khi bạn giải một câu mà không sai lần nào và không xem đáp án. Tính riêng cho mỗi độ khó và ngôn ngữ.'));
+  el.append(body, ...streak.nodes);
 
   const status = h('p', { class: 'ttv-status', role: 'status' });
 
   const miss = () => {
     streak.miss();
-    renderTally();
     pa.sound.play('wrong');
   };
   const win = message => {
     streak.solve();
-    renderTally();
     pa.sound.play('correct');
     status.textContent = message;
     pa.ui.end(body, { again: 'Câu khác' });

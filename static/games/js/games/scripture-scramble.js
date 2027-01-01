@@ -1,173 +1,221 @@
-import { saveScore, signalFinished, replayButton } from '../shared/scoring.js';
-import { playSound } from '../shared/sound.js';
-const versesData = window.GAME_DATA;
+/* Xáo Trộn Câu Gốc: put the words of a verse back in order, by tapping them.
+   pa.data is built by layouts/partials/games/verse-list.html. */
+import { splitWord } from '../kit/grade.js';
+import { pickVerse, inLanguage } from '../kit/verses.js';
+import { createCountdown } from '../kit/clock.js';
+import { streakPanel } from '../kit/streak.js';
+import { h } from '../kit/dom.js';
 
-export function shuffle(words) {
-  const out = words.slice();
-  if (new Set(out).size <= 1) return out;
-  // Fisher-Yates, re-rolling until the order actually changes.
-  do {
-    for (let i = out.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [out[i], out[j]] = [out[j], out[i]];
-    }
-  } while (JSON.stringify(out) === JSON.stringify(words));
+export const bibleLangs = ['vi', 'en'];
+
+/* Vietnamese words in a verse: the longer, the harder. Verses over 28 words are
+   not asked here: too many chips for a phone. */
+export const ranges = { easy: [1, 13], normal: [14, 19], hard: [20, 28] };
+
+/* the clock of the hard level */
+export const SECONDS_PER_CHIP = 6;
+
+/* Words that keep a capital wherever they stand. Hyphenated names (Giê-su,
+   Cơ-đốc) always do; these are the rest. */
+const DIVINE = new Set(['Chúa', 'Trời', 'Ngài', 'Đấng', 'Cha', 'Con', 'Thánh', 'Linh', 'Thần', 'Ngôi']);
+/* part of a title only right after one of these: "Đấng Toàn năng", "Ngôi Lời" */
+const TITLE = new Set(['Toàn', 'Chí', 'Cao', 'Mưu', 'Lạ', 'Bình', 'Đời', 'Quyền', 'Cứu', 'Lời']);
+const BEFORE_TITLE = new Set(['Đấng', 'Chúa', 'Cha', 'Trời', 'Ngôi', 'Chí']);
+/* and these only with the word that follows */
+const PAIRS = { Tin: ['lành'], Kinh: ['Thánh', 'thánh'], Ác: ['giả'] };
+
+const capital = word => word !== word.toLowerCase();
+
+/* The chips of a verse, in the verse's order. A chip must not say where it
+   belongs, so it has no punctuation around it, and a capital only if the capital
+   is the word's own (a name or a divine title), never because it opens a verse,
+   a sentence or a line of poetry. The verse is shown as written once solved. */
+export function chips(text) {
+  const tokens = text.split(/\s+/).map(splitWord).filter(([, word]) => word);
+  return tokens.map(([lead, word], i) => {
+    if (!capital(word)) return word;
+    if (word.includes('-') || DIVINE.has(word)) return word;
+    /* a neighbour counts only with no punctuation in between */
+    const before = !lead && tokens[i - 1]?.[2] === '' ? tokens[i - 1][1] : '';
+    const after = !tokens[i][2] && tokens[i + 1]?.[0] === '' ? tokens[i + 1][1] : '';
+    const own = (word === 'Đức' && (DIVINE.has(after) || (capital(after) && after.includes('-'))))
+      || (TITLE.has(word) && BEFORE_TITLE.has(before))
+      || !!PAIRS[word]?.includes(after);
+    return own ? word : word.toLowerCase();
+  });
+}
+
+/* A new order that does not read as the answer (unless every chip is the same). */
+export function shuffle(list, random = Math.random) {
+  const out = list.slice();
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  if (out.every((word, i) => word === list[i])) {
+    const k = out.findIndex(word => word !== out[0]);
+    if (k > 0) [out[0], out[k]] = [out[k], out[0]];
+  }
   return out;
 }
 
-export function isSolved(placed, correct) {
-  if (placed.length !== correct.length) return false;
-  return placed.every((w, i) => w !== null && w === correct[i]);
-}
+/* Slots that do not read as the answer does; chips that read the same are one. */
+export const wrongPlaces = (placed, answer) => answer.flatMap((word, i) => (placed[i] === word ? [] : [i]));
 
-export function pickVerse(verses, difficulty) {
-  const matching = verses.filter((v) => v.difficulty === difficulty);
-  if (matching.length === 0) {
-    throw new Error(`No verse for difficulty: ${difficulty}`);
-  }
-  return matching[Math.floor(Math.random() * matching.length)];
-}
+const clockText = ms => {
+  const s = Math.ceil(ms / 1000);
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+};
 
-export function init(container, difficulty) {
-  const verse = pickVerse(versesData, difficulty);
-  const correct = verse.words;
-  const hard = difficulty === 'hard';
-  const TIME_LIMIT_MS = 90000;
-  let timerHandle = null;
-  let timerRemaining = TIME_LIMIT_MS;
-  let finished = false;
+export async function mount(el, pa) {
+  const lang = pa.prefs.bibleLang;
+  const verse = inLanguage(pickVerse(pa.data, ranges, pa.level), lang);
+  const en = lang === 'en' ? 'en' : undefined;
+  const answer = chips(verse.text);
+  const placed = answer.map(() => null); // the pool button whose word is in each slot
+  const streak = streakPanel(pa, { level: pa.level, lang, unit: 'câu' });
+  const countdown = pa.level === 'hard' ? createCountdown(answer.length * SECONDS_PER_CHIP * 1000) : null;
+  let ticking = null;
+  let done = false;
 
-  // placed[i] is the word in slot i, or null when empty.
-  const placed = correct.map(() => null);
-  // pool is the set of words not yet placed (with their pool-button index).
-  let pool = shuffle(correct);
+  const focus = node => node?.focus({ preventScroll: true });
+  const status = h('p', { class: 'ss-status', role: 'status' });
+  const time = h('span');
+  const timer = countdown && h('p', { class: 'ss-timer', role: 'timer' }, 'Còn lại: ', time);
+  const help = h('p', { class: 'note' }, 'Chạm các từ theo đúng thứ tự. Chạm từ đã đặt để trả lại.');
+  const wrongHint = h('span', { id: 'ss-wrong', hidden: '' }, 'sai chỗ');
 
-  render();
+  const slots = answer.map((_, i) => h('button', { type: 'button', class: 'ss-slot', onclick: () => takeBack(i) }));
+  const fill = (i, word) => {
+    const slot = slots[i];
+    slot.textContent = word ?? '';
+    slot.disabled = word === null;
+    slot.classList.toggle('filled', word !== null);
+    slot.classList.remove('wrong');
+    slot.removeAttribute('aria-describedby');
+    if (word !== null && en) slot.lang = en;
+    else slot.removeAttribute('lang');
+    if (word === null) slot.setAttribute('aria-label', `Ô trống ${i + 1}`);
+    else slot.removeAttribute('aria-label');
+  };
+  slots.forEach((_, i) => fill(i, null));
 
-  function render() {
-    container.innerHTML = `
-      <p class="ss-reference" lang="en">${verse.reference}</p>
-      <p class="note">Chạm các từ theo đúng thứ tự. Chạm từ đã đặt để trả lại.</p>
-      <div class="ss-timer" role="timer" style="${hard ? '' : 'display:none'}">Còn lại: <span>${Math.max(0, timerRemaining / 1000)}</span> giây</div>
-      <div class="ss-slots" lang="en"></div>
-      <p class="ss-status" role="status"></p>
-      <div class="ss-pool" lang="en"></div>
-      <button type="button" class="btn quiet ss-reveal">Hiện đáp án</button>
-    `;
+  const pool = h('div', { class: 'ss-pool', role: 'group', 'aria-label': 'Các từ chưa đặt' },
+    ...shuffle(answer).map(word => h('button', {
+      type: 'button', class: 'ss-word', lang: en, onclick: e => place(e.currentTarget),
+    }, word)));
 
-    const slotsEl = container.querySelector('.ss-slots');
-    placed.forEach((word, i) => {
-      const slot = document.createElement('button');
-      slot.type = 'button';
-      slot.className = 'ss-slot' + (word ? ' filled' : '');
-      slot.dataset.index = String(i);
-      slot.textContent = word !== null ? word : '\u00a0'; // nbsp keeps empty slots sized
-      slot.setAttribute('aria-label', word !== null ? word : `Ô trống ${i + 1}`);
-      slot.addEventListener('click', () => removeFromSlot(i));
-      slotsEl.appendChild(slot);
-    });
+  const board = h('div', { class: 'ss-slots', role: 'group', 'aria-label': 'Câu đang xếp' }, ...slots);
+  const revealButton = h('button', {
+    type: 'button', class: 'btn quiet ss-reveal',
+    onclick: () => lose('Đã hiện đáp án, lần này không tính điểm.'),
+  }, 'Hiện đáp án');
+  const resumeButton = h('button', { type: 'button', class: 'btn fill ss-resume', onclick: () => resume() }, 'Tiếp tục');
+  const pausedPanel = h('div', { class: 'panel ss-paused', hidden: '' },
+    h('p', {}, 'Đồng hồ đã dừng và các từ được che lại.'), resumeButton);
 
-    const poolEl = container.querySelector('.ss-pool');
-    pool.forEach((word, idx) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'ss-word';
-      btn.dataset.poolIndex = String(idx);
-      btn.textContent = word;
-      btn.addEventListener('click', () => placeWord(idx, btn));
-      poolEl.appendChild(btn);
-    });
-
-    container.querySelector('.ss-reveal').addEventListener('click', reveal);
-
-    if (hard && !timerHandle) startTimer();
+  function finish(message) {
+    done = true;
+    clearInterval(ticking);
+    for (const node of [help, timer, board, pool, revealButton, pausedPanel, wrongHint]) node?.remove();
+    status.before(h('p', { class: 'ss-verse', lang: en }, verse.text));
+    status.textContent = message;
+    focus(pa.ui.end(body, { again: 'Câu khác' }));
   }
 
-  function startTimer() {
-    if (finished) return;
-    timerHandle = setInterval(() => {
-      timerRemaining -= 1000;
-      const span = container.querySelector('.ss-timer span');
-      if (span) span.textContent = String(Math.max(0, timerRemaining / 1000));
-      if (timerRemaining <= 0) {
-        clearInterval(timerHandle);
-        timerHandle = null;
-        timeUp();
-      }
-    }, 1000);
+  function lose(message) {
+    streak.miss();
+    pa.sound.play('wrong');
+    finish(message);
   }
 
-  function placeWord(poolIndex, btn) {
-    if (btn && btn.disabled) return; // guard against double-click before re-render
-    if (btn) btn.disabled = true;
-    const word = pool[poolIndex];
-    if (word === undefined) return; // already consumed
-    const emptyIndex = placed.indexOf(null);
-    if (emptyIndex === -1) return; // no empty slot
-    placed[emptyIndex] = word;
-    pool = pool.filter((_, i) => i !== poolIndex);
-    playSound('correct');
-    render();
-    if (pool.length === 0) checkSolution(false);
+  /* the interval may be late: every move asks the clock first */
+  function expired() {
+    if (done || !countdown || countdown.left() > 0) return done;
+    lose('Hết giờ! Đây là đáp án.');
+    return true;
   }
 
-  function removeFromSlot(slotIndex) {
-    const word = placed[slotIndex];
-    if (word === null) return;
-    placed[slotIndex] = null;
-    pool = [...pool, word];
-    render();
-  }
-
-  function checkSolution(wasReveal) {
-    if (isSolved(placed, correct)) {
-      if (timerHandle) clearInterval(timerHandle);
-      const status = container.querySelector('.ss-status');
-      status.textContent = wasReveal ? 'Đã hiện đáp án, lần này không tính điểm.' : 'Đúng rồi!';
-      playSound('correct');
-      if (!wasReveal) saveScore('scripture-scramble', 1);
-      finish();
-    } else if (pool.length === 0) {
-      // all slots filled but wrong: mark wrong slots, let player fix
-      markWrongSlots();
-      playSound('wrong');
-      const status = container.querySelector('.ss-status');
-      status.textContent = 'Chưa đúng. Chạm vào từ có dấu ✕ để trả lại rồi thử tiếp.';
+  function check() {
+    const wrong = wrongPlaces(slots.map(s => s.textContent), answer);
+    if (!wrong.length) {
+      streak.solve();
+      pa.sound.play('correct');
+      return finish('Đúng rồi!');
     }
+    for (const i of wrong) {
+      slots[i].classList.add('wrong');
+      slots[i].setAttribute('aria-describedby', wrongHint.id);
+    }
+    streak.miss();
+    pa.sound.play('wrong');
+    status.textContent = `Chưa đúng: ${wrong.length} từ đặt sai chỗ. Chạm vào từ có dấu ✕ để trả lại rồi thử tiếp.`;
+    focus(slots[wrong[0]]);
   }
 
-  function markWrongSlots() {
-    const slots = container.querySelectorAll('.ss-slot');
-    correct.forEach((w, i) => {
-      if (placed[i] !== w) slots[i].classList.add('wrong');
-    });
+  function place(chip) {
+    const i = placed.indexOf(null);
+    if (expired() || i < 0 || chip.hidden) return;
+    const open = [...pool.children].filter(c => !c.hidden);
+    const at = open.indexOf(chip);
+    const next = open[at + 1] ?? open[at - 1];
+    placed[i] = chip;
+    fill(i, chip.textContent);
+    focus(next); // before the chip goes, so the focus is never dropped
+    chip.hidden = true;
+    if (!next) return check();
+    pa.sound.play('correct');
   }
 
-  function timeUp() {
-    const status = container.querySelector('.ss-status');
-    reveal();
-    container.querySelector('.ss-status').textContent = 'Hết giờ! Đây là đáp án.';
+  function takeBack(i) {
+    const chip = placed[i];
+    if (expired() || !chip) return;
+    placed[i] = null;
+    chip.hidden = false;
+    pool.append(chip);
+    focus(chip);
+    fill(i, null);
+    status.textContent = '';
   }
 
-  function reveal() {
-    finished = true;
-    if (timerHandle) clearInterval(timerHandle);
-    // fill correct answers into all slots
-    for (let i = 0; i < correct.length; i++) placed[i] = correct[i];
-    pool = [];
-    render();
-    checkSolution(true);
+  /* stopped, the words are covered too, so the clock cannot be cheated */
+  const cover = on => {
+    for (const node of [board, status, pool, revealButton]) node.hidden = on;
+    pausedPanel.hidden = !on;
+  };
+
+  function resume() {
+    countdown.resume();
+    cover(false);
+    focus(pool.querySelector('button:not([hidden])') ?? slots.find(s => !s.disabled));
   }
 
-  function finish() {
-    // lock interaction
-    container.querySelectorAll('button').forEach((b) => (b.disabled = true));
-    replayButton(container, 'Câu khác');
-    signalFinished(container);
+  const body = h('div', { class: 'game-round' },
+    h('p', { class: 'ss-reference', lang: en }, verse.reference),
+    help, timer, pausedPanel, board, status, pool, revealButton, wrongHint);
+  el.append(body, ...streak.nodes);
+
+  if (countdown) {
+    const tick = () => {
+      time.textContent = clockText(countdown.left());
+      expired();
+    };
+    tick();
+    ticking = setInterval(tick, 250);
   }
 
-  return function cleanup() {
-    if (timerHandle) clearInterval(timerHandle);
-    container.innerHTML = '';
+  return {
+    pause() {
+      if (done || !countdown) return;
+      const hadFocus = body.contains(document.activeElement);
+      countdown.pause();
+      cover(true);
+      if (hadFocus) focus(resumeButton);
+    },
+    destroy() {
+      done = true;
+      clearInterval(ticking);
+      el.replaceChildren();
+    },
   };
 }
