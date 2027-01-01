@@ -1,8 +1,27 @@
 {{ define "main" }}
-<div class="narrow mid">
-  <div class="phead"><p class="eyebrow">Quý học</p><h1>{{ .Title }}</h1></div>
-  {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
-  <section class="sec" style="margin-top:0"><h2>Các bài học</h2>{{ partial "ss/lessons.html" (dict "quarter" . "cur" "") }}</section>
+{{- $url := .RelPermalink }}
+{{- $q := false }}
+{{- range where (partialCached "data/quarters.html" "all") "url" $url }}{{ $q = . }}{{ end }}
+{{- $lessons := .Sections.ByWeight }}
+<div class="term">
+  {{- with $q }}
+  {{- /* keep these names on one line when a long theme wraps */}}
+  {{- $theme := replaceRE `(Khải|Kinh|Hội|Tiên|Giao) (Huyền|Thánh|Tri|Ước)` "$1 $2" (.theme | default .title) }}
+  <header class="hero" id="quarter" data-start="{{ .start }}">
+    <p class="eyebrow">Quý {{ .q }} · {{ .y }}<span aria-hidden="true">/</span>{{ .weeks }} bài học</p>
+    <h1>{{ $theme }}</h1>
+    {{- with index $lessons 0 }}
+    <a class="btn fill" id="q-go" href="{{ .RelPermalink }}"><span>Học bài {{ .Params.lesson | default 1 }}</span> <span aria-hidden="true">→</span></a>
+    {{- end }}
+    {{ partial "ss/book.html" . }}
+  </header>
+  {{- else }}
+  <div class="phead"><h1>{{ .Title }}</h1></div>
+  {{- end }}
+  {{ with .Content }}<div class="prose sec">{{ . }}</div>{{ end }}
+  <section class="schedule" id="lich-hoc" aria-labelledby="h-lich"><h2 id="h-lich">Lịch học</h2>
+    {{ partial "ss/lessons.html" (dict "quarter" . "cur" "" "months" true) }}
+  </section>
   {{- with .Params.source }}
   <p class="note sec">Nguồn: {{ with $.Params.sourceUrl }}<a href="{{ . }}" rel="noopener" target="_blank">{{ $.Params.source }}</a>{{ else }}{{ . }}{{ end }}</p>
   {{- end }}

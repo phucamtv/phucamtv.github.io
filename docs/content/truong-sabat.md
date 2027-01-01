@@ -11,7 +11,16 @@ Bài Học Trường Sa-bát (Sabbath School lessons), organized by year and qua
 
 ## Front page (`/truong-sabat/`)
 
-The list page renders the active (latest) quarter in full — heading + all lesson cards — followed by a "Các bài học trước" section that lists every other quarter as a single link to its quarter index page (e.g. `/truong-sabat/2026/q1/`). Active = highest year, then highest `weight` within that year, computed from quarter front matter.
+The wine banner shows this week's lesson by the reader's date (`ss.js`). Below it every quarter links to its own page, grouped by year, newest first.
+
+## Quarter page (`/truong-sabat/2027/q1/`)
+
+Everything comes from front matter, so a new quarter needs no extra files:
+
+- **Banner** — quarter, number of lessons and theme (split from `title` at "–"). The button opens this week's lesson, or lesson 1 outside the quarter.
+- **Lịch học** — the lessons by month, with a filter. A week belongs to the month in which it ends, so a first lesson of 26 December – 1 January is under "Tháng 1".
+
+The year page (`/truong-sabat/2026/`) lists the lessons of each of its quarters.
 
 ## Authoring
 

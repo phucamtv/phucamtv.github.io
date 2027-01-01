@@ -54,6 +54,10 @@ label for the phone back link.
 `.btn` (`.fill`, `.quiet`), `.chips`/`.chip`, `.seg`, `.panel`, `.resume`,
 `.memory`, `.quote`, `h3.stalk`, `.nums`.
 
+Trường Sa-bát has a banner, `.hero` (wine gradient with `ss/book.html`, colours in
+`--hero-*`), and a schedule, `.plan` (rows in one card, each number on a `.grape`, `ss/item.html`;
+`ss/lessons.html` splits it by month).
+
 ## Behaviour
 
 - **Server-render everything.** Links are real links and pages read without
