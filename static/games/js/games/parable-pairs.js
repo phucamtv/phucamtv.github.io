@@ -1,39 +1,58 @@
 /* Ghép Ý Nghĩa: tap an item, then its meaning.
+   The rules (the draw, the order, right or wrong, the score) are WebAssembly, written in Blood:
+   tools/blood/parable-pairs/. This file shows them.
    pa.data is built by layouts/partials/games/parables.html. */
-import { shuffle } from '../kit/random.js';
+import { loadWasm } from '../kit/wasm.js';
 import { recordLine } from '../kit/record.js';
 import { h } from '../kit/dom.js';
 import { setDrawn } from '../shared/bankinfo.js';
+import rules from '../wasm/parable-pairs.js';
 
 export const PAIRS = { easy: 3, normal: 5, hard: 7 };
 
-/* `count` items at random, never two of one group: their meanings could both fit. */
-export function drawPairs(items, count, random = Math.random) {
-  const taken = new Set();
-  const out = [];
-  for (const item of shuffle(items, random)) {
-    if (out.length === count) break;
-    if (item.group) {
-      if (taken.has(item.group)) continue;
-      taken.add(item.group);
-    }
-    out.push(item);
-  }
-  return out;
-}
+/* what a tap did: the numbers of pairs.blood */
+export const TAP = { IGNORED: 0, PICKED: 1, DROPPED: 2, NO_ITEM: 3, WRONG: 4, RIGHT: 5, FINISHED: 6 };
 
-export const pairScore = (total, wrong) => Math.max(0, total - wrong);
+const randomSeed = () => crypto.getRandomValues(new BigUint64Array(1))[0];
+
+/* A round of up to `want` of these items. `items` holds the drawn ones in the order of their
+   cards; meaning card n belongs to item card meanings[n]. */
+export async function createRound(list, want, seed = randomSeed()) {
+  const wasm = await loadWasm(rules);
+  const names = [...new Set(list.map(x => x.group).filter(Boolean))];
+  const groups = list.map(x => names.indexOf(x.group) + 1); // 0: no group
+  const alloc = numbers => {
+    const at = wasm.blood_alloc(Math.max(4, numbers * 4), 16) >>> 0;
+    if (!at) throw new Error('out of WebAssembly memory');
+    return at;
+  };
+  const numbers = (at, length) => new Uint32Array(wasm.memory.buffer, at, length); // a new view: memory may have grown
+  const input = alloc(groups.length);
+  const round = alloc(25); // struct Round
+  numbers(input, groups.length).set(groups);
+  wasm.pairs_start(input, groups.length, want, seed, round);
+  const [total] = numbers(round, 1);
+  const field = at => Array.from(numbers(round + at * 4, total));
+  return {
+    items: field(4).map(i => list[i]),
+    meanings: field(11),
+    tapItem: card => wasm.pairs_tap_item(round, card),
+    tapMeaning: card => wasm.pairs_tap_meaning(round, card),
+    wrong: () => numbers(round, 2)[1],
+    score: () => wasm.pairs_score(round),
+  };
+}
 
 const svg = name => document.createElementNS('http://www.w3.org/2000/svg', name);
 
 export async function mount(el, pa) {
-  const items = drawPairs(pa.data, PAIRS[pa.level]);
+  const round = await createRound(pa.data, PAIRS[pa.level]);
+  const { items } = round;
   const total = items.length;
   const record = recordLine(pa, { mode: 'pairs', unit: 'điểm' });
   setDrawn(total);
   const links = []; // [item card, meaning card] of each right pair
   let selected = null;
-  let wrong = 0;
 
   const pips = items.map(() => h('span', { class: 'pp-pip' }));
   const count = h('span', { class: 'pp-count' }, `0 / ${total}`);
@@ -42,15 +61,14 @@ export async function mount(el, pa) {
 
   const card = (kind, text, onclick) => h('button', { type: 'button', class: `pp-card ${kind}`, onclick },
     h('span', { class: 'pp-text' }, text), h('span', { class: 'pp-badge' }));
-  const left = items.map(item => {
-    const button = card('pp-parable', item.title, () => select(button));
+  const left = items.map((item, i) => {
+    const button = card('pp-parable', item.title, () => select(button, i));
     button.setAttribute('aria-pressed', 'false');
     button.dataset.autofocus = '';
     return button;
   });
-  const meaningOf = new Map(left.map((button, i) => [button, items[i].meaning]));
-  const right = shuffle(items).map(item => {
-    const button = card('pp-meaning', item.meaning, e => match(button, item.meaning, e.detail === 0));
+  const right = round.meanings.map((item, i) => {
+    const button = card('pp-meaning', items[item].meaning, e => match(button, i, e.detail === 0));
     return button;
   });
 
@@ -99,21 +117,22 @@ export async function mount(el, pa) {
     board.classList.toggle('armed', !!selected);
   }
 
-  function select(button) {
-    if (button.classList.contains('matched')) return;
-    if (button === selected) return arm(null);
+  function select(button, i) {
+    const did = round.tapItem(i);
+    if (did === TAP.DROPPED) arm(null);
+    if (did !== TAP.PICKED) return;
     arm(button);
     status.textContent = 'Giờ chạm vào ý nghĩa tương ứng.';
   }
 
-  function match(button, meaning, byKeyboard) {
-    if (button.classList.contains('matched')) return;
-    if (!selected) {
+  function match(button, i, byKeyboard) {
+    const did = round.tapMeaning(i);
+    if (did === TAP.IGNORED) return;
+    if (did === TAP.NO_ITEM) {
       status.textContent = 'Chạm một mục trước đã.';
       return;
     }
-    if (meaningOf.get(selected) !== meaning) {
-      wrong++;
+    if (did === TAP.WRONG) {
       pa.sound.play('wrong');
       arm(null);
       status.textContent = 'Chưa đúng, thử lại.';
@@ -133,13 +152,14 @@ export async function mount(el, pa) {
     pa.sound.play('correct');
     pips[links.length - 1].classList.add('filled');
     count.textContent = `${links.length} / ${total}`;
-    if (links.length === total) return finish();
+    if (did === TAP.FINISHED) return finish();
     status.textContent = 'Đúng! Tiếp tục.';
     if (byKeyboard) left.find(b => !b.classList.contains('matched')).focus();
   }
 
   function finish() {
-    const score = pairScore(total, wrong);
+    const score = round.score();
+    const wrong = round.wrong();
     const isNew = record.submit(score);
     status.textContent = '';
     result.className = 'pp-finish';

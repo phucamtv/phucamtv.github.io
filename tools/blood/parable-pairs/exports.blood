@@ -1,0 +1,26 @@
+/// What JavaScript calls. A `[u32]` crosses as a pointer and a length.
+namespace parable_pairs
+
+@export("pairs_start")
+pub fn export_start(groups: [u32], want: u32, seed: u64, mut round: Round) {
+    round = start(groups, want, seed)
+}
+
+@export("pairs_tap_item")
+pub fn export_tap_item(mut round: Round, card: u32) -> u32 { tap_item(mut round, card) }
+
+@export("pairs_tap_meaning")
+pub fn export_tap_meaning(mut round: Round, card: u32) -> u32 { tap_meaning(mut round, card) }
+
+@export("pairs_score")
+pub fn export_score(round: Round) -> u32 { score(round) }
+
+/// Keeps the exports in the module: a build holds only what its entry calls.
+@export("pairs_root")
+pub fn root() {
+    let round = start([], 0, 0)
+    export_start([], 0, 0, mut round)
+    let _ = export_tap_item(mut round, 0)
+    let _ = export_tap_meaning(mut round, 0)
+    let _ = export_score(round)
+}

@@ -1,0 +1,10 @@
+/// The rules of Ghép Ý Nghĩa (/games/parable-pairs/), compiled to WebAssembly.
+/// Freestanding: no host imports and no capabilities. Build with ../build.sh.
+Package {
+    name: "parable-pairs"
+    src: "."
+    entry: "parable_pairs.root"
+    caps: []
+    test_caps: []
+    ffi: Ffi { symbols: ["pairs_*"] }
+}
