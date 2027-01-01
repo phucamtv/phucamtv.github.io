@@ -1,0 +1,10 @@
+/// The hint of Tạo Thế 2048 (/games/tao-the-2048/), compiled to WebAssembly. Freestanding: no
+/// host imports and no capabilities. Build with ../build.mjs.
+Package {
+    name: "tao-the"
+    src: "."
+    entry: "tao_the.root"
+    caps: []
+    test_caps: []
+    ffi: Ffi { symbols: ["tao_*"] }
+}

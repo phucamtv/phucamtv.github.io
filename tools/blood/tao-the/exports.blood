@@ -1,0 +1,44 @@
+/// What JavaScript calls. An `Engine` crosses as a pointer to `tao_size()` bytes the page
+/// allocates; a board crosses as its two halves, so that no 64-bit number is needed there.
+namespace tao_the
+
+@export("tao_size")
+pub fn export_size() -> u32 { std.mem.size_of<Engine>().to_u32() }
+
+@export("tao_init")
+pub fn export_init(mut e: Engine) { init(mut e) }
+
+@export("tao_search")
+pub fn export_search(
+    mut e: Engine,
+    lo: u32,
+    hi: u32,
+    moves: u32,
+    depth: u32,
+    goal: u32,
+    cutoff: f64,
+    mut scores: [f64],
+) -> u32 {
+    search(mut e, joined(lo, hi), moves, depth, goal, cutoff, mut scores)
+}
+
+// the two below are for tests/games/tao-the.test.mjs, which checks them against logic.js
+
+@export("tao_slide")
+pub fn export_slide(e: Engine, lo: u32, hi: u32, dir: u32) -> u64 { slide(e, joined(lo, hi), dir) }
+
+@export("tao_eval")
+pub fn export_eval(e: Engine, lo: u32, hi: u32) -> f64 { evaluate(e, joined(lo, hi)) }
+
+fn joined(lo: u32, hi: u32) -> u64 { lo.to_u64() | (hi.to_u64() << 32) }
+
+/// Keeps the exports in the module: a build holds only what its entry calls.
+@export("tao_root")
+pub fn root(mut e: Engine) {
+    let scores: [f64; 4] = [0.0, 0.0, 0.0, 0.0]
+    let _ = export_size()
+    export_init(mut e)
+    let _ = export_search(mut e, 0, 0, 0, 1, 0, 0.0, mut scores)
+    let _ = export_slide(e, 0, 0, 0)
+    let _ = export_eval(e, 0, 0)
+}

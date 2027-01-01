@@ -72,6 +72,21 @@
 @keyframes tt-drift{from{transform:translate(-2px,1.5px)}to{transform:translate(3px,-2.5px)}}
 @keyframes tt-blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
 
+/* ---------- the hint: an arrow at the edge to slide towards; swipes pass through it ---------- */
+.tt-hint{position:absolute;z-index:4;display:grid;justify-items:center;align-content:center;width:max-content;max-width:90%;padding:4px 8px 6px;border:2px solid var(--tt-gold);border-radius:var(--radius-lg);background:color-mix(in srgb,var(--tt-sky) 92%,transparent);box-shadow:0 4px 18px rgb(0 0 0/.6);color:var(--tt-ink);font-size:var(--f-sm);text-align:center;line-height:1.25;pointer-events:none}
+.tt-hint svg{width:clamp(28px,11cqw,48px);height:auto;aspect-ratio:1;fill:var(--tt-gold);animation:tt-point .7s ease-in-out 4 alternate}
+.tt-hint[data-dir="left"]{top:50%;left:0;translate:0 -50%}
+.tt-hint[data-dir="right"]{top:50%;right:0;translate:0 -50%}
+.tt-hint[data-dir="up"]{top:0;left:50%;translate:-50% 0}
+.tt-hint[data-dir="down"]{bottom:0;left:50%;translate:-50% 0}
+.tt-hint[data-dir="none"]{top:50%;left:50%;width:80%;translate:-50% -50%}
+.tt-hint[data-dir="none"] svg{display:none}
+.tt-hint[data-dir="left"] svg{rotate:180deg}
+.tt-hint[data-dir="up"] svg{rotate:-90deg}
+.tt-hint[data-dir="down"] svg{rotate:90deg}
+/* `transform` works inside `rotate`: the arrow moves the way it points */
+@keyframes tt-point{to{transform:translateX(4px)}}
+
 /* ---------- dialog over the board ---------- */
 .tt-overlay{position:absolute;inset:0;z-index:5;display:grid;align-content:safe center;justify-items:center;overflow:auto;padding:var(--space-3);border-radius:inherit;text-align:center;background:color-mix(in srgb,var(--tt-sky) 90%,transparent);animation:tt-fade .35s ease-out var(--delay,0ms) backwards}
 .tt-overlay[hidden]{display:none}
@@ -88,6 +103,7 @@
 .tt-bar{display:flex;flex-wrap:wrap;gap:var(--space-2);align-items:center}
 .tt-bar>.btn{flex:1 1 7rem;padding-inline:var(--space-3)}
 .tt-bar>.btn[aria-disabled="true"]{opacity:.55}
+.tt-bar>.btn[aria-busy="true"]{cursor:progress;opacity:.7}
 .tt-lang{display:flex;flex:1 1 11rem;gap:4px;padding:3px;border:1.5px solid var(--edge);border-radius:var(--radius-full);background:var(--color-sunken)}
 .tt-lang button{flex:1;min-height:calc(var(--hit) - 6px);padding-inline:var(--space-3);border-radius:var(--radius-full);font-weight:700;color:var(--color-text-2)}
 .tt-lang button[aria-pressed="true"]{background:var(--color-selected);color:var(--color-text);box-shadow:var(--shadow-sm)}
@@ -134,6 +150,6 @@
 }
 
 @media (prefers-reduced-motion:reduce){
-  .tt [class*="tt-a-"],.tt-burst,.tt-spark,.tt-gain{animation:none}
+  .tt [class*="tt-a-"],.tt-burst,.tt-spark,.tt-gain,.tt-hint svg{animation:none}
   .tt-tile .tt-face{animation:none!important}
 }

@@ -1,0 +1,223 @@
+/// The hint of Tạo Thế 2048: which way to slide. An expectimax search over this game's own
+/// rules (static/games/js/tao-the/logic.js): each tile merges once a move, a new tile is a 2
+/// (nine times in ten) or a 4 on any free cell, and every seventh move rests, with no new tile.
+/// Boards are judged by the row heuristic of nneonneo's 2048-ai.
+///
+/// A board is 16 cells of 4 bits, row by row from the lowest bits: 0 for empty, else the
+/// exponent of the tile (1 for 2, 11 for 2048; 15 stands for anything from 32768 up).
+///
+/// Directions: 0 left, 1 up, 2 right, 3 down.
+namespace tao_the
+
+/// Every this many moves the game rests. REST_EVERY of logic.js.
+pub const REST_EVERY: u32 = 7
+/// The answer when no move is possible.
+pub const STUCK: u32 = 4
+
+/// Tables and memory of the search. The caller owns it; `init` fills the tables.
+@repr(C)
+pub struct Engine {
+    /// a row slid towards its lowest cell, and towards its highest
+    pub left: [u16; 65536]
+    pub right: [u16; 65536]
+    /// how good a row is
+    pub score: [f64; 65536]
+    /// positions already searched: board, value, and depth * 8 + place in the rest rhythm
+    pub keys: [u64; 65536]
+    pub values: [f64; 65536]
+    pub tags: [u32; 65536]
+}
+
+pub fn init(mut e: Engine) {
+    for row: u32 in 0..65536 {
+        let line = [row & 15, (row >> 4) & 15, (row >> 8) & 15, row >> 12]
+        e.score[row.to_u64()] = judge(line)
+        e.left[row.to_u64()] = slid(line).to_u16()
+    }
+    for row: u32 in 0..65536 {
+        e.right[row.to_u64()] = reversed(e.left[reversed(row).to_u64()].to_u32()).to_u16()
+    }
+}
+
+fn reversed(row: u32) -> u32 {
+    ((row & 15) << 12) | ((row & 0xF0) << 4) | ((row >> 4) & 0xF0) | (row >> 12)
+}
+
+/// The row after its tiles slide to cell 0.
+fn slid(line: [u32; 4]) -> u32 {
+    let out: [u32; 4] = [0, 0, 0, 0]
+    let n: u64 = 0
+    let open = false
+    for i in 0..4 {
+        let rank = line[i]
+        if rank == 0 { continue }
+        if open && out[n - 1] == rank {
+            out[n - 1] = std.num.min(rank + 1, 15)
+            open = false
+        } else {
+            out[n] = rank
+            n += 1
+            open = true
+        }
+    }
+    out[0] | (out[1] << 4) | (out[2] << 8) | (out[3] << 12)
+}
+
+/// Free cells and pairs ready to merge are good; large tiles spread out of order are bad.
+fn judge(line: [u32; 4]) -> f64 {
+    let sum = 0.0
+    let empty: u32 = 0
+    let merges: u32 = 0
+    let prev: u32 = 0
+    let run: u32 = 0
+    for i in 0..4 {
+        let rank = line[i]
+        let r = rank.to_f64()
+        sum += r * r * r * std.f64.sqrt(r)
+        if rank == 0 {
+            empty += 1
+            continue
+        }
+        if rank == prev {
+            run += 1
+        } else if run > 0 {
+            merges += 1 + run
+            run = 0
+        }
+        prev = rank
+    }
+    if run > 0 { merges += 1 + run }
+    let up = 0.0
+    let down = 0.0
+    for i in 1..4 {
+        let a = line[i - 1].to_f64()
+        let b = line[i].to_f64()
+        let d = a * a * a * a - b * b * b * b
+        if a > b { up += d } else { down -= d }
+    }
+    200000.0 + 270.0 * empty.to_f64() + 700.0 * merges.to_f64() - 47.0 * std.f64.min(up, down)
+        - 11.0 * sum
+}
+
+/// Rows become columns.
+fn transposed(x: u64) -> u64 {
+    let a = (x & 0xF0F00F0FF0F00F0F) | ((x & 0x0000F0F00000F0F0) << 12)
+        | ((x & 0x0F0F00000F0F0000) >> 12)
+    (a & 0xFF00FF0000FF00FF) | ((a & 0x00FF00FF00000000) >> 24) | ((a & 0x00000000FF00FF00) << 24)
+}
+
+fn rows_slid(table: [u16; 65536], board: u64) -> u64 {
+    table[board & 0xFFFF].to_u64()
+        | (table[(board >> 16) & 0xFFFF].to_u64() << 16)
+        | (table[(board >> 32) & 0xFFFF].to_u64() << 32)
+        | (table[board >> 48].to_u64() << 48)
+}
+
+/// The board after a slide, before any new tile. Unchanged means the move is not allowed.
+pub fn slide(e: Engine, board: u64, dir: u32) -> u64 {
+    let turned = dir & 1 == 1
+    let b = if turned { transposed(board) } else { board }
+    let moved = if dir < 2 { rows_slid(e.left, b) } else { rows_slid(e.right, b) }
+    if turned { transposed(moved) } else { moved }
+}
+
+pub fn evaluate(e: Engine, board: u64) -> f64 {
+    let t = transposed(board)
+    e.score[board & 0xFFFF] + e.score[(board >> 16) & 0xFFFF] + e.score[(board >> 32) & 0xFFFF]
+        + e.score[board >> 48] + e.score[t & 0xFFFF] + e.score[(t >> 16) & 0xFFFF]
+        + e.score[(t >> 32) & 0xFFFF] + e.score[t >> 48]
+}
+
+fn cell(board: u64, i: u64) -> u64 { (board >> (i * 4)) & 15 }
+
+/// Worth of the board just after the player's move number `moves`, before the new tile.
+/// `chance` is how likely this position is; below `cutoff` it is not looked into further.
+fn after(mut e: Engine, board: u64, moves: u32, depth: u32, chance: f64, cutoff: f64) -> f64 {
+    if depth == 0 || chance < cutoff { return evaluate(e, board) }
+    if moves % REST_EVERY == 0 { return turn(mut e, board, moves, depth, chance, cutoff) }
+    let free: u32 = 0
+    for i in 0..16 {
+        if cell(board, i) == 0 { free += 1 }
+    }
+    let n = free.to_f64()
+    let each = chance / n
+    let sum = 0.0
+    for i: u64 in 0..16 {
+        if cell(board, i) != 0 { continue }
+        let two: u64 = 1 << (i * 4)
+        let four: u64 = 2 << (i * 4)
+        sum += 0.9 * turn(mut e, board | two, moves, depth, each * 0.9, cutoff)
+        sum += 0.1 * turn(mut e, board | four, moves, depth, each * 0.1, cutoff)
+    }
+    sum / n
+}
+
+@overflow(wrap)
+fn slot(board: u64, tag: u32) -> u64 {
+    let lo = board.to_u32()
+    let hi = (board >> 32).to_u32()
+    (((lo * 0x9E3779B1) ^ (hi * 0x85EBCA77) ^ (tag * 0xC2B2AE3D)) >> 16).to_u64()
+}
+
+/// Worth of the best of the player's moves, with `depth` (at least 1) still to look at; 0 when
+/// there is none: the game is lost.
+fn turn(mut e: Engine, board: u64, moves: u32, depth: u32, chance: f64, cutoff: f64) -> f64 {
+    let tag = depth * 8 + moves % REST_EVERY
+    let at = slot(board, tag)
+    if e.tags[at] == tag && e.keys[at] == board { return e.values[at] }
+    let best = 0.0
+    for dir: u32 in 0..4 {
+        let next = slide(e, board, dir)
+        if next == board { continue }
+        let value = after(mut e, next, moves + 1, depth - 1, chance, cutoff)
+        if value > best { best = value }
+    }
+    e.tags[at] = tag
+    e.keys[at] = board
+    e.values[at] = best
+    best
+}
+
+/// Whether some tile has reached exponent `goal`.
+fn holds(board: u64, goal: u32) -> bool {
+    for i in 0..16 {
+        if cell(board, i) >= goal.to_u64() { return true }
+    }
+    false
+}
+
+/// The way to slide a board on which `moves` moves have been made, looking `depth` moves ahead.
+/// A move that first makes a `goal` tile is taken at once (0: no goal). `scores` gets the worth
+/// of each direction, negative infinity for one that is not allowed.
+pub fn search(
+    mut e: Engine,
+    board: u64,
+    moves: u32,
+    depth: u32,
+    goal: u32,
+    cutoff: f64,
+    mut scores: [f64],
+) -> u32 {
+    for i in 0..65536 { e.tags[i] = 0 }
+    let further = if depth == 0 { 0 } else { depth - 1 }
+    let winnable = goal > 0 && !holds(board, goal)
+    let best = std.f64.NEG_INFINITY
+    let choice = STUCK
+    for dir: u32 in 0..4 {
+        let next = slide(e, board, dir)
+        let value = std.f64.NEG_INFINITY
+        if next != board {
+            value = if winnable && holds(next, goal) {
+                std.f64.INFINITY
+            } else {
+                after(mut e, next, moves + 1, further, 1.0, cutoff)
+            }
+        }
+        if dir.to_u64() < scores.len() { scores[dir.to_u64()] = value }
+        if value > best {
+            best = value
+            choice = dir
+        }
+    }
+    choice
+}

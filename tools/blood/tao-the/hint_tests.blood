@@ -1,0 +1,57 @@
+namespace tao_the
+
+/// A board from its rows of exponents.
+fn board_of(rows: [[u64; 4]; 4]) -> u64 {
+    let board: u64 = 0
+    for r: u64 in 0..4 {
+        for c: u64 in 0..4 { board |= rows[r][c] << (16 * r + 4 * c) }
+    }
+    board
+}
+
+fn engine() -> Box<Engine> {
+    let e = Box.new(
+        Engine {
+            left: [0; 65536],
+            right: [0; 65536],
+            score: [0.0; 65536],
+            keys: [0; 65536],
+            values: [0.0; 65536],
+            tags: [0; 65536],
+        },
+    )
+    let s = e.view_of_mut()
+    init(mut s[0])
+    e
+}
+
+test "a tile merges only once in a move" {
+    let e = engine()
+    let board = board_of([[1, 1, 1, 1], [2, 2, 3, 0], [0, 0, 0, 4], [5, 0, 0, 5]])
+    assert slide(e.view(), board, 0) == board_of([[2, 2, 0, 0], [3, 3, 0, 0], [4, 0, 0, 0], [6, 0, 0, 0]])
+    assert slide(e.view(), board, 2) == board_of([[0, 0, 2, 2], [0, 0, 3, 3], [0, 0, 0, 4], [0, 0, 0, 6]])
+}
+
+test "up and down slide the columns" {
+    let e = engine()
+    let board = board_of([[1, 0, 0, 0], [1, 0, 0, 0], [1, 0, 0, 0], [0, 0, 0, 2]])
+    assert slide(e.view(), board, 1) == board_of([[2, 0, 0, 2], [1, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]])
+    assert slide(e.view(), board, 3) == board_of([[0, 0, 0, 0], [0, 0, 0, 0], [1, 0, 0, 0], [2, 0, 0, 2]])
+}
+
+test "a stuck board has no hint" {
+    let e = engine()
+    let board = board_of([[1, 2, 1, 2], [2, 1, 2, 1], [1, 2, 1, 2], [2, 1, 2, 1]])
+    let s = e.view_of_mut()
+    let scores: [f64; 4] = [0.0, 0.0, 0.0, 0.0]
+    assert search(mut s[0], board, 12, 3, 11, 0.0001, mut scores) == STUCK
+}
+
+test "the move that reaches the goal is taken at once" {
+    let e = engine()
+    let board = board_of([[10, 1, 0, 0], [10, 2, 0, 0], [3, 4, 5, 6], [4, 5, 6, 7]])
+    let s = e.view_of_mut()
+    let scores: [f64; 4] = [0.0, 0.0, 0.0, 0.0]
+    let dir = search(mut s[0], board, 12, 2, 11, 0.0001, mut scores)
+    assert dir == 1 || dir == 3
+}

@@ -151,8 +151,9 @@ node tests/games/smoke.mjs      # needs Playwright; SITE=public reuses a build
 ## Rules in WebAssembly
 
 Ghép Ý Nghĩa keeps its rules in [Blood](https://github.com/anomalyco/blood), compiled to
-WebAssembly. JavaScript is enough for a word game; this is the pattern for a game
-that needs more (physics, a chess player), or that already exists in such a language.
+WebAssembly, and Tạo Thế 2048 the search behind its Gợi ý button. JavaScript is enough for
+a word game; this is the pattern for a game that needs more (physics, a search, a chess
+player), or that already exists in such a language.
 
 - `tools/blood/<game>/`: the rules and their tests (`*_tests.blood`). Numbers only:
   words, the screen, sounds and records stay in `games/<game>.js`.
@@ -167,6 +168,32 @@ Blood is pre-alpha and changes without notice: this was made with 0.0.30
 which suits a few dozen KB. A module of several MB, such as a Godot or Unity game,
 wants its own file, its own page and a button that starts the download. Threads
 need COOP/COEP headers, which the site does not send.
+
+### A part fetched only when asked for
+
+Gợi ý adds nothing to the download of Tạo Thế 2048 but its button. The layout asks
+`ui/game-js.html` for a second bundle (`"name" "tao-the-hint" "src" "tao-the/hint.js"`) and
+puts its URL on the button; `main.js` calls `import()` on that attribute. Copy it for
+anything large that many readers never use.
+
+- The URL must reach `import()` as a value. esbuild copies an `import('./x.js')` written out
+  in full into the one bundle.
+- The build puts the content's hash in the URL, and the bytes of the WebAssembly are inside
+  that file, so neither can be of another version than the page. Under `hugo server` the URL
+  is the source file.
+- A browser remembers a failed `import()`: a retry adds `?again=1`.
+- Show the button only where `new WebAssembly.Module` works, and let the game play on
+  elsewhere.
+- The search runs on the page's own thread, so it must stay short: see the limits in
+  `hint.js`.
+- Before choosing WebAssembly, write the same algorithm in JavaScript and time both on the
+  same inputs, the first call as well as later ones. For Gợi ý the first tap on a processor
+  slowed six times took, at the 95th percentile, 98 ms in JavaScript and 43 ms in
+  WebAssembly looking four moves ahead, 305 ms and 120 ms looking five ahead.
+
+`tools/blood/tao-the/` must follow the rules of `static/games/js/tao-the/logic.js` (the
+resting seventh move, the odds of a 4, one merge a tile). `tests/games/tao-the.test.mjs`
+fails when the two differ: change both, then run `node tools/blood/build.mjs tao-the`.
 
 ## `hugo server` and builds
 

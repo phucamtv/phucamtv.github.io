@@ -15,6 +15,7 @@ import * as ttv from '../../static/games/js/games/type-the-verse.js';
 import * as ss from '../../static/games/js/games/scripture-scramble.js';
 import { SECONDS } from '../../static/games/js/games/who-said-it.js';
 import { wordCount, playable } from '../../static/games/js/kit/verses.js';
+import { slide } from '../../static/games/js/tao-the/logic.js';
 
 const count = (page, selector) => page.locator(selector).count();
 
@@ -566,6 +567,103 @@ async function parablePairs(page) {
   await page.locator('.pp-links path').waitFor({ state: 'attached' });
 }
 
+/* Tạo Thế 2048: a move, then Gợi ý — fetched only when asked for, once, with a retry. */
+async function taoThe(page) {
+  await page.locator('#tt.ready').waitFor();
+  const saved = p => p.evaluate(() => JSON.parse(localStorage.getItem('taothe:save')));
+  const moves = async () => (await saved(page)).moves;
+  assert.equal(await moves(), 0);
+  /* a new board can be stuck in one direction, not in all four */
+  const move = async p => {
+    const before = (await saved(p)).moves;
+    for (const key of ['ArrowLeft', 'ArrowUp', 'ArrowRight', 'ArrowDown']) {
+      await p.keyboard.press(key);
+      if ((await saved(p)).moves > before) return;
+    }
+    assert.fail('no arrow key moved a tile');
+  };
+  await move(page);
+
+  const fetched = [];
+  const watch = p => p.on('request', r => { if (r.url().includes('tao-the-hint')) fetched.push(new URL(r.url())); });
+  watch(page);
+  await page.waitForLoadState('networkidle');
+  assert.equal(fetched.length, 0, 'the hint was fetched before it was asked for');
+  const button = p => p.locator('[data-do="hint"]');
+  /* asks, and checks that the arrow and the words are a move the board allows */
+  const ask = async p => {
+    await button(p).tap();
+    await p.locator('.tt-hint:not([data-dir="none"])').waitFor();
+    const dir = await p.getAttribute('.tt-hint', 'data-dir');
+    const { tiles } = await saved(p);
+    assert.ok(slide(tiles, dir, 1000).moved, `the hint ${dir} moves nothing`);
+    const word = { left: 'Sang trái', right: 'Sang phải', up: 'Lên trên', down: 'Xuống dưới' }[dir];
+    assert.equal(await p.textContent('.tt-hint b'), word);
+    await p.waitForFunction(text => document.querySelector('.tt-live').textContent === text, `Gợi ý: ${word.toLowerCase()}.`);
+    return dir;
+  };
+  const before = await saved(page);
+  await ask(page);
+  await ask(page);
+  assert.equal(fetched.length, 1, 'the hint is fetched once');
+  assert.match(fetched[0].pathname, /^\/games\/build\/tao-the-hint\.[0-9a-f]{64}\.js$/);
+  assert.deepEqual(await saved(page), before, 'a hint changes nothing');
+  assert.ok((await button(page).boundingBox()).height >= 48);
+
+  /* the next move takes it away; by keyboard too */
+  await move(page);
+  assert.equal(await page.isVisible('.tt-hint'), false);
+  await button(page).press('Enter');
+  await page.locator('.tt-hint:not([data-dir="none"])').waitFor();
+
+  /* in the largest text on a narrow phone nothing runs off the side */
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.evaluate(() => { document.documentElement.dataset.size = '3'; });
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'sideways scroll at 320px');
+
+  /* not over a question, and not on a finished game */
+  await page.evaluate(() => {
+    const game = JSON.parse(localStorage.getItem('taothe:save'));
+    localStorage.setItem('taothe:save', JSON.stringify({ ...game, score: 4, status: 'playing' }));
+  });
+  await page.reload();
+  await page.locator('#tt.ready').waitFor();
+  await page.locator('[data-do="restart"]').tap();
+  assert.equal(await button(page).getAttribute('aria-disabled'), 'true');
+  await button(page).dispatchEvent('click');
+  await page.locator('[data-do="cancel"]').tap();
+  assert.equal(await button(page).getAttribute('aria-disabled'), 'false');
+  assert.equal(await page.isVisible('.tt-hint'), false);
+  assert.equal(fetched.length, 1);
+
+  /* a failed fetch says so, and the next tap tries again; on a page of its own, whose failed
+     request is meant */
+  const flaky = await page.context().newPage();
+  const errors = [];
+  flaky.on('pageerror', e => errors.push(e.message));
+  await flaky.route('**/tao-the-hint.*', r => (r.request().url().includes('?again=') ? r.continue() : r.abort()));
+  await flaky.goto(page.url());
+  await flaky.locator('#tt.ready').waitFor();
+  await button(flaky).tap();
+  await flaky.locator('.tt-hint[data-dir="none"]').waitFor();
+  assert.match(await flaky.textContent('.tt-hint b'), /Chưa tải được gợi ý/);
+  await ask(flaky);
+  await flaky.close();
+
+  /* without WebAssembly there is no button, and the game plays on */
+  const plain = await page.context().newPage();
+  plain.on('pageerror', e => errors.push(e.message));
+  watch(plain);
+  await plain.addInitScript(() => { delete globalThis.WebAssembly; });
+  await plain.goto(page.url());
+  await plain.locator('#tt.ready').waitFor();
+  assert.equal(await button(plain).isVisible(), false);
+  await move(plain);
+  await plain.close();
+  assert.equal(fetched.length, 1);
+  assert.deepEqual(errors, []);
+}
+
 /* One entry per game: its bundle name, and a move that must change something.
    A new game in content/games/ needs one here. */
 const CHECKS = {
@@ -577,17 +675,7 @@ const CHECKS = {
     await page.locator('.bbq[data-screen="hub"] .bbq-cta').tap();
     await page.locator('.bbq[data-screen="station"]').waitFor();
   }],
-  'tao-the-2048': ['tao-the', async page => {
-    await page.locator('#tt.ready').waitFor();
-    const moves = () => page.evaluate(() => JSON.parse(localStorage.getItem('taothe:save')).moves);
-    assert.equal(await moves(), 0);
-    /* a new board can be stuck in one direction, not in all four */
-    for (const key of ['ArrowLeft', 'ArrowUp', 'ArrowRight', 'ArrowDown']) {
-      await page.keyboard.press(key);
-      if (await moves()) return;
-    }
-    assert.fail('no arrow key moved a tile');
-  }],
+  'tao-the-2048': ['tao-the', taoThe],
   'type-the-verse': ['type-the-verse', typeTheVerse],
   'scripture-scramble': ['scripture-scramble', scramble],
   'speed-typer': ['speed-typer', speed],
