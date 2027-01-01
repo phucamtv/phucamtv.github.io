@@ -18,6 +18,7 @@
           <div class="tt-cells" aria-hidden="true">{{ range seq 16 }}<i></i>{{ end }}</div>
           <div class="tt-tiles" role="group" aria-label="Bàn cờ 4 nhân 4" data-t-label="board"></div>
           <div class="tt-flash" aria-hidden="true"></div>
+          <div class="tt-hint" aria-hidden="true" hidden><svg viewBox="0 0 24 24"><path d="M3 9h9V3l10 9-10 9v-6H3z"/></svg><b></b></div>
           <div class="tt-overlay" role="dialog" aria-labelledby="tt-dialog-title" hidden></div>
         </div>
       </div>
@@ -25,6 +26,8 @@
       <div class="tt-bar">
         <button type="button" class="btn quiet" data-do="undo"><span><span data-t="undo">Hoàn tác</span> (<span class="tt-undos">3</span>)</span></button>
         <button type="button" class="btn quiet" data-do="restart" data-t="restart">Chơi lại</button>
+        {{/* hint.js is a bundle of its own, fetched at the first tap */}}
+        <button type="button" class="btn quiet" data-do="hint" data-t="hint" data-src="{{ partialCached "ui/game-js.html" (dict "name" "tao-the-hint" "src" "tao-the/hint.js") "tao-the-hint" }}" hidden>Gợi ý</button>
         <span class="tt-lang" role="group" aria-label="Ngôn ngữ · Language">
           <button type="button" data-do="lang" data-lang="vi" aria-pressed="true" lang="vi">Việt</button>
           <button type="button" data-do="lang" data-lang="en" aria-pressed="false" lang="en">English</button>

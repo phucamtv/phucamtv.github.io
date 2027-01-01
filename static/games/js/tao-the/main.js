@@ -32,7 +32,10 @@ root.insertAdjacentHTML('afterbegin', DEFS);
 const t = () => TEXT[settings.lang];
 const other = () => (settings.lang === 'vi' ? 'en' : 'vi');
 const num = n => n.toLocaleString(settings.lang === 'vi' ? 'vi-VN' : 'en-US');
-const say = msg => { $('.tt-live').textContent = msg; };
+let sayLater = 0;
+const say = msg => { clearTimeout(sayLater); $('.tt-live').textContent = msg; };
+/* the same words twice in a row are read only if the region is emptied first */
+const sayAgain = msg => { say(''); sayLater = setTimeout(() => say(msg), 100); };
 
 /* ---------- tiles ---------- */
 const nodes = new Map();
@@ -145,9 +148,67 @@ function drawText() {
   root.classList.toggle('tt-nonum', !settings.numbers);
 }
 
+/* ---------- the hint ---------- */
+const hintButton = $('[data-do="hint"]'), hintMark = $('.tt-hint');
+let hinter = null;  // promise of the function that answers, once asked for
+let failures = 0;
+let asking = null;  // the game a hint is being worked out for
+let hint = null;    // { state, dir }: dir is null when the hint could not be had
+const canHint = () => !confirming && state.status === 'playing';
+
+/* a browser without WebAssembly, or one that blocks it, gets no button */
+try {
+  new WebAssembly.Module(Uint8Array.of(0, 97, 115, 109, 1, 0, 0, 0));
+  hintButton.hidden = false;
+} catch { /* the game plays on without it */ }
+
+/* The code is fetched at the first tap: a script of its own, its hash in its address, which the
+   page gives. A browser keeps a failed import(), so a retry asks under a new address. */
+function loadHinter() {
+  hinter ||= import(hintButton.dataset.src + (failures ? `?again=${failures}` : ''))
+    .then(m => m.createHinter())
+    .catch(e => { failures++; hinter = null; throw e; });
+  return hinter;
+}
+
+function drawHint() {
+  hintButton.setAttribute('aria-disabled', !canHint());
+  /* any move, undo or new game makes a new state, and the hint goes with the old one */
+  const on = hint?.state === state && canHint();
+  hintMark.hidden = !on;
+  if (!on) return;
+  hintMark.lang = settings.lang;
+  hintMark.dataset.dir = hint.dir || 'none';
+  hintMark.querySelector('b').textContent = hint.dir ? t().dir[hint.dir] : t().hintFailed;
+}
+
+async function askHint() {
+  if (!canHint()) return sound.blocked();
+  const asked = state;
+  sound.click();
+  if (asking === asked) return;
+  asking = asked;
+  hint = null;
+  drawHint();
+  hintButton.setAttribute('aria-busy', 'true');
+  let dir = null;
+  try {
+    dir = (await loadHinter())(asked);
+  } catch (e) {
+    hinter = null; // an engine that has trapped is not used again
+    console.warn('hint:', e);
+  }
+  if (asking === asked) { asking = null; hintButton.removeAttribute('aria-busy'); }
+  if (state !== asked || !canHint()) return; // the player has moved on
+  hint = { state, dir };
+  drawHint();
+  sayAgain(dir ? t().hintSay(t().dir[dir]) : t().hintFailed);
+}
+
 /* ---------- dialog over the board ---------- */
 function drawOverlay(delay = 0) {
   let eyebrow, title, body, actions, l = null;
+  drawHint();
   const top = maxValue(state.tiles);
   if (confirming) {
     [eyebrow, title, body] = [t().restart, t().newGameQ, t().newGameBody];
@@ -266,6 +327,7 @@ const actions = {
   day(el) { openPage(el, true); },
   page(el) { openPage(el); },
   listen() { sound.voice(LEVELS[shown].key); },
+  hint() { askHint(); },
 };
 
 function saveSettings() { write(KEY.settings, settings); sound.set(settings); }
