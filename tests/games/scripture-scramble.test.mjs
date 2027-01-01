@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { chips, shuffle, wrongPlaces } from '../../static/games/js/games/scripture-scramble.js';
+import { chips, scramble, wrongPlaces } from '../../static/games/js/games/scripture-scramble.js';
 
 const text = line => chips(line).join(' ');
 
@@ -32,13 +32,13 @@ test('English words pass through', () => {
 test('the shuffled order is never the answer, unless every chip is the same', () => {
   const answer = ['a', 'a', 'b', 'c'];
   for (const random of [() => 0, () => 0.5, () => 0.999999]) {
-    const out = shuffle(answer, random);
+    const out = scramble(answer, random);
     assert.notDeepEqual(out, answer);
     assert.deepEqual([...out].sort(), [...answer].sort());
   }
-  assert.notDeepEqual(shuffle(['a', 'a', 'a', 'b'], () => 0.999999), ['a', 'a', 'a', 'b']);
-  assert.deepEqual(shuffle(['a', 'a']), ['a', 'a']);
-  assert.deepEqual(shuffle(['a']), ['a']);
+  assert.notDeepEqual(scramble(['a', 'a', 'a', 'b'], () => 0.999999), ['a', 'a', 'a', 'b']);
+  assert.deepEqual(scramble(['a', 'a']), ['a', 'a']);
+  assert.deepEqual(scramble(['a']), ['a']);
 });
 
 test('chips that read the same are interchangeable; case is not', () => {

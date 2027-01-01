@@ -12,9 +12,9 @@
 .game button:disabled{cursor:default}
 .game .btn:disabled{opacity:.55}
 .game .replay{justify-self:start}
-.game input[type="text"]:not(.sp-input),.game textarea{width:100%;min-height:var(--hit);padding:8px 12px;border:2px solid var(--edge);border-radius:var(--radius-md);background:var(--color-selected);color:var(--color-text);font:inherit;font-size:max(16px,var(--f-md))}
-.game .correct,.game button.correct:not(.btn){border:2px solid var(--ok)}
-.game .wrong,.game button.wrong:not(.btn){border:2px solid var(--bad)}
+.game input[type="text"],.game textarea{width:100%;min-height:var(--hit);padding:8px 12px;border:2px solid var(--edge);border-radius:var(--radius-md);background:var(--color-selected);color:var(--color-text);font:inherit;font-size:max(16px,var(--f-md))}
+.game .correct,.game input.correct,.game button.correct:not(.btn){border:2px solid var(--ok)}
+.game .wrong,.game input.wrong,.game button.wrong:not(.btn){border:2px solid var(--bad)}
 @media (prefers-reduced-motion:no-preference){.game .shake{animation:shake .3s ease-in-out}}
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 
@@ -91,29 +91,36 @@
 .game-streak{font-weight:700}
 
 /* gõ nhanh */
-.sp-top{display:flex;align-items:baseline;justify-content:space-between;gap:var(--space-3)}
-.sp-ref{color:var(--color-text-2);font-size:var(--f-sm)}
-.sp-timer{font-family:var(--font-display);font-size:var(--f-2xl);font-weight:800;color:var(--color-accent);font-variant-numeric:lining-nums tabular-nums}
+.sp-game{gap:var(--space-2)}
+.sp-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 var(--space-3)}
+.sp-ref{flex:1 0 auto;max-width:100%;color:var(--color-text-2);font-size:var(--f-sm)}
+.sp-tally{font-size:var(--f-sm);font-variant-numeric:tabular-nums}
+.sp-timer{font-weight:800;font-size:var(--f-lg);font-variant-numeric:lining-nums tabular-nums}
 .sp-timer.warn{color:var(--bad)}
-.sp-type{position:relative;cursor:text;padding:var(--space-3);border-radius:var(--radius-md);background:var(--color-surface);border:2px solid var(--color-line-strong)}
-.sp-type:focus-within{border-color:var(--color-accent)}
-.sp-text{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:calc(21px*var(--scale));line-height:2;max-height:6em;overflow:hidden}
-.sp-word{display:inline-block;white-space:nowrap}
-.sp-char{color:var(--color-text-3);position:relative}
-.sp-char.correct{color:var(--color-text)}
-.sp-char.wrong{color:var(--bad);text-decoration:underline;text-decoration-thickness:2px;background:var(--color-accent-soft)}
-.sp-char.active::before{content:"";position:absolute;left:-1px;top:8%;height:84%;width:3px;background:var(--color-accent)}
-.sp-input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;pointer-events:none;font-size:16px}
-.sp-live{display:flex;gap:var(--space-5);font-size:var(--f-sm)}
-.sp-hint:empty{display:none}
-.sp-focus{justify-self:start}
-@media (pointer:fine){.sp-focus{display:none}}
+.sp-box{padding:var(--space-2) var(--space-3);border:2px solid var(--color-line-strong);border-radius:var(--radius-md);background:var(--color-surface)}
+/* three lines of words, two on a short screen */
+.sp-text{position:relative;overflow:hidden;height:5.7em;font-family:var(--font-display);font-size:calc(21px*var(--scale));line-height:1.9}
+@media (max-height:500px){.sp-text{height:3.8em}}
+.sp-word{display:inline-block;max-width:100%;padding:0 3px;border-radius:4px;overflow-wrap:anywhere}
+.sp-word.sp-right,.sp-word.sp-miss{text-decoration-thickness:2px;text-underline-offset:4px}
+.sp-word.sp-right{color:var(--color-text-2);text-decoration-line:underline;text-decoration-color:var(--ok)}
+.sp-word.sp-miss{color:var(--bad);text-decoration-line:line-through}
+.sp-word.current{outline:2px solid var(--color-accent);outline-offset:-3px;background:var(--color-accent-soft)}
+.sp-entry{display:grid;gap:4px;font-size:var(--f-sm);font-weight:600}
+.sp-warning{color:var(--bad);font-weight:700}
+.sp-warning:empty{display:none}
+.sp-paused{display:grid;gap:var(--space-3);justify-items:start}
+/* the tabs would sit on the words or the box while a keyboard is up */
+html:has(.sp-field:focus){scroll-padding-bottom:8px}
+@media (max-width:899px){body:has(.sp-field:focus) .tabs{display:none}}
 .sp-result{display:grid;gap:var(--space-3);justify-items:center;text-align:center}
-.sp-result .big{font-family:var(--font-display);font-size:calc(64px*var(--ui));font-weight:800;line-height:1.1}
-.sp-result .big small{font-size:var(--f-lg)}
-.sp-stats{display:flex;flex-wrap:wrap;gap:var(--space-6);justify-content:center}
-.sp-stat .n{font-family:var(--font-display);font-size:var(--f-2xl);font-weight:800}
-.sp-stat .k{font-size:var(--f-sm);color:var(--color-text-3)}
+.sp-big{font-family:var(--font-display);font-size:calc(64px*var(--ui));font-weight:800;line-height:1.1;font-variant-numeric:lining-nums}
+.sp-big:focus{outline:none}
+.sp-big small{font-size:var(--f-lg)}
+.sp-stats{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-5);justify-content:center}
+.sp-stats b{font-family:var(--font-display);font-size:var(--f-xl)}
+.sp-best{font-weight:700}
+.sp-game .replay{justify-self:center}
 /* ghép ý nghĩa: khung hoàn thành */
 .pp-finish{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-4);border:2px solid var(--ok);border-radius:var(--radius-lg);background:var(--color-surface)}
 .pp-seal{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--color-gold);color:var(--color-inverse);font-weight:800}

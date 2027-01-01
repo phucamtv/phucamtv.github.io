@@ -2,6 +2,7 @@
    pa.data is built by layouts/partials/games/verse-list.html. */
 import { splitWord } from '../kit/grade.js';
 import { pickVerse, inLanguage } from '../kit/verses.js';
+import { shuffle } from '../kit/random.js';
 import { createCountdown } from '../kit/clock.js';
 import { streakPanel } from '../kit/streak.js';
 import { h } from '../kit/dom.js';
@@ -46,12 +47,8 @@ export function chips(text) {
 }
 
 /* A new order that does not read as the answer (unless every chip is the same). */
-export function shuffle(list, random = Math.random) {
-  const out = list.slice();
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    [out[i], out[j]] = [out[j], out[i]];
-  }
+export function scramble(list, random = Math.random) {
+  const out = shuffle(list, random);
   if (out.every((word, i) => word === list[i])) {
     const k = out.findIndex(word => word !== out[0]);
     if (k > 0) [out[0], out[k]] = [out[k], out[0]];
@@ -101,7 +98,7 @@ export async function mount(el, pa) {
   slots.forEach((_, i) => fill(i, null));
 
   const pool = h('div', { class: 'ss-pool', role: 'group', 'aria-label': 'Các từ chưa đặt' },
-    ...shuffle(answer).map(word => h('button', {
+    ...scramble(answer).map(word => h('button', {
       type: 'button', class: 'ss-word', lang: en, onclick: e => place(e.currentTarget),
     }, word)));
 

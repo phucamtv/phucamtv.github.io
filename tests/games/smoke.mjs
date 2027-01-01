@@ -88,6 +88,165 @@ async function typeTheVerse(page) {
   assert.equal(await status(), 'Đúng từng chữ!');
 }
 
+/* Gõ Nhanh: real keys, an input method, the clock, and what gets saved. */
+async function speed(page) {
+  const stored = key => page.evaluate(k => localStorage.getItem(k), key);
+  await page.evaluate(() => localStorage.setItem('bq:speed-typer:highscore', '45'));
+  await page.clock.install();
+  await page.reload();
+  await page.locator('.sp-word.current').waitFor();
+  assert.equal(await page.textContent('[data-gb-old]'), ' · Kỷ lục cũ: 45 từ/phút (tiếng Anh)');
+
+  const field = page.locator('.sp-field');
+  const word = () => page.textContent('.sp-word.current');
+  const bare = token => token.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+  const tally = () => page.textContent('.sp-tally');
+  const seconds = async () => Number(await page.textContent('.sp-timer span'));
+  const level = id => page.locator(`#level button[data-level="${id}"]`).tap();
+
+  /* the clock waits for the first letter */
+  await page.clock.fastForward(5000);
+  assert.equal(await seconds(), 60);
+  await field.tap();
+
+  /* real keys: a word, a wrong one, Backspace, double spaces */
+  await field.pressSequentially(`${bare(await word())} `);
+  assert.equal(await tally(), 'Đúng 1 · Sai 0');
+  await field.pressSequentially('zzz  ');
+  assert.equal(await tally(), 'Đúng 1 · Sai 1');
+  /* marked by more than colour */
+  assert.equal(await page.locator('.sp-word.sp-miss').evaluate(n => getComputedStyle(n).textDecorationLine), 'line-through');
+  assert.equal(await page.locator('.sp-word.sp-right').evaluate(n => getComputedStyle(n).textDecorationLine), 'underline');
+  const third = bare(await word());
+  await field.pressSequentially(`${third}q`);
+  await field.press('Backspace');
+  await field.dispatchEvent('keydown', { key: 'Enter', isComposing: true });
+  await field.dispatchEvent('keydown', { key: 'Enter', keyCode: 229 });
+  assert.equal(await field.inputValue(), third);
+  await field.press('Enter');
+  assert.equal(await tally(), 'Đúng 2 · Sai 1');
+
+  /* an input method, as Telex does it: the word changes shape while composed */
+  const ime = await page.context().newCDPSession(page);
+  const compose = text => ime.send('Input.imeSetComposition', { text, selectionStart: text.length, selectionEnd: text.length });
+  await page.evaluate(() => {
+    window.composed = 0;
+    document.querySelector('.sp-field').addEventListener('compositionstart', () => window.composed++);
+  });
+  const target = bare(await word());
+  const plain = target.normalize('NFD').replace(/\p{M}/gu, '');
+  for (let i = 1; i <= plain.length; i++) await compose(plain.slice(0, i));
+  await compose(target);
+  assert.equal(await field.inputValue(), target);
+  assert.equal(await tally(), 'Đúng 2 · Sai 1');
+  await ime.send('Input.insertText', { text: target });
+  await field.press(' ');
+  assert.equal(await tally(), 'Đúng 3 · Sai 1');
+  assert.equal(await field.inputValue(), '');
+
+  /* a keyboard that composes across a space: graded at once, box left alone until the commit */
+  const one = bare(await word());
+  const two = bare(await page.textContent('.sp-word.current + .sp-word'));
+  await compose(`${one} `);
+  await compose(`${one} ${two.slice(0, 1)}`);
+  assert.equal(await tally(), 'Đúng 4 · Sai 1');
+  await compose(`${one} ${two}`);
+  assert.equal(await field.inputValue(), `${one} ${two}`);
+  await ime.send('Input.insertText', { text: `${one} ${two}` });
+  await page.waitForFunction(value => document.querySelector('.sp-field').value === value, two);
+  await field.press(' ');
+  assert.equal(await tally(), 'Đúng 5 · Sai 1');
+  assert.ok(await page.evaluate(() => window.composed) >= 2);
+
+  /* several words at once (a suggestion); a pasted passage is refused */
+  const next = await page.evaluate(() => {
+    const all = [...document.querySelectorAll('.sp-word')];
+    const at = all.findIndex(n => n.classList.contains('current'));
+    return all.slice(at, at + 3).map(n => n.textContent);
+  });
+  await ime.send('Input.insertText', { text: `${next.join(' ')} ` });
+  assert.equal(await tally(), 'Đúng 8 · Sai 1');
+  const pasted = await field.evaluate(node => {
+    const clipboardData = new DataTransfer();
+    clipboardData.setData('text', 'một hai ba');
+    return node.dispatchEvent(new ClipboardEvent('paste', { clipboardData, cancelable: true }));
+  });
+  assert.equal(pasted, false);
+
+  /* hidden: the clock stops and the words are covered */
+  await page.clock.fastForward(10000);
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  const stopped = await seconds();
+  assert.ok(stopped <= 51);
+  await page.clock.fastForward(600000);
+  assert.equal(await seconds(), stopped);
+  assert.equal(await page.isVisible('.sp-box'), false);
+  assert.equal(await field.isVisible(), false);
+  await page.evaluate(() => { delete document.hidden; });
+  await page.locator('.sp-resume').tap();
+  assert.equal(await page.evaluate(() => document.activeElement.className), 'sp-field');
+
+  /* time runs out with a finished word still in the box */
+  await field.pressSequentially(bare(await word()));
+  await page.clock.fastForward(60000);
+  await page.locator('.sp-big').waitFor();
+  /* the result is in view and has the focus, not a button a late space would press */
+  assert.equal(await page.evaluate(() => document.activeElement.className), 'sp-big');
+  assert.ok(await page.locator('.sp-big').evaluate(n => n.getBoundingClientRect().top >= 0 && n.getBoundingClientRect().bottom <= innerHeight));
+  assert.equal(await page.textContent('.sp-big'), '9 từ/phút');
+  assert.match(await page.textContent('.sp-result[role="status"]'), /90% chính xác9 từ đúng1 từ sai/);
+  assert.match(await page.textContent('.sp-best'), /Kỷ lục mới/);
+  assert.equal(await count(page, '.sp-field'), 0);
+  const records = async () => JSON.parse(await stored('bq:speed-typer:records'));
+  assert.deepEqual(Object.keys(await records()), ['timed|normal|vi|1']);
+  assert.equal((await records())['timed|normal|vi|1'].value, 9);
+
+  /* again: ready to type; nothing right is no record */
+  await page.locator('.replay').tap();
+  assert.equal(await page.evaluate(() => document.activeElement.className), 'sp-field');
+  assert.match(await page.textContent('.sp-game'), /Kỷ lục mức này: 9 từ\/phút/);
+  await level('easy');
+  await field.fill('zzz ');
+  await page.clock.fastForward(30000);
+  await page.locator('.sp-big').waitFor();
+  assert.deepEqual(Object.keys(await records()), ['timed|normal|vi|1']);
+
+  /* English: marked as such, its own record */
+  await page.locator('#bible-lang button[data-lang="en"]').tap();
+  assert.equal(await page.getAttribute('.sp-text', 'lang'), 'en');
+  assert.equal(await field.getAttribute('lang'), 'en');
+  await field.pressSequentially(`${await word()} ${await page.textContent('.sp-word.current + .sp-word')} `);
+  assert.equal(await tally(), 'Đúng 2 · Sai 0');
+  await page.clock.fastForward(30000);
+  await page.locator('.sp-big').waitFor();
+  assert.deepEqual(Object.keys(await records()), ['timed|normal|vi|1', 'timed|easy|en|1']);
+  assert.equal(await stored('bq:speed-typer:highscore'), '45');
+
+  /* small screens: words and box together above a keyboard, nothing sideways */
+  await page.locator('#bible-lang button[data-lang="vi"]').tap();
+  for (const [width, height] of [[390, 420], [320, 420]]) {
+    await page.setViewportSize({ width, height });
+    await page.evaluate(() => { document.documentElement.dataset.size = '3'; window.scrollTo(0, 0); });
+    await field.evaluate(node => node.blur());
+    await field.tap();
+    await page.clock.runFor(500);
+    const fit = await page.evaluate(() => {
+      const edge = selector => document.querySelector(selector).getBoundingClientRect();
+      return {
+        under: edge('.sp-box').top - edge('.top').bottom,
+        below: innerHeight - edge('.sp-field').bottom,
+        wide: document.documentElement.scrollWidth - innerWidth,
+        tabs: getComputedStyle(document.querySelector('.tabs')).display,
+        font: parseFloat(getComputedStyle(document.querySelector('.sp-field')).fontSize),
+      };
+    });
+    assert.ok(fit.under >= 0 && fit.below >= 0 && fit.wide <= 0 && fit.tabs === 'none' && fit.font >= 16, `${width}×${height}: ${JSON.stringify(fit)}`);
+  }
+}
+
 /* every verse the build put in the page, in both languages */
 function checkVerses(verses) {
   for (const [name, { ranges }] of Object.entries({ 'type-the-verse': ttv, 'scripture-scramble': ss })) {
@@ -414,11 +573,7 @@ const CHECKS = {
   }],
   'type-the-verse': ['type-the-verse', typeTheVerse],
   'scripture-scramble': ['scripture-scramble', scramble],
-  'speed-typer': ['speed-typer', async page => {
-    await page.locator('.sp-char.active').waitFor();
-    await page.keyboard.press('a');
-    assert.equal(await count(page, '.sp-char.correct, .sp-char.wrong'), 1);
-  }],
+  'speed-typer': ['speed-typer', speed],
   'who-said-it': ['who-said-it', whoSaidIt],
   'parable-pairs': ['parable-pairs', parablePairs],
 };

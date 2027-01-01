@@ -1,6 +1,5 @@
 {{- /* Context = dict "name" (bundle name) and, unless it is a single.html game, "src"
-       (its module under static/games/js); "kit" true for a single.html game on
-       static/games/js/kit. Returns the URL of the minified,
+       (its module under static/games/js). Returns the URL of the minified,
        fingerprinted bundle, so a new page never runs old JS.
        `hugo server` loads the sources themselves: the bundle reads them through the
        assets mount, and a change under static/ never rebuilds it.
@@ -10,10 +9,7 @@
 {{- with .src -}}
   {{- $entry = resources.Get (printf "games-js/%s" .) -}}
 {{- else -}}
-  {{- $code := printf "import { init } from '%s/games/%s.js';\nimport { boot } from '%s/shared/shell.js';\nboot(init);\n" $root .name $root -}}
-  {{- if .kit -}}
-    {{- $code = printf "import * as game from '%s/games/%s.js';\nimport { start } from '%s/kit/shell.js';\nstart(game, '%s');\n" $root .name $root .name -}}
-  {{- end -}}
+  {{- $code := printf "import * as game from '%s/games/%s.js';\nimport { start } from '%s/kit/shell.js';\nstart(game, '%s');\n" $root .name $root .name -}}
   {{- $entry = resources.FromString (printf "games-entry/%s.js" .name) $code -}}
 {{- end -}}
 {{- $url := "" -}}

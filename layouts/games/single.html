@@ -1,9 +1,8 @@
 {{ define "main" }}
-{{- /* kit: true — the game runs on static/games/js/kit, and `data` names a
-       partial in partials/games/ that builds its pa.data */}}
-{{- $data := cond (eq .Params.kit true) slice (index hugo.Data.games .Params.data) }}
-{{- if .Params.kit }}{{ $data = partialCached (printf "games/%s.html" .Params.data) . .Params.data }}{{ end }}
-{{- $unit := index (dict "parables" "mục" "verses" "câu" "verse-list" "câu" "quotes" "câu trích" "books" "sách") .Params.data | default "mục" }}
+{{- /* A game on static/games/js/kit. `data` names a partial in partials/games/
+       that builds its pa.data. */}}
+{{- $data := partialCached (printf "games/%s.html" .Params.data) . .Params.data }}
+{{- $unit := index (dict "verse-list" "câu" "quotes" "câu trích") .Params.data | default "mục" }}
 {{- $updated := "" }}
 {{- with index hugo.Data.games (printf "%s-meta" .Params.data) }}{{ with .updated }}{{ $updated = time.AsTime . }}{{ end }}{{ end }}
 <div class="narrow mid">
@@ -12,25 +11,19 @@
   <noscript><p class="panel">Trò chơi này cần bật JavaScript.</p></noscript>
   <div class="game-bar js-only">
     <div id="level"></div>
-    {{- if .Params.kit }}
     <div id="bible-lang"></div>
-    {{- end }}
     <div class="btns">
       <button type="button" class="btn quiet" id="gh-restart">Chơi lại</button>
       <button type="button" class="btn quiet" id="gh-sound" aria-pressed="true">Âm thanh: bật</button>
     </div>
   </div>
   <div id="game" class="game"></div>
-  <p class="note sec game-info">Kho: <span data-gb-bank>{{ len $data }}</span> {{ $unit }}<span data-gb-drawn hidden> · Lượt này: <b data-gb-drawn-n></b></span><span data-gb-best hidden> · Kỷ lục: <b data-gb-best-n></b></span>{{ if .Params.kit }}<span data-gb-old hidden> · Kỷ lục cũ: <b></b></span>{{ end }}{{ with $updated }} · Cập nhật <time datetime="{{ .Format "2006-01-02" }}">{{ .Day }} tháng {{ int .Month }}, {{ .Year }}</time>{{ end }}</p>
+  <p class="note sec game-info">Kho: <span data-gb-bank>{{ len $data }}</span> {{ $unit }}<span data-gb-drawn hidden> · Lượt này: <b data-gb-drawn-n></b></span><span data-gb-old hidden> · Kỷ lục cũ: <b></b></span>{{ with $updated }} · Cập nhật <time datetime="{{ .Format "2006-01-02" }}">{{ .Day }} tháng {{ int .Month }}, {{ .Year }}</time>{{ end }}</p>
 </div>
 {{ end }}
 
 {{ define "scripts" }}
-{{- if .Params.kit }}
 {{- /* jsonify escapes <, > and &, so no text can close the element */}}
 <script type="application/json" id="game-data">{{ partialCached (printf "games/%s.html" .Params.data) . .Params.data | jsonify | safeJS }}</script>
-{{- else }}
-<script>window.GAME_DATA = {{ index hugo.Data.games .Params.data | jsonify | safeJS }};</script>
-{{- end }}
-<script type="module" src="{{ partialCached "ui/game-js.html" (dict "name" .Params.game "kit" .Params.kit) .Params.game }}"></script>
+<script type="module" src="{{ partialCached "ui/game-js.html" (dict "name" .Params.game) .Params.game }}"></script>
 {{ end }}

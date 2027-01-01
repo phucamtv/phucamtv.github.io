@@ -3,7 +3,8 @@
 
    A game module exports `async mount(el, pa)` → { pause(), destroy() },
    `bibleLangs` if its text comes in more than one language, and `ranges` if it
-   picks verses by length (verses.js). A new level, language or round is destroy,
+   picks verses by length (verses.js). `oldRecord(value)` may word the "kỷ lục
+   cũ" in the footer. A new level, language or round is destroy,
    then mount into a fresh element.
 
    pause() is called when the page is hidden. There is no resume(): a game with a
@@ -114,7 +115,7 @@ export function start(game, name) {
   const old = scores.legacy();
   const oldLine = document.querySelector('[data-gb-old]');
   if (old !== null && oldLine) {
-    oldLine.querySelector('b').textContent = old;
+    oldLine.querySelector('b').textContent = game.oldRecord ? game.oldRecord(old) : old;
     oldLine.hidden = false;
   }
 
