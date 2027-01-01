@@ -8,9 +8,15 @@
     {{- range sort .Sections "Title" "desc" }}
     <section class="sec"><h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
       <ul class="plan">
-        {{- range where $quarters "y" (int .File.ContentBaseName) }}
-        {{- $a := time.AsTime .start }}{{ $b := time.AsTime .end }}
-        {{ partial "ss/item.html" (dict "href" .url "num" .q "title" (.theme | default .title) "sub" (printf "Quý %d · %d bài học · %d tháng %d – %d tháng %d" .q .weeks $a.Day (int $a.Month) $b.Day (int $b.Month))) }}
+        {{- range sort .Sections "Params.weight" "desc" }}
+        {{- $n := .Params.weight }}{{ $title := .Title }}
+        {{- $sub := printf "Quý %v · %d bài học" $n (len .Sections) }}
+        {{- range where $quarters "url" .RelPermalink }}
+          {{- $a := time.AsTime .start }}{{ $b := time.AsTime .end }}
+          {{- $title = .theme | default .title }}
+          {{- $sub = printf "%s · %d tháng %d – %d tháng %d" $sub $a.Day (int $a.Month) $b.Day (int $b.Month) }}
+        {{- end }}
+        {{ partial "ss/item.html" (dict "href" .RelPermalink "num" $n "title" $title "sub" $sub) }}
         {{- end }}
       </ul>
     </section>
@@ -23,6 +29,8 @@
     <section class="sec">
       {{- range where $quarters "url" .RelPermalink }}
       <p class="eyebrow">Quý {{ .q }} · {{ .y }}</p><h2><a href="{{ .url }}">{{ .theme | default .title }}</a></h2>
+      {{- else }}
+      <h2><a href="{{ $quarter.RelPermalink }}">{{ $quarter.Title }}</a></h2>
       {{- end }}
       {{ partial "ss/lessons.html" (dict "quarter" $quarter "cur" "") }}
     </section>

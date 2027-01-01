@@ -208,7 +208,6 @@ body:not([data-page="home"]) .brand.mark{display:block}
 .row[aria-current]{background:var(--color-accent-soft);border-color:var(--color-accent)}
 .row[aria-current] small{color:var(--color-text-2)}
 .row .go{width:9px;height:9px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);flex:none;opacity:.6}
-.first{border-color:var(--color-accent);border-width:2px}
 
 /* ---------- dây nho (CSS thuần) ---------- */
 .vine{position:relative;display:grid;gap:var(--space-3)}
@@ -550,7 +549,6 @@ body:has(.player:not([hidden]) .has-sel){padding-bottom:calc(250px + 24px*var(--
 .days-on .day{display:none;margin-top:0}
 .days-on .day.on{display:block}
 .days-on .day .dtitle{scroll-margin-top:110px}
-.quarter-h{margin:var(--space-5) 0 var(--space-3)}
 
 /* ---------- chủ đề ---------- */
 .topics section{margin-top:var(--space-6);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-3)}
@@ -712,7 +710,7 @@ html[data-size="3"] .book-art{width:42%}
 .mtabs a{display:inline-flex;align-items:center;min-height:var(--hit);padding:0 11px;border-radius:var(--radius-full);font-size:var(--f-sm);font-weight:500;color:var(--color-text-2);text-decoration:none;white-space:nowrap}
 .mtabs a:hover{background:var(--color-surface)}
 .mtabs a[aria-current]{background:var(--color-accent-soft);color:var(--color-accent);font-weight:600}
-.month{margin-top:var(--space-5);scroll-margin-top:130px}
+.month{margin-top:var(--space-5);scroll-margin-top:50px}
 .month h3{font:700 var(--f-xs)/1.4 var(--font-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--color-accent);margin-bottom:var(--space-2)}
 .term .sec>.eyebrow+h2{margin-bottom:var(--space-3)}
 
@@ -747,4 +745,4 @@ html[data-size="3"] .book-art{width:42%}
   .week-hero .book-art{display:none}
   .hero h1{font-size:calc(38px*var(--ui))}
 }
-@media (min-width:900px){.hero{margin-top:28px}.week-hero{margin-top:0}.schedule{margin-top:44px}}
+@media (min-width:900px){.week-hero #ss-panel>:is(h2,p,.btns){max-width:52%}.hero{margin-top:28px}.week-hero{margin-top:0}.schedule{margin-top:44px}}

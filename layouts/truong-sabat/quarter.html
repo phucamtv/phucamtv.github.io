@@ -11,7 +11,7 @@
     <p class="eyebrow">Quý {{ .q }} · {{ .y }}<span aria-hidden="true">/</span>{{ .weeks }} bài học</p>
     <h1>{{ $theme }}</h1>
     {{- with index $lessons 0 }}
-    <a class="btn fill" id="q-go" href="{{ .RelPermalink }}"><span>Học bài {{ .Params.lesson }}</span> <span aria-hidden="true">→</span></a>
+    <a class="btn fill" id="q-go" href="{{ .RelPermalink }}"><span>Học bài {{ .Params.lesson | default 1 }}</span> <span aria-hidden="true">→</span></a>
     {{- end }}
     {{ partial "ss/book.html" . }}
   </header>

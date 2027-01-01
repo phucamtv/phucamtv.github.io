@@ -45,7 +45,7 @@ if (panel && st) {
 /* "this week" mark in lesson lists */
 if (st && st.kind === 'in') {
   const url = st.Q.l[st.lesson - 1][2];
-  [document, ...$$('template').map(t => t.content)].forEach(r => $$('[data-lesson]', r).forEach(a => { if (a.getAttribute('href') === url) { a.classList.add('now'); const s = a.querySelector('small'); if (s) s.textContent += ' · tuần này'; } }));
+  [document, ...$$('template').map(t => t.content)].forEach(r => $$('[data-lesson]', r).forEach(a => { if (a.getAttribute('href') === url) { a.classList.add('now'); const s = $('small', a); if (s) s.textContent += ' · tuần này'; else $('.what', a).insertAdjacentHTML('beforeend', '<small>Tuần này</small>'); } }));
 }
 
 /* quarter page: the button opens this week's lesson, which opens on today */
@@ -56,6 +56,7 @@ if (quarter && goTo) {
 }
 /* …and the schedule can show one month; without JavaScript the same links jump to it */
 act.month = (el, e) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey) return;
   e.preventDefault();
   $$('.month').forEach(m => { m.hidden = !!el.dataset.m && m.dataset.month !== el.dataset.m; });
   $$('.mtabs a').forEach(a => a === el ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
