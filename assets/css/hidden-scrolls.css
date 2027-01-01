@@ -214,7 +214,7 @@ body.hs-kbd .hs-question .hs-emblem,body.hs-kbd .hs-question .hs-pips,body.hs-kb
 body.hs-kbd .top{position:static}
 body.hs-kbd .hs-question .hs-card{padding:var(--space-3)}
 @media (max-height:600px){.hs-question .hs-emblem{display:none}}
-@media (max-height:700px){.hs-land{height:26vh;object-fit:cover}}
+@media (max-height:700px){.hs-intro{aspect-ratio:auto;height:26vh}}
 @media (max-width:380px){
   #hs{margin-inline:-6px}
   .hs-screen{padding:var(--space-2)}
